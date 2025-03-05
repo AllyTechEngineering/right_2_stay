@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:right_2_stay/bloc/navigator_cubit/navigator_app_cubit.dart';
 import 'package:right_2_stay/widgets/custom_bottom_nav_bar.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart'; 
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
@@ -29,11 +30,7 @@ class HomeScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text(
-          textAlign: TextAlign.center,
-          'Home',
-          style: Theme.of(context).textTheme.titleLarge,
-        ),
+        title: Text(AppLocalizations.of(context)!.home_title),
       ),
       // Navigation Drawer for secondary screens
       drawer: Drawer(
@@ -41,20 +38,14 @@ class HomeScreen extends StatelessWidget {
           children: [
             DrawerHeader(
               decoration: BoxDecoration(color: Theme.of(context).primaryColor),
-              child: Text(
-                'Menu',
-                style: Theme.of(context).textTheme.titleLarge,
-              ),
+              child: Text(AppLocalizations.of(context)!.menu_title),
             ),
             ListTile(
               leading: Icon(
                 Icons.work,
                 color: Theme.of(context).iconTheme.color,
               ),
-              title: Text(
-                'Find Jobs',
-                style: Theme.of(context).textTheme.titleMedium,
-              ),
+              title: Text(AppLocalizations.of(context)!.find_jobs_title),
               onTap: () {
                 context.read<NavigatorAppCubit>().navigateTo(
                   AppScreen.findJobs,
@@ -68,10 +59,7 @@ class HomeScreen extends StatelessWidget {
                 Icons.info,
                 color: Theme.of(context).iconTheme.color,
               ),
-              title: Text(
-                'About Us',
-                style: Theme.of(context).textTheme.titleMedium,
-              ),
+              title: Text(AppLocalizations.of(context)!.about_us_title),
               onTap: () {
                 context.read<NavigatorAppCubit>().navigateTo(AppScreen.aboutUs);
                 Navigator.pop(context);
@@ -83,10 +71,7 @@ class HomeScreen extends StatelessWidget {
                 Icons.settings,
                 color: Theme.of(context).iconTheme.color,
               ),
-              title: Text(
-                'Settings',
-                style: Theme.of(context).textTheme.titleMedium,
-              ),
+              title: Text(AppLocalizations.of(context)!.settings_title),
               onTap: () {
                 context.read<NavigatorAppCubit>().navigateTo(
                   AppScreen.settings,

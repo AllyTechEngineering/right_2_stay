@@ -29,7 +29,7 @@ class ResourcesScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text(AppLocalizations.of(context)!.resources),
+        title: Text(AppLocalizations.of(context)!.resources_title),
         leading: IconButton(
           icon: const Icon(Icons.arrow_back),
           onPressed: () {

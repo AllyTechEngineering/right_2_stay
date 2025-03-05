@@ -1,20 +1,43 @@
 {
     "@@locale": "es",
-    "resources": "Recursos",
-    "@resources": {
-      "description": "Etiqueta para la pestaña de recursos"
+    "resources_title": "Recursos",
+    "@resources_title": {
+        "description": "Etiqueta para la pestaña de recursos"
     },
     "legal_help_title": "Ayuda legal",
     "@legal_help_title": {
-      "description": "Título de la barra de la pantalla de Ayuda legal"
+        "description": "Título de la barra de la pantalla de Ayuda legal"
     },
     "contacts_title": "Contactos",
     "@contacts_title": {
-      "description": "Título de la barra de la pantalla de Contactos"
+        "description": "Título de la barra de la pantalla de Contactos"
     },
     "your_rights_title": "Tus derechos",
     "@your_rights_title": {
-      "description": "Título de la barra de la pantalla de Tus derechos"
-    }
-  }
-  
+        "description": "Título de la barra de la pantalla de Tus derechos"
+    },
+    "find_jobs_title": "Buscar Empleos",
+    "@find_jobs_title": {
+        "description": "Título del menú para Buscar Empleos"
+    },
+    "local_deals_title": "Ofertas locales",
+    "@local_deals_title": {
+        "description": "Título del menú para Ofertas locales"
+    },
+    "home_title": "Inicio",
+    "@home_title": {
+        "description": "Título del menú para Inicio"
+    },
+    "settings_title": "Configuración",
+    "@settings_title": {
+        "description": "Título del menú para Configuración"
+    },
+    "menu_title": "Menú",
+    "@menu_title": {
+        "description": "Título del menú principal de la aplicación"
+    },
+    "about_us_title": "Acerca de nosotros",
+"@about_us_title": {
+  "description": "Título del menú para la sección Acerca de nosotros"
+}
+}

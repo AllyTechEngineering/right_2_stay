@@ -35,8 +35,16 @@ class CustomAppTheme {
 
     // AppBar Theme
     appBarTheme: const AppBarTheme(
-      toolbarTextStyle: TextStyle(fontSize: Constants.kToolbarTextStyle),
-      titleTextStyle: TextStyle(fontSize: Constants.kTitleTextStyle),
+      toolbarTextStyle: TextStyle(
+        fontSize: 24.0,
+        fontFamily: 'Open Sans',
+        fontWeight: FontWeight.bold,
+      ),
+      titleTextStyle: TextStyle(
+        fontSize: 24.0,
+        fontFamily: 'Open Sans',
+        fontWeight: FontWeight.bold,
+      ),
       actionsIconTheme: IconThemeData(
         size: Constants.kActionsIconThemeIconSize,
         color: Colors.white,
@@ -86,7 +94,7 @@ class CustomAppTheme {
         color: Colors.black,
       ),
       titleLarge: GoogleFonts.montserrat(
-        fontWeight: FontWeight.w700,
+        fontWeight: FontWeight.bold,
         fontSize: 24.0,
         color: Colors.white,
       ),

@@ -1,20 +1,43 @@
 {
     "@@locale": "en",
-    "resources": "Resources",
-    "@resources": {
-      "description": "Label for the resources tab"
+    "resources_title": "Resources",
+    "@resources_title": {
+        "description": "Label for the resources tab"
     },
     "legal_help_title": "Legal Help",
     "@legal_help_title": {
-      "description": "App bar title for the Legal Help screen"
+        "description": "App bar title for the Legal Help screen"
     },
     "contacts_title": "Contacts",
     "@contacts_title": {
-      "description": "App bar title for the Contacts screen"
+        "description": "App bar title for the Contacts screen"
     },
     "your_rights_title": "Your Rights",
     "@your_rights_title": {
-      "description": "App bar title for the Your Rights screen"
+        "description": "App bar title for the Your Rights screen"
+    },
+    "find_jobs_title": "Find Jobs",
+    "@find_jobs_title": {
+        "description": "Menu title for Find Jobs"
+    },
+    "local_deals_title": "Local Deals",
+    "@local_deals_title": {
+        "description": "Menu title for Local Deals"
+    },
+    "home_title": "Home",
+    "@home_title": {
+        "description": "Menu title for Home"
+    },
+    "settings_title": "Settings",
+    "@settings_title": {
+        "description": "Menu title for Settings"
+    },
+    "menu_title": "Menu",
+    "@menu_title": {
+        "description": "Menu title for the main app menu"
+    },
+    "about_us_title": "About Us",
+    "@about_us_title": {
+        "description": "About Us section menu title"
     }
-  }
-  
+}
