@@ -1,0 +1,20 @@
+{
+    "@@locale": "en",
+    "resources": "Resources",
+    "@resources": {
+      "description": "Label for the resources tab"
+    },
+    "legal_help_title": "Legal Help",
+    "@legal_help_title": {
+      "description": "App bar title for the Legal Help screen"
+    },
+    "contacts_title": "Contacts",
+    "@contacts_title": {
+      "description": "App bar title for the Contacts screen"
+    },
+    "your_rights_title": "Your Rights",
+    "@your_rights_title": {
+      "description": "App bar title for the Your Rights screen"
+    }
+  }
+  

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:right_2_stay/bloc/navigator_cubit/navigator_app_cubit.dart';
 import 'package:right_2_stay/widgets/custom_bottom_nav_bar.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart'; 
 
 class LegalHelpScreen extends StatelessWidget {
   const LegalHelpScreen({super.key});
@@ -28,7 +29,7 @@ class LegalHelpScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Legal Help'),
+        title: Text(AppLocalizations.of(context)!.legal_help_title),
         leading: IconButton(
           icon: const Icon(Icons.arrow_back),
           onPressed: () {

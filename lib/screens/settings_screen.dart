@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:right_2_stay/bloc/navigator_cubit/navigator_app_cubit.dart';
+import 'package:right_2_stay/bloc/language_cubit/language_cubit.dart';
 import 'package:right_2_stay/widgets/custom_bottom_nav_bar.dart';
 
 class SettingsScreen extends StatelessWidget {
@@ -40,18 +41,46 @@ class SettingsScreen extends StatelessWidget {
         itemCount: dummyData.length,
         itemBuilder: (context, index) {
           final item = dummyData[index];
-          return Card(
-            margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-            child: ListTile(
-              leading: Icon(item['icon'], size: 40),
-              title: Text(item['title']),
-              subtitle: Text(item['subtitle']),
-              trailing: const Icon(Icons.chevron_right),
-              onTap: () {
-                // Action for settings item tap
+          // For the Language option, wrap it in a BlocBuilder to listen for locale changes.
+          if (item['title'] == 'Language') {
+            return BlocBuilder<LanguageCubit, LanguageState>(
+              builder: (context, languageState) {
+                // Display a friendly language label
+                final currentLanguage =
+                    languageState.locale.languageCode == 'en'
+                        ? 'English'
+                        : 'Español';
+                return Card(
+                  margin:
+                      const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                  child: ListTile(
+                    leading: Icon(item['icon'], size: 40),
+                    title: Text(item['title']),
+                    subtitle: Text(currentLanguage),
+                    trailing: const Icon(Icons.chevron_right),
+                    onTap: () {
+                      context.read<LanguageCubit>().toggleLanguage();
+                    },
+                  ),
+                );
               },
-            ),
-          );
+            );
+          } else {
+            // For other settings items, display them normally.
+            return Card(
+              margin:
+                  const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+              child: ListTile(
+                leading: Icon(item['icon'], size: 40),
+                title: Text(item['title']),
+                subtitle: Text(item['subtitle']),
+                trailing: const Icon(Icons.chevron_right),
+                onTap: () {
+                  // Other settings actions here.
+                },
+              ),
+            );
+          }
         },
       ),
       bottomNavigationBar: const CustomBottomNavBar(

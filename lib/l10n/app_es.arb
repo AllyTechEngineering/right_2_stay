@@ -1,0 +1,20 @@
+{
+    "@@locale": "es",
+    "resources": "Recursos",
+    "@resources": {
+      "description": "Etiqueta para la pestaña de recursos"
+    },
+    "legal_help_title": "Ayuda legal",
+    "@legal_help_title": {
+      "description": "Título de la barra de la pantalla de Ayuda legal"
+    },
+    "contacts_title": "Contactos",
+    "@contacts_title": {
+      "description": "Título de la barra de la pantalla de Contactos"
+    },
+    "your_rights_title": "Tus derechos",
+    "@your_rights_title": {
+      "description": "Título de la barra de la pantalla de Tus derechos"
+    }
+  }
+  

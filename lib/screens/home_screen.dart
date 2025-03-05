@@ -31,7 +31,7 @@ class HomeScreen extends StatelessWidget {
       appBar: AppBar(
         title: Text(
           textAlign: TextAlign.center,
-          'Home Screen',
+          'Home',
           style: Theme.of(context).textTheme.titleLarge,
         ),
       ),
