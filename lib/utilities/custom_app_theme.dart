@@ -41,11 +41,7 @@ class CustomAppTheme {
         size: Constants.kActionsIconThemeIconSize,
         color: Colors.white,
       ),
-      iconTheme: IconThemeData(
-        weight: 900.0,
-        fill: 1.0,
-        color: Colors.white,
-      ),
+      iconTheme: IconThemeData(weight: 900.0, fill: 1.0, color: Colors.white),
       elevation: 4,
       centerTitle: true,
       backgroundColor: Color(0xFF497D74),
@@ -53,49 +49,56 @@ class CustomAppTheme {
     ),
 
     // Text Theme
+    /*
+    Montserrat (titles) + Open Sans (body)
+    Poppins (titles) + Lato (body)
+    Raleway (titles) + Nunito (body)
+    */
     textTheme: TextTheme(
-      bodyLarge: GoogleFonts.roboto(
-        fontSize: Constants.kBodyLargeFontSize,
+      bodyLarge: GoogleFonts.openSans(
+        fontWeight: FontWeight.w900,
+        fontSize: 18.0,
         color: Colors.white,
       ),
-      bodyMedium: GoogleFonts.roboto(
-        fontWeight: FontWeight.bold,
-        fontSize: Constants.kBodyMediumFontSize,
+      bodyMedium: GoogleFonts.openSans(
+        fontWeight: FontWeight.w400,
+        fontSize: 16.0,
         color: Colors.white,
       ),
-      bodySmall: GoogleFonts.roboto(
-        fontWeight: FontWeight.bold,
-        fontSize: Constants.kBodySmallFontSize,
+      bodySmall: GoogleFonts.openSans(
+        fontWeight: FontWeight.w100,
+        fontSize: 10.0,
         color: Colors.white,
       ),
-      displayLarge: GoogleFonts.roboto(
-        fontWeight: FontWeight.bold,
-        fontSize: Constants.kDisplayLargeFontSize,
+      displayLarge: GoogleFonts.lato(
+        fontWeight: FontWeight.w900,
+        fontSize: 20.0,
         color: Colors.white,
       ),
-      displayMedium: GoogleFonts.roboto(
-        fontWeight: FontWeight.bold,
-        fontSize: Constants.kDisplayMediumFontSize,
+      displayMedium: GoogleFonts.lato(
+        fontWeight: FontWeight.w400,
+        fontSize: 18.0,
         color: Colors.black,
       ),
-      displaySmall: GoogleFonts.roboto(
-        fontWeight: FontWeight.bold,
-        fontSize: Constants.kDisplaySmallFontSize,
+      displaySmall: GoogleFonts.lato(
+        fontWeight: FontWeight.w100,
+        fontSize: 12.0,
         color: Colors.black,
       ),
-      titleLarge: GoogleFonts.roboto(
-        fontWeight: FontWeight.bold,
-        fontSize: Constants.kTitleLargeFontSize,
+      titleLarge: GoogleFonts.montserrat(
+        fontWeight: FontWeight.w700,
+        fontSize: 24.0,
         color: Colors.white,
       ),
-      titleMedium: GoogleFonts.roboto(
-        fontSize: Constants.kTitleMediumFontSize,
+      titleMedium: GoogleFonts.montserrat(
+        fontWeight: FontWeight.w400,
+        fontSize: 20.0,
         color: Colors.white,
       ),
-      titleSmall: GoogleFonts.roboto(
-        fontWeight: FontWeight.bold,
-        fontSize: Constants.kTitleSmallFontSize,
-        color: Colors.black,
+      titleSmall: GoogleFonts.montserrat(
+        fontWeight: FontWeight.w100,
+        fontSize: 16.0,
+        color: Colors.white,
         //Color(0xFF176B87),
       ),
     ),
@@ -104,10 +107,7 @@ class CustomAppTheme {
     inputDecorationTheme: const InputDecorationTheme(
       border: OutlineInputBorder(
         borderRadius: BorderRadius.all(Radius.circular(12.0)),
-        borderSide: BorderSide(
-          color: Colors.white,
-          width: 2.0,
-        ),
+        borderSide: BorderSide(color: Colors.white, width: 2.0),
       ),
       filled: true,
       fillColor: Colors.white,
@@ -117,6 +117,7 @@ class CustomAppTheme {
 
     // ListTile Theme
     listTileTheme: ListTileThemeData(
+      iconColor: Colors.white,
       textColor: Colors.white,
       titleTextStyle: GoogleFonts.roboto(color: Colors.white),
       subtitleTextStyle: GoogleFonts.roboto(color: Color(0xFFEEEEEE)),
@@ -150,17 +151,11 @@ class CustomAppTheme {
       ),
       hourMinuteShape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.all(Radius.circular(12.0)),
-        side: BorderSide(
-          color: Colors.black,
-          width: 2.0,
-        ),
+        side: BorderSide(color: Colors.black, width: 2.0),
       ),
       dayPeriodShape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.all(Radius.circular(12.0)),
-        side: BorderSide(
-          color: Colors.black,
-          width: 2.0,
-        ),
+        side: BorderSide(color: Colors.black, width: 2.0),
       ),
       helpTextStyle: TextStyle(
         fontSize: 16,
@@ -200,6 +195,22 @@ class CustomAppTheme {
         fontWeight: FontWeight.bold,
         color: Color(0xFF053B50),
       ),
+    ),
+    bottomNavigationBarTheme: BottomNavigationBarThemeData(
+      backgroundColor: const Color(0xFF497D74),
+      selectedItemColor: Colors.white,
+      unselectedItemColor: Colors.white,
+      selectedIconTheme: const IconThemeData(size: 30, color: Colors.white),
+      unselectedIconTheme: const IconThemeData(size: 30, color: Colors.white),
+      selectedLabelStyle: const TextStyle(
+        fontWeight: FontWeight.bold,
+        fontSize: 12,
+      ),
+      unselectedLabelStyle: const TextStyle(
+        fontWeight: FontWeight.bold,
+        fontSize: 12,
+      ),
+      type: BottomNavigationBarType.fixed,
     ),
   );
 }

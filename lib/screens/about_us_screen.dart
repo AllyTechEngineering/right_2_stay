@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:right_2_stay/bloc/navigator_cubit/navigator_app_cubit.dart';
+import 'package:right_2_stay/widgets/custom_bottom_nav_bar.dart';
 
 class AboutUsScreen extends StatelessWidget {
   const AboutUsScreen({super.key});
@@ -52,6 +53,9 @@ class AboutUsScreen extends StatelessWidget {
             ),
           );
         },
+      ),
+            bottomNavigationBar: const CustomBottomNavBar(
+        currentScreen: AppScreen.aboutUs,
       ),
     );
   }
