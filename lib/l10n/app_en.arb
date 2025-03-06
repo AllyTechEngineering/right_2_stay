@@ -39,5 +39,9 @@
     "about_us_title": "About Us",
     "@about_us_title": {
         "description": "About Us section menu title"
-    }
+    },
+    "provider_detail_title": "Services",
+"@provider_detail_title": {
+  "description": "Title for the provider detail screen in the Services section"
+}
 }

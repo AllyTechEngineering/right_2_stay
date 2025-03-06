@@ -37,7 +37,11 @@
         "description": "Título del menú principal de la aplicación"
     },
     "about_us_title": "Acerca de nosotros",
-"@about_us_title": {
-  "description": "Título del menú para la sección Acerca de nosotros"
-}
+    "@about_us_title": {
+        "description": "Título del menú para la sección Acerca de nosotros"
+    },
+    "provider_detail_title": "Servicios",
+    "@provider_detail_title": {
+        "description": "Título para la pantalla de detalles del proveedor en la sección de Servicios"
+    }
 }

@@ -1,5 +1,5 @@
 name: right_2_stay
-description: "A new Flutter project."
+description: "Right2Stay"
 # The following line prevents the package from being accidentally published to
 # pub.dev using `flutter pub publish`. This is preferred for private packages.
 publish_to: 'none' # Remove this line if you wish to publish to pub.dev
@@ -44,6 +44,9 @@ dependencies:
   intl: ^0.19.0
   flutter_launcher_icons: ^0.14.3
   flutter_native_splash: ^2.4.5
+  sqflite: ^2.4.2
+  path: ^1.9.1
+  path_provider: ^2.1.5
 
 dev_dependencies:
   flutter_test:
