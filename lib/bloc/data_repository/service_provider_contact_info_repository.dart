@@ -1,7 +1,12 @@
+import 'package:flutter/foundation.dart';
 import 'package:right_2_stay/models/service_provider_contact_info.dart';
+import 'package:right_2_stay/utilities/constants.dart';
 import 'package:sqflite/sqflite.dart';
 import 'package:path/path.dart';
+
 import 'package:path_provider/path_provider.dart';
+import 'dart:io';
+import 'package:flutter/services.dart'; // For rootBundle
 
 class ServiceProviderContactInfoRepository {
   static final ServiceProviderContactInfoRepository instance =
@@ -18,65 +23,64 @@ class ServiceProviderContactInfoRepository {
   }
 
   Future<Database> _initDB(String fileName) async {
-    final directory = await getApplicationDocumentsDirectory();
-    final path = join(directory.path, fileName);
-    return await openDatabase(path, version: 1, onCreate: _createDB);
+    // Get the device's documents directory.
+    final documentsDirectory = await getApplicationDocumentsDirectory();
+    final path = join(documentsDirectory.path, fileName);
+
+    // Check if the database file already exists.
+    if (await File(path).exists()) {
+      debugPrint('Database already exists.');
+      // Open the database temporarily to get its version.
+      Database tempDb = await openDatabase(path);
+      int currentVersion = await tempDb.getVersion();
+      debugPrint ('Current version: $currentVersion');
+      await tempDb.close();
+
+      // kPreviousVersion is updated in the Constants class.
+      if (currentVersion < Constants.kNewVersion) {
+        debugPrint('Database needs to be recreated.');
+        await File(path).delete();
+      }
+    }
+
+    // If the file does not exist (or was just deleted), copy the pre-populated database from assets.
+    if (!await File(path).exists()) {
+      debugPrint('Copying database from assets.');
+      ByteData data = await rootBundle.load('assets/databases/srv_pro_info.db');
+      List<int> bytes = data.buffer.asUint8List(
+        data.offsetInBytes,
+        data.lengthInBytes,
+      );
+      await File(path).writeAsBytes(bytes, flush: true);
+    }
+
+    // Finally, open the database with the new version number.
+    // kNewVersion is updated in the Constants class.
+    // If you do not update the version number, the database will not be recreated in the devices.
+    return await openDatabase(path, version: Constants.kNewVersion);
   }
 
-  Future _createDB(Database db, int version) async {
-    const idType = 'INTEGER PRIMARY KEY AUTOINCREMENT';
-    const textType = 'TEXT NOT NULL';
-
-    await db.execute('''
-      CREATE TABLE service_provider_contact_info (
-        id $idType,
-        typeOfBusiness $textType,
-        companyName $textType,
-        websiteUrl $textType,
-        contactName $textType,
-        streetAddress $textType,
-        city $textType,
-        state $textType,
-        zipCode $textType,
-        mobilePhoneNumber $textType,
-        officePhoneNumber $textType,
-        emailAddress $textType
-      )
-    ''');
-  }
-
-  Future<ServiceProviderContactInfo> create(ServiceProviderContactInfo info) async {
-    final db = await instance.database;
-    final id = await db.insert('service_provider_contact_info', info.toMap());
-    return info.copyWith(id: id);
-  }
-
-  Future<List<ServiceProviderContactInfo>> readAllProviders() async {
-    final db = await instance.database;
-    final result = await db.query('service_provider_contact_info');
-    return result.map((json) => ServiceProviderContactInfo.fromMap(json)).toList();
-  }
-
-  Future<List<ServiceProviderContactInfo>> searchProviders({String query = '', String? typeFilter}) async {
+  Future<List<ServiceProviderContactInfo>> searchProviders({
+    String query = '',
+    String? typeFilter,
+    String? stateFilter,
+  }) async {
     final db = await instance.database;
     String whereClause = '';
     List<dynamic> whereArgs = [];
 
-    if (query.isNotEmpty) {
-      whereClause += '(LOWER(companyName) LIKE ? OR LOWER(contactName) LIKE ? OR LOWER(websiteUrl) LIKE ?)';
-      whereArgs.addAll([
-        '%${query.toLowerCase()}%',
-        '%${query.toLowerCase()}%',
-        '%${query.toLowerCase()}%',
-      ]);
+    // We're not using a free-text query in this new version, so only use type and state.
+    if (typeFilter != null && typeFilter.isNotEmpty) {
+      whereClause += 'LOWER(typeOfBusiness) = ?';
+      whereArgs.add(typeFilter.toLowerCase());
     }
 
-    if (typeFilter != null && typeFilter.isNotEmpty) {
+    if (stateFilter != null && stateFilter.isNotEmpty) {
       if (whereClause.isNotEmpty) {
         whereClause += ' AND ';
       }
-      whereClause += 'LOWER(typeOfBusiness) = ?';
-      whereArgs.add(typeFilter.toLowerCase());
+      whereClause += 'LOWER(state) = ?';
+      whereArgs.add(stateFilter.toLowerCase());
     }
 
     final result = await db.query(
@@ -84,7 +88,13 @@ class ServiceProviderContactInfoRepository {
       where: whereClause.isEmpty ? null : whereClause,
       whereArgs: whereClause.isEmpty ? null : whereArgs,
     );
-    return result.map((json) => ServiceProviderContactInfo.fromMap(json)).toList();
+
+    final providers =
+        result.map((json) => ServiceProviderContactInfo.fromMap(json)).toList();
+
+    // Sort providers alphabetically by city.
+    providers.sort((a, b) => a.city.compareTo(b.city));
+    return providers;
   }
 
   Future close() async {

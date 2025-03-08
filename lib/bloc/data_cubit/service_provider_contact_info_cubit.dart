@@ -5,25 +5,31 @@ import 'package:right_2_stay/models/service_provider_contact_info.dart';
 
 part 'service_provider_contact_info_state.dart';
 
-class ServiceProviderContactInfoCubit extends Cubit<ServiceProviderContactInfoState> {
+class ServiceProviderContactInfoCubit
+    extends Cubit<ServiceProviderContactInfoState> {
   final ServiceProviderContactInfoRepository repository;
-  
-  ServiceProviderContactInfoCubit({ServiceProviderContactInfoRepository? repository})
+
+  ServiceProviderContactInfoCubit(
+      {ServiceProviderContactInfoRepository? repository})
       : repository = repository ?? ServiceProviderContactInfoRepository.instance,
         super(const ServiceProviderContactInfoState(providers: [])) {
     loadProviders();
   }
 
   Future<void> loadProviders() async {
-    final providers = await repository.readAllProviders();
-    emit(state.copyWith(providers: providers, searchQuery: '', typeFilter: ''));
+    final providers = await repository.searchProviders();
+    emit(state.copyWith(providers: providers, typeFilter: '', stateFilter: ''));
   }
 
-  Future<void> search({String query = '', String typeFilter = ''}) async {
+  Future<void> search({String typeFilter = '', String stateFilter = ''}) async {
     final providers = await repository.searchProviders(
-      query: query,
-      typeFilter: typeFilter.isNotEmpty ? typeFilter : null,
+      typeFilter: typeFilter,
+      stateFilter: stateFilter,
     );
-    emit(state.copyWith(providers: providers, searchQuery: query, typeFilter: typeFilter));
+    emit(state.copyWith(
+      providers: providers,
+      typeFilter: typeFilter,
+      stateFilter: stateFilter,
+    ));
   }
 }

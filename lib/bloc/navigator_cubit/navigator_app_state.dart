@@ -4,7 +4,7 @@ enum AppScreen {
   home,
   contacts,
   knowYourRights,
-  legalHelp,
+  services,
   resources,
   findJobs,
   aboutUs,

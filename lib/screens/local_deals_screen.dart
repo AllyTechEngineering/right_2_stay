@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:right_2_stay/bloc/navigator_cubit/navigator_app_cubit.dart';
 import 'package:right_2_stay/widgets/custom_bottom_nav_bar.dart';
-import 'package:flutter_gen/gen_l10n/app_localizations.dart'; 
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class LocalDealsScreen extends StatelessWidget {
   const LocalDealsScreen({super.key});
@@ -55,8 +55,8 @@ class LocalDealsScreen extends StatelessWidget {
           );
         },
       ),
-            bottomNavigationBar: const CustomBottomNavBar(
-        currentScreen: AppScreen.legalHelp,
+      bottomNavigationBar: const CustomBottomNavBar(
+        currentScreen: AppScreen.services,
       ),
     );
   }

@@ -1,5 +1,205 @@
 {
     "@@locale": "en",
+    "state_alabama": "Alabama",
+    "@state_alabama": {
+        "description": "Name of the US state Alabama"
+    },
+    "state_alaska": "Alaska",
+    "@state_alaska": {
+        "description": "Name of the US state Alaska"
+    },
+    "state_arizona": "Arizona",
+    "@state_arizona": {
+        "description": "Name of the US state Arizona"
+    },
+    "state_arkansas": "Arkansas",
+    "@state_arkansas": {
+        "description": "Name of the US state Arkansas"
+    },
+    "state_california": "California",
+    "@state_california": {
+        "description": "Name of the US state California"
+    },
+    "state_colorado": "Colorado",
+    "@state_colorado": {
+        "description": "Name of the US state Colorado"
+    },
+    "state_connecticut": "Connecticut",
+    "@state_connecticut": {
+        "description": "Name of the US state Connecticut"
+    },
+    "state_delaware": "Delaware",
+    "@state_delaware": {
+        "description": "Name of the US state Delaware"
+    },
+    "state_florida": "Florida",
+    "@state_florida": {
+        "description": "Name of the US state Florida"
+    },
+    "state_georgia": "Georgia",
+    "@state_georgia": {
+        "description": "Name of the US state Georgia"
+    },
+    "state_hawaii": "Hawaii",
+    "@state_hawaii": {
+        "description": "Name of the US state Hawaii"
+    },
+    "state_idaho": "Idaho",
+    "@state_idaho": {
+        "description": "Name of the US state Idaho"
+    },
+    "state_illinois": "Illinois",
+    "@state_illinois": {
+        "description": "Name of the US state Illinois"
+    },
+    "state_indiana": "Indiana",
+    "@state_indiana": {
+        "description": "Name of the US state Indiana"
+    },
+    "state_iowa": "Iowa",
+    "@state_iowa": {
+        "description": "Name of the US state Iowa"
+    },
+    "state_kansas": "Kansas",
+    "@state_kansas": {
+        "description": "Name of the US state Kansas"
+    },
+    "state_kentucky": "Kentucky",
+    "@state_kentucky": {
+        "description": "Name of the US state Kentucky"
+    },
+    "state_louisiana": "Louisiana",
+    "@state_louisiana": {
+        "description": "Name of the US state Louisiana"
+    },
+    "state_maine": "Maine",
+    "@state_maine": {
+        "description": "Name of the US state Maine"
+    },
+    "state_maryland": "Maryland",
+    "@state_maryland": {
+        "description": "Name of the US state Maryland"
+    },
+    "state_massachusetts": "Massachusetts",
+    "@state_massachusetts": {
+        "description": "Name of the US state Massachusetts"
+    },
+    "state_michigan": "Michigan",
+    "@state_michigan": {
+        "description": "Name of the US state Michigan"
+    },
+    "state_minnesota": "Minnesota",
+    "@state_minnesota": {
+        "description": "Name of the US state Minnesota"
+    },
+    "state_mississippi": "Mississippi",
+    "@state_mississippi": {
+        "description": "Name of the US state Mississippi"
+    },
+    "state_missouri": "Missouri",
+    "@state_missouri": {
+        "description": "Name of the US state Missouri"
+    },
+    "state_montana": "Montana",
+    "@state_montana": {
+        "description": "Name of the US state Montana"
+    },
+    "state_nebraska": "Nebraska",
+    "@state_nebraska": {
+        "description": "Name of the US state Nebraska"
+    },
+    "state_nevada": "Nevada",
+    "@state_nevada": {
+        "description": "Name of the US state Nevada"
+    },
+    "state_new_hampshire": "New Hampshire",
+    "@state_new_hampshire": {
+        "description": "Name of the US state New Hampshire"
+    },
+    "state_new_jersey": "New Jersey",
+    "@state_new_jersey": {
+        "description": "Name of the US state New Jersey"
+    },
+    "state_new_mexico": "New Mexico",
+    "@state_new_mexico": {
+        "description": "Name of the US state New Mexico"
+    },
+    "state_new_york": "New York",
+    "@state_new_york": {
+        "description": "Name of the US state New York"
+    },
+    "state_north_carolina": "North Carolina",
+    "@state_north_carolina": {
+        "description": "Name of the US state North Carolina"
+    },
+    "state_north_dakota": "North Dakota",
+    "@state_north_dakota": {
+        "description": "Name of the US state North Dakota"
+    },
+    "state_ohio": "Ohio",
+    "@state_ohio": {
+        "description": "Name of the US state Ohio"
+    },
+    "state_oklahoma": "Oklahoma",
+    "@state_oklahoma": {
+        "description": "Name of the US state Oklahoma"
+    },
+    "state_oregon": "Oregon",
+    "@state_oregon": {
+        "description": "Name of the US state Oregon"
+    },
+    "state_pennsylvania": "Pennsylvania",
+    "@state_pennsylvania": {
+        "description": "Name of the US state Pennsylvania"
+    },
+    "state_rhode_island": "Rhode Island",
+    "@state_rhode_island": {
+        "description": "Name of the US state Rhode Island"
+    },
+    "state_south_carolina": "South Carolina",
+    "@state_south_carolina": {
+        "description": "Name of the US state South Carolina"
+    },
+    "state_south_dakota": "South Dakota",
+    "@state_south_dakota": {
+        "description": "Name of the US state South Dakota"
+    },
+    "state_tennessee": "Tennessee",
+    "@state_tennessee": {
+        "description": "Name of the US state Tennessee"
+    },
+    "state_texas": "Texas",
+    "@state_texas": {
+        "description": "Name of the US state Texas"
+    },
+    "state_utah": "Utah",
+    "@state_utah": {
+        "description": "Name of the US state Utah"
+    },
+    "state_vermont": "Vermont",
+    "@state_vermont": {
+        "description": "Name of the US state Vermont"
+    },
+    "state_virginia": "Virginia",
+    "@state_virginia": {
+        "description": "Name of the US state Virginia"
+    },
+    "state_washington": "Washington",
+    "@state_washington": {
+        "description": "Name of the US state Washington"
+    },
+    "state_west_virginia": "West Virginia",
+    "@state_west_virginia": {
+        "description": "Name of the US state West Virginia"
+    },
+    "state_wisconsin": "Wisconsin",
+    "@state_wisconsin": {
+        "description": "Name of the US state Wisconsin"
+    },
+    "state_wyoming": "Wyoming",
+    "@state_wyoming": {
+        "description": "Name of the US state Wyoming"
+    },
     "resources_title": "Resources",
     "@resources_title": {
         "description": "Label for the resources tab"
@@ -41,7 +241,79 @@
         "description": "About Us section menu title"
     },
     "provider_detail_title": "Services",
-"@provider_detail_title": {
-  "description": "Title for the provider detail screen in the Services section"
-}
+    "@provider_detail_title": {
+        "description": "Title for the provider detail screen in the Services section"
+    },
+    "service_providers_title": "Service Providers",
+    "@service_providers_title": {
+        "description": "Title for the Service Providers screen"
+    },
+    "filter_service_type": "Filter by Service Type",
+    "@filter_service_type": {
+        "description": "Label for the service type dropdown"
+    },
+    "filter_state": "Filter by State",
+    "@filter_state": {
+        "description": "Label for the state filter dropdown"
+    },
+    "no_providers_found": "No providers found",
+    "@no_providers_found": {
+        "description": "Message displayed when no providers match the filters"
+    },
+    "service_type_legal": "Legal",
+    "@service_type_legal": {
+        "description": "Label for service type legal services"
+    },
+    "service_type_food": "Food",
+    "@service_type_food": {
+        "description": "Label for service type food services"
+    },
+    "service_type_consulate": "Consulate",
+    "@service_type_consulate": {
+        "description": "Label for service type consulate services"
+    },
+    "service_type_family": "Family",
+    "@service_type_family": {
+        "description": "Label for service type family services"
+    },
+    "service_type_travel": "Travel",
+    "@service_type_travel": {
+        "description": "Label for service type travel services"
+    },
+    "service_type_housing": "Housing",
+    "@service_type_housing": {
+        "description": "Label for service type housing services"
+    },
+    "service_type_jobs": "Jobs",
+    "@service_type_jobs": {
+        "description": "Label for service type jobs services"
+    },
+    "label_type_of_business": "Type of Business",
+    "@label_type_of_business": {
+        "description": "Label for the type of business field"
+    },
+    "label_contact_name": "Contact Name",
+    "@label_contact_name": {
+        "description": "Label for the contact name field"
+    },
+    "label_website": "Website",
+    "@label_website": {
+        "description": "Label for the website field"
+    },
+    "label_address": "Address",
+    "@label_address": {
+        "description": "Label for the address field"
+    },
+    "label_mobile_phone": "Mobile Phone",
+    "@label_mobile_phone": {
+        "description": "Label for the mobile phone field"
+    },
+    "label_office_phone": "Office Phone",
+    "@label_office_phone": {
+        "description": "Label for the office phone field"
+    },
+    "label_email": "Email",
+    "@label_email": {
+        "description": "Label for the email field"
+    }
 }

@@ -8,7 +8,7 @@ import 'constants.dart';
 class CustomAppTheme {
   static final ThemeData appTheme = ThemeData(
     useMaterial3: true,
-    fontFamily: GoogleFonts.roboto().fontFamily,
+    fontFamily: GoogleFonts.openSans().fontFamily,
 
     // Define color scheme
     colorScheme: ColorScheme.fromSeed(

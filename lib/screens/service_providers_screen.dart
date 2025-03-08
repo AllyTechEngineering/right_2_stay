@@ -1,0 +1,338 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import 'package:right_2_stay/bloc/data_cubit/service_provider_contact_info_cubit.dart';
+import 'package:right_2_stay/bloc/navigator_cubit/navigator_app_cubit.dart';
+import 'package:right_2_stay/screens/service_provider_contact_screen.dart';
+import 'package:right_2_stay/widgets/custom_bottom_nav_bar.dart';
+import 'package:right_2_stay/utilities/list_of_states.dart';
+
+// Helper function to return the localized state name.
+String getLocalizedState(BuildContext context, String stateKey) {
+  final localizations = AppLocalizations.of(context)!;
+  switch (stateKey) {
+    case 'alabama':
+      return localizations.state_alabama;
+    case 'alaska':
+      return localizations.state_alaska;
+    case 'arizona':
+      return localizations.state_arizona;
+    case 'arkansas':
+      return localizations.state_arkansas;
+    case 'california':
+      return localizations.state_california;
+    case 'colorado':
+      return localizations.state_colorado;
+    case 'connecticut':
+      return localizations.state_connecticut;
+    case 'delaware':
+      return localizations.state_delaware;
+    case 'florida':
+      return localizations.state_florida;
+    case 'georgia':
+      return localizations.state_georgia;
+    case 'hawaii':
+      return localizations.state_hawaii;
+    case 'idaho':
+      return localizations.state_idaho;
+    case 'illinois':
+      return localizations.state_illinois;
+    case 'indiana':
+      return localizations.state_indiana;
+    case 'iowa':
+      return localizations.state_iowa;
+    case 'kansas':
+      return localizations.state_kansas;
+    case 'kentucky':
+      return localizations.state_kentucky;
+    case 'louisiana':
+      return localizations.state_louisiana;
+    case 'maine':
+      return localizations.state_maine;
+    case 'maryland':
+      return localizations.state_maryland;
+    case 'massachusetts':
+      return localizations.state_massachusetts;
+    case 'michigan':
+      return localizations.state_michigan;
+    case 'minnesota':
+      return localizations.state_minnesota;
+    case 'mississippi':
+      return localizations.state_mississippi;
+    case 'missouri':
+      return localizations.state_missouri;
+    case 'montana':
+      return localizations.state_montana;
+    case 'nebraska':
+      return localizations.state_nebraska;
+    case 'nevada':
+      return localizations.state_nevada;
+    case 'new hampshire':
+      return localizations.state_new_hampshire;
+    case 'new jersey':
+      return localizations.state_new_jersey;
+    case 'new mexico':
+      return localizations.state_new_mexico;
+    case 'new york':
+      return localizations.state_new_york;
+    case 'north carolina':
+      return localizations.state_north_carolina;
+    case 'north dakota':
+      return localizations.state_north_dakota;
+    case 'ohio':
+      return localizations.state_ohio;
+    case 'oklahoma':
+      return localizations.state_oklahoma;
+    case 'oregon':
+      return localizations.state_oregon;
+    case 'pennsylvania':
+      return localizations.state_pennsylvania;
+    case 'rhode island':
+      return localizations.state_rhode_island;
+    case 'south carolina':
+      return localizations.state_south_carolina;
+    case 'south dakota':
+      return localizations.state_south_dakota;
+    case 'tennessee':
+      return localizations.state_tennessee;
+    case 'texas':
+      return localizations.state_texas;
+    case 'utah':
+      return localizations.state_utah;
+    case 'vermont':
+      return localizations.state_vermont;
+    case 'virginia':
+      return localizations.state_virginia;
+    case 'washington':
+      return localizations.state_washington;
+    case 'west virginia':
+      return localizations.state_west_virginia;
+    case 'wisconsin':
+      return localizations.state_wisconsin;
+    case 'wyoming':
+      return localizations.state_wyoming;
+    default:
+      return stateKey;
+  }
+}
+
+class ServiceProvidersScreen extends StatefulWidget {
+  const ServiceProvidersScreen({super.key});
+
+  @override
+  ServiceProvidersScreenState createState() => ServiceProvidersScreenState();
+}
+
+class ServiceProvidersScreenState extends State<ServiceProvidersScreen> {
+  String _selectedTypeFilter = '';
+  String _selectedStateFilter = '';
+
+  // Fixed service types.
+  final List<String> _typeOptions = [
+    'legal',
+    'food',
+    'consulate',
+    'family',
+    'travel',
+    'housing',
+    'jobs',
+  ];
+
+  @override
+  Widget build(BuildContext context) {
+    final localizations = AppLocalizations.of(context)!;
+    return BlocProvider<ServiceProviderContactInfoCubit>(
+      create: (_) => ServiceProviderContactInfoCubit(),
+      child: Builder(
+        builder: (context) {
+          return Scaffold(
+            appBar: AppBar(
+              title: Text(localizations.service_providers_title),
+              leading: IconButton(
+                icon: const Icon(Icons.arrow_back),
+                onPressed: () {
+                  context.read<NavigatorAppCubit>().navigateTo(AppScreen.home);
+                },
+              ),
+            ),
+            body: Column(
+              children: [
+                // Filters: Two dropdowns – one for service type and one for state.
+                Padding(
+                  padding: const EdgeInsets.all(8.0),
+                  child: Row(
+                    children: [
+                      // Service Type Dropdown.
+                      Expanded(
+                        flex: 1,
+                        child: DropdownButtonFormField<String>(
+                          value:
+                              _selectedTypeFilter.isNotEmpty
+                                  ? _selectedTypeFilter
+                                  : null,
+                          decoration: InputDecoration(
+                            labelText: localizations.filter_service_type,
+                            labelStyle: const TextStyle(
+                              color: Colors.black,
+                              fontSize: 12.0,
+                            ),
+                            border: OutlineInputBorder(
+                              borderRadius: BorderRadius.circular(10),
+                            ),
+                          ),
+                          items:
+                              _typeOptions.map((typeKey) {
+                                String display;
+                                switch (typeKey) {
+                                  case 'legal':
+                                    display = localizations.service_type_legal;
+                                    break;
+                                  case 'food':
+                                    display = localizations.service_type_food;
+                                    break;
+                                  case 'consulate':
+                                    display =
+                                        localizations.service_type_consulate;
+                                    break;
+                                  case 'family':
+                                    display = localizations.service_type_family;
+                                    break;
+                                  case 'travel':
+                                    display = localizations.service_type_travel;
+                                    break;
+                                  case 'housing':
+                                    display =
+                                        localizations.service_type_housing;
+                                    break;
+                                  case 'jobs':
+                                    display = localizations.service_type_jobs;
+                                    break;
+                                  default:
+                                    display = typeKey;
+                                }
+                                return DropdownMenuItem<String>(
+                                  value: typeKey,
+                                  child: Text(
+                                    display,
+                                    style: TextStyle(
+                                      color: Colors.black,
+                                      fontSize: 12.0,
+                                    ),
+                                  ),
+                                );
+                              }).toList(),
+                          onChanged: (value) {
+                            setState(() {
+                              _selectedTypeFilter = value ?? '';
+                            });
+                            context
+                                .read<ServiceProviderContactInfoCubit>()
+                                .search(
+                                  typeFilter: _selectedTypeFilter,
+                                  stateFilter: _selectedStateFilter,
+                                );
+                          },
+                          isExpanded: true,
+                        ),
+                      ),
+                      const SizedBox(width: 8),
+                      // State Dropdown using usStateKeys from list_of_states.dart.
+                      Expanded(
+                        flex: 1,
+                        child: DropdownButtonFormField<String>(
+                          value:
+                              _selectedStateFilter.isNotEmpty
+                                  ? _selectedStateFilter
+                                  : null,
+                          decoration: InputDecoration(
+                            labelText: localizations.filter_state,
+                            labelStyle: const TextStyle(
+                              color: Colors.black,
+                              fontSize: 12.0,
+                            ),
+                            border: OutlineInputBorder(
+                              borderRadius: BorderRadius.circular(10),
+                            ),
+                          ),
+                          items:
+                              usStateKeys.map((stateKey) {
+                                return DropdownMenuItem<String>(
+                                  value: stateKey,
+                                  child: Text(
+                                    getLocalizedState(context, stateKey),
+                                    style: TextStyle(
+                                      color: Colors.black,
+                                      fontSize: 12.0,
+                                    ),
+                                  ),
+                                );
+                              }).toList(),
+                          onChanged: (value) {
+                            setState(() {
+                              _selectedStateFilter = value ?? '';
+                            });
+                            context
+                                .read<ServiceProviderContactInfoCubit>()
+                                .search(
+                                  typeFilter: _selectedTypeFilter,
+                                  stateFilter: _selectedStateFilter,
+                                );
+                          },
+                          isExpanded: true,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                // List of provider cards.
+                Expanded(
+                  child: BlocBuilder<
+                    ServiceProviderContactInfoCubit,
+                    ServiceProviderContactInfoState
+                  >(
+                    builder: (context, state) {
+                      if (state.providers.isEmpty) {
+                        return Center(
+                          child: Text(localizations.no_providers_found),
+                        );
+                      }
+                      return ListView.builder(
+                        itemCount: state.providers.length,
+                        itemBuilder: (context, index) {
+                          final provider = state.providers[index];
+                          return Card(
+                            margin: const EdgeInsets.all(8.0),
+                            child: ListTile(
+                              title: Text(provider.companyName),
+                              subtitle: Text(provider.contactName),
+                              trailing: const Icon(Icons.chevron_right),
+                              onTap: () {
+                                Navigator.push(
+                                  context,
+                                  MaterialPageRoute(
+                                    builder:
+                                        (context) =>
+                                            ServiceProviderDetailScreen(
+                                              provider: provider,
+                                            ),
+                                  ),
+                                );
+                              },
+                            ),
+                          );
+                        },
+                      );
+                    },
+                  ),
+                ),
+              ],
+            ),
+            bottomNavigationBar: const CustomBottomNavBar(
+              currentScreen: AppScreen.services,
+            ),
+          );
+        },
+      ),
+    );
+  }
+}

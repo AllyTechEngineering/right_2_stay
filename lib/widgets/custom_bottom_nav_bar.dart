@@ -12,9 +12,10 @@ class CustomBottomNavBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     // Build a different list of items depending on whether we're on Home.
-    final List<BottomNavigationBarItem> items = currentScreen == AppScreen.home
-        ? _buildHomeItems(context)
-        : _buildNonHomeItems(context);
+    final List<BottomNavigationBarItem> items =
+        currentScreen == AppScreen.home
+            ? _buildHomeItems(context)
+            : _buildNonHomeItems(context);
 
     return BottomNavigationBar(
       backgroundColor: Theme.of(context).primaryColor,
@@ -29,17 +30,15 @@ class CustomBottomNavBar extends StatelessWidget {
               context.read<NavigatorAppCubit>().navigateTo(AppScreen.contacts);
               break;
             case 1:
-              context
-                  .read<NavigatorAppCubit>()
-                  .navigateTo(AppScreen.knowYourRights);
+              context.read<NavigatorAppCubit>().navigateTo(
+                AppScreen.knowYourRights,
+              );
               break;
             case 2:
-              context.read<NavigatorAppCubit>().navigateTo(AppScreen.legalHelp);
+              context.read<NavigatorAppCubit>().navigateTo(AppScreen.services);
               break;
             case 3:
-              context
-                  .read<NavigatorAppCubit>()
-                  .navigateTo(AppScreen.resources);
+              context.read<NavigatorAppCubit>().navigateTo(AppScreen.resources);
               break;
           }
         } else {
@@ -52,17 +51,15 @@ class CustomBottomNavBar extends StatelessWidget {
               context.read<NavigatorAppCubit>().navigateTo(AppScreen.contacts);
               break;
             case 2:
-              context
-                  .read<NavigatorAppCubit>()
-                  .navigateTo(AppScreen.knowYourRights);
+              context.read<NavigatorAppCubit>().navigateTo(
+                AppScreen.knowYourRights,
+              );
               break;
             case 3:
-              context.read<NavigatorAppCubit>().navigateTo(AppScreen.legalHelp);
+              context.read<NavigatorAppCubit>().navigateTo(AppScreen.services);
               break;
             case 4:
-              context
-                  .read<NavigatorAppCubit>()
-                  .navigateTo(AppScreen.resources);
+              context.read<NavigatorAppCubit>().navigateTo(AppScreen.resources);
               break;
           }
         }
@@ -81,8 +78,8 @@ class CustomBottomNavBar extends StatelessWidget {
         return localizations.contacts_title;
       case AppScreen.knowYourRights:
         return localizations.your_rights_title;
-      case AppScreen.legalHelp:
-        return localizations.legal_help_title;
+      case AppScreen.services:
+        return localizations.service_providers_title;
       case AppScreen.resources:
         return localizations.resources_title;
       default:
@@ -94,22 +91,30 @@ class CustomBottomNavBar extends StatelessWidget {
   List<BottomNavigationBarItem> _buildHomeItems(BuildContext context) {
     debugPrint('in _buildHomeItems currentScreen: $currentScreen');
     return [
-      _buildNavItem(context,
-          screen: AppScreen.contacts,
-          icon: Icons.contacts,
-          currentScreen: currentScreen),
-      _buildNavItem(context,
-          screen: AppScreen.knowYourRights,
-          icon: Icons.info_outline,
-          currentScreen: currentScreen),
-      _buildNavItem(context,
-          screen: AppScreen.legalHelp,
-          icon: Icons.help_outline,
-          currentScreen: currentScreen),
-      _buildNavItem(context,
-          screen: AppScreen.resources,
-          icon: Icons.book,
-          currentScreen: currentScreen),
+      _buildNavItem(
+        context,
+        screen: AppScreen.contacts,
+        icon: Icons.contacts,
+        currentScreen: currentScreen,
+      ),
+      _buildNavItem(
+        context,
+        screen: AppScreen.knowYourRights,
+        icon: Icons.info_outline,
+        currentScreen: currentScreen,
+      ),
+      _buildNavItem(
+        context,
+        screen: AppScreen.services,
+        icon: Icons.help_outline,
+        currentScreen: currentScreen,
+      ),
+      _buildNavItem(
+        context,
+        screen: AppScreen.resources,
+        icon: Icons.book,
+        currentScreen: currentScreen,
+      ),
     ];
   }
 
@@ -117,26 +122,36 @@ class CustomBottomNavBar extends StatelessWidget {
   List<BottomNavigationBarItem> _buildNonHomeItems(BuildContext context) {
     debugPrint('in _buildNonHomeItems currentScreen: $currentScreen');
     return [
-      _buildNavItem(context,
-          screen: AppScreen.home,
-          icon: Icons.home,
-          currentScreen: currentScreen),
-      _buildNavItem(context,
-          screen: AppScreen.contacts,
-          icon: Icons.contacts,
-          currentScreen: currentScreen),
-      _buildNavItem(context,
-          screen: AppScreen.knowYourRights,
-          icon: Icons.info_outline,
-          currentScreen: currentScreen),
-      _buildNavItem(context,
-          screen: AppScreen.legalHelp,
-          icon: Icons.help_outline,
-          currentScreen: currentScreen),
-      _buildNavItem(context,
-          screen: AppScreen.resources,
-          icon: Icons.book,
-          currentScreen: currentScreen),
+      _buildNavItem(
+        context,
+        screen: AppScreen.home,
+        icon: Icons.home,
+        currentScreen: currentScreen,
+      ),
+      _buildNavItem(
+        context,
+        screen: AppScreen.contacts,
+        icon: Icons.contacts,
+        currentScreen: currentScreen,
+      ),
+      _buildNavItem(
+        context,
+        screen: AppScreen.knowYourRights,
+        icon: Icons.info_outline,
+        currentScreen: currentScreen,
+      ),
+      _buildNavItem(
+        context,
+        screen: AppScreen.services,
+        icon: Icons.help_outline,
+        currentScreen: currentScreen,
+      ),
+      _buildNavItem(
+        context,
+        screen: AppScreen.resources,
+        icon: Icons.book,
+        currentScreen: currentScreen,
+      ),
     ];
   }
 

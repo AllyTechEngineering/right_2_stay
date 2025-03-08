@@ -28,7 +28,7 @@ class MyApp extends StatelessWidget {
             theme: CustomAppTheme.appTheme,
             locale: languageState.locale,
             supportedLocales: const [Locale('en', 'US'), Locale('es', 'ES')],
-            localizationsDelegates:  [
+            localizationsDelegates: [
               AppLocalizations.delegate,
               GlobalMaterialLocalizations.delegate,
               GlobalWidgetsLocalizations.delegate,
@@ -56,8 +56,8 @@ class AppNavigator extends StatelessWidget {
             return const ContactsScreen();
           case AppScreen.knowYourRights:
             return const KnowYourRightsScreen();
-          case AppScreen.legalHelp:
-            return const LegalHelpScreen();
+          case AppScreen.services:
+            return const ServiceProvidersScreen();
           case AppScreen.resources:
             return const ResourcesScreen();
           case AppScreen.findJobs:

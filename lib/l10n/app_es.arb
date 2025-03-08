@@ -1,5 +1,205 @@
 {
     "@@locale": "es",
+    "state_alabama": "Alabama",
+    "@state_alabama": {
+        "description": "Nombre del estado estadounidense Alabama"
+    },
+    "state_alaska": "Alaska",
+    "@state_alaska": {
+        "description": "Nombre del estado estadounidense Alaska"
+    },
+    "state_arizona": "Arizona",
+    "@state_arizona": {
+        "description": "Nombre del estado estadounidense Arizona"
+    },
+    "state_arkansas": "Arkansas",
+    "@state_arkansas": {
+        "description": "Nombre del estado estadounidense Arkansas"
+    },
+    "state_california": "California",
+    "@state_california": {
+        "description": "Nombre del estado estadounidense California"
+    },
+    "state_colorado": "Colorado",
+    "@state_colorado": {
+        "description": "Nombre del estado estadounidense Colorado"
+    },
+    "state_connecticut": "Connecticut",
+    "@state_connecticut": {
+        "description": "Nombre del estado estadounidense Connecticut"
+    },
+    "state_delaware": "Delaware",
+    "@state_delaware": {
+        "description": "Nombre del estado estadounidense Delaware"
+    },
+    "state_florida": "Florida",
+    "@state_florida": {
+        "description": "Nombre del estado estadounidense Florida"
+    },
+    "state_georgia": "Georgia",
+    "@state_georgia": {
+        "description": "Nombre del estado estadounidense Georgia"
+    },
+    "state_hawaii": "Hawái",
+    "@state_hawaii": {
+        "description": "Nombre del estado estadounidense Hawái"
+    },
+    "state_idaho": "Idaho",
+    "@state_idaho": {
+        "description": "Nombre del estado estadounidense Idaho"
+    },
+    "state_illinois": "Illinois",
+    "@state_illinois": {
+        "description": "Nombre del estado estadounidense Illinois"
+    },
+    "state_indiana": "Indiana",
+    "@state_indiana": {
+        "description": "Nombre del estado estadounidense Indiana"
+    },
+    "state_iowa": "Iowa",
+    "@state_iowa": {
+        "description": "Nombre del estado estadounidense Iowa"
+    },
+    "state_kansas": "Kansas",
+    "@state_kansas": {
+        "description": "Nombre del estado estadounidense Kansas"
+    },
+    "state_kentucky": "Kentucky",
+    "@state_kentucky": {
+        "description": "Nombre del estado estadounidense Kentucky"
+    },
+    "state_louisiana": "Luisiana",
+    "@state_louisiana": {
+        "description": "Nombre del estado estadounidense Louisiana, traducido como Luisiana"
+    },
+    "state_maine": "Maine",
+    "@state_maine": {
+        "description": "Nombre del estado estadounidense Maine"
+    },
+    "state_maryland": "Maryland",
+    "@state_maryland": {
+        "description": "Nombre del estado estadounidense Maryland"
+    },
+    "state_massachusetts": "Massachusetts",
+    "@state_massachusetts": {
+        "description": "Nombre del estado estadounidense Massachusetts"
+    },
+    "state_michigan": "Michigan",
+    "@state_michigan": {
+        "description": "Nombre del estado estadounidense Michigan"
+    },
+    "state_minnesota": "Minnesota",
+    "@state_minnesota": {
+        "description": "Nombre del estado estadounidense Minnesota"
+    },
+    "state_mississippi": "Mississippi",
+    "@state_mississippi": {
+        "description": "Nombre del estado estadounidense Mississippi"
+    },
+    "state_missouri": "Misuri",
+    "@state_missouri": {
+        "description": "Nombre del estado estadounidense Missouri, traducido como Misuri"
+    },
+    "state_montana": "Montana",
+    "@state_montana": {
+        "description": "Nombre del estado estadounidense Montana"
+    },
+    "state_nebraska": "Nebraska",
+    "@state_nebraska": {
+        "description": "Nombre del estado estadounidense Nebraska"
+    },
+    "state_nevada": "Nevada",
+    "@state_nevada": {
+        "description": "Nombre del estado estadounidense Nevada"
+    },
+    "state_new_hampshire": "Nuevo Hampshire",
+    "@state_new_hampshire": {
+        "description": "Nombre del estado estadounidense New Hampshire, traducido como Nuevo Hampshire"
+    },
+    "state_new_jersey": "Nueva Jersey",
+    "@state_new_jersey": {
+        "description": "Nombre del estado estadounidense New Jersey, traducido como Nueva Jersey"
+    },
+    "state_new_mexico": "Nuevo México",
+    "@state_new_mexico": {
+        "description": "Nombre del estado estadounidense New Mexico, traducido como Nuevo México"
+    },
+    "state_new_york": "Nueva York",
+    "@state_new_york": {
+        "description": "Nombre del estado estadounidense New York, traducido como Nueva York"
+    },
+    "state_north_carolina": "Carolina del Norte",
+    "@state_north_carolina": {
+        "description": "Nombre del estado estadounidense North Carolina, traducido como Carolina del Norte"
+    },
+    "state_north_dakota": "Dakota del Norte",
+    "@state_north_dakota": {
+        "description": "Nombre del estado estadounidense North Dakota, traducido como Dakota del Norte"
+    },
+    "state_ohio": "Ohio",
+    "@state_ohio": {
+        "description": "Nombre del estado estadounidense Ohio"
+    },
+    "state_oklahoma": "Oklahoma",
+    "@state_oklahoma": {
+        "description": "Nombre del estado estadounidense Oklahoma"
+    },
+    "state_oregon": "Oregón",
+    "@state_oregon": {
+        "description": "Nombre del estado estadounidense Oregon, traducido como Oregón"
+    },
+    "state_pennsylvania": "Pensilvania",
+    "@state_pennsylvania": {
+        "description": "Nombre del estado estadounidense Pennsylvania, traducido como Pensilvania"
+    },
+    "state_rhode_island": "Rhode Island",
+    "@state_rhode_island": {
+        "description": "Nombre del estado estadounidense Rhode Island"
+    },
+    "state_south_carolina": "Carolina del Sur",
+    "@state_south_carolina": {
+        "description": "Nombre del estado estadounidense South Carolina, traducido como Carolina del Sur"
+    },
+    "state_south_dakota": "Dakota del Sur",
+    "@state_south_dakota": {
+        "description": "Nombre del estado estadounidense South Dakota, traducido como Dakota del Sur"
+    },
+    "state_tennessee": "Tennessee",
+    "@state_tennessee": {
+        "description": "Nombre del estado estadounidense Tennessee"
+    },
+    "state_texas": "Texas",
+    "@state_texas": {
+        "description": "Nombre del estado estadounidense Texas"
+    },
+    "state_utah": "Utah",
+    "@state_utah": {
+        "description": "Nombre del estado estadounidense Utah"
+    },
+    "state_vermont": "Vermont",
+    "@state_vermont": {
+        "description": "Nombre del estado estadounidense Vermont"
+    },
+    "state_virginia": "Virginia",
+    "@state_virginia": {
+        "description": "Nombre del estado estadounidense Virginia"
+    },
+    "state_washington": "Washington",
+    "@state_washington": {
+        "description": "Nombre del estado estadounidense Washington"
+    },
+    "state_west_virginia": "Virginia Occidental",
+    "@state_west_virginia": {
+        "description": "Nombre del estado estadounidense West Virginia, traducido como Virginia Occidental"
+    },
+    "state_wisconsin": "Wisconsin",
+    "@state_wisconsin": {
+        "description": "Nombre del estado estadounidense Wisconsin"
+    },
+    "state_wyoming": "Wyoming",
+    "@state_wyoming": {
+        "description": "Nombre del estado estadounidense Wyoming"
+    },
     "resources_title": "Recursos",
     "@resources_title": {
         "description": "Etiqueta para la pestaña de recursos"
@@ -43,5 +243,77 @@
     "provider_detail_title": "Servicios",
     "@provider_detail_title": {
         "description": "Título para la pantalla de detalles del proveedor en la sección de Servicios"
+    },
+    "service_providers_title": "Proveedores de servicios",
+    "@service_providers_title": {
+        "description": "Título para la pantalla de Proveedores de servicios"
+    },
+    "filter_service_type": "Filtrar por tipo de servicio",
+    "@filter_service_type": {
+        "description": "Etiqueta para el menú desplegable de tipo de servicio"
+    },
+    "filter_state": "Filtrar por estado",
+    "@filter_state": {
+        "description": "Etiqueta para el filtro de estado"
+    },
+    "no_providers_found": "No se encontraron proveedores",
+    "@no_providers_found": {
+        "description": "Mensaje mostrado cuando no hay proveedores que coincidan con los filtros"
+    },
+    "service_type_legal": "Legal",
+    "@service_type_legal": {
+        "description": "Etiqueta para el servicio de tipo legal"
+    },
+    "service_type_food": "Alimentario",
+    "@service_type_food": {
+        "description": "Etiqueta para el servicio de tipo alimentario"
+    },
+    "service_type_consulate": "Consulado",
+    "@service_type_consulate": {
+        "description": "Etiqueta para el servicio de tipo consulado"
+    },
+    "service_type_family": "Familiar",
+    "@service_type_family": {
+        "description": "Etiqueta para el servicio de tipo familiar"
+    },
+    "service_type_travel": "Viajes",
+    "@service_type_travel": {
+        "description": "Etiqueta para el servicio de tipo viajes"
+    },
+    "service_type_housing": "Vivienda",
+    "@service_type_housing": {
+        "description": "Etiqueta para el servicio de tipo vivienda"
+    },
+    "service_type_jobs": "Empleos",
+    "@service_type_jobs": {
+        "description": "Etiqueta para el servicio de tipo empleos"
+    },
+    "label_type_of_business": "Tipo de Negocio",
+    "@label_type_of_business": {
+        "description": "Etiqueta para el campo de tipo de negocio"
+    },
+    "label_contact_name": "Nombre de Contacto",
+    "@label_contact_name": {
+        "description": "Etiqueta para el campo de nombre de contacto"
+    },
+    "label_website": "Sitio Web",
+    "@label_website": {
+        "description": "Etiqueta para el campo de sitio web"
+    },
+    "label_address": "Dirección",
+    "@label_address": {
+        "description": "Etiqueta para el campo de dirección"
+    },
+    "label_mobile_phone": "Teléfono Móvil",
+    "@label_mobile_phone": {
+        "description": "Etiqueta para el campo de teléfono móvil"
+    },
+    "label_office_phone": "Teléfono de Oficina",
+    "@label_office_phone": {
+        "description": "Etiqueta para el campo de teléfono de oficina"
+    },
+    "label_email": "Correo Electrónico",
+    "@label_email": {
+        "description": "Etiqueta para el campo de correo electrónico"
     }
 }

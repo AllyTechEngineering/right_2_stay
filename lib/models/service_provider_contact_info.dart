@@ -1,3 +1,5 @@
+import 'package:flutter/foundation.dart';
+
 class ServiceProviderContactInfo {
   final int? id;
   final String typeOfBusiness;
@@ -78,19 +80,22 @@ class ServiceProviderContactInfo {
   }
 
   factory ServiceProviderContactInfo.fromMap(Map<String, dynamic> map) {
+    map.forEach((key, value) {
+      debugPrint('$key: $value');
+    });
     return ServiceProviderContactInfo(
       id: map['id'] as int?,
-      typeOfBusiness: map['typeOfBusiness'] as String,
-      companyName: map['companyName'] as String,
-      websiteUrl: map['websiteUrl'] as String,
-      contactName: map['contactName'] as String,
-      streetAddress: map['streetAddress'] as String,
-      city: map['city'] as String,
-      state: map['state'] as String,
-      zipCode: map['zipCode'] as String,
-      mobilePhoneNumber: map['mobilePhoneNumber'] as String,
-      officePhoneNumber: map['officePhoneNumber'] as String,
-      emailAddress: map['emailAddress'] as String,
+      typeOfBusiness: map['typeOfBusiness'] as String? ?? '',
+      companyName: map['companyName'] as String? ?? '',
+      websiteUrl: map['websiteUrl'] as String? ?? '',
+      contactName: map['contactName'] as String? ?? '',
+      streetAddress: map['streetAddress'] as String? ?? '',
+      city: map['city'] as String? ?? '',
+      state: map['state'] as String? ?? '',
+      zipCode: map['zipCode'] as String? ?? '',
+      mobilePhoneNumber: map['mobilePhoneNumber'] as String? ?? '',
+      officePhoneNumber: map['officePhoneNumber'] as String? ?? '',
+      emailAddress: map['emailAddress'] as String? ?? '',
     );
   }
 
