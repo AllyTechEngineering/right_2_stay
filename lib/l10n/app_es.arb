@@ -244,7 +244,7 @@
     "@provider_detail_title": {
         "description": "Título para la pantalla de detalles del proveedor en la sección de Servicios"
     },
-    "service_providers_title": "Proveedores de servicios",
+    "service_providers_title": "Servicios",
     "@service_providers_title": {
         "description": "Título para la pantalla de Proveedores de servicios"
     },

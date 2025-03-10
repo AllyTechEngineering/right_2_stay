@@ -244,7 +244,7 @@
     "@provider_detail_title": {
         "description": "Title for the provider detail screen in the Services section"
     },
-    "service_providers_title": "Service Providers",
+    "service_providers_title": "Services",
     "@service_providers_title": {
         "description": "Title for the Service Providers screen"
     },

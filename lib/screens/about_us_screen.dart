@@ -29,7 +29,7 @@ class AboutUsScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text(AppLocalizations.of(context)!.contacts_title),
+        title: Text(AppLocalizations.of(context)!.about_us_title),
         leading: IconButton(
           icon: const Icon(Icons.arrow_back),
           onPressed: () {

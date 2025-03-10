@@ -42,7 +42,7 @@ class CustomBottomNavBar extends StatelessWidget {
               break;
           }
         } else {
-          // Items: Home, Contacts, Know Your Rights, Legal Help, Resources.
+          // Items: Home, Contacts, Know Your Rights, Services, Resources.
           switch (index) {
             case 0:
               context.read<NavigatorAppCubit>().navigateTo(AppScreen.home);
@@ -89,7 +89,6 @@ class CustomBottomNavBar extends StatelessWidget {
 
   // Build items for when on HomeScreen (do not include Home icon)
   List<BottomNavigationBarItem> _buildHomeItems(BuildContext context) {
-    debugPrint('in _buildHomeItems currentScreen: $currentScreen');
     return [
       _buildNavItem(
         context,
