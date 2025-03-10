@@ -64,7 +64,7 @@ class ServiceProviderContactInfo {
       'typeOfBusiness': typeOfBusiness,
       'companyName': companyName,
       'websiteUrl': websiteUrl,
-      'contactName': contactName,
+      'contactName': websiteUrl,
       'streetAddress': streetAddress,
       'city': city,
       'state': state,

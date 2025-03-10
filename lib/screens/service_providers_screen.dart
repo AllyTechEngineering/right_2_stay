@@ -132,7 +132,7 @@ class ServiceProvidersScreenState extends State<ServiceProvidersScreen> {
     'legal',
     'food',
     'consulate',
-    'family',
+    'benefits',
     'travel',
     'housing',
     'jobs',
@@ -159,126 +159,174 @@ class ServiceProvidersScreenState extends State<ServiceProvidersScreen> {
               children: [
                 // Filters: Two dropdowns – one for service type and one for state.
                 Padding(
-                  padding: const EdgeInsets.all(8.0),
+                  padding: const EdgeInsets.symmetric(
+                    vertical: 8.0,
+                    horizontal: 8.0,
+                  ),
                   child: Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    crossAxisAlignment: CrossAxisAlignment.center,
                     children: [
                       // Service Type Dropdown.
-                      Expanded(
-                        flex: 1,
-                        child: DropdownButtonFormField<String>(
-                          value:
-                              _selectedTypeFilter.isNotEmpty
-                                  ? _selectedTypeFilter
-                                  : null,
-                          decoration: InputDecoration(
-                            labelText: localizations.filter_service_type,
-                            labelStyle: const TextStyle(
+                      Padding(
+                        padding: const EdgeInsets.symmetric(
+                          vertical: 4.0,
+                          horizontal: 8.0,
+                        ),
+                        child: SizedBox(
+                          width: 175.0,
+                          height: 70.0,
+                          child: DropdownButtonFormField<String>(
+                            itemHeight: 48.0,
+                            style: TextStyle(
                               color: Colors.black,
-                              fontSize: 12.0,
+                              fontSize: 16.0,
                             ),
-                            border: OutlineInputBorder(
-                              borderRadius: BorderRadius.circular(10),
+                            alignment: Alignment.center,
+                            value:
+                                _selectedTypeFilter.isNotEmpty
+                                    ? _selectedTypeFilter
+                                    : null,
+                            decoration: InputDecoration(
+                              labelText: localizations.filter_service_type,
+                              labelStyle: const TextStyle(
+                                color: Colors.black,
+                                fontSize: 12.0,
+                              ),
+                              border: OutlineInputBorder(
+                                borderRadius: BorderRadius.circular(10),
+                              ),
                             ),
-                          ),
-                          items:
-                              _typeOptions.map((typeKey) {
-                                String display;
-                                switch (typeKey) {
-                                  case 'legal':
-                                    display = localizations.service_type_legal;
-                                    break;
-                                  case 'food':
-                                    display = localizations.service_type_food;
-                                    break;
-                                  case 'consulate':
-                                    display =
-                                        localizations.service_type_consulate;
-                                    break;
-                                  case 'family':
-                                    display = localizations.service_type_family;
-                                    break;
-                                  case 'travel':
-                                    display = localizations.service_type_travel;
-                                    break;
-                                  case 'housing':
-                                    display =
-                                        localizations.service_type_housing;
-                                    break;
-                                  case 'jobs':
-                                    display = localizations.service_type_jobs;
-                                    break;
-                                  default:
-                                    display = typeKey;
-                                }
-                                return DropdownMenuItem<String>(
-                                  value: typeKey,
-                                  child: Text(
-                                    display,
-                                    style: TextStyle(
-                                      color: Colors.black,
-                                      fontSize: 12.0,
+                            items:
+                                _typeOptions.map((typeKey) {
+                                  String display;
+                                  switch (typeKey) {
+                                    case 'legal':
+                                      display =
+                                          localizations.service_type_legal;
+                                      break;
+                                    case 'food':
+                                      display = localizations.service_type_food;
+                                      break;
+                                    case 'consulate':
+                                      display =
+                                          localizations.service_type_consulate;
+                                      break;
+                                    case 'benefits':
+                                      display =
+                                          localizations.service_type_benefits;
+                                      break;
+                                    case 'travel':
+                                      display =
+                                          localizations.service_type_travel;
+                                      break;
+                                    case 'housing':
+                                      display =
+                                          localizations.service_type_housing;
+                                      break;
+                                    case 'jobs':
+                                      display = localizations.service_type_jobs;
+                                      break;
+                                    default:
+                                      display = typeKey;
+                                  }
+                                  return DropdownMenuItem<String>(
+                                    alignment: Alignment.center,
+                                    value: typeKey,
+                                    child: Padding(
+                                      padding: const EdgeInsets.symmetric(
+                                        vertical: 2.0,
+                                        horizontal: 4.0,
+                                      ),
+                                      child: Text(
+                                        display,
+                                        style: TextStyle(
+                                          color: Colors.black,
+                                          fontSize: 16.0,
+                                          fontWeight: FontWeight.bold,
+                                          fontFamily: 'Open Sans',
+                                        ),
+                                      ),
                                     ),
-                                  ),
-                                );
-                              }).toList(),
-                          onChanged: (value) {
-                            setState(() {
-                              _selectedTypeFilter = value ?? '';
-                            });
-                            context
-                                .read<ServiceProviderContactInfoCubit>()
-                                .search(
-                                  typeFilter: _selectedTypeFilter,
-                                  stateFilter: _selectedStateFilter,
-                                );
-                          },
-                          isExpanded: true,
+                                  );
+                                }).toList(),
+                            onChanged: (value) {
+                              setState(() {
+                                _selectedTypeFilter = value ?? '';
+                              });
+                              context
+                                  .read<ServiceProviderContactInfoCubit>()
+                                  .search(
+                                    typeFilter: _selectedTypeFilter,
+                                    stateFilter: _selectedStateFilter,
+                                  );
+                            },
+                            isExpanded: true,
+                          ),
                         ),
                       ),
-                      const SizedBox(width: 8),
+                      const SizedBox(width: 8.0),
                       // State Dropdown using usStateKeys from list_of_states.dart.
-                      Expanded(
-                        flex: 1,
-                        child: DropdownButtonFormField<String>(
-                          value:
-                              _selectedStateFilter.isNotEmpty
-                                  ? _selectedStateFilter
-                                  : null,
-                          decoration: InputDecoration(
-                            labelText: localizations.filter_state,
-                            labelStyle: const TextStyle(
-                              color: Colors.black,
-                              fontSize: 12.0,
+                      Padding(
+                        padding: const EdgeInsets.symmetric(
+                          vertical: 4.0,
+                          horizontal: 8.0,
+                        ),
+                        child: SizedBox(
+                          height: 70.0,
+                          width: 175.0,
+                          child: DropdownButtonFormField<String>(
+                            itemHeight: 48.0,
+                            value:
+                                _selectedStateFilter.isNotEmpty
+                                    ? _selectedStateFilter
+                                    : null,
+                            decoration: InputDecoration(
+                              constraints: BoxConstraints(maxHeight: 50.0),
+                              labelText: localizations.filter_state,
+                              labelStyle: const TextStyle(
+                                color: Colors.black,
+                                fontSize: 12.0,
+                              ),
+                              border: OutlineInputBorder(
+                                borderRadius: BorderRadius.circular(10),
+                              ),
                             ),
-                            border: OutlineInputBorder(
-                              borderRadius: BorderRadius.circular(10),
-                            ),
-                          ),
-                          items:
-                              usStateKeys.map((stateKey) {
-                                return DropdownMenuItem<String>(
-                                  value: stateKey,
-                                  child: Text(
-                                    getLocalizedState(context, stateKey),
-                                    style: TextStyle(
-                                      color: Colors.black,
-                                      fontSize: 12.0,
+                            items:
+                                usStateKeys.map((stateKey) {
+                                  return DropdownMenuItem<String>(
+                                    alignment: Alignment.center,
+                                    value: stateKey,
+                                    child: Padding(
+                                      padding: const EdgeInsets.symmetric(
+                                        vertical: 2.0,
+                                        horizontal: 4.0,
+                                      ),
+                                      child: Text(
+                                        getLocalizedState(context, stateKey),
+                                        style: TextStyle(
+                                          color: Colors.black,
+                                          fontSize: 16.0,
+                                          fontWeight: FontWeight.bold,
+                                          fontFamily: 'Open Sans',
+                                        ),
+                                      ),
                                     ),
-                                  ),
-                                );
-                              }).toList(),
-                          onChanged: (value) {
-                            setState(() {
-                              _selectedStateFilter = value ?? '';
-                            });
-                            context
-                                .read<ServiceProviderContactInfoCubit>()
-                                .search(
-                                  typeFilter: _selectedTypeFilter,
-                                  stateFilter: _selectedStateFilter,
-                                );
-                          },
-                          isExpanded: true,
+                                  );
+                                }).toList(),
+                            onChanged: (value) {
+                              setState(() {
+                                _selectedStateFilter = value ?? '';
+                              });
+                              context
+                                  .read<ServiceProviderContactInfoCubit>()
+                                  .search(
+                                    typeFilter: _selectedTypeFilter,
+                                    stateFilter: _selectedStateFilter,
+                                  );
+                            },
+                            isExpanded: true,
+                          ),
                         ),
                       ),
                     ],
@@ -293,7 +341,14 @@ class ServiceProvidersScreenState extends State<ServiceProvidersScreen> {
                     builder: (context, state) {
                       if (state.providers.isEmpty) {
                         return Center(
-                          child: Text(localizations.no_providers_found),
+                          child: Text(
+                            localizations.no_providers_found,
+                            style: TextStyle(
+                              fontSize: 20.0,
+                              fontWeight: FontWeight.bold,
+                              color: Colors.black,
+                            ),
+                          ),
                         );
                       }
                       return ListView.builder(

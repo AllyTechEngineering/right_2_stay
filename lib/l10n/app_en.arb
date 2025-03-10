@@ -272,9 +272,9 @@
     "@service_type_consulate": {
         "description": "Label for service type consulate services"
     },
-    "service_type_family": "Family",
-    "@service_type_family": {
-        "description": "Label for service type family services"
+    "service_type_benefits": "Benefits",
+    "@service_type_benefits": {
+        "description": "Label for service type benefits services"
     },
     "service_type_travel": "Travel",
     "@service_type_travel": {

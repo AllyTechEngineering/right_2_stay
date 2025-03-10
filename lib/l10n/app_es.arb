@@ -272,9 +272,9 @@
     "@service_type_consulate": {
         "description": "Etiqueta para el servicio de tipo consulado"
     },
-    "service_type_family": "Familiar",
-    "@service_type_family": {
-        "description": "Etiqueta para el servicio de tipo familiar"
+    "service_type_benefits": "Proveedores de servicios",
+    "@service_type_benefits": {
+        "description": "Título para la pantalla de Proveedores de servicios"
     },
     "service_type_travel": "Viajes",
     "@service_type_travel": {

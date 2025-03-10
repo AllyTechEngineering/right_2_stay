@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:right_2_stay/bloc/navigator_cubit/navigator_app_cubit.dart';
 import 'package:right_2_stay/widgets/custom_bottom_nav_bar.dart';
-import 'package:flutter_gen/gen_l10n/app_localizations.dart'; 
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
@@ -29,55 +29,72 @@ class HomeScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: Text(AppLocalizations.of(context)!.home_title),
-      ),
+      appBar: AppBar(title: Text(AppLocalizations.of(context)!.home_title)),
       // Navigation Drawer for secondary screens
       drawer: Drawer(
         child: ListView(
           children: [
-            DrawerHeader(
-              decoration: BoxDecoration(color: Theme.of(context).primaryColor),
-              child: Text(AppLocalizations.of(context)!.menu_title),
-            ),
-            ListTile(
-              leading: Icon(
-                Icons.work,
-                color: Theme.of(context).iconTheme.color,
+            SizedBox(
+              width: double.infinity,
+              height: 100.0,
+              child: DrawerHeader(
+                margin: EdgeInsets.all(8.0),
+                decoration: BoxDecoration(
+                  color: Theme.of(context).primaryColor,
+                ),
+                child: Text(
+                  AppLocalizations.of(context)!.menu_title,
+                  style: Theme.of(context).textTheme.titleLarge,
+                ),
               ),
-              title: Text(AppLocalizations.of(context)!.find_jobs_title),
-              onTap: () {
-                context.read<NavigatorAppCubit>().navigateTo(
-                  AppScreen.findJobs,
-                );
-                Navigator.pop(context); // Close the drawer
-              },
             ),
-            SizedBox(height: 16),
-            ListTile(
-              leading: Icon(
-                Icons.info,
-                color: Theme.of(context).iconTheme.color,
+            Padding(
+              padding: const EdgeInsets.all(8.0),
+              child: ListTile(
+                leading: Icon(
+                  Icons.work,
+                  color: Theme.of(context).iconTheme.color,
+                ),
+                title: Text(AppLocalizations.of(context)!.find_jobs_title),
+                onTap: () {
+                  context.read<NavigatorAppCubit>().navigateTo(
+                    AppScreen.findJobs,
+                  );
+                  Navigator.pop(context); // Close the drawer
+                },
               ),
-              title: Text(AppLocalizations.of(context)!.about_us_title),
-              onTap: () {
-                context.read<NavigatorAppCubit>().navigateTo(AppScreen.aboutUs);
-                Navigator.pop(context);
-              },
             ),
-            SizedBox(height: 16),
-            ListTile(
-              leading: Icon(
-                Icons.settings,
-                color: Theme.of(context).iconTheme.color,
+            Padding(
+              padding: const EdgeInsets.all(8.0),
+              child: ListTile(
+                leading: Icon(
+                  Icons.info,
+                  color: Theme.of(context).iconTheme.color,
+                ),
+                title: Text(AppLocalizations.of(context)!.about_us_title),
+                onTap: () {
+                  context.read<NavigatorAppCubit>().navigateTo(
+                    AppScreen.aboutUs,
+                  );
+                  Navigator.pop(context);
+                },
               ),
-              title: Text(AppLocalizations.of(context)!.settings_title),
-              onTap: () {
-                context.read<NavigatorAppCubit>().navigateTo(
-                  AppScreen.settings,
-                );
-                Navigator.pop(context);
-              },
+            ),
+            Padding(
+              padding: const EdgeInsets.all(8.0),
+              child: ListTile(
+                leading: Icon(
+                  Icons.settings,
+                  color: Theme.of(context).iconTheme.color,
+                ),
+                title: Text(AppLocalizations.of(context)!.settings_title),
+                onTap: () {
+                  context.read<NavigatorAppCubit>().navigateTo(
+                    AppScreen.settings,
+                  );
+                  Navigator.pop(context);
+                },
+              ),
             ),
           ],
         ),

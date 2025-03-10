@@ -33,7 +33,7 @@ class ServiceProviderContactInfoRepository {
       // Open the database temporarily to get its version.
       Database tempDb = await openDatabase(path);
       int currentVersion = await tempDb.getVersion();
-      debugPrint ('Current version: $currentVersion');
+      debugPrint('Current version: $currentVersion');
       await tempDb.close();
 
       // kPreviousVersion is updated in the Constants class.
@@ -46,7 +46,9 @@ class ServiceProviderContactInfoRepository {
     // If the file does not exist (or was just deleted), copy the pre-populated database from assets.
     if (!await File(path).exists()) {
       debugPrint('Copying database from assets.');
-      ByteData data = await rootBundle.load('assets/databases/srv_pro_info.db');
+      ByteData data = await rootBundle.load(
+        'assets/databases/service_provider_contact_info.db',
+      );
       List<int> bytes = data.buffer.asUint8List(
         data.offsetInBytes,
         data.lengthInBytes,

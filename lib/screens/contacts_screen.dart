@@ -2,27 +2,19 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:right_2_stay/bloc/navigator_cubit/navigator_app_cubit.dart';
 import 'package:right_2_stay/widgets/custom_bottom_nav_bar.dart';
-import 'package:flutter_gen/gen_l10n/app_localizations.dart'; 
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class ContactsScreen extends StatelessWidget {
   const ContactsScreen({super.key});
 
   final List<Map<String, dynamic>> dummyData = const [
-    {
-      'title': 'John Doe',
-      'subtitle': 'Friend',
-      'icon': Icons.person,
-    },
+    {'title': 'John Doe', 'subtitle': 'Friend', 'icon': Icons.person},
     {
       'title': 'Jane Smith',
       'subtitle': 'Colleague',
       'icon': Icons.person_outline,
     },
-    {
-      'title': 'Bob Johnson',
-      'subtitle': 'Family',
-      'icon': Icons.person,
-    },
+    {'title': 'Bob Johnson', 'subtitle': 'benefits', 'icon': Icons.person},
   ];
 
   @override
@@ -55,7 +47,7 @@ class ContactsScreen extends StatelessWidget {
           );
         },
       ),
-            bottomNavigationBar: const CustomBottomNavBar(
+      bottomNavigationBar: const CustomBottomNavBar(
         currentScreen: AppScreen.contacts,
       ),
     );
