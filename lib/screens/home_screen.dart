@@ -60,78 +60,175 @@ class HomeScreen extends StatelessWidget {
         ),
       ),
       drawer: Drawer(
-        child: ListView(
-          children: [
-            SizedBox(
-              width: double.infinity,
-              height: 100.0,
-              child: DrawerHeader(
-                margin: EdgeInsets.all(8.0),
-                decoration: CustomDecorations.gradientContainer(isActive: true),
-                child: Text(
-                  localizations.menu_title,
-                  style: Theme.of(context).textTheme.titleLarge,
-                ),
-              ),
+        child: Container(
+          decoration: BoxDecoration(
+            image: DecorationImage(
+              image: AssetImage('assets/images/nature.png'),
+              fit: BoxFit.cover,
             ),
-            Padding(
-              padding: const EdgeInsets.all(8.0),
-              child: Container(
-                decoration: CustomDecorations.gradientContainer(isActive: true),
-                child: ListTile(
-                  leading: Icon(
-                    Icons.work,
-                    color: Theme.of(context).iconTheme.color,
+          ),
+          child: ListView(
+            children: [
+              SizedBox(
+                width: double.infinity,
+                height: 100.0,
+                child: DrawerHeader(
+                  margin: EdgeInsets.all(8.0),
+                  decoration: CustomDecorations.gradientContainer(
+                    isActive: true,
                   ),
-                  title: Text(localizations.find_jobs_title),
-                  onTap: () {
-                    context.read<NavigatorAppCubit>().navigateTo(
-                      AppScreen.findJobs,
-                    );
-                    Navigator.pop(context); // Close the drawer
-                  },
-                ),
-              ),
-            ),
-            Padding(
-              padding: const EdgeInsets.all(8.0),
-              child: Container(
-                decoration: CustomDecorations.gradientContainer(isActive: true),
-                child: ListTile(
-                  leading: Icon(
-                    Icons.info,
-                    color: Theme.of(context).iconTheme.color,
+                  child: Text(
+                    localizations.menu_title,
+                    style: Theme.of(context).textTheme.titleLarge,
                   ),
-                  title: Text(localizations.about_us_title),
-                  onTap: () {
-                    context.read<NavigatorAppCubit>().navigateTo(
-                      AppScreen.aboutUs,
-                    );
-                    Navigator.pop(context);
-                  },
                 ),
               ),
-            ),
-            Padding(
-              padding: const EdgeInsets.all(8.0),
-              child: Container(
-                decoration: CustomDecorations.gradientContainer(isActive: true),
-                child: ListTile(
-                  leading: Icon(
-                    Icons.settings,
-                    color: Theme.of(context).iconTheme.color,
+              Padding(
+                padding: const EdgeInsets.all(8.0),
+                child: Container(
+                  decoration: CustomDecorations.gradientContainer(
+                    isActive: true,
                   ),
-                  title: Text(localizations.settings_title),
-                  onTap: () {
-                    context.read<NavigatorAppCubit>().navigateTo(
-                      AppScreen.settings,
-                    );
-                    Navigator.pop(context);
-                  },
+                  child: ListTile(
+                    leading: Icon(
+                      Icons.gavel,
+                      color: Theme.of(context).iconTheme.color,
+                    ),
+                    title: Text(
+                      localizations.your_rights_title,
+                      style: Theme.of(context).textTheme.titleLarge,
+                    ),
+                    onTap: () {
+                      context.read<NavigatorAppCubit>().navigateTo(
+                        AppScreen.knowYourRights,
+                      );
+                      Navigator.pop(context); // Close the drawer
+                    },
+                  ),
                 ),
               ),
-            ),
-          ],
+              Padding(
+                padding: const EdgeInsets.all(8.0),
+                child: Container(
+                  decoration: CustomDecorations.gradientContainer(
+                    isActive: true,
+                  ),
+                  child: ListTile(
+                    leading: Icon(
+                      Icons.help,
+                      color: Theme.of(context).iconTheme.color,
+                    ),
+                    title: Text(
+                      localizations.service_providers_title,
+                      style: Theme.of(context).textTheme.titleLarge,
+                    ),
+                    onTap: () {
+                      context.read<NavigatorAppCubit>().navigateTo(
+                        AppScreen.services,
+                      );
+                      Navigator.pop(context);
+                    },
+                  ),
+                ),
+              ),
+              Padding(
+                padding: const EdgeInsets.all(8.0),
+                child: Container(
+                  decoration: CustomDecorations.gradientContainer(
+                    isActive: true,
+                  ),
+                  child: ListTile(
+                    leading: Icon(
+                      Icons.how_to_reg,
+                      color: Theme.of(context).iconTheme.color,
+                    ),
+                    title: Text(
+                      localizations.service_type_immigration,
+                      style: Theme.of(context).textTheme.titleLarge,
+                    ),
+                    onTap: () {
+                      context.read<NavigatorAppCubit>().navigateTo(
+                        AppScreen.resources,
+                      );
+                      Navigator.pop(context);
+                    },
+                  ),
+                ),
+              ),
+              Padding(
+                padding: const EdgeInsets.all(8.0),
+                child: Container(
+                  decoration: CustomDecorations.gradientContainer(
+                    isActive: true,
+                  ),
+                  child: ListTile(
+                    leading: Icon(
+                      Icons.handyman,
+                      color: Theme.of(context).iconTheme.color,
+                    ),
+                    title: Text(
+                      localizations.find_jobs_title,
+                      style: Theme.of(context).textTheme.titleLarge,
+                    ),
+                    onTap: () {
+                      context.read<NavigatorAppCubit>().navigateTo(
+                        AppScreen.findJobs,
+                      );
+                      Navigator.pop(context); // Close the drawer
+                    },
+                  ),
+                ),
+              ),
+              Padding(
+                padding: const EdgeInsets.all(8.0),
+                child: Container(
+                  decoration: CustomDecorations.gradientContainer(
+                    isActive: true,
+                  ),
+                  child: ListTile(
+                    leading: Icon(
+                      Icons.info,
+                      color: Theme.of(context).iconTheme.color,
+                    ),
+                    title: Text(
+                      localizations.about_us_title,
+                      style: Theme.of(context).textTheme.titleLarge,
+                    ),
+                    onTap: () {
+                      context.read<NavigatorAppCubit>().navigateTo(
+                        AppScreen.aboutUs,
+                      );
+                      Navigator.pop(context);
+                    },
+                  ),
+                ),
+              ),
+              Padding(
+                padding: const EdgeInsets.all(8.0),
+                child: Container(
+                  decoration: CustomDecorations.gradientContainer(
+                    isActive: true,
+                  ),
+                  child: ListTile(
+                    leading: Icon(
+                      Icons.settings,
+                      color: Theme.of(context).iconTheme.color,
+                    ),
+                    title: Text(
+                      localizations.settings_title,
+                      style: Theme.of(context).textTheme.titleLarge,
+                    ),
+                    onTap: () {
+                      context.read<NavigatorAppCubit>().navigateTo(
+                        AppScreen.settings,
+                      );
+                      Navigator.pop(context);
+                    },
+                  ),
+                ),
+              ),
+            ],
+          ),
         ),
       ),
       body: Stack(
