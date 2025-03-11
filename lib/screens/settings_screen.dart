@@ -38,19 +38,47 @@ class SettingsScreen extends StatelessWidget {
           },
         ),
       ),
-      body: ListView.builder(
-        itemCount: dummyData.length,
-        itemBuilder: (context, index) {
-          final item = dummyData[index];
-          // For the Language option, wrap it in a BlocBuilder to listen for locale changes.
-          if (item['title'] == 'Language') {
-            return BlocBuilder<LanguageCubit, LanguageState>(
-              builder: (context, languageState) {
-                // Display a friendly language label
-                final currentLanguage =
-                    languageState.locale.languageCode == 'en'
-                        ? 'English'
-                        : 'Español';
+      body: Stack(
+        children: [
+          // Background image fills the entire body.
+          Positioned.fill(
+            child: Image.asset(
+              'assets/images/statue_liberty.png',
+              fit: BoxFit.cover,
+            ),
+          ),
+          ListView.builder(
+            itemCount: dummyData.length,
+            itemBuilder: (context, index) {
+              final item = dummyData[index];
+              // For the Language option, wrap it in a BlocBuilder to listen for locale changes.
+              if (item['title'] == 'Language') {
+                return BlocBuilder<LanguageCubit, LanguageState>(
+                  builder: (context, languageState) {
+                    // Display a friendly language label
+                    final currentLanguage =
+                        languageState.locale.languageCode == 'en'
+                            ? 'English'
+                            : 'Español';
+                    return Card(
+                      margin: const EdgeInsets.symmetric(
+                        horizontal: 16,
+                        vertical: 8,
+                      ),
+                      child: ListTile(
+                        leading: Icon(item['icon'], size: 40),
+                        title: Text(item['title']),
+                        subtitle: Text(currentLanguage),
+                        trailing: const Icon(Icons.chevron_right),
+                        onTap: () {
+                          context.read<LanguageCubit>().toggleLanguage();
+                        },
+                      ),
+                    );
+                  },
+                );
+              } else {
+                // For other settings items, display them normally.
                 return Card(
                   margin: const EdgeInsets.symmetric(
                     horizontal: 16,
@@ -59,31 +87,17 @@ class SettingsScreen extends StatelessWidget {
                   child: ListTile(
                     leading: Icon(item['icon'], size: 40),
                     title: Text(item['title']),
-                    subtitle: Text(currentLanguage),
+                    subtitle: Text(item['subtitle']),
                     trailing: const Icon(Icons.chevron_right),
                     onTap: () {
-                      context.read<LanguageCubit>().toggleLanguage();
+                      // Other settings actions here.
                     },
                   ),
                 );
-              },
-            );
-          } else {
-            // For other settings items, display them normally.
-            return Card(
-              margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-              child: ListTile(
-                leading: Icon(item['icon'], size: 40),
-                title: Text(item['title']),
-                subtitle: Text(item['subtitle']),
-                trailing: const Icon(Icons.chevron_right),
-                onTap: () {
-                  // Other settings actions here.
-                },
-              ),
-            );
-          }
-        },
+              }
+            },
+          ),
+        ],
       ),
       bottomNavigationBar: const CustomBottomNavBar(
         currentScreen: AppScreen.settings,

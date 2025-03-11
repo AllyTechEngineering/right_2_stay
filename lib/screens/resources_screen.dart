@@ -61,42 +61,55 @@ class ResourcesScreen extends StatelessWidget {
           },
         ),
       ),
-      body: ListView.builder(
-        itemCount: rights.length,
-        itemBuilder: (context, index) {
-          final item = rights[index];
-          return Card(
-            margin: const EdgeInsets.all(8.0),
-            child: Container(
-              decoration: CustomDecorations.gradientContainer(isActive: true),
-              child: ListTile(
-                leading: Icon(item.icon, size: 40),
-                title: Text(
-                  item.title,
-                  style: const TextStyle(
-                    fontSize: 16.0,
-                    fontWeight: FontWeight.bold,
+      body: Stack(
+        children: [
+          // Background image fills the entire body.
+          Positioned.fill(
+            child: Image.asset(
+              'assets/images/statue_liberty.png',
+              fit: BoxFit.cover,
+            ),
+          ),
+          ListView.builder(
+            itemCount: rights.length,
+            itemBuilder: (context, index) {
+              final item = rights[index];
+              return Card(
+                margin: const EdgeInsets.all(8.0),
+                child: Container(
+                  decoration: CustomDecorations.gradientContainer(
+                    isActive: true,
+                  ),
+                  child: ListTile(
+                    leading: Icon(item.icon, size: 40),
+                    title: Text(
+                      item.title,
+                      style: const TextStyle(
+                        fontSize: 16.0,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                    subtitle: Text(item.subtitle),
+                    trailing: const Icon(Icons.chevron_right),
+                    onTap: () {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder:
+                              (context) => CardDetailScreen(
+                                title: item.title,
+                                subtitle: item.subtitle,
+                                content: item.content,
+                              ),
+                        ),
+                      );
+                    },
                   ),
                 ),
-                subtitle: Text(item.subtitle),
-                trailing: const Icon(Icons.chevron_right),
-                onTap: () {
-                  Navigator.push(
-                    context,
-                    MaterialPageRoute(
-                      builder:
-                          (context) => CardDetailScreen(
-                            title: item.title,
-                            subtitle: item.subtitle,
-                            content: item.content,
-                          ),
-                    ),
-                  );
-                },
-              ),
-            ),
-          );
-        },
+              );
+            },
+          ),
+        ],
       ),
       bottomNavigationBar: const CustomBottomNavBar(
         currentScreen: AppScreen.resources,

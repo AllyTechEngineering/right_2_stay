@@ -358,36 +358,48 @@ class ServiceProvidersScreenState extends State<ServiceProvidersScreen> {
                           ),
                         );
                       }
-                      return ListView.builder(
-                        itemCount: state.providers.length,
-                        itemBuilder: (context, index) {
-                          final provider = state.providers[index];
-                          return Card(
-                            margin: const EdgeInsets.all(8.0),
-                            child: Container(
-                              decoration: CustomDecorations.gradientContainer(
-                                isActive: true,
-                              ),
-                              child: ListTile(
-                                title: Text(provider.companyName),
-                                subtitle: Text(provider.contactName),
-                                trailing: const Icon(Icons.chevron_right),
-                                onTap: () {
-                                  Navigator.push(
-                                    context,
-                                    MaterialPageRoute(
-                                      builder:
-                                          (context) =>
-                                              ServiceProviderDetailScreen(
-                                                provider: provider,
-                                              ),
-                                    ),
-                                  );
-                                },
-                              ),
+                      return Stack(
+                        children: [
+                          // Background image fills the entire body.
+                          Positioned.fill(
+                            child: Image.asset(
+                              'assets/images/statue_liberty.png',
+                              fit: BoxFit.cover,
                             ),
-                          );
-                        },
+                          ),
+                          ListView.builder(
+                            itemCount: state.providers.length,
+                            itemBuilder: (context, index) {
+                              final provider = state.providers[index];
+                              return Card(
+                                margin: const EdgeInsets.all(8.0),
+                                child: Container(
+                                  decoration:
+                                      CustomDecorations.gradientContainer(
+                                        isActive: true,
+                                      ),
+                                  child: ListTile(
+                                    title: Text(provider.companyName),
+                                    subtitle: Text(provider.contactName),
+                                    trailing: const Icon(Icons.chevron_right),
+                                    onTap: () {
+                                      Navigator.push(
+                                        context,
+                                        MaterialPageRoute(
+                                          builder:
+                                              (context) =>
+                                                  ServiceProviderDetailScreen(
+                                                    provider: provider,
+                                                  ),
+                                        ),
+                                      );
+                                    },
+                                  ),
+                                ),
+                              );
+                            },
+                          ),
+                        ],
                       );
                     },
                   ),
