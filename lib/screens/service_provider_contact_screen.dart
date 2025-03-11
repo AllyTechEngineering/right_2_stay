@@ -14,9 +14,7 @@ Future<void> tryLaunchAction(
     await action();
   } catch (e) {
     debugPrint(e.toString());
-    messenger.showSnackBar(
-      SnackBar(content: Text(errorMessage)),
-    );
+    messenger.showSnackBar(SnackBar(content: Text(errorMessage)));
   }
 }
 
@@ -32,10 +30,7 @@ Future<void> launchWebsite(String url) async {
 
 // Helper function to launch an email.
 Future<void> launchEmail(String email) async {
-  final Uri emailUri = Uri(
-    scheme: 'mailto',
-    path: email,
-  );
+  final Uri emailUri = Uri(scheme: 'mailto', path: email);
   if (await canLaunchUrl(emailUri)) {
     await launchUrl(emailUri);
   } else {
@@ -45,10 +40,7 @@ Future<void> launchEmail(String email) async {
 
 // Helper function to launch a phone dialer.
 Future<void> launchPhone(String phoneNumber) async {
-  final Uri telUri = Uri(
-    scheme: 'tel',
-    path: phoneNumber,
-  );
+  final Uri telUri = Uri(scheme: 'tel', path: phoneNumber);
   if (await canLaunchUrl(telUri)) {
     await launchUrl(telUri);
   } else {
@@ -80,9 +72,25 @@ class ServiceProviderDetailScreen extends StatelessWidget {
               style: Theme.of(context).textTheme.titleLarge,
             ),
             const SizedBox(height: 8),
-            Text('${localizations.label_type_of_business}: ${provider.typeOfBusiness}'),
+            Text(
+              '${localizations.label_type_of_business}: ${provider.typeOfBusiness},',
+              style: TextStyle(
+                fontFamily: 'Open Sans',
+                fontWeight: FontWeight.bold,
+                color: Colors.white,
+                fontSize: 16.0,
+              ),
+            ),
             const SizedBox(height: 8),
-            Text('${localizations.label_contact_name}: ${provider.contactName}'),
+            Text(
+              '${localizations.label_contact_name}: ${provider.contactName}',
+              style: TextStyle(
+                fontFamily: 'Open Sans',
+                fontWeight: FontWeight.bold,
+                color: Colors.white,
+                fontSize: 16.0,
+              ),
+            ),
             const SizedBox(height: 8),
             // Website as clickable text.
             InkWell(
@@ -95,14 +103,24 @@ class ServiceProviderDetailScreen extends StatelessWidget {
               },
               child: Text(
                 '${localizations.label_website}: ${provider.websiteUrl}',
-                style: const TextStyle(
-                  color: Colors.blue,
-                  decoration: TextDecoration.underline,
+                style: TextStyle(
+                  fontFamily: 'Open Sans',
+                  fontWeight: FontWeight.bold,
+                  color: Colors.white,
+                  fontSize: 16.0,
                 ),
               ),
             ),
             const SizedBox(height: 8),
-            Text('${localizations.label_address}: ${provider.streetAddress}, ${provider.city}, ${provider.state} ${provider.zipCode}'),
+            Text(
+              '${localizations.label_address}: ${provider.streetAddress}, ${provider.city}, ${provider.state} ${provider.zipCode}',
+              style: TextStyle(
+                fontFamily: 'Open Sans',
+                fontWeight: FontWeight.bold,
+                color: Colors.white,
+                fontSize: 16.0,
+              ),
+            ),
             const SizedBox(height: 8),
             // Mobile phone as clickable text.
             InkWell(
@@ -115,9 +133,11 @@ class ServiceProviderDetailScreen extends StatelessWidget {
               },
               child: Text(
                 '${localizations.label_mobile_phone}: ${provider.mobilePhoneNumber}',
-                style: const TextStyle(
-                  color: Colors.blue,
-                  decoration: TextDecoration.underline,
+                style: TextStyle(
+                  fontFamily: 'Open Sans',
+                  fontWeight: FontWeight.bold,
+                  color: Colors.white,
+                  fontSize: 16.0,
                 ),
               ),
             ),
@@ -133,9 +153,11 @@ class ServiceProviderDetailScreen extends StatelessWidget {
               },
               child: Text(
                 '${localizations.label_office_phone}: ${provider.officePhoneNumber}',
-                style: const TextStyle(
-                  color: Colors.blue,
-                  decoration: TextDecoration.underline,
+                style: TextStyle(
+                  fontFamily: 'Open Sans',
+                  fontWeight: FontWeight.bold,
+                  color: Colors.white,
+                  fontSize: 16.0,
                 ),
               ),
             ),
@@ -151,9 +173,11 @@ class ServiceProviderDetailScreen extends StatelessWidget {
               },
               child: Text(
                 '${localizations.label_email}: ${provider.emailAddress}',
-                style: const TextStyle(
-                  color: Colors.blue,
-                  decoration: TextDecoration.underline,
+                style: TextStyle(
+                  fontFamily: 'Open Sans',
+                  fontWeight: FontWeight.bold,
+                  color: Colors.white,
+                  fontSize: 16.0,
                 ),
               ),
             ),

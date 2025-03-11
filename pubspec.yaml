@@ -67,6 +67,7 @@ dev_dependencies:
 flutter:
   assets:
     - assets/databases/service_provider_contact_info.db
+    - assets/images/statue_liberty.png
   # The following line ensures that the Material Icons font is
   # included with your application, so that you can use the icons in
   # the material Icons class.

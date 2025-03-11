@@ -51,7 +51,12 @@ class HomeScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final localizations = AppLocalizations.of(context)!;
     return Scaffold(
-      appBar: AppBar(title: Text(localizations.home_title)),
+      appBar: AppBar(
+        title: Text(
+          'Right2Stay',
+          style: Theme.of(context).textTheme.titleLarge,
+        ),
+      ),
       drawer: Drawer(
         child: ListView(
           children: [
@@ -120,39 +125,50 @@ class HomeScreen extends StatelessWidget {
           ],
         ),
       ),
-      body: ListView.builder(
-        itemCount: rights.length,
-        itemBuilder: (context, index) {
-          final item = rights[index];
-          return Card(
-            margin: const EdgeInsets.all(8.0),
-            child: ListTile(
-              leading: Icon(item.icon, size: 40),
-              title: Text(
-                item.title,
-                style: const TextStyle(
-                  fontSize: 16.0,
-                  fontWeight: FontWeight.bold,
-                ),
-              ),
-              subtitle: Text(item.subtitle),
-              trailing: const Icon(Icons.chevron_right),
-              onTap: () {
-                Navigator.push(
-                  context,
-                  MaterialPageRoute(
-                    builder:
-                        (context) => CardDetailScreen(
-                          title: item.title,
-                          subtitle: item.subtitle,
-                          content: item.content,
-                        ),
-                  ),
-                );
-              },
+      body: Stack(
+        children: [
+          // Background image fills the entire body.
+          Positioned.fill(
+            child: Image.asset(
+              'assets/images/statue_liberty.png',
+              fit: BoxFit.cover,
             ),
-          );
-        },
+          ),
+          ListView.builder(
+            itemCount: rights.length,
+            itemBuilder: (context, index) {
+              final item = rights[index];
+              return Card(
+                margin: const EdgeInsets.all(8.0),
+                child: ListTile(
+                  leading: Icon(item.icon, size: 40),
+                  title: Text(
+                    item.title,
+                    style: const TextStyle(
+                      fontSize: 16.0,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                  subtitle: Text(item.subtitle),
+                  trailing: const Icon(Icons.chevron_right),
+                  onTap: () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder:
+                            (context) => CardDetailScreen(
+                              title: item.title,
+                              subtitle: item.subtitle,
+                              content: item.content,
+                            ),
+                      ),
+                    );
+                  },
+                ),
+              );
+            },
+          ),
+        ],
       ),
       bottomNavigationBar: const CustomBottomNavBar(
         currentScreen: AppScreen.home,
