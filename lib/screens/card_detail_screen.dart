@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
-class KnowYourRightsDetailScreen extends StatelessWidget {
+class CardDetailScreen extends StatelessWidget {
   final String title;
   final String content;
   final String subtitle;
 
-  const KnowYourRightsDetailScreen({
+  const CardDetailScreen({
     super.key,
     required this.title,
     required this.content,
@@ -18,7 +18,7 @@ class KnowYourRightsDetailScreen extends StatelessWidget {
     final localizations = AppLocalizations.of(context)!;
     return Scaffold(
       appBar: AppBar(
-        title: Text(title),
+        title: Text(title, textAlign: TextAlign.center),
         // The AppBar automatically includes a back button when there's a Navigator.
       ),
       body: Padding(
@@ -29,6 +29,7 @@ class KnowYourRightsDetailScreen extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.center,
               children: [
                 Text(
+                  textAlign: TextAlign.center,
                   subtitle,
                   style: const TextStyle(
                     fontSize: 16.0,

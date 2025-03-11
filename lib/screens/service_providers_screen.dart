@@ -171,10 +171,10 @@ class ServiceProvidersScreenState extends State<ServiceProvidersScreen> {
                       Padding(
                         padding: const EdgeInsets.symmetric(
                           vertical: 4.0,
-                          horizontal: 8.0,
+                          horizontal: 4.0,
                         ),
                         child: SizedBox(
-                          width: 175.0,
+                          width: 170.0,
                           height: 70.0,
                           child: DropdownButtonFormField<String>(
                             itemHeight: 48.0,
@@ -270,11 +270,11 @@ class ServiceProvidersScreenState extends State<ServiceProvidersScreen> {
                       Padding(
                         padding: const EdgeInsets.symmetric(
                           vertical: 4.0,
-                          horizontal: 8.0,
+                          horizontal: 4.0,
                         ),
                         child: SizedBox(
                           height: 70.0,
-                          width: 175.0,
+                          width: 170.0,
                           child: DropdownButtonFormField<String>(
                             itemHeight: 48.0,
                             value:
