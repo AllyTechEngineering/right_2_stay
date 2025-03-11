@@ -1,49 +1,51 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:lorem_ipsum/lorem_ipsum.dart';
 import 'package:right_2_stay/bloc/navigator_cubit/navigator_app_cubit.dart';
 import 'package:right_2_stay/models/card_detail.dart';
 import 'package:right_2_stay/screens/card_detail_screen.dart';
+import 'package:right_2_stay/utilities/custom_decorations.dart';
 import 'package:right_2_stay/widgets/custom_bottom_nav_bar.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class HomeScreen extends StatelessWidget {
-  const HomeScreen({super.key});
+  HomeScreen({super.key});
+  static final String youHaveRights = loremIpsum(paragraphs: 2, words: 100);
+  static final String whatToDoIfOne = loremIpsum(paragraphs: 2, words: 100);
+  static final String whatToDoIfTwo = loremIpsum(paragraphs: 2, words: 100);
+  static final String whatToDoThree = loremIpsum(paragraphs: 2, words: 100);
+  static final String whatToDoFour = loremIpsum(paragraphs: 2, words: 100);
 
-  final List<CardDetail> rights = const [
+  final List<CardDetail> rights = [
     CardDetail(
       title: 'Become a US Citizen',
       subtitle: 'U.S. Citizen Eligibility Quiz',
       icon: Icons.gavel,
-      content:
-          'Let’s see if you are eligible to apply for U.S. citizenship. Answer a few questions to find out.',
+      content: youHaveRights,
     ),
     CardDetail(
       title: 'Citizenship Application',
       subtitle: 'Free Citizenship Application Assistance',
       icon: Icons.edit_document,
-      content:
-          'Use this free online tool that helps you apply for citizenship, step-by-step, in less time. It will tell you about any potential problems with your application and connect you to the expert help you need, either online or in person. Learn more about Citizenshipworks or Start your application now.',
+      content: whatToDoIfOne,
     ),
     CardDetail(
       title: 'Citizenship Guide',
-      subtitle: 'Online study guide for the U.S. citizenship test',
+      subtitle: 'Online study guide for\the U.S. citizenship test',
       icon: Icons.map,
-      content:
-          'A user-friendly digital guide to help you navigate the naturalization process. It includes eligibility requirements, tips for completing the application, and study materials for the citizenship test.',
+      content: whatToDoIfTwo,
     ),
     CardDetail(
       title: 'Temporary Protected\nStatus',
       subtitle: 'What is TPS?',
       icon: Icons.safety_check,
-      content:
-          'TPS allows people from certain countries to live and work in the United States during a humanitarian crisis in their home countries. TPS is a temporary benefit that does not lead to lawful permanent resident status or give citizenship.',
+      content: whatToDoThree,
     ),
     CardDetail(
       title: 'Frequently Asked Questions',
       subtitle: 'Eligibility, Application, and More',
       icon: Icons.question_answer,
-      content:
-          'From questions about eligibility and cost, to language barriers and taxes, iAmerica has compiled a list of questions and had them answered by an immigration attorney!',
+      content: whatToDoFour,
     ),
   ];
 
@@ -65,61 +67,68 @@ class HomeScreen extends StatelessWidget {
               height: 100.0,
               child: DrawerHeader(
                 margin: EdgeInsets.all(8.0),
-                decoration: BoxDecoration(
-                  color: Theme.of(context).primaryColor,
-                ),
+                decoration: CustomDecorations.gradientContainer(isActive: true),
                 child: Text(
-                  AppLocalizations.of(context)!.menu_title,
+                  localizations.menu_title,
                   style: Theme.of(context).textTheme.titleLarge,
                 ),
               ),
             ),
             Padding(
               padding: const EdgeInsets.all(8.0),
-              child: ListTile(
-                leading: Icon(
-                  Icons.work,
-                  color: Theme.of(context).iconTheme.color,
+              child: Container(
+                decoration: CustomDecorations.gradientContainer(isActive: true),
+                child: ListTile(
+                  leading: Icon(
+                    Icons.work,
+                    color: Theme.of(context).iconTheme.color,
+                  ),
+                  title: Text(localizations.find_jobs_title),
+                  onTap: () {
+                    context.read<NavigatorAppCubit>().navigateTo(
+                      AppScreen.findJobs,
+                    );
+                    Navigator.pop(context); // Close the drawer
+                  },
                 ),
-                title: Text(AppLocalizations.of(context)!.find_jobs_title),
-                onTap: () {
-                  context.read<NavigatorAppCubit>().navigateTo(
-                    AppScreen.findJobs,
-                  );
-                  Navigator.pop(context); // Close the drawer
-                },
               ),
             ),
             Padding(
               padding: const EdgeInsets.all(8.0),
-              child: ListTile(
-                leading: Icon(
-                  Icons.info,
-                  color: Theme.of(context).iconTheme.color,
+              child: Container(
+                decoration: CustomDecorations.gradientContainer(isActive: true),
+                child: ListTile(
+                  leading: Icon(
+                    Icons.info,
+                    color: Theme.of(context).iconTheme.color,
+                  ),
+                  title: Text(localizations.about_us_title),
+                  onTap: () {
+                    context.read<NavigatorAppCubit>().navigateTo(
+                      AppScreen.aboutUs,
+                    );
+                    Navigator.pop(context);
+                  },
                 ),
-                title: Text(AppLocalizations.of(context)!.about_us_title),
-                onTap: () {
-                  context.read<NavigatorAppCubit>().navigateTo(
-                    AppScreen.aboutUs,
-                  );
-                  Navigator.pop(context);
-                },
               ),
             ),
             Padding(
               padding: const EdgeInsets.all(8.0),
-              child: ListTile(
-                leading: Icon(
-                  Icons.settings,
-                  color: Theme.of(context).iconTheme.color,
+              child: Container(
+                decoration: CustomDecorations.gradientContainer(isActive: true),
+                child: ListTile(
+                  leading: Icon(
+                    Icons.settings,
+                    color: Theme.of(context).iconTheme.color,
+                  ),
+                  title: Text(localizations.settings_title),
+                  onTap: () {
+                    context.read<NavigatorAppCubit>().navigateTo(
+                      AppScreen.settings,
+                    );
+                    Navigator.pop(context);
+                  },
                 ),
-                title: Text(AppLocalizations.of(context)!.settings_title),
-                onTap: () {
-                  context.read<NavigatorAppCubit>().navigateTo(
-                    AppScreen.settings,
-                  );
-                  Navigator.pop(context);
-                },
               ),
             ),
           ],
@@ -140,30 +149,35 @@ class HomeScreen extends StatelessWidget {
               final item = rights[index];
               return Card(
                 margin: const EdgeInsets.all(8.0),
-                child: ListTile(
-                  leading: Icon(item.icon, size: 40),
-                  title: Text(
-                    item.title,
-                    style: const TextStyle(
-                      fontSize: 16.0,
-                      fontWeight: FontWeight.bold,
-                    ),
+                child: Container(
+                  decoration: CustomDecorations.gradientContainer(
+                    isActive: true,
                   ),
-                  subtitle: Text(item.subtitle),
-                  trailing: const Icon(Icons.chevron_right),
-                  onTap: () {
-                    Navigator.push(
-                      context,
-                      MaterialPageRoute(
-                        builder:
-                            (context) => CardDetailScreen(
-                              title: item.title,
-                              subtitle: item.subtitle,
-                              content: item.content,
-                            ),
+                  child: ListTile(
+                    leading: Icon(item.icon, size: 40),
+                    title: Text(
+                      item.title,
+                      style: const TextStyle(
+                        fontSize: 16.0,
+                        fontWeight: FontWeight.bold,
                       ),
-                    );
-                  },
+                    ),
+                    subtitle: Text(item.subtitle),
+                    trailing: const Icon(Icons.chevron_right),
+                    onTap: () {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder:
+                              (context) => CardDetailScreen(
+                                title: item.title,
+                                subtitle: item.subtitle,
+                                content: item.content,
+                              ),
+                        ),
+                      );
+                    },
+                  ),
                 ),
               );
             },

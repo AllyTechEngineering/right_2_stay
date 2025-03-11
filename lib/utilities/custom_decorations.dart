@@ -1,14 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:right_2_stay/utilities/constants.dart';
 
-
 class CustomDecorations {
   static BoxDecoration gradientContainer({required bool isActive}) {
     return BoxDecoration(
       gradient: LinearGradient(
-        colors: isActive
-            ? [Constants.kColorDarkest, Constants.kColorMedium]
-            : [Constants.kColorDarkRed, Constants.kColorDarkestRed],
+        colors:
+            isActive
+                ? [Constants.kColorDarkest, Constants.kColorDark]
+                : [Constants.kColorDarkRed, Constants.kColorDarkestRed],
         begin: Alignment.topLeft,
         end: Alignment.bottomRight,
       ),

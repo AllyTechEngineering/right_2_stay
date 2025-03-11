@@ -81,7 +81,7 @@ class CustomBottomNavBar extends StatelessWidget {
       case AppScreen.services:
         return localizations.service_providers_title;
       case AppScreen.resources:
-        return localizations.resources_title;
+        return localizations.service_type_immigration;
       default:
         return '';
     }
@@ -111,7 +111,7 @@ class CustomBottomNavBar extends StatelessWidget {
       _buildNavItem(
         context,
         screen: AppScreen.resources,
-        icon: Icons.book,
+        icon: Icons.how_to_reg_rounded,
         currentScreen: currentScreen,
       ),
     ];
@@ -119,7 +119,6 @@ class CustomBottomNavBar extends StatelessWidget {
 
   // Build items for when NOT on HomeScreen (include Home icon at the beginning)
   List<BottomNavigationBarItem> _buildNonHomeItems(BuildContext context) {
-    debugPrint('in _buildNonHomeItems currentScreen: $currentScreen');
     return [
       _buildNavItem(
         context,
@@ -160,10 +159,12 @@ class CustomBottomNavBar extends StatelessWidget {
     required IconData icon,
     required AppScreen currentScreen,
   }) {
-    final bool isActive = screen == currentScreen;
-    final String label = isActive ? '' : _getLabelForScreen(context, screen);
+    // final bool isActive = screen == currentScreen;
+    //final String label = isActive ? '' : _getLabelForScreen(context, screen);
+    final String label = _getLabelForScreen(context, screen);
     return BottomNavigationBarItem(
-      icon: isActive ? const SizedBox.shrink() : Icon(icon),
+      // icon: isActive ? const SizedBox.shrink() : Icon(icon),
+      icon: Icon(icon),
       label: label,
     );
   }

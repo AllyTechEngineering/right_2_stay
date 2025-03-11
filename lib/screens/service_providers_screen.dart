@@ -4,6 +4,7 @@ import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:right_2_stay/bloc/data_cubit/service_provider_contact_info_cubit.dart';
 import 'package:right_2_stay/bloc/navigator_cubit/navigator_app_cubit.dart';
 import 'package:right_2_stay/screens/service_provider_contact_screen.dart';
+import 'package:right_2_stay/utilities/custom_decorations.dart';
 import 'package:right_2_stay/widgets/custom_bottom_nav_bar.dart';
 import 'package:right_2_stay/utilities/list_of_states.dart';
 
@@ -136,6 +137,7 @@ class ServiceProvidersScreenState extends State<ServiceProvidersScreen> {
     'travel',
     'housing',
     'jobs',
+    'immigration',
   ];
 
   @override
@@ -226,6 +228,11 @@ class ServiceProvidersScreenState extends State<ServiceProvidersScreen> {
                                       break;
                                     case 'jobs':
                                       display = localizations.service_type_jobs;
+                                      break;
+                                    case 'immigration':
+                                      display =
+                                          localizations
+                                              .service_type_immigration;
                                       break;
                                     default:
                                       display = typeKey;
@@ -357,22 +364,27 @@ class ServiceProvidersScreenState extends State<ServiceProvidersScreen> {
                           final provider = state.providers[index];
                           return Card(
                             margin: const EdgeInsets.all(8.0),
-                            child: ListTile(
-                              title: Text(provider.companyName),
-                              subtitle: Text(provider.contactName),
-                              trailing: const Icon(Icons.chevron_right),
-                              onTap: () {
-                                Navigator.push(
-                                  context,
-                                  MaterialPageRoute(
-                                    builder:
-                                        (context) =>
-                                            ServiceProviderDetailScreen(
-                                              provider: provider,
-                                            ),
-                                  ),
-                                );
-                              },
+                            child: Container(
+                              decoration: CustomDecorations.gradientContainer(
+                                isActive: true,
+                              ),
+                              child: ListTile(
+                                title: Text(provider.companyName),
+                                subtitle: Text(provider.contactName),
+                                trailing: const Icon(Icons.chevron_right),
+                                onTap: () {
+                                  Navigator.push(
+                                    context,
+                                    MaterialPageRoute(
+                                      builder:
+                                          (context) =>
+                                              ServiceProviderDetailScreen(
+                                                provider: provider,
+                                              ),
+                                    ),
+                                  );
+                                },
+                              ),
                             ),
                           );
                         },

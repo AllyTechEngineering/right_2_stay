@@ -1,49 +1,50 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:lorem_ipsum/lorem_ipsum.dart';
 import 'package:right_2_stay/bloc/navigator_cubit/navigator_app_cubit.dart';
 import 'package:right_2_stay/models/card_detail.dart';
 import 'package:right_2_stay/screens/card_detail_screen.dart';
+import 'package:right_2_stay/utilities/custom_decorations.dart';
 import 'package:right_2_stay/widgets/custom_bottom_nav_bar.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class KnowYourRightsScreen extends StatelessWidget {
-  const KnowYourRightsScreen({super.key});
-
-  final List<CardDetail> rights = const [
+  KnowYourRightsScreen({super.key});
+  static final String youHaveRights = loremIpsum(paragraphs: 2, words: 100);
+  static final String whatToDoIfOne = loremIpsum(paragraphs: 2, words: 100);
+  static final String whatToDoIfTwo = loremIpsum(paragraphs: 2, words: 100);
+  static final String whatToDoThree = loremIpsum(paragraphs: 2, words: 100);
+  static final String whatToDoFour = loremIpsum(paragraphs: 2, words: 100);
+  final List<CardDetail> rights = [
     CardDetail(
       title: 'You Have Rights',
       subtitle: 'No Matter Your Status You Have Rights',
       icon: Icons.gavel,
-      content:
-          'All people in the U.S., whether citizen or non-citizen, have certain rights under the U.S. Constitution and other laws.',
+      content: youHaveRights,
     ),
     CardDetail(
       title: 'What To Do If',
       subtitle: 'Immigration Police at Your Door',
       icon: Icons.home,
-      content:
-          'STOP AND THINK TWICE WHEN SOMEONE COMES TO YOUR DOOR. Know that Immigration and the police can’t come into your home without a warrant signed by a judge.',
+      content: whatToDoIfOne,
     ),
     CardDetail(
       title: 'What To Do If',
-      subtitle: 'Stopped By Immigration or Police While Driving',
+      subtitle: 'Stopped By Immigration or\nPolice While Driving',
       icon: Icons.directions_car,
-      content:
-          'Remain silent: Show the police your drivers license. If asked, show your car registration and proof of insurance. But you still have the right to remain silent about everything else. Immigration can use anything you say against you. You have the right to refuse to give your consent for a search of yourself or your car.',
+      content: whatToDoIfTwo,
     ),
     CardDetail(
       title: 'What To Do If',
-      subtitle: 'Stopped By Immigration or Police While Outdoors',
+      subtitle: 'Stopped By Immigration or\nPolice While Outdoors',
       icon: Icons.park_outlined,
-      content:
-          'Remain silent: If asked, you should give your name. But you still have the right to remain silent about everything else. Immigration can use anything you say against you.',
+      content: whatToDoThree,
     ),
     CardDetail(
       title: 'What To Do If',
-      subtitle: 'Immigration or Police Come to Your Workplace',
+      subtitle: 'Immigration or Police Come\nto Your Workplace',
       icon: Icons.handyman_rounded,
-      content:
-          'Remain silent: If asked, you should give your name. But you still have the right to remain silent about everything else. Immigration can use anything you say against you.',
+      content: whatToDoFour,
     ),
   ];
 
@@ -66,30 +67,33 @@ class KnowYourRightsScreen extends StatelessWidget {
           final item = rights[index];
           return Card(
             margin: const EdgeInsets.all(8.0),
-            child: ListTile(
-              leading: Icon(item.icon, size: 40),
-              title: Text(
-                item.title,
-                style: const TextStyle(
-                  fontSize: 16.0,
-                  fontWeight: FontWeight.bold,
-                ),
-              ),
-              subtitle: Text(item.subtitle),
-              trailing: const Icon(Icons.chevron_right),
-              onTap: () {
-                Navigator.push(
-                  context,
-                  MaterialPageRoute(
-                    builder:
-                        (context) => CardDetailScreen(
-                          title: item.title,
-                          subtitle: item.subtitle,
-                          content: item.content,
-                        ),
+            child: Container(
+              decoration: CustomDecorations.gradientContainer(isActive: true),
+              child: ListTile(
+                leading: Icon(item.icon, size: 40),
+                title: Text(
+                  item.title,
+                  style: const TextStyle(
+                    fontSize: 16.0,
+                    fontWeight: FontWeight.bold,
                   ),
-                );
-              },
+                ),
+                subtitle: Text(item.subtitle),
+                trailing: const Icon(Icons.chevron_right),
+                onTap: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder:
+                          (context) => CardDetailScreen(
+                            title: item.title,
+                            subtitle: item.subtitle,
+                            content: item.content,
+                          ),
+                    ),
+                  );
+                },
+              ),
             ),
           );
         },

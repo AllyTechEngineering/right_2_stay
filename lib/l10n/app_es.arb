@@ -288,6 +288,10 @@
     "@service_type_jobs": {
         "description": "Etiqueta para el servicio de tipo empleos"
     },
+    "service_type_immigration": "Inmigración",
+    "@service_type_immigration": {
+        "description": "Etiqueta para servicios de inmigración"
+    },
     "label_type_of_business": "Tipo de Negocio",
     "@label_type_of_business": {
         "description": "Etiqueta para el campo de tipo de negocio"

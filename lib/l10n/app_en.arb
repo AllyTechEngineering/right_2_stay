@@ -288,6 +288,10 @@
     "@service_type_jobs": {
         "description": "Label for service type jobs services"
     },
+    "service_type_immigration": "Immigration",
+    "@service_type_immigration": {
+        "description": "Label for service type immigration services"
+    },
     "label_type_of_business": "Type of Business",
     "@label_type_of_business": {
         "description": "Label for the type of business field"

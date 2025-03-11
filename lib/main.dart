@@ -51,17 +51,17 @@ class AppNavigator extends StatelessWidget {
       builder: (context, navigatorState) {
         switch (navigatorState.currentScreen) {
           case AppScreen.home:
-            return const HomeScreen();
+            return HomeScreen();
           case AppScreen.contacts:
             return const ContactsScreen();
           case AppScreen.knowYourRights:
-            return const KnowYourRightsScreen();
+            return KnowYourRightsScreen();
           case AppScreen.services:
             return const ServiceProvidersScreen();
           case AppScreen.resources:
-            return const ResourcesScreen();
+            return ResourcesScreen();
           case AppScreen.findJobs:
-            return const FindJobsScreen();
+            return FindJobsScreen();
           case AppScreen.aboutUs:
             return const AboutUsScreen();
           case AppScreen.settings:

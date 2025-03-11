@@ -1,35 +1,59 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:lorem_ipsum/lorem_ipsum.dart';
 import 'package:right_2_stay/bloc/navigator_cubit/navigator_app_cubit.dart';
+import 'package:right_2_stay/models/card_detail.dart';
+import 'package:right_2_stay/screens/card_detail_screen.dart';
+import 'package:right_2_stay/utilities/custom_decorations.dart';
 import 'package:right_2_stay/widgets/custom_bottom_nav_bar.dart';
-import 'package:flutter_gen/gen_l10n/app_localizations.dart'; 
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class FindJobsScreen extends StatelessWidget {
-  const FindJobsScreen({super.key});
-
-  final List<Map<String, dynamic>> dummyData = const [
-    {
-      'title': 'Job Opportunity 1',
-      'subtitle': 'Details for job opportunity 1.',
-      'icon': Icons.work,
-    },
-    {
-      'title': 'Job Opportunity 2',
-      'subtitle': 'Details for job opportunity 2.',
-      'icon': Icons.work_outline,
-    },
-    {
-      'title': 'Job Opportunity 3',
-      'subtitle': 'Details for job opportunity 3.',
-      'icon': Icons.business_center,
-    },
+  FindJobsScreen({super.key});
+  static final String youHaveRights = loremIpsum(paragraphs: 2, words: 100);
+  static final String whatToDoIfOne = loremIpsum(paragraphs: 2, words: 100);
+  static final String whatToDoIfTwo = loremIpsum(paragraphs: 2, words: 100);
+  static final String whatToDoThree = loremIpsum(paragraphs: 2, words: 100);
+  static final String whatToDoFour = loremIpsum(paragraphs: 2, words: 100);
+  final List<CardDetail> rights = [
+    CardDetail(
+      title: 'Office Work',
+      subtitle: 'Clerical, Administrative, and\nProfessional Jobs',
+      icon: Icons.work,
+      content: youHaveRights,
+    ),
+    CardDetail(
+      title: 'Handyman Work',
+      subtitle: 'Construction, Maintenance, and\nRepair Jobs',
+      icon: Icons.handyman,
+      content: whatToDoIfOne,
+    ),
+    CardDetail(
+      title: 'Restaurant Work',
+      subtitle: 'Cooking, Serving, and Cleaning\nJobs',
+      icon: Icons.restaurant,
+      content: whatToDoIfTwo,
+    ),
+    CardDetail(
+      title: 'Lawncare Work',
+      subtitle: 'Landscaping, Gardening, and\nYard Work Jobs',
+      icon: Icons.yard,
+      content: whatToDoThree,
+    ),
+    CardDetail(
+      title: 'Other Work',
+      subtitle: 'Other Jobs Not Listed',
+      icon: Icons.work_outline,
+      content: whatToDoFour,
+    ),
   ];
 
   @override
   Widget build(BuildContext context) {
+    final localizations = AppLocalizations.of(context)!;
     return Scaffold(
       appBar: AppBar(
-        title: Text(AppLocalizations.of(context)!.find_jobs_title),
+        title: Text(localizations.your_rights_title),
         leading: IconButton(
           icon: const Icon(Icons.arrow_back),
           onPressed: () {
@@ -38,25 +62,44 @@ class FindJobsScreen extends StatelessWidget {
         ),
       ),
       body: ListView.builder(
-        itemCount: dummyData.length,
+        itemCount: rights.length,
         itemBuilder: (context, index) {
-          final item = dummyData[index];
+          final item = rights[index];
           return Card(
-            margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-            child: ListTile(
-              leading: Icon(item['icon'], size: 40),
-              title: Text(item['title']),
-              subtitle: Text(item['subtitle']),
-              trailing: const Icon(Icons.chevron_right),
-              onTap: () {
-                // Action for job item tap
-              },
+            margin: const EdgeInsets.all(8.0),
+            child: Container(
+              decoration: CustomDecorations.gradientContainer(isActive: true),
+              child: ListTile(
+                leading: Icon(item.icon, size: 40),
+                title: Text(
+                  item.title,
+                  style: const TextStyle(
+                    fontSize: 16.0,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+                subtitle: Text(item.subtitle),
+                trailing: const Icon(Icons.chevron_right),
+                onTap: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder:
+                          (context) => CardDetailScreen(
+                            title: item.title,
+                            subtitle: item.subtitle,
+                            content: item.content,
+                          ),
+                    ),
+                  );
+                },
+              ),
             ),
           );
         },
       ),
-            bottomNavigationBar: const CustomBottomNavBar(
-        currentScreen: AppScreen.findJobs,
+      bottomNavigationBar: const CustomBottomNavBar(
+        currentScreen: AppScreen.knowYourRights,
       ),
     );
   }
