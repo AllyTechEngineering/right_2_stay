@@ -9,13 +9,17 @@ import 'package:right_2_stay/widgets/custom_bottom_nav_bar.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class KnowYourRightsScreen extends StatelessWidget {
-  KnowYourRightsScreen({super.key});
+  const KnowYourRightsScreen({super.key});
   static final String youHaveRights = loremIpsum(paragraphs: 2, words: 100);
   static final String whatToDoIfOne = loremIpsum(paragraphs: 2, words: 100);
   static final String whatToDoIfTwo = loremIpsum(paragraphs: 2, words: 100);
   static final String whatToDoThree = loremIpsum(paragraphs: 2, words: 100);
   static final String whatToDoFour = loremIpsum(paragraphs: 2, words: 100);
-  final List<CardDetail> rights = [
+  
+  @override
+  Widget build(BuildContext context) {
+    final localizations = AppLocalizations.of(context)!;
+    final List<CardDetail> rights = [
     CardDetail(
       title: 'You Have Rights',
       subtitle: 'No Matter Your Status You Have Rights',
@@ -48,9 +52,6 @@ class KnowYourRightsScreen extends StatelessWidget {
     ),
   ];
 
-  @override
-  Widget build(BuildContext context) {
-    final localizations = AppLocalizations.of(context)!;
     return Scaffold(
       appBar: AppBar(
         title: Text(localizations.your_rights_title),
@@ -70,50 +71,64 @@ class KnowYourRightsScreen extends StatelessWidget {
               fit: BoxFit.cover,
             ),
           ),
-          ListView.builder(
-            itemCount: rights.length,
-            itemBuilder: (context, index) {
-              final item = rights[index];
-              return Card(
-                margin: const EdgeInsets.all(8.0),
-                child: Container(
-                  decoration: CustomDecorations.gradientContainer(
-                    isActive: true,
-                  ),
-                  child: ListTile(
-                    leading: Icon(item.icon, size: 40),
-                    title: Text(
-                      item.title,
-                      style: const TextStyle(
-                        fontSize: 16.0,
-                        fontWeight: FontWeight.bold,
-                      ),
-                    ),
-                    subtitle: Text(item.subtitle),
-                    trailing: const Icon(Icons.chevron_right),
-                    onTap: () {
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder:
-                              (context) => CardDetailScreen(
-                                title: item.title,
-                                subtitle: item.subtitle,
-                                content: item.content,
-                              ),
-                        ),
-                      );
-                    },
-                  ),
-                ),
-              );
-            },
-          ),
+          DetailListViewWidget(rights: rights),
         ],
       ),
       bottomNavigationBar: const CustomBottomNavBar(
         currentScreen: AppScreen.knowYourRights,
       ),
+    );
+  }
+}
+
+class DetailListViewWidget extends StatelessWidget {
+  const DetailListViewWidget({
+    super.key,
+    required this.rights,
+  });
+
+  final List<CardDetail> rights;
+
+  @override
+  Widget build(BuildContext context) {
+    return ListView.builder(
+      itemCount: rights.length,
+      itemBuilder: (context, index) {
+        final item = rights[index];
+        return Card(
+          margin: const EdgeInsets.all(8.0),
+          child: Container(
+            decoration: CustomDecorations.gradientContainer(
+              isActive: true,
+            ),
+            child: ListTile(
+              leading: Icon(item.icon, size: 40),
+              title: Text(
+                item.title,
+                style: const TextStyle(
+                  fontSize: 16.0,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+              subtitle: Text(item.subtitle),
+              trailing: const Icon(Icons.chevron_right),
+              onTap: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder:
+                        (context) => CardDetailScreen(
+                          title: item.title,
+                          subtitle: item.subtitle,
+                          content: item.content,
+                        ),
+                  ),
+                );
+              },
+            ),
+          ),
+        );
+      },
     );
   }
 }

@@ -359,5 +359,21 @@
     "label_email": "Email",
     "@label_email": {
         "description": "Label for the email field"
+    },
+    "what_to_do_detained_title": "What to do if you or a loved one is detained",
+    "@what_to_do_detained_title": {
+        "description": "Title for the What to do if you are detained"
+    },
+    "immediate_steps_title": "Immediate Steps",
+    "@immediate_steps_title": {
+        "description": "Title for the Immediate Steps section"
+    },
+    "a_number_section": "Ask your friend/family member for their A-Number (A#/)",
+    "@a_number_section": {
+        "description": "First line for the A-Number section"
+    },
+    "text_for_a_number_section": "This number usually contains 9 digits. ICE will give them this number upon arrest. If your friend/family member filed a previous immigration application, it is likely they will already have an A# on any documents from immigration. If your friend/family member was arrested at the border and allowed to enter, it is likely they will already have an A# in their immigration documents.",
+    "@text_for_a_number_section": {
+        "description": "Text for the A-Number section"
     }
 }

@@ -359,5 +359,21 @@
     "label_email": "Correo Electrónico",
     "@label_email": {
         "description": "Etiqueta para el campo de correo electrónico"
+    },
+    "what_to_do_detained_title": "Qué Hacer si Usted o un Ser Querido es Detenido",
+    "@what_to_do_detained_title": {
+        "description": "Need Spanish translation description"
+    },
+    "immediate_steps_title": "Medidas inmediatas",
+    "@immediate_steps_title": {
+        "description": "Need Spanish translation description"
+    },
+    "a_number_section": "Pídale a su amigo/pariente su número A (A#)",
+    "@a_number_section": {
+        "description": "Need Spanish translation description"
+    },
+    "text_for_a_number_section": "Este número normalmente contiene 9 dígitos. ICE les dará este número al momento del arresto. Si su amigo/pariente presentó una solicitud de inmigración anteriormente, es probable que ya tenga un número A en algún documento de inmigración. Si su amigo/pariente fue arrestado en la frontera y se le permitió ingresar, es probable que ya tenga un número A en sus documentos de inmigración.",
+    "@text_for_a_number_section": {
+        "description": "Need Spanish translation description"
     }
 }
