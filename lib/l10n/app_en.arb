@@ -208,9 +208,9 @@
     "@legal_help_title": {
         "description": "App bar title for the Legal Help screen"
     },
-    "contacts_title": "Contacts",
+    "contacts_title": "Work Rights",
     "@contacts_title": {
-        "description": "App bar title for the Contacts screen"
+        "description": "App bar title for the Work Rights screen"
     },
     "your_rights_title": "Your Rights",
     "@your_rights_title": {
