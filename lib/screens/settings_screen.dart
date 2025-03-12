@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:right_2_stay/bloc/navigator_cubit/navigator_app_cubit.dart';
 import 'package:right_2_stay/bloc/language_cubit/language_cubit.dart';
+import 'package:right_2_stay/utilities/custom_decorations.dart';
 import 'package:right_2_stay/widgets/custom_bottom_nav_bar.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
@@ -65,14 +66,19 @@ class SettingsScreen extends StatelessWidget {
                         horizontal: 16,
                         vertical: 8,
                       ),
-                      child: ListTile(
-                        leading: Icon(item['icon'], size: 40),
-                        title: Text(item['title']),
-                        subtitle: Text(currentLanguage),
-                        trailing: const Icon(Icons.chevron_right),
-                        onTap: () {
-                          context.read<LanguageCubit>().toggleLanguage();
-                        },
+                      child: Container(
+                        decoration: CustomDecorations.gradientContainer(
+                          isActive: true,
+                        ),
+                        child: ListTile(
+                          leading: Icon(item['icon'], size: 40),
+                          title: Text(item['title']),
+                          subtitle: Text(currentLanguage),
+                          trailing: const Icon(Icons.chevron_right),
+                          onTap: () {
+                            context.read<LanguageCubit>().toggleLanguage();
+                          },
+                        ),
                       ),
                     );
                   },

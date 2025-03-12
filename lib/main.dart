@@ -1,9 +1,3 @@
-import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:right_2_stay/utilities/custom_app_theme.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
-import 'package:flutter_gen/gen_l10n/app_localizations.dart';
-
 import 'app.dart'; // Import the barrel file
 
 void main() {
@@ -53,9 +47,29 @@ class AppNavigator extends StatelessWidget {
           case AppScreen.home:
             return HomeScreen();
           case AppScreen.contacts:
-            return const ContactsScreen();
+            return ContactsScreen();
           case AppScreen.knowYourRights:
             return KnowYourRightsScreen();
+          case AppScreen.policeStops:
+            return PoliceStopsScreen();
+          case AppScreen.iceRaids:
+            return IceRaidsScreen();
+          case AppScreen.legaHelp:
+            return LegalHelpScreen();
+          case AppScreen.immigrationHelp:
+            return ImmigrationHelpScreen();
+          case AppScreen.workRights:
+            return WorkRightsScreen();
+          case AppScreen.healthCare:
+            return HealthCareScreen();
+          case AppScreen.emergencies:
+            return EmergenciesScreen();
+          case AppScreen.education:
+            return EducationScreen();
+          case AppScreen.financialHelp:
+            return FinancialHelpScreen();
+          case AppScreen.communitySupport:
+            return CommunitySupportScreen();
           case AppScreen.services:
             return const ServiceProvidersScreen();
           case AppScreen.resources:
@@ -63,7 +77,7 @@ class AppNavigator extends StatelessWidget {
           case AppScreen.findJobs:
             return FindJobsScreen();
           case AppScreen.aboutUs:
-            return const AboutUsScreen();
+            return AboutUsScreen();
           case AppScreen.settings:
             return const SettingsScreen();
         }

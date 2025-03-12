@@ -15,6 +15,7 @@ class CardDetailScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // ignore: unused_local_variable
     final localizations = AppLocalizations.of(context)!;
     return Scaffold(
       appBar: AppBar(
