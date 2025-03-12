@@ -53,7 +53,7 @@ class LocalDealsScreen extends StatelessWidget {
     final localizations = AppLocalizations.of(context)!;
     return Scaffold(
       appBar: AppBar(
-        title: Text(localizations.your_rights_title),
+        title: Text(localizations.local_deals_title),
         leading: IconButton(
           icon: const Icon(Icons.arrow_back),
           onPressed: () {
@@ -112,7 +112,7 @@ class LocalDealsScreen extends StatelessWidget {
         ],
       ),
       bottomNavigationBar: const CustomBottomNavBar(
-        currentScreen: AppScreen.services,
+        currentScreen: AppScreen.aboutUs,
       ),
     );
   }

@@ -53,7 +53,7 @@ class FindJobsScreen extends StatelessWidget {
     final localizations = AppLocalizations.of(context)!;
     return Scaffold(
       appBar: AppBar(
-        title: Text(localizations.your_rights_title),
+        title: Text(localizations.find_jobs_title),
         leading: IconButton(
           icon: const Icon(Icons.arrow_back),
           onPressed: () {
@@ -112,7 +112,7 @@ class FindJobsScreen extends StatelessWidget {
         ],
       ),
       bottomNavigationBar: const CustomBottomNavBar(
-        currentScreen: AppScreen.knowYourRights,
+        currentScreen: AppScreen.findJobs,
       ),
     );
   }

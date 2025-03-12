@@ -53,7 +53,7 @@ class LegalHelpScreen extends StatelessWidget {
     final localizations = AppLocalizations.of(context)!;
     return Scaffold(
       appBar: AppBar(
-        title: Text(localizations.your_rights_title),
+        title: Text(localizations.legal_help_title),
         leading: IconButton(
           icon: const Icon(Icons.arrow_back),
           onPressed: () {

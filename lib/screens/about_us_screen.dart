@@ -53,7 +53,7 @@ class AboutUsScreen extends StatelessWidget {
     final localizations = AppLocalizations.of(context)!;
     return Scaffold(
       appBar: AppBar(
-        title: Text(localizations.your_rights_title),
+        title: Text(localizations.about_us_title),
         leading: IconButton(
           icon: const Icon(Icons.arrow_back),
           onPressed: () {

@@ -244,6 +244,46 @@
     "@provider_detail_title": {
         "description": "Título para la pantalla de detalles del proveedor en la sección de Servicios"
     },
+    "police_stops_title": "Control Policial",
+    "@police_stops_title": {
+        "description": "Título de la pantalla de Control Policial, que proporciona orientación sobre interacciones con la policía."
+    },
+    "ice_raids_title": "Operativos de ICE",
+    "@ice_raids_title": {
+        "description": "Título de la pantalla de Operativos de ICE, que ofrece información sobre qué hacer durante redadas de ICE."
+    },
+    "work_rights_title": "Derechos Laborales",
+    "@work_rights_title": {
+        "description": "Título de la pantalla de Derechos Laborales, que cubre protecciones en el trabajo y derechos laborales."
+    },
+    "immigration_help_title": "Ayuda Migratoria",
+    "@immigration_help_title": {
+        "description": "Título de la pantalla de Ayuda Migratoria, que proporciona recursos sobre trámites y asistencia legal en inmigración."
+    },
+    "healthcare_title": "Salud",
+    "@healthcare_title": {
+        "description": "Título de la pantalla de Salud, que ofrece información sobre acceso a atención médica y clínicas gratuitas o de bajo costo."
+    },
+    "education_title": "Educación",
+    "@education_title": {
+        "description": "Título de la pantalla de Educación, que brinda información sobre acceso a escuelas, becas y oportunidades de aprendizaje."
+    },
+    "housing_title": "Vivienda",
+    "@housing_title": {
+        "description": "Título de la pantalla de Vivienda, con información sobre opciones de alojamiento, alquiler y asistencia para vivienda."
+    },
+    "deportation_title": "Preparación para Deportación",
+    "@deportation_title": {
+        "description": "Título de la pantalla de Preparación para Deportación, que explica cómo prepararse en caso de detención o deportación."
+    },
+    "financial_help_title": "Ayuda Financiera",
+    "@financial_help_title": {
+        "description": "Título de la pantalla de Ayuda Financiera, con información sobre apoyo económico, envío de remesas y servicios bancarios."
+    },
+    "community_support_title": "Apoyo Comunitario",
+    "@community_support_title": {
+        "description": "Título de la pantalla de Apoyo Comunitario, que enumera organizaciones, recursos locales y redes de apoyo."
+    },
     "service_providers_title": "Servicios",
     "@service_providers_title": {
         "description": "Título para la pantalla de Proveedores de servicios"

@@ -206,15 +206,15 @@
     },
     "legal_help_title": "Legal Help",
     "@legal_help_title": {
-        "description": "App bar title for the Legal Help screen"
+        "description": "Title for the Legal Help screen"
     },
     "contacts_title": "Work Rights",
     "@contacts_title": {
-        "description": "App bar title for the Work Rights screen"
+        "description": "Title for the Work Rights screen"
     },
     "your_rights_title": "Your Rights",
     "@your_rights_title": {
-        "description": "App bar title for the Your Rights screen"
+        "description": "Title for the Your Rights screen"
     },
     "find_jobs_title": "Find Jobs",
     "@find_jobs_title": {
@@ -243,6 +243,46 @@
     "provider_detail_title": "Services",
     "@provider_detail_title": {
         "description": "Title for the provider detail screen in the Services section"
+    },
+    "police_stops_title": "Police Stops",
+    "@police_stops_title": {
+        "description": "Title for the Police Stops screen"
+    },
+    "ice_raids_title": "ICE Raids",
+    "@ice_raids_title": {
+        "description": "Title for the ICE Raids screen"
+    },
+    "work_rights_title": "Work Rights",
+    "@work_rights_title": {
+        "description": "Title for the Work Rights screen"
+    },
+    "immigration_help_title": "Immigration Help",
+    "@immigration_help_title": {
+        "description": "Title"
+    },
+    "healthcare_title": "Healthcare",
+    "@healthcare_title": {
+        "description": "Title for the Healthcare screen"
+    },
+    "education_title": "Education",
+    "@education_title": {
+        "description": "Title for the Education screen"
+    },
+    "housing_title": "Housing",
+    "@housing_title": {
+        "description": "Title for the Housing screen"
+    },
+    "deportation_title": "Deportation Prep", 
+    "@deportation_title": {
+        "description": "Title for the Deportation screen"
+    },
+    "financial_help_title": "Financial Help",
+    "@financial_help_title": {
+        "description": "Title for the Financial Help screen"
+    },
+    "community_support_title": "Community Resources",
+    "@community_support_title": {
+        "description": "Title for the Community Resources"
     },
     "service_providers_title": "Services",
     "@service_providers_title": {

@@ -99,7 +99,7 @@ class CustomAppTheme {
         color: Colors.white,
       ),
       titleMedium: GoogleFonts.montserrat(
-        fontWeight: FontWeight.w400,
+        fontWeight: FontWeight.bold,
         fontSize: 20.0,
         color: Colors.white,
       ),

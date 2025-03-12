@@ -27,18 +27,22 @@ class CustomBottomNavBar extends StatelessWidget {
           // Items: Contacts, Know Your Rights, Legal Help, Resources.
           switch (index) {
             case 0:
-              context.read<NavigatorAppCubit>().navigateTo(AppScreen.contacts);
-              break;
-            case 1:
               context.read<NavigatorAppCubit>().navigateTo(
                 AppScreen.knowYourRights,
               );
               break;
+            case 1:
+              context.read<NavigatorAppCubit>().navigateTo(AppScreen.legaHelp);
+              break;
             case 2:
-              context.read<NavigatorAppCubit>().navigateTo(AppScreen.services);
+              context.read<NavigatorAppCubit>().navigateTo(
+                AppScreen.healthCare,
+              );
               break;
             case 3:
-              context.read<NavigatorAppCubit>().navigateTo(AppScreen.resources);
+              context.read<NavigatorAppCubit>().navigateTo(
+                AppScreen.immigrationHelp,
+              );
               break;
           }
         } else {
@@ -48,18 +52,22 @@ class CustomBottomNavBar extends StatelessWidget {
               context.read<NavigatorAppCubit>().navigateTo(AppScreen.home);
               break;
             case 1:
-              context.read<NavigatorAppCubit>().navigateTo(AppScreen.contacts);
-              break;
-            case 2:
               context.read<NavigatorAppCubit>().navigateTo(
                 AppScreen.knowYourRights,
               );
               break;
+            case 2:
+              context.read<NavigatorAppCubit>().navigateTo(AppScreen.legaHelp);
+              break;
             case 3:
-              context.read<NavigatorAppCubit>().navigateTo(AppScreen.services);
+              context.read<NavigatorAppCubit>().navigateTo(
+                AppScreen.healthCare,
+              );
               break;
             case 4:
-              context.read<NavigatorAppCubit>().navigateTo(AppScreen.resources);
+              context.read<NavigatorAppCubit>().navigateTo(
+                AppScreen.immigrationHelp,
+              );
               break;
           }
         }
@@ -74,14 +82,14 @@ class CustomBottomNavBar extends StatelessWidget {
     switch (screen) {
       case AppScreen.home:
         return localizations.home_title;
-      case AppScreen.contacts:
-        return localizations.contacts_title;
       case AppScreen.knowYourRights:
         return localizations.your_rights_title;
-      case AppScreen.services:
-        return localizations.service_providers_title;
-      case AppScreen.resources:
-        return localizations.service_type_immigration;
+      case AppScreen.legaHelp:
+        return localizations.legal_help_title;
+      case AppScreen.healthCare:
+        return localizations.healthcare_title;
+      case AppScreen.immigrationHelp:
+        return localizations.immigration_help_title;
       default:
         return '';
     }
@@ -92,26 +100,26 @@ class CustomBottomNavBar extends StatelessWidget {
     return [
       _buildNavItem(
         context,
-        screen: AppScreen.contacts,
-        icon: Icons.contacts,
-        currentScreen: currentScreen,
-      ),
-      _buildNavItem(
-        context,
         screen: AppScreen.knowYourRights,
-        icon: Icons.info_outline,
+        icon: Icons.scale,
         currentScreen: currentScreen,
       ),
       _buildNavItem(
         context,
-        screen: AppScreen.services,
-        icon: Icons.help_outline,
+        screen: AppScreen.legaHelp,
+        icon: Icons.gavel,
         currentScreen: currentScreen,
       ),
       _buildNavItem(
         context,
-        screen: AppScreen.resources,
-        icon: Icons.how_to_reg_rounded,
+        screen: AppScreen.healthCare,
+        icon: Icons.local_hospital,
+        currentScreen: currentScreen,
+      ),
+      _buildNavItem(
+        context,
+        screen: AppScreen.immigrationHelp,
+        icon: Icons.how_to_reg,
         currentScreen: currentScreen,
       ),
     ];
@@ -128,26 +136,26 @@ class CustomBottomNavBar extends StatelessWidget {
       ),
       _buildNavItem(
         context,
-        screen: AppScreen.contacts,
-        icon: Icons.contacts,
-        currentScreen: currentScreen,
-      ),
-      _buildNavItem(
-        context,
         screen: AppScreen.knowYourRights,
-        icon: Icons.info_outline,
+        icon: Icons.scale,
         currentScreen: currentScreen,
       ),
       _buildNavItem(
         context,
-        screen: AppScreen.services,
-        icon: Icons.help_outline,
+        screen: AppScreen.legaHelp,
+        icon: Icons.gavel,
         currentScreen: currentScreen,
       ),
       _buildNavItem(
         context,
-        screen: AppScreen.resources,
-        icon: Icons.book,
+        screen: AppScreen.healthCare,
+        icon: Icons.local_hospital,
+        currentScreen: currentScreen,
+      ),
+      _buildNavItem(
+        context,
+        screen: AppScreen.immigrationHelp,
+        icon: Icons.how_to_reg,
         currentScreen: currentScreen,
       ),
     ];
