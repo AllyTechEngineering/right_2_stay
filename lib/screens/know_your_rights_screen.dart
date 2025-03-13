@@ -3,10 +3,8 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lorem_ipsum/lorem_ipsum.dart';
 import 'package:right_2_stay/bloc/navigator_cubit/navigator_app_cubit.dart';
 import 'package:right_2_stay/models/card_detail_model.dart';
-// import 'package:right_2_stay/screens/card_detail_screen.dart';
-import 'package:right_2_stay/screens/service_provider_contact_screen.dart'
-    as UrlLauncherHelper;
 import 'package:right_2_stay/utilities/custom_decorations.dart';
+import 'package:right_2_stay/utilities/url_launcher_helpers.dart';
 import 'package:right_2_stay/widgets/custom_bottom_nav_bar.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:right_2_stay/widgets/language_toggle_button_widget.dart';
@@ -25,56 +23,56 @@ class KnowYourRightsScreen extends StatelessWidget {
     final localizations = AppLocalizations.of(context)!;
     final List<CardDetailModel> rights = [
       CardDetailModel(
-        title: 'You Or Loved One Detained',
-        subtitle: 'TBD',
-        icon: Icons.person,
+        title: localizations.detained_ice_text,
+        subtitle: '',
+        icon: Icons.gavel,
         content:
             'https://immigrantjustice.org/know-your-rights/what-do-if-you-or-loved-one-detained', // this is the url
       ),
       CardDetailModel(
-        title: 'Mass Deportation Threats',
-        subtitle: 'TBD',
-        icon: Icons.dangerous,
+        title: localizations.mass_deportation_text,
+        subtitle: '',
+        icon: Icons.warning,
         content:
             'https://immigrantjustice.org/know-your-rights/mass-deportation-threats',
       ),
       CardDetailModel(
-        title: 'You Encounter ICE',
-        subtitle: 'TBD',
-        icon: Icons.gavel_sharp,
+        title: localizations.ice_encounter_text,
+        subtitle: '',
+        icon: Icons.policy,
         content: 'https://immigrantjustice.org/know-your-rights/ice-encounter',
       ),
       CardDetailModel(
-        title: 'Avoid Immigration Scams',
-        subtitle: 'TBD',
-        icon: Icons.park_outlined,
+        title: localizations.immigration_scams_text,
+        subtitle: '',
+        icon: Icons.report,
         content:
             'https://immigrantjustice.org/know-your-rights/avoid-immigration-fraud',
       ),
       CardDetailModel(
-        title: 'Plan Ahead in the Event of Deportation',
-        subtitle: 'TBD',
-        icon: Icons.directions_run,
+        title: localizations.deportation_title,
+        subtitle: '',
+        icon: Icons.event_note,
         content: 'https://immigrantjustice.org/kyr/family-protection-planning',
       ),
       CardDetailModel(
-        title: 'Parole-In-Place for Family of U.S. Citizens',
-        subtitle: 'TBD',
+        title: localizations.parole_in_place_text,
+        subtitle: '',
         icon: Icons.gavel_rounded,
         content:
             'https://immigrantjustice.org/know-your-rights/parole-in-place-spouses-and-stepchildren',
       ),
       CardDetailModel(
-        title: 'DACA FAQ',
-        subtitle: 'TBD',
-        icon: Icons.gavel_rounded,
+        title: localizations.daca_faq_text,
+        subtitle: '',
+        icon: Icons.question_answer,
         content:
             'https://immigrantjustice.org/know-your-rights/deferred-action-childhood-arrivals-daca-frequently-asked-questions',
       ),
       CardDetailModel(
-        title: 'Asylum & TPS FAQ',
-        subtitle: 'TBD',
-        icon: Icons.gavel_rounded,
+        title: localizations.asylum_tps_text,
+        subtitle: '',
+        icon: Icons.shield,
         content:
             'https://immigrantjustice.org/know-your-rights/asylum-temporary-protected-status-should-i-apply-one-or-other-or-both',
       ),
@@ -142,17 +140,6 @@ class DetailListViewWidget extends StatelessWidget {
                   context,
                   'Could not launch website',
                 );
-                // Navigator.push(
-                //   context,
-                //   MaterialPageRoute(
-                //     builder:
-                //         (context) => CardDetailScreen(
-                //           title: item.title,
-                //           subtitle: item.subtitle,
-                //           content: item.content,
-                //         ),
-                //   ),
-                // );
               },
             ),
           ),

@@ -383,5 +383,37 @@
     "text_for_a_number_section": "Este número normalmente contiene 9 dígitos. ICE les dará este número al momento del arresto. Si su amigo/pariente presentó una solicitud de inmigración anteriormente, es probable que ya tenga un número A en algún documento de inmigración. Si su amigo/pariente fue arrestado en la frontera y se le permitió ingresar, es probable que ya tenga un número A en sus documentos de inmigración.",
     "@text_for_a_number_section": {
         "description": "Need Spanish translation description"
+    },
+    "detained_ice_text": "Usted o un ser querido detenido por ICE",
+    "@detained_ice_text": {
+        "description": "Texto sobre ser detenido por ICE"
+    },
+    "mass_deportation_text": "Amenazas de deportación masiva",
+    "@mass_deportation_text": {
+        "description": "Texto sobre amenazas de deportación masiva"
+    },
+    "ice_encounter_text": "Usted o un ser querido se encuentra con ICE",
+    "@ice_encounter_text": {
+        "description": "Texto sobre encuentro con ICE"
+    },
+    "immigration_scams_text": "Evite estafas de inmigración",
+    "@immigration_scams_text": {
+        "description": "Texto sobre cómo evitar estafas de inmigración"
+    },
+    "plan_deportation_text": "Planifique con anticipación en caso de deportación",
+    "@plan_deportation_text": {
+        "description": "Texto sobre planificación para la deportación"
+    },
+    "parole_in_place_text": "Permiso de permanencia para familiares de ciudadanos estadounidenses",
+    "@parole_in_place_text": {
+        "description": "Texto sobre el Permiso de Permanencia (Parole-In-Place)"
+    },
+    "daca_faq_text": "Preguntas frecuentes sobre DACA",
+    "@daca_faq_text": {
+        "description": "Texto sobre preguntas frecuentes de DACA"
+    },
+    "asylum_tps_text": "Asilo y Estatus de Protección Temporal",
+    "@asylum_tps_text": {
+        "description": "Texto sobre Asilo y Estatus de Protección Temporal"
     }
 }

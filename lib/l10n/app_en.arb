@@ -272,7 +272,7 @@
     "@housing_title": {
         "description": "Title for the Housing screen"
     },
-    "deportation_title": "Deportation Prep", 
+    "deportation_title": "Deportation Prep",
     "@deportation_title": {
         "description": "Title for the Deportation screen"
     },
@@ -383,5 +383,37 @@
     "text_for_a_number_section": "This number usually contains 9 digits. ICE will give them this number upon arrest. If your friend/family member filed a previous immigration application, it is likely they will already have an A# on any documents from immigration. If your friend/family member was arrested at the border and allowed to enter, it is likely they will already have an A# in their immigration documents.",
     "@text_for_a_number_section": {
         "description": "Text for the A-Number section"
+    },
+    "detained_ice_text": "You or Loved One Detained by ICE",
+    "@detained_ice_text": {
+        "description": "Detained by ICE text"
+    },
+    "mass_deportation_text": "Mass Deportation Threats",
+    "@mass_deportation_text": {
+        "description": "Text for mass deportation"
+    },
+    "ice_encounter_text": "You Or Loved One Encounter ICE",
+    "@ice_encounter_text": {
+        "description": "Text for ICE encounter"
+    },
+    "immigration_scams_text": "Avoid Immigration Scams",
+    "@immigration_scams_text": {
+        "description": "Text for avoiding immigration scams"
+    },
+    "plan_deportation_text": "Plan Ahead in the Event of Deportation",
+    "@plan_deportation_text": {
+        "description": "Text for planning for deportation"
+    },
+    "parole_in_place_text": "Parole-In-Place for Family of U.S. Citizens",
+    "@parole_in_place_text": {
+        "description": "Text for Parole in Place"
+    },
+    "daca_faq_text": "DACA FAQ",
+    "@daca_faq_text": {
+        "description": "Text for DACA FAQ"
+    },
+    "asylum_tps_text": "Asylum & Temporary Protected Status",
+    "@asylum_tps_text": {
+        "description": "Text for Asylum & Temporary Protected Status"
     }
 }
