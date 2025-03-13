@@ -54,7 +54,7 @@ class AppNavigator extends StatelessWidget {
             return PoliceStopsScreen();
           case AppScreen.iceRaids:
             return IceRaidsScreen();
-          case AppScreen.legaHelp:
+          case AppScreen.legalHelp:
             return LegalHelpScreen();
           case AppScreen.immigrationHelp:
             return ImmigrationHelpScreen();

@@ -2,12 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lorem_ipsum/lorem_ipsum.dart';
 import 'package:right_2_stay/bloc/navigator_cubit/navigator_app_cubit.dart';
-import 'package:right_2_stay/models/card_detail.dart';
+import 'package:right_2_stay/models/card_detail_model.dart';
 import 'package:right_2_stay/screens/card_detail_screen.dart';
 import 'package:right_2_stay/utilities/custom_decorations.dart';
 import 'package:right_2_stay/widgets/custom_bottom_nav_bar.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
-import 'package:right_2_stay/widgets/language_toggle_button.dart';
+import 'package:right_2_stay/widgets/language_toggle_button_widget.dart';
 
 class ResourcesScreen extends StatelessWidget {
   ResourcesScreen({super.key});
@@ -16,32 +16,32 @@ class ResourcesScreen extends StatelessWidget {
   static final String whatToDoIfTwo = loremIpsum(paragraphs: 3, words: 100);
   static final String whatToDoThree = loremIpsum(paragraphs: 3, words: 100);
   static final String whatToDoFour = loremIpsum(paragraphs: 3, words: 100);
-  final List<CardDetail> rights = [
-    CardDetail(
+  final List<CardDetailModel> rights = [
+    CardDetailModel(
       title: 'Current Immigration News',
       subtitle: 'Stay up to date with the latest news',
       icon: Icons.newspaper,
       content: youHaveRights,
     ),
-    CardDetail(
+    CardDetailModel(
       title: 'How to Avoid Scams',
       subtitle: 'Ask to see their law license',
       icon: Icons.gavel_sharp,
       content: whatToDoIfOne,
     ),
-    CardDetail(
+    CardDetailModel(
       title: 'Immigration Resources',
       subtitle: 'Resources in your state and local area',
       icon: Icons.map_outlined,
       content: whatToDoIfTwo,
     ),
-    CardDetail(
+    CardDetailModel(
       title: 'Plan for an Emergency',
       subtitle: 'How to plan for an emergency',
       icon: Icons.emergency,
       content: whatToDoThree,
     ),
-    CardDetail(
+    CardDetailModel(
       title: 'Emergency Medical Care',
       subtitle: 'How to access emergency medical care',
       icon: Icons.medical_information,

@@ -32,7 +32,7 @@ class CustomBottomNavBar extends StatelessWidget {
               );
               break;
             case 1:
-              context.read<NavigatorAppCubit>().navigateTo(AppScreen.legaHelp);
+              context.read<NavigatorAppCubit>().navigateTo(AppScreen.legalHelp);
               break;
             case 2:
               context.read<NavigatorAppCubit>().navigateTo(
@@ -57,7 +57,7 @@ class CustomBottomNavBar extends StatelessWidget {
               );
               break;
             case 2:
-              context.read<NavigatorAppCubit>().navigateTo(AppScreen.legaHelp);
+              context.read<NavigatorAppCubit>().navigateTo(AppScreen.legalHelp);
               break;
             case 3:
               context.read<NavigatorAppCubit>().navigateTo(
@@ -84,7 +84,7 @@ class CustomBottomNavBar extends StatelessWidget {
         return localizations.home_title;
       case AppScreen.knowYourRights:
         return localizations.your_rights_title;
-      case AppScreen.legaHelp:
+      case AppScreen.legalHelp:
         return localizations.legal_help_title;
       case AppScreen.healthCare:
         return localizations.healthcare_title;
@@ -106,7 +106,7 @@ class CustomBottomNavBar extends StatelessWidget {
       ),
       _buildNavItem(
         context,
-        screen: AppScreen.legaHelp,
+        screen: AppScreen.legalHelp,
         icon: Icons.gavel,
         currentScreen: currentScreen,
       ),
@@ -142,7 +142,7 @@ class CustomBottomNavBar extends StatelessWidget {
       ),
       _buildNavItem(
         context,
-        screen: AppScreen.legaHelp,
+        screen: AppScreen.legalHelp,
         icon: Icons.gavel,
         currentScreen: currentScreen,
       ),

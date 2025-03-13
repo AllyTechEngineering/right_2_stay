@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 
-class CardDetail {
+class CardDetailModel {
   final String title;
   final String subtitle;
   final IconData icon;
   final String content;
 
-  const CardDetail({
+  const CardDetailModel({
     required this.title,
     required this.subtitle,
     required this.icon,

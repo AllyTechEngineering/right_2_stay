@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:right_2_stay/models/service_provider_contact_info.dart';
-import 'package:right_2_stay/widgets/language_toggle_button.dart';
+import 'package:right_2_stay/widgets/language_toggle_button_widget.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 /// Helper method to execute an asynchronous launch action with error handling.

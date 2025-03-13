@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 
-class DrawerItem {
+class DrawerItemModel {
   final IconData icon;
   final String title;
   final VoidCallback onTap;
 
-  const DrawerItem({
+  const DrawerItemModel({
     required this.icon,
     required this.title,
     required this.onTap,

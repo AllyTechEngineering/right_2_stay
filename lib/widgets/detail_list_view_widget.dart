@@ -1,16 +1,12 @@
 import 'package:flutter/material.dart';
-import 'package:right_2_stay/models/card_detail.dart';
+import 'package:right_2_stay/models/card_detail_model.dart';
 import 'package:right_2_stay/screens/card_detail_screen.dart';
 import 'package:right_2_stay/utilities/custom_decorations.dart';
 
-
 class DetailListViewWidget extends StatelessWidget {
-  const DetailListViewWidget({
-    super.key,
-    required this.rights,
-  });
+  const DetailListViewWidget({super.key, required this.rights});
 
-  final List<CardDetail> rights;
+  final List<CardDetailModel> rights;
 
   @override
   Widget build(BuildContext context) {
@@ -21,9 +17,7 @@ class DetailListViewWidget extends StatelessWidget {
         return Card(
           margin: const EdgeInsets.all(8.0),
           child: Container(
-            decoration: CustomDecorations.gradientContainer(
-              isActive: true,
-            ),
+            decoration: CustomDecorations.gradientContainer(isActive: true),
             child: ListTile(
               leading: Icon(item.icon, size: 40),
               title: Text(

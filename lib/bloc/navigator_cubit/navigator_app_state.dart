@@ -6,7 +6,7 @@ enum AppScreen {
   knowYourRights,
   policeStops,
   iceRaids,
-  legaHelp,
+  legalHelp,
   immigrationHelp,
   workRights,
   healthCare,

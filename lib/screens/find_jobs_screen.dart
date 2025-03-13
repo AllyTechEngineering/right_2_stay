@@ -2,12 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lorem_ipsum/lorem_ipsum.dart';
 import 'package:right_2_stay/bloc/navigator_cubit/navigator_app_cubit.dart';
-import 'package:right_2_stay/models/card_detail.dart';
+import 'package:right_2_stay/models/card_detail_model.dart';
 import 'package:right_2_stay/screens/card_detail_screen.dart';
 import 'package:right_2_stay/utilities/custom_decorations.dart';
 import 'package:right_2_stay/widgets/custom_bottom_nav_bar.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
-import 'package:right_2_stay/widgets/language_toggle_button.dart';
+import 'package:right_2_stay/widgets/language_toggle_button_widget.dart';
 
 class FindJobsScreen extends StatelessWidget {
   FindJobsScreen({super.key});
@@ -16,32 +16,32 @@ class FindJobsScreen extends StatelessWidget {
   static final String whatToDoIfTwo = loremIpsum(paragraphs: 2, words: 100);
   static final String whatToDoThree = loremIpsum(paragraphs: 2, words: 100);
   static final String whatToDoFour = loremIpsum(paragraphs: 2, words: 100);
-  final List<CardDetail> rights = [
-    CardDetail(
+  final List<CardDetailModel> rights = [
+    CardDetailModel(
       title: 'Office Work',
       subtitle: 'Clerical, Administrative, and\nProfessional Jobs',
       icon: Icons.work,
       content: youHaveRights,
     ),
-    CardDetail(
+    CardDetailModel(
       title: 'Handyman Work',
       subtitle: 'Construction, Maintenance, and\nRepair Jobs',
       icon: Icons.handyman,
       content: whatToDoIfOne,
     ),
-    CardDetail(
+    CardDetailModel(
       title: 'Restaurant Work',
       subtitle: 'Cooking, Serving, and Cleaning\nJobs',
       icon: Icons.restaurant,
       content: whatToDoIfTwo,
     ),
-    CardDetail(
+    CardDetailModel(
       title: 'Lawncare Work',
       subtitle: 'Landscaping, Gardening, and\nYard Work Jobs',
       icon: Icons.yard,
       content: whatToDoThree,
     ),
-    CardDetail(
+    CardDetailModel(
       title: 'Other Work',
       subtitle: 'Other Jobs Not Listed',
       icon: Icons.work_outline,

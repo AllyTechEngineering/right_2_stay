@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
-import 'package:right_2_stay/widgets/language_toggle_button.dart';
+import 'package:right_2_stay/widgets/language_toggle_button_widget.dart';
 
 class CardDetailScreen extends StatelessWidget {
   final String title;

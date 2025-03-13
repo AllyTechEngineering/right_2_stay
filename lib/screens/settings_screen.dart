@@ -5,7 +5,7 @@ import 'package:right_2_stay/bloc/language_cubit/language_cubit.dart';
 import 'package:right_2_stay/utilities/custom_decorations.dart';
 import 'package:right_2_stay/widgets/custom_bottom_nav_bar.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
-import 'package:right_2_stay/widgets/language_toggle_button.dart';
+import 'package:right_2_stay/widgets/language_toggle_button_widget.dart';
 
 class SettingsScreen extends StatelessWidget {
   const SettingsScreen({super.key});
