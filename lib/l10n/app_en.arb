@@ -360,6 +360,14 @@
     "@label_email": {
         "description": "Label for the email field"
     },
+    "daca_title": "DACA",
+    "@daca_title": {
+        "description": "Title for DACA"
+    },
+    "daca_advisory_text": "This advisory is not intended as legal advice but rather to provide information on the status of the DACA program. Individuals should seek a legal consultation from a qualified immigration attorney or DOJ accredited representative for a full assessment of their individual case. Please check our website or NIJC's social media channels for future updates about DACA",
+    "@daca_advisory_text": {
+        "description": "Text for the DACA Advisory"
+    },
     "what_to_do_detained_title": "What to do if you or a loved one is detained",
     "@what_to_do_detained_title": {
         "description": "Title for the What to do if you are detained"

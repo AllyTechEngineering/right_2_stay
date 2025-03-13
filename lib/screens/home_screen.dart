@@ -8,6 +8,7 @@ import 'package:right_2_stay/utilities/custom_decorations.dart';
 import 'package:right_2_stay/widgets/custom_bottom_nav_bar.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:right_2_stay/widgets/drawer_items.dart';
+import 'package:right_2_stay/widgets/language_toggle_button.dart';
 
 class HomeScreen extends StatelessWidget {
   HomeScreen({super.key});
@@ -56,9 +57,10 @@ class HomeScreen extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(
         title: Text(
-          (localizations.healthcare_title),
-          style: Theme.of(context).textTheme.titleLarge,
+          AppLocalizations.of(context)!.home_title,
+          // style: Theme.of(context).textTheme.titleLarge,
         ),
+        actions: const [LanguageToggleButton()],
       ),
       drawer: Drawer(
         child: Container(

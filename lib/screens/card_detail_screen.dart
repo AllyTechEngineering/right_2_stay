@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import 'package:right_2_stay/widgets/language_toggle_button.dart';
 
 class CardDetailScreen extends StatelessWidget {
   final String title;
@@ -19,6 +20,7 @@ class CardDetailScreen extends StatelessWidget {
     final localizations = AppLocalizations.of(context)!;
     return Scaffold(
       appBar: AppBar(
+        actions: const [LanguageToggleButton()],
         title: Text(title, textAlign: TextAlign.center),
         // The AppBar automatically includes a back button when there's a Navigator.
       ),
