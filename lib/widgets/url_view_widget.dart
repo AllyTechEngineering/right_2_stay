@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
-import 'package:right_2_stay/models/card_detail_model.dart';
+import 'package:right_2_stay/models/data_display_model.dart';
 import 'package:right_2_stay/utilities/custom_decorations.dart';
 import 'package:right_2_stay/utilities/url_launcher_helpers.dart';
 
 class UrlViewWidget extends StatelessWidget {
   const UrlViewWidget({super.key, required this.rights});
 
-  final List<CardDetailModel> rights;
+  final List<DataDisplayModel> rights;
 
   @override
   Widget build(BuildContext context) {
@@ -27,12 +27,11 @@ class UrlViewWidget extends StatelessWidget {
                   fontWeight: FontWeight.bold,
                 ),
               ),
-              subtitle: Text(item.subtitle),
               trailing: const Icon(Icons.chevron_right),
               onTap: () async {
                 await UrlLauncherHelper.tryLaunchAction(
                   () => UrlLauncherHelper.launchWebsite(
-                    item.content,
+                    item.urlString,
                   ),
                   context,
                   'Could not launch website',

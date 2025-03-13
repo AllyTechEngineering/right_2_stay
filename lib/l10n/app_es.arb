@@ -388,32 +388,72 @@
     "@detained_ice_text": {
         "description": "Texto sobre ser detenido por ICE"
     },
+    "detained_url_text": "https://immigrantjustice.org/es/conozca-sus-derechos/que-hacer-si-usted-o-un-ser-querido-es-detenido",
+    "@detained_url_text": {
+        "description": "Detained by ICE URL"
+    },
     "mass_deportation_text": "Amenazas de deportación masiva",
     "@mass_deportation_text": {
         "description": "Texto sobre amenazas de deportación masiva"
+    },
+    "mass_deportation_url_text": "https://immigrantjustice.org/es/conozca-sus-derechos/las-amenazas-de-deportacion-masiva",
+    "@mass_deportation_url_text": {
+        "description": "Text for mass deportation URL"
     },
     "ice_encounter_text": "Usted o un ser querido se encuentra con ICE",
     "@ice_encounter_text": {
         "description": "Texto sobre encuentro con ICE"
     },
+    "ice_encounter_url_text": "https://immigrantjustice.org/es/conozca-sus-derechos/encuentro-con-ice",
+    "@ice_encounter_url_text": {
+        "description": "Text for ICE encounter URL"
+    },
     "immigration_scams_text": "Evite estafas de inmigración",
     "@immigration_scams_text": {
         "description": "Texto sobre cómo evitar estafas de inmigración"
+    },
+    "immigration_scams_url_text": "https://immigrantjustice.org/es/conozca-sus-derechos/no-sea-victima-del-fraude-migratorio",
+    "@immigration_scams_url_text": {
+        "description": "Text for avoiding immigration scams URL"
     },
     "plan_deportation_text": "Planifique con anticipación en caso de deportación",
     "@plan_deportation_text": {
         "description": "Texto sobre planificación para la deportación"
     },
+    "plan_deportation_url_text": "https://immigrantjustice.org/es/conozca-sus-derechos/planificacion-proteccion-familiar",
+    "@plan_deportation_url_text": {
+        "description": "Text for planning for deportation URL"
+    },
     "parole_in_place_text": "Permiso de permanencia para familiares de ciudadanos estadounidenses",
     "@parole_in_place_text": {
         "description": "Texto sobre el Permiso de Permanencia (Parole-In-Place)"
+    },
+    "parole_in_place_url_text": "https://immigrantjustice.org/es/conozca-sus-derechos/libertad-condicional-para-conyuges-e-hijastros",
+    "@parole_in_place_url_text": {
+        "description": "Text for Parole in Place URL"
     },
     "daca_faq_text": "Preguntas frecuentes sobre DACA",
     "@daca_faq_text": {
         "description": "Texto sobre preguntas frecuentes de DACA"
     },
+    "daca_faq_url_text": "https://immigrantjustice.org/es/know-your-rights/accion-diferida-para-los-llegados-en-infancia-daca-preguntas-frecuentes",
+    "@daca_faq_url_text": {
+        "description": "Text for DACA FAQ URL"
+    },
     "asylum_tps_text": "Asilo y Estatus de Protección Temporal",
     "@asylum_tps_text": {
         "description": "Texto sobre Asilo y Estatus de Protección Temporal"
+    },
+    "asylum_tps_url_text": "https://immigrantjustice.org/es/know-your-rights/asilo-y-estatus-de-proteccion-temporal-debo-solicitar-uno-el-otro-u-los-dos",
+    "@asylum_tps_url_text": {
+        "description": "Text for Asylum & Temporary Protected Status URL"
+    },
+    "u_visa_text": "Nuevo procedimiento de determinación de buena fe para la Visa U",
+    "@u_visa_text": {
+        "description": "Texto sobre el nuevo procedimiento de determinación de buena fe para la Visa U"
+    },
+    "u_visa_url_text": "https://immigrantjustice.org/es/know-your-rights/conozca-sus-derechos-el-nuevo-proceso-bona-fide",
+    "@u_visa_url_text": {
+        "description": "Text for New U Visa Bona Fide Determination Procedure URL"
     }
 }

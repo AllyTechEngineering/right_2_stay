@@ -388,32 +388,73 @@
     "@detained_ice_text": {
         "description": "Detained by ICE text"
     },
+    "detained_url_text": "https://immigrantjustice.org/know-your-rights/what-do-if-you-or-loved-one-detained",
+    "@detained_url_text": {
+        "description": "Detained by ICE URL"
+    },
     "mass_deportation_text": "Mass Deportation Threats",
     "@mass_deportation_text": {
         "description": "Text for mass deportation"
+    },
+    "mass_deportation_url_text": "https://immigrantjustice.org/know-your-rights/mass-deportation-threats",
+    "@mass_deportation_url_text": {
+        "description": "Text for mass deportation URL"
     },
     "ice_encounter_text": "You Or Loved One Encounter ICE",
     "@ice_encounter_text": {
         "description": "Text for ICE encounter"
     },
+    "ice_encounter_url_text": "https://immigrantjustice.org/know-your-rights/ice-encounter",
+    "@ice_encounter_url_text": {
+        "description": "Text for ICE encounter URL"
+    },
     "immigration_scams_text": "Avoid Immigration Scams",
     "@immigration_scams_text": {
         "description": "Text for avoiding immigration scams"
+    },
+    "immigration_scams_url_text": "https://immigrantjustice.org/know-your-rights/avoid-immigration-fraud",
+    "@immigration_scams_url_text": {
+        "description": "Text for avoiding immigration scams URL"
     },
     "plan_deportation_text": "Plan Ahead in the Event of Deportation",
     "@plan_deportation_text": {
         "description": "Text for planning for deportation"
     },
+    "plan_deportation_url_text": "https://immigrantjustice.org/kyr/family-protection-planning",
+    "@plan_deportation_url_text": {
+        "description": "Text for planning for deportation URL"
+    },
     "parole_in_place_text": "Parole-In-Place for Family of U.S. Citizens",
     "@parole_in_place_text": {
         "description": "Text for Parole in Place"
+    },
+    "parole_in_place_url_text": "https://immigrantjustice.org/know-your-rights/parole-in-place-spouses-and-stepchildren",
+    "@parole_in_place_url_text": {
+        "description": "Text for Parole in Place URL"
     },
     "daca_faq_text": "DACA FAQ",
     "@daca_faq_text": {
         "description": "Text for DACA FAQ"
     },
+    "daca_faq_url_text": "https://immigrantjustice.org/know-your-rights/deferred-action-childhood-arrivals-daca-frequently-asked-questions",
+    "@daca_faq_url_text": {
+        "description": "Text for DACA FAQ URL"
+    },
     "asylum_tps_text": "Asylum & Temporary Protected Status",
     "@asylum_tps_text": {
         "description": "Text for Asylum & Temporary Protected Status"
+    },
+    "asylum_tps_url_text": "https://immigrantjustice.org/know-your-rights/asylum-temporary-protected-status-should-i-apply-one-or-other-or-both",
+    "@asylum_tps_url_text": {
+        "description": "Text for Asylum & Temporary Protected Status URL"
+    },
+    "u_visa_text": "New U Visa Bona Fide Determination Procedure",
+    "@u_visa_text": {
+        "description": "Text for New U Visa Bona Fide Determination Procedure"
+    },
+    "u_visa_url_text": "https://immigrantjustice.org/know-your-rights/know-your-rights-new-u-visa-bona-fide-determination-procedure",
+    "@u_visa_url_text": {
+        "description": "Text for New U Visa Bona Fide Determination Procedure URL"
     }
+    
 }
