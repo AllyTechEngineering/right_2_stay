@@ -568,6 +568,10 @@
     "@kyr_work_nlra_content": {
         "description": "Content explaining rights under the NLRA"
     },
+    "kyr_work_nlra_url": "https://www.nlrb.gov/guidance/key-reference-materials/immigrant-worker-rights",
+    "@kyr_work_nlra_url": {
+        "description": "URL for NLRA rights"
+    },
     "kyr_work_emp_menu": "Employer Cannot Use Your Status Against You",
     "@kyr_work_emp_menu": {
         "description": "Menu item for employer restrictions on using immigration status"
@@ -588,7 +592,7 @@
     "@kyr_work_invest_title": {
         "description": "Title explaining the right to an NLRB investigation"
     },
-    "kyr_work_invest_content": "Taking your affidavit and asking for your evidence. Because you are protected under the NLRA just the same as any other worker and because an individual’s immigration status is not relevant to whether the NLRA has been violated, the NLRB will not ask about your immigration status or the immigration status of others during our investigation or litigation to prove violations of the NLRA. The NLRB may take legal action against your employer if the evidence shows that your employer is unlawfully using your immigration status to threaten or retaliate against you because you exercised your rights under the NLRA. The NLRB may also work with other agencies to ensure that immigration laws are not being used to threaten or retaliate against workers for exercising their rights under the NLRA. If your employer has fired you because you exercised your rights under the NLRA, the NLRB will work to get your job back and to get you paid for your lost wages. But if the employer proves that you were not authorized to work, the NLRB cannot order the employer to pay you lost wages and may not be able to get you your job back. In those situations, the NLRB will seek other remedies and may work with immigration agencies to assist with employees who have been victims of labor rights violations. For example, the NLRB may consider whether you could be eligible for a U or T visa or deferred action and may work with immigration agencies to try and obtain this kind of relief.",
+    "kyr_work_invest_content": "\u2022Taking your affidavit and asking for your evidence.\n\u2022Because you are protected under the NLRA just the same as any other worker and because an individual's immigration status is not relevant to whether the NLRA has been violated, the NLRB will not ask about your immigration status or the immigration status of others during our investigation or litigation to prove violations of the NLRA.\n\u2022The NLRB may take legal action against your employer if the evidence shows that your employer is unlawfully using your immigration status to threaten or retaliate against you because you exercised your rights under the NLRA.\n\u2022The NLRB may also work with other agencies to ensure that immigration laws are not being used to threaten or retaliate against workers for exercising their rights under the NLRA.\n\u2022If your employer has fired you because you exercised your rights under the NLRA, the NLRB will work to get your job back and to get you paid for your lost wages.\n\u2022But if the employer proves that you were not authorized to work, the NLRB cannot order the employer to pay you lost wages and may not be able to get you your job back.\n\u2022In those situations, the NLRB will seek other remedies and may work with immigration agencies to assist with employees who have been victims of labor rights violations.\n\u2022For example, the NLRB may consider whether you could be eligible for a U or T visa or deferred action and may work with immigration agencies to try and obtain this kind of relief.",
     "@kyr_work_invest_content": {
         "description": "Content explaining NLRB investigation rights and procedures"
     },

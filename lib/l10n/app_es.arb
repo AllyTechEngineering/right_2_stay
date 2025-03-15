@@ -568,6 +568,10 @@
     "@kyr_work_nlra_content": {
         "description": "Contenido que explica los derechos bajo la NLRA"
     },
+    "kyr_work_nlra_url": "https://www.nlrb.gov/es",
+    "@kyr_work_nlra_url": {
+        "description": "URL for NLRA rights"
+    },
     "kyr_work_emp_menu": "El Empleador No Puede Usar su Estatus en su Contra",
     "@kyr_work_emp_menu": {
         "description": "Menú sobre las restricciones de los empleadores en el uso del estatus migratorio"

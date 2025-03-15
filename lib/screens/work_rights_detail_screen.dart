@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:right_2_stay/utilities/url_launcher_helpers.dart';
 // import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 // import 'package:right_2_stay/widgets/language_toggle_button_widget.dart';
 
@@ -6,12 +7,14 @@ class WorkRightsDetailScreen extends StatelessWidget {
   final String menu;
   final String title;
   final String content;
+  final String urlString;
 
   const WorkRightsDetailScreen({
     super.key,
     required this.menu,
     required this.title,
     required this.content,
+    required this.urlString,
   });
 
   @override
@@ -25,7 +28,7 @@ class WorkRightsDetailScreen extends StatelessWidget {
           child: Text(
             menu,
             textAlign: TextAlign.left,
-            maxLines: 2,
+            maxLines: 3,
             overflow: TextOverflow.ellipsis,
             softWrap: true,
           ),
@@ -65,6 +68,25 @@ class WorkRightsDetailScreen extends StatelessWidget {
                     fontFamily: 'OpenSans',
                     wordSpacing: 0.0,
                     letterSpacing: 0.0,
+                  ),
+                ),
+              ),
+              ElevatedButton(
+                onPressed: () async {
+                  debugPrint('URL: $urlString');
+                  await UrlLauncherHelper.tryLaunchAction(
+                    () => UrlLauncherHelper.launchWebsite(urlString),
+                    context,
+                    'Could not launch website',
+                  );
+                },
+                child: const Text(
+                  'Additional Information',
+                  style: TextStyle(
+                    fontSize: 16.0,
+                    color: Colors.black,
+                    fontFamily: 'OpenSans',
+                    fontWeight: FontWeight.bold,
                   ),
                 ),
               ),
