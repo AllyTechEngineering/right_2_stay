@@ -32,6 +32,7 @@ class SettingsScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
+        toolbarHeight: MediaQuery.of(context).size.height * 0.10,
         title: Text(AppLocalizations.of(context)!.settings_title),
         actions: const [LanguageToggleButton()],
         leading: IconButton(

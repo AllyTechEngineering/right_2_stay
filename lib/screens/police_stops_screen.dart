@@ -54,6 +54,7 @@ class PoliceStopsScreen extends StatelessWidget {
     final localizations = AppLocalizations.of(context)!;
     return Scaffold(
       appBar: AppBar(
+        toolbarHeight: MediaQuery.of(context).size.height * 0.10,
         title: Text(localizations.police_stops_title),
         actions: const [LanguageToggleButton()],
         leading: IconButton(

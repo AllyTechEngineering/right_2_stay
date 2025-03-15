@@ -1,59 +1,84 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:lorem_ipsum/lorem_ipsum.dart';
 import 'package:right_2_stay/bloc/navigator_cubit/navigator_app_cubit.dart';
-import 'package:right_2_stay/models/card_detail_model.dart';
-import 'package:right_2_stay/screens/card_detail_screen.dart';
+import 'package:right_2_stay/models/work_model.dart';
+import 'package:right_2_stay/screens/work_rights_detail_screen.dart';
 import 'package:right_2_stay/utilities/custom_decorations.dart';
 import 'package:right_2_stay/widgets/custom_bottom_nav_bar.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:right_2_stay/widgets/language_toggle_button_widget.dart';
 
 class WorkRightsScreen extends StatelessWidget {
-  WorkRightsScreen({super.key});
-  static final String youHaveRights = loremIpsum(paragraphs: 2, words: 100);
-  static final String whatToDoIfOne = loremIpsum(paragraphs: 2, words: 100);
-  static final String whatToDoIfTwo = loremIpsum(paragraphs: 2, words: 100);
-  static final String whatToDoThree = loremIpsum(paragraphs: 2, words: 100);
-  static final String whatToDoFour = loremIpsum(paragraphs: 2, words: 100);
-  final List<CardDetailModel> rights = [
-    CardDetailModel(
-      title: 'You Have Rights',
-      subtitle: 'No Matter Your Status You Have Rights',
-      icon: Icons.gavel,
-      content: youHaveRights,
-    ),
-    CardDetailModel(
-      title: 'What To Do If',
-      subtitle: 'Immigration Police at Your Door',
-      icon: Icons.home,
-      content: whatToDoIfOne,
-    ),
-    CardDetailModel(
-      title: 'What To Do If',
-      subtitle: 'Stopped By Immigration or\nPolice While Driving',
-      icon: Icons.directions_car,
-      content: whatToDoIfTwo,
-    ),
-    CardDetailModel(
-      title: 'What To Do If',
-      subtitle: 'Stopped By Immigration or\nPolice While Outdoors',
-      icon: Icons.park_outlined,
-      content: whatToDoThree,
-    ),
-    CardDetailModel(
-      title: 'What To Do If',
-      subtitle: 'Immigration or Police Come\nto Your Workplace',
-      icon: Icons.handyman_rounded,
-      content: whatToDoFour,
-    ),
-  ];
+  const WorkRightsScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
     final localizations = AppLocalizations.of(context)!;
+    final List<WorkModel> rights = [
+      WorkModel(
+        menu: localizations.disclaimer_title,
+        title: localizations.disclaimer_title,
+        icon: Icons.gavel,
+        content: localizations.disclaimer_content,
+      ),
+      WorkModel(
+        menu: localizations.kyr_work_nlra_menu,
+        title: localizations.kyr_work_nlra_title,
+        icon: Icons.handyman,
+        content: localizations.kyr_work_nlra_content,
+      ),
+      WorkModel(
+        menu: localizations.kyr_work_emp_menu,
+        title: localizations.kyr_work_emp_title,
+        icon: Icons.work,
+        content: localizations.kyr_work_emp_content,
+      ),
+      WorkModel(
+        menu: localizations.kyr_work_invest_menu,
+        title: localizations.kyr_work_invest_title,
+        icon: Icons.search,
+        content: localizations.kyr_work_invest_content,
+      ),
+      WorkModel(
+        menu: localizations.kyr_work_pay_menu,
+        title: localizations.kyr_work_pay_title,
+        icon: Icons.currency_exchange,
+        content: localizations.kyr_work_pay_content,
+      ),
+      WorkModel(
+        menu: localizations.kyr_work_safe_menu,
+        title: localizations.kyr_work_safe_title,
+        icon: Icons.safety_check,
+        content: localizations.kyr_work_safe_content,
+      ),
+      WorkModel(
+        menu: localizations.kyr_work_discrim_menu,
+        title: localizations.kyr_work_discrim_title,
+        icon: Icons.scale,
+        content: localizations.kyr_work_discrim_content,
+      ),
+      WorkModel(
+        menu: localizations.kyr_work_family_menu,
+        title: localizations.kyr_work_family_title,
+        icon: Icons.family_restroom,
+        content: localizations.kyr_work_family_content,
+      ),
+      WorkModel(
+        menu: localizations.kyr_work_education_menu,
+        title: localizations.kyr_work_education_title,
+        icon: Icons.school,
+        content: localizations.kyr_work_education_content,
+      ),
+      WorkModel(
+        menu: localizations.kyr_work_barrier_menu,
+        title: localizations.kyr_work_barrier_title,
+        icon: Icons.stop_screen_share,
+        content: localizations.kyr_work_barrier_content,
+      ),
+    ];
     return Scaffold(
       appBar: AppBar(
+        toolbarHeight: MediaQuery.of(context).size.height * 0.10,
         title: Text(localizations.work_rights_title),
         actions: const [LanguageToggleButton()],
         leading: IconButton(
@@ -85,22 +110,22 @@ class WorkRightsScreen extends StatelessWidget {
                   child: ListTile(
                     leading: Icon(item.icon, size: 40),
                     title: Text(
-                      item.title,
+                      item.menu,
                       style: const TextStyle(
                         fontSize: 16.0,
                         fontWeight: FontWeight.bold,
                       ),
                     ),
-                    subtitle: Text(item.subtitle),
+
                     trailing: const Icon(Icons.chevron_right),
                     onTap: () {
                       Navigator.push(
                         context,
                         MaterialPageRoute(
                           builder:
-                              (context) => CardDetailScreen(
+                              (context) => WorkRightsDetailScreen(
+                                menu: item.menu,
                                 title: item.title,
-                                subtitle: item.subtitle,
                                 content: item.content,
                               ),
                         ),

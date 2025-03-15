@@ -24,6 +24,7 @@ class HomeScreen extends StatelessWidget {
     final localizations = AppLocalizations.of(context)!;
     return Scaffold(
       appBar: AppBar(
+       toolbarHeight: MediaQuery.of(context).size.height * 0.10,
         title: Text(
           AppLocalizations.of(context)!.home_title,
           // style: Theme.of(context).textTheme.titleLarge,

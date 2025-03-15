@@ -35,15 +35,20 @@ class CustomAppTheme {
 
     // AppBar Theme
     appBarTheme: const AppBarTheme(
+      toolbarHeight: 100.0,
       toolbarTextStyle: TextStyle(
-        fontSize: 24.0,
+        fontSize: 22.0,
         fontFamily: 'Open Sans',
         fontWeight: FontWeight.bold,
+        wordSpacing: 0.0,
+        letterSpacing: 0.0,
       ),
       titleTextStyle: TextStyle(
-        fontSize: 24.0,
+        fontSize: 22.0,
         fontFamily: 'Open Sans',
         fontWeight: FontWeight.bold,
+        wordSpacing: 0.0,
+        letterSpacing: 0.0,
       ),
       actionsIconTheme: IconThemeData(
         size: Constants.kActionsIconThemeIconSize,

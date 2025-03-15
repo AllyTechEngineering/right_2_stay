@@ -1,5 +1,13 @@
 {
     "@@locale": "es",
+    "disclaimer_title": "Aviso Legal",
+    "@disclaimer_title": {
+        "description": "Título del aviso legal"
+    },
+    "disclaimer_content": "Queremos compartir información útil, pero esta app no reemplaza el asesoramiento legal. No ofrecemos representación legal y el uso de esta app no crea una relación abogado-cliente. Si necesitas ayuda legal, lo mejor es consultar con un abogado autorizado. Esperamos que esta información te sea útil, pero recuerda que cada situación es diferente.",
+    "@disclaimer_content": {
+        "description": "Contenido del aviso legal"
+    },
     "state_alabama": "Alabama",
     "@state_alabama": {
         "description": "Nombre del estado estadounidense Alabama"
@@ -455,5 +463,205 @@
     "u_visa_url_text": "https://immigrantjustice.org/es/know-your-rights/conozca-sus-derechos-el-nuevo-proceso-bona-fide",
     "@u_visa_url_text": {
         "description": "Text for New U Visa Bona Fide Determination Procedure URL"
+    },
+    "kyr_healthcare_one_menu": "Tu Derecho a la Atención Médica",
+    "@kyr_healthcare_one_menu": {
+        "description": "Menú sobre el derecho a la atención médica"
+    },
+    "kyr_healthcare_two_menu": "¿Sin Identificación? No Hay Problema",
+    "@kyr_healthcare_two_menu": {
+        "description": "Menú sobre recibir atención médica sin identificación"
+    },
+    "kyr_healthcare_three_menu": "Tu Información es Privada",
+    "@kyr_healthcare_three_menu": {
+        "description": "Menú sobre la privacidad de la información médica"
+    },
+    "kyr_healthcare_four_menu": "No Tienes que Compartir tu Estatus Migratorio",
+    "@kyr_healthcare_four_menu": {
+        "description": "Menú sobre no compartir el estatus migratorio al solicitar seguro"
+    },
+    "kyr_healthcare_five_menu": "No Necesitas un Seguro Social",
+    "@kyr_healthcare_five_menu": {
+        "description": "Menú sobre no necesitar un número del Seguro Social"
+    },
+    "kyr_healthcare_six_menu": "Servicios Médicos en tu Idioma",
+    "@kyr_healthcare_six_menu": {
+        "description": "Menú sobre recibir servicios médicos en su idioma"
+    },
+    "kyr_healthcare_seven_menu": "Opciones de Atención Médica para Todos",
+    "@kyr_healthcare_seven_menu": {
+        "description": "Menú sobre opciones de atención médica para todos"
+    },
+    "kyr_healthcare_title": "Conozca Sus Derechos: Atención Médica y Seguro Médico",
+    "@kyr_healthcare_title": {
+        "description": "Texto para Conozca Sus Derechos: Atención Médica"
+    },
+    "kyr_healthcare_intro_content": "Las familias con miembros que no están autorizados a estar en los EE. UU. pueden dudar antes de solicitar cobertura médica...",
+    "@kyr_healthcare_intro_content": {
+        "description": "Contenido introductorio sobre atención médica"
+    },
+    "kyr_healthcare_one_title": "Usted tiene derecho a obtener atención médica independientemente de su estatus de inmigración.",
+    "@kyr_healthcare_one_title": {
+        "description": "Título sobre el derecho a atención médica sin importar el estatus migratorio"
+    },
+    "kyr_healthcare_one_content": "Bajo la ley federal, no hace falta ser ciudadano de los EE. UU., ni tener un estatus de inmigración legal o un número del Seguro Social (SSN) para recibir servicios de atención médica. Los médicos, hospitales, clínicas, centros de salud u otros profesionales médicos pueden pedirle esta información para averiguar si usted es elegible para recibir un seguro médico público como Medicaid. Pero no pueden negarle tratamiento médico solo por su estatus de inmigración o suposiciones que hacen sobre su estatus de inmigración debido al idioma que habla, su acento, su aspecto o si tiene o no un SSN. De hecho, esto podría violar las leyes federales de derechos civiles. Bajo la ley federal, si usted necesita servicios médicos de emergencia, los hospitales con salas de emergencia están obligados a examinarlo y tratarlo sea cual sea su estatus de inmigración, la cantidad de dinero que tenga o si tiene o no un seguro médico. En forma similar, puede obtener atención médica primaria y preventiva en centros de salud comunitarios independientemente de su estatus de inmigración, su capacidad de pago o si tiene o no un seguro. Algunos estados requieren que los hospitales les pregunten a los pacientes sobre su estatus de inmigración. Si le preguntan por su estatus de inmigración, usted no está obligado a suministrarlo, y un profesional médico no puede negarse a tratarlo porque usted no quiso divulgar información sobre su estatus de inmigración.",
+    "@kyr_healthcare_one_content": {
+        "description": "Contenido sobre el derecho a atención médica sin importar el estatus migratorio"
+    },
+    "kyr_healthcare_two_title": "No deberían negarle atención médica porque no tiene un documento de identidad.",
+    "@kyr_healthcare_two_title": {
+        "description": "Título sobre la atención médica sin necesidad de documento de identidad"
+    },
+    "kyr_healthcare_two_content": "Los hospitales y profesionales médicos pueden pedirle un documento de identidad con foto, pero no a los fines de hacer cumplir las leyes de inmigración. Los profesionales médicos pueden pedirle un documento de identidad para verificar que la persona a quien están atendiendo es la misma que aparece en sus registros médicos o recetas. No deberían negarle atención médica porque no tiene un documento de identidad con foto.",
+    "@kyr_healthcare_two_content": {
+        "description": "Contenido sobre la atención médica sin necesidad de documento de identidad"
+    },
+    "kyr_healthcare_three_title": "Si solicita atención médica para usted o un miembro de su familia, su información solo se puede usar a los fines del seguro de salud.",
+    "@kyr_healthcare_three_title": {
+        "description": "Título sobre la privacidad de la información al solicitar atención médica"
+    },
+    "kyr_healthcare_three_content": "Las reglas de privacidad federal protegen a las familias que solicitan un seguro médico, incluyendo aquellas cuyos miembros tienen distintos estatus de inmigración. La información que usted proporciona cuando solicita Medicaid, CHIP o un plan de los Mercados de la ACA solo se puede usar para el funcionamiento de ese programa, no con fines de hacer cumplir las leyes inmigratorias. Los empleados gubernamentales, asistentes de inscripción y personas que ayudan con las solicitudes de seguro están obligados por ley a mantener su información privada y segura.",
+    "@kyr_healthcare_three_content": {
+        "description": "Contenido sobre la privacidad de la información al solicitar atención médica"
+    },
+    "kyr_healthcare_four_title": "No tiene que proporcionar su estatus de inmigración si está solicitando un seguro para otro familiar, como su hijo.",
+    "@kyr_healthcare_four_title": {
+        "description": "Título sobre no proporcionar el estatus migratorio al solicitar seguro para otra persona"
+    },
+    "kyr_healthcare_four_content": "Por ley, las solicitudes de Medicaid, CHIP y planes de los Mercados de la ACA pueden requerir su estatus de ciudadanía o inmigración solo si está solicitando cobertura para usted. Las solicitudes no pueden pedirle información sobre su estatus de ciudadanía o inmigración si las está presentado para inscribir a otra persona, como su hijo, y no para inscribirse a usted mismo. Si le preguntan sobre su estatus de inmigración, pero está solicitando cobertura para otra persona, puede decir, “No estoy solicitado un seguro médico para mí”.",
+    "@kyr_healthcare_four_content": {
+        "description": "Contenido sobre no proporcionar el estatus migratorio al solicitar seguro para otra persona"
+    },
+    "kyr_healthcare_five_title": "No tiene que proporcionar un número del Seguro Social (SSN) si no lo tiene.",
+    "@kyr_healthcare_five_title": {
+        "description": "Título sobre no proporcionar un número del Seguro Social si no se tiene"
+    },
+    "kyr_healthcare_five_content": "Ya sea que esté solicitando un seguro médico para usted o en nombre de otra persona, no pueden demorar o rechazar su solicitud de seguro médico porque no tiene un SSN. Solo las personas que tienen un SSN válido emitido por la Administración del Seguro Social están obligadas a proporcionarlo.",
+    "@kyr_healthcare_five_content": {
+        "description": "Contenido sobre no proporcionar un número del Seguro Social si no se tiene"
+    },
+    "kyr_healthcare_six_title": "Usted tiene el derecho a recibir servicios en su idioma cuando solicita un seguro médico y obtiene atención médica.",
+    "@kyr_healthcare_six_title": {
+        "description": "Título sobre el derecho a recibir servicios en su idioma"
+    },
+    "kyr_healthcare_six_content": "Tiene derecho a recibir servicios de asistencia lingüística sin costo cuando pide atención médica en un hospital o centro médico comunitario o está presentando una solicitud para Medicaid, CHIP o un plan de los Mercados de la ACA. Los hospitales, centros médicos comunitarios y oficinas gubernamentales pueden usar personal bilingüe, servicios de interpretación telefónica o intérpretes calificados presenciales para proporcionar servicios de asistencia lingüística. No se les debe pedir a los niños que hagan de intérpretes para los miembros de su familia, sobre todo en establecimientos médicos.",
+    "@kyr_healthcare_six_content": {
+        "description": "Contenido sobre el derecho a recibir servicios en su idioma"
+    },
+    "kyr_healthcare_seven_title": "Usted tiene las siguientes opciones de atención médica, independientemente de su estatus de inmigración o de que tenga o no un seguro:",
+    "@kyr_healthcare_seven_title": {
+        "description": "Título sobre opciones de atención médica sin importar el estatus migratorio o seguro"
+    },
+    "kyr_healthcare_seven_content": "tratamiento básico en la sala de emergencia para emergencias médicas serias, incluyendo trabajo de parto y parto; servicios de atención médica en centros médicos comunitarios, centros médicos para migrantes y clínicas gratuitas; servicios de los departamentos de salud pública estatales o locales (como vacunaciones y exámenes de detección y tratamiento de enfermedades contagiosas); programas que ofrecen servicios médicos necesarios para proteger la vida o seguridad, como de atención médica de emergencia, comida o albergue; servicios en caso de crisis de salud mental; ayuda para personas que sufren de violencia en el hogar; servicios de asistencia a víctimas de delitos y asistencia en casos de desastre; ayuda económica o programas de “cuidado compasivo” en centros médicos comunitarios y la mayoría de los hospitales y redes de seguridad públicas.",
+    "@kyr_healthcare_seven_content": {
+        "description": "Contenido sobre opciones de atención médica sin importar el estatus migratorio o seguro"
+    },
+    "kyr_work_nlra_menu": "Sus Derechos bajo la Ley Nacional de Relaciones Laborales",
+    "@kyr_work_nlra_menu": {
+        "description": "Menú sobre los derechos bajo la Ley Nacional de Relaciones Laborales (NLRA)"
+    },
+    "kyr_work_nlra_title": "Independientemente de su estatus migratorio, usted tiene los mismos derechos bajo la Ley Nacional de Relaciones Laborales (NLRA) que todos los empleados cubiertos, incluyendo el derecho a:",
+    "@kyr_work_nlra_title": {
+        "description": "Título que explica los derechos bajo la NLRA"
+    },
+    "kyr_work_nlra_content": "Organizarse con un sindicato para negociar con su empleador sobre salarios, horarios, beneficios y otras condiciones laborales. Hablar sobre las condiciones laborales con sus compañeros de trabajo, el público o un sindicato. Tomar medidas con sus compañeros de trabajo para mejorar sus condiciones laborales. Elegir no realizar ninguna de estas acciones.",
+    "@kyr_work_nlra_content": {
+        "description": "Contenido que explica los derechos bajo la NLRA"
+    },
+    "kyr_work_emp_menu": "El Empleador No Puede Usar su Estatus en su Contra",
+    "@kyr_work_emp_menu": {
+        "description": "Menú sobre las restricciones de los empleadores en el uso del estatus migratorio"
+    },
+    "kyr_work_emp_title": "Aunque los empleadores deben obedecer las leyes de inmigración, si usted elige hablar o tomar medidas con sus compañeros de trabajo para mejorar sus condiciones laborales, es ilegal que su empleador use su estatus migratorio en su contra.",
+    "@kyr_work_emp_title": {
+        "description": "Título sobre las restricciones de los empleadores en el uso del estatus migratorio"
+    },
+    "kyr_work_emp_content": "Por ejemplo: Los empleadores no pueden amenazar con llamar a ICE porque usted y sus compañeros intentaron unirse a un sindicato. Los empleadores no pueden exigirle que presente nuevos documentos de inmigración porque habló con sus compañeros de trabajo o con un sindicato sobre sus condiciones laborales.",
+    "@kyr_work_emp_content": {
+        "description": "Ejemplos de restricciones para los empleadores sobre el uso del estatus migratorio"
+    },
+    "kyr_work_invest_menu": "Derecho a una Investigación del NLRB",
+    "@kyr_work_invest_menu": {
+        "description": "Menú sobre el derecho a una investigación de la Junta Nacional de Relaciones Laborales (NLRB)"
+    },
+    "kyr_work_invest_title": "Si cree que su empleador ha tomado represalias en su contra, contra sus compañeros de trabajo o contra su sindicato, puede comunicarse con la Junta Nacional de Relaciones Laborales (NLRB) para presentar una denuncia. La NLRB investigará el caso, lo que incluye:",
+    "@kyr_work_invest_title": {
+        "description": "Título sobre el derecho a una investigación de la NLRB"
+    },
+    "kyr_work_invest_content": "Tomar su declaración y solicitar sus pruebas. Debido a que está protegido bajo la Ley Nacional de Relaciones Laborales (NLRA) de la misma manera que cualquier otro trabajador, y porque el estatus migratorio de una persona no es relevante para determinar si la NLRA ha sido violada, la Junta Nacional de Relaciones Laborales (NLRB) no preguntará sobre su estatus migratorio ni el de otras personas durante nuestra investigación o litigio para demostrar violaciones de la NLRA. La NLRB puede tomar acciones legales contra su empleador si las pruebas demuestran que su empleador está utilizando ilegalmente su estatus migratorio para amenazarlo o tomar represalias en su contra por haber ejercido sus derechos bajo la NLRA. La NLRB también puede trabajar con otras agencias para garantizar que las leyes de inmigración no se utilicen para amenazar o tomar represalias contra los trabajadores que ejercen sus derechos bajo la NLRA. Si su empleador lo despidió porque ejerció sus derechos bajo la NLRA, la NLRB trabajará para que recupere su empleo y reciba el pago de los salarios perdidos. Sin embargo, si el empleador demuestra que usted no estaba autorizado para trabajar, la NLRB no podrá ordenar que le paguen los salarios perdidos ni garantizar la restitución de su empleo. En tales casos, la NLRB buscará otras soluciones y podrá trabajar con agencias de inmigración para ayudar a empleados que hayan sido víctimas de violaciones a sus derechos laborales. Por ejemplo, la NLRB puede considerar si usted es elegible para una visa U o T o para un proceso de acción diferida, y puede colaborar con agencias de inmigración para ayudarle a obtener este tipo de alivio.",
+    "@kyr_work_invest_content": {
+        "description": "Contenido que explica el derecho a una investigación de la NLRB"
+    },
+    "kyr_work_pay_menu": "Derecho a un Pago Justo",
+    "@kyr_work_pay_menu": {
+        "description": "Menú sobre los derechos de salario justo"
+    },
+    "kyr_work_pay_title": "La Ley de Normas Laborales Justas (FLSA) prohíbe a los empleadores discriminar a los trabajadores por su estatus migratorio.",
+    "@kyr_work_pay_title": {
+        "description": "Título sobre los derechos de salario justo bajo la FLSA"
+    },
+    "kyr_work_pay_content": "La Ley de Normas Laborales Justas (FLSA) prohíbe a los empleadores discriminar a los trabajadores por su estatus migratorio, lo que significa que los inmigrantes indocumentados tienen derecho a recibir el mismo salario por el mismo trabajo que los ciudadanos estadounidenses y los residentes legales. Además, los inmigrantes indocumentados tienen derecho al pago de horas extras, al salario mínimo y a las mismas protecciones de seguridad y salud que los demás trabajadores.",
+    "@kyr_work_pay_content": {
+        "description": "Contenido que explica los derechos de salario justo bajo la FLSA"
+    },
+    "kyr_work_safe_menu": "Derecho a un Ambiente de Trabajo Seguro",
+    "@kyr_work_safe_menu": {
+        "description": "Menú sobre los derechos de seguridad en el trabajo"
+    },
+    "kyr_work_safe_title": "La Ley de Seguridad y Salud Ocupacional (OSHA) exige que los empleadores proporcionen un ambiente de trabajo seguro y saludable para todos sus empleados.",
+    "@kyr_work_safe_title": {
+        "description": "Título sobre los derechos de seguridad en el trabajo bajo OSHA"
+    },
+    "kyr_work_safe_content": "La Ley de Seguridad y Salud Ocupacional (OSHA) exige que los empleadores proporcionen un ambiente de trabajo seguro y saludable para todos sus empleados, independientemente de su estatus legal. En consecuencia, incluso los inmigrantes indocumentados tienen derecho a denunciar peligros en el lugar de trabajo y discriminación sin temor a represalias. Además, se prohíbe a los empleadores tomar represalias contra inmigrantes indocumentados que presenten quejas ante OSHA.",
+    "@kyr_work_safe_content": {
+        "description": "Contenido que explica los derechos de seguridad en el trabajo bajo OSHA"
+    },
+    "kyr_work_discrim_menu": "Derecho Contra la Discriminación",
+    "@kyr_work_discrim_menu": {
+        "description": "Menú sobre la protección contra la discriminación laboral"
+    },
+    "kyr_work_discrim_title": "El Título VII de la Ley de Derechos Civiles también protege a los inmigrantes indocumentados contra la discriminación laboral.",
+    "@kyr_work_discrim_title": {
+        "description": "Título sobre la protección contra la discriminación laboral"
+    },
+    "kyr_work_discrim_content": "El Título VII de la Ley de Derechos Civiles también protege a los inmigrantes indocumentados contra la discriminación laboral basada en raza, color, religión, sexo u origen nacional, garantizando así un entorno justo y seguro.",
+    "@kyr_work_discrim_content": {
+        "description": "Contenido que explica la protección contra la discriminación laboral"
+    },
+    "kyr_work_family_menu": "Derecho a Estar con la Familia",
+    "@kyr_work_family_menu": {
+        "description": "Menú sobre el derecho a la unidad familiar"
+    },
+    "kyr_work_family_title": "El derecho a la unidad familiar está establecido en la Declaración Universal de Derechos Humanos.",
+    "@kyr_work_family_title": {
+        "description": "Título sobre el derecho a la unidad familiar"
+    },
+    "kyr_work_family_content": "El derecho a la unidad familiar está reconocido en la Declaración Universal de los Derechos Humanos (DUDH) y es especialmente relevante en casos donde la deportación de uno de los padres resultaría en la separación de sus hijos. Sin embargo, este derecho no es absoluto y a menudo se contrapone con el interés del gobierno en hacer cumplir las leyes de inmigración. El equilibrio entre los derechos familiares y el control migratorio puede ser complejo y desafiante, lo que potencialmente conduce a separaciones familiares y dificultades emocionales para los inmigrantes indocumentados y sus seres queridos.",
+    "@kyr_work_family_content": {
+        "description": "Contenido sobre el derecho a la unidad familiar"
+    },
+    "kyr_work_education_menu": "Derecho a la Educación",
+    "@kyr_work_education_menu": {
+        "description": "Menú sobre los derechos educativos"
+    },
+    "kyr_work_education_title": "Los niños indocumentados tienen derecho a acceder a la educación pública desde el jardín de infancia hasta el grado 12.",
+    "@kyr_work_education_title": {
+        "description": "Título sobre el derecho a la educación para niños indocumentados"
+    },
+    "kyr_work_education_content": "Bajo la histórica decisión Plyler v. Doe (1982), los niños indocumentados tienen derecho a acceder a la educación pública desde el jardín de infancia hasta el grado 12, basado en la Cláusula de Igual Protección de la Decimocuarta Enmienda. Los estados no pueden negar la educación pública gratuita por el estatus migratorio, aunque los estudiantes indocumentados pueden enfrentar otras barreras, como dificultades con el idioma o temor a la deportación.",
+    "@kyr_work_education_content": {
+        "description": "Contenido sobre el derecho a la educación para niños indocumentados"
+    },
+    "kyr_work_barrier_menu": "Barreras para Acceder a los Derechos",
+    "@kyr_work_barrier_menu": {
+        "description": "Menú sobre barreras para acceder a los derechos legales"
+    },
+    "kyr_work_barrier_title": "El papel de la opinión pública y el discurso político en la influencia del sentimiento antiinmigrante no debe subestimarse.",
+    "@kyr_work_barrier_title": {
+        "description": "Título que explica las barreras para acceder a los derechos legales"
+    },
+    "kyr_work_barrier_content": "El papel de la opinión pública y el discurso político en la influencia del sentimiento antiinmigrante no debe subestimarse. Estos sentimientos impactan directa y significativamente la formulación de políticas y la aplicación de los derechos individuales. En sociedades donde prevalecen percepciones negativas sobre los inmigrantes (a menudo impulsadas por la retórica política y la representación en los medios), existe una tendencia a implementar leyes y políticas migratorias más estrictas. Entornos de este tipo pueden generar mayores dificultades para que los inmigrantes accedan a sus derechos legales, reciban un trato justo en los procedimientos judiciales y enfrenten discriminación social.",
+    "@kyr_work_barrier_content": {
+        "description": "Contenido que explica las barreras para acceder a los derechos legales"
     }
 }

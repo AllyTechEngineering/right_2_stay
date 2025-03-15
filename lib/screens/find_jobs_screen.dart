@@ -54,6 +54,7 @@ class FindJobsScreen extends StatelessWidget {
     final localizations = AppLocalizations.of(context)!;
     return Scaffold(
       appBar: AppBar(
+        toolbarHeight: MediaQuery.of(context).size.height * 0.10,
         title: Text(localizations.find_jobs_title),
         actions: const [LanguageToggleButton()],
         leading: IconButton(

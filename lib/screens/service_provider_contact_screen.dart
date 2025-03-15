@@ -59,6 +59,7 @@ class ServiceProviderDetailScreen extends StatelessWidget {
     return Scaffold(
       backgroundColor: const Color(0xFF27445D),
       appBar: AppBar(
+        toolbarHeight: MediaQuery.of(context).size.height * 0.10,
         title: Text(
           localizations.provider_detail_title,
         ),

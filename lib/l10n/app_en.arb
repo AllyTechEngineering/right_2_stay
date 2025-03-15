@@ -1,5 +1,13 @@
 {
     "@@locale": "en",
+    "disclaimer_title": "Legal Disclaimer",
+    "@disclaimer_title": {
+        "description": "Disclaimer title"
+    },
+    "disclaimer_content": "We're here to share helpful information, but this app isn't a substitute for legal advice. We don't provide legal representation, and using this app doesn't create an attorney-client relationship. If you need legal help, it's always best to talk to a licensed attorney. We hope this info is useful, but remember—every situation is different!",
+    "@disclaimer_content": {
+        "description": "Disclaimer content"
+    },
     "state_alabama": "Alabama",
     "@state_alabama": {
         "description": "Name of the US state Alabama"
@@ -455,6 +463,205 @@
     "u_visa_url_text": "https://immigrantjustice.org/know-your-rights/know-your-rights-new-u-visa-bona-fide-determination-procedure",
     "@u_visa_url_text": {
         "description": "Text for New U Visa Bona Fide Determination Procedure URL"
+    },
+    "kyr_healthcare_title": "Know Your Rights: Health Care &\nHealth Insurance for Immigrants",
+    "@kyr_healthcare_title": {
+        "description": "Text for Know Your Rights: Healthcare"
+    },
+    "kyr_healthcare_intro_content": "Families that include people who are not authorized to be in the U.S. may have questions about whether they can safely apply for health coverage through the Affordable Care Act (ACA) Marketplaces, Medicaid, and CHIP (Children's Health Insurance Program). Some people may be worried about seeking health care because they fear that their or their family member's immigration status might be discovered or shared with immigration enforcement agents. This KYR resource provides information that all immigrant families should know when deciding to get health care or apply for health insurance programs.",
+    "@kyr_healthcare_intro_content": {
+        "description": "Healthcare intro content"
+    },
+    "kyr_healthcare_one_menu": "Your Right to Health Care",
+    "@kyr_healthcare_one_menu": {
+        "description": "Your Right to Health Care one menu"
+    },
+    "kyr_healthcare_two_menu": "No ID? No Problem!",
+    "@kyr_healthcare_two_menu": {
+        "description": "No ID? No Problem! menu"
+    },
+    "kyr_healthcare_three_menu": "Your Info Stays Private",
+    "@kyr_healthcare_three_menu": {
+        "description": "Your Info Stays Private menu"
+    },
+    "kyr_healthcare_four_menu": "No Need to Share Immigration Status",
+    "@kyr_healthcare_four_menu": {
+        "description": "No Need to Share Immigration Status menu"
+    },
+    "kyr_healthcare_five_menu": "SSN Not Required",
+    "@kyr_healthcare_five_menu": {
+        "description": "SSN Not Required menu"
+    },
+    "kyr_healthcare_six_menu": "Health Services in Your Language",
+    "@kyr_healthcare_six_menu": {
+        "description": "Health Services in Your Language menu"
+    },
+    "kyr_healthcare_seven_menu": "Health Care Options for All",
+    "@kyr_healthcare_seven_menu": {
+        "description": "Health Care Options for All menu"
+    },
+    "kyr_healthcare_one_title": "You have a right to health care regardless of your immigration status.",
+    "@kyr_healthcare_one_title": {
+        "description": "Healthcare one title"
+    },
+    "kyr_healthcare_one_content": "You are not required to have U.S. citizenship, lawful immigration status, or a Social Security number (SSN) to receive health care services under federal law. Doctors, hospitals, clinics, health centers, or other medical providers may ask for this information to find out if you may be eligible for public health insurance, like Medicaid. But they cannot deny medical treatment based solely on your immigration status—or based on assumptions they make about your immigration status because of the language you speak, your accent, what you look like, or whether you have an SSN. In fact, doing so may violate federal civil rights laws. Under federal law, if you need emergency medical services, hospitals with emergency rooms must screen and treat you regardless of your immigration status, how much money you have, or whether you have insurance. Similarly, you can seek primary and preventive health care at community health centers regardless of your immigration status, your ability to pay, or whether you are insured. Some states require hospitals to ask patients about their immigration status. If you are asked for your immigration status, you do not have to provide it, and a health care provider cannot refuse to treat you because you declined to share your immigration status information.",
+    "@kyr_healthcare_one_content": {
+        "description": "Healthcare one content"
+    },
+    "kyr_healthcare_two_title": "You should not be refused health care because you don't have identification.",
+    "@kyr_healthcare_two_title": {
+        "description": "Healthcare two title"
+    },
+    "kyr_healthcare_two_content": "Hospitals and health care providers may ask for photo identification, but not for purposes of immigration enforcement. Health care providers ask for identification to make sure that the person getting care is the same person whose name is on the medical record or prescription. You should not be refused health care because you do not have a photo ID.",
+    "@kyr_healthcare_two_content": {
+        "description": "Healthcare two content"
+    },
+    "kyr_healthcare_three_title": "If you apply for health insurance for yourself or a family member, your information may be used only for health insurance purposes.",
+    "@kyr_healthcare_three_title": {
+        "description": "Healthcare three title"
+    },
+    "kyr_healthcare_three_content": "Federal privacy rules protect families applying for health insurance, including families whose members have different immigration statuses. The information you provide to apply for Medicaid, CHIP, or an ACA Marketplace plan may be used only for the operation of that program—not for immigration enforcement purposes. Government workers, enrollment assisters, and people who help with insurance applications are required by law to keep your information private and secure.",
+    "@kyr_healthcare_three_content": {
+        "description": "Healthcare three content"
+    },
+    "kyr_healthcare_four_title": "You do not have to provide your immigration status if you are applying for insurance for someone else, such as your child.",
+    "@kyr_healthcare_four_title": {
+        "description": "Healthcare four title"
+    },
+    "kyr_healthcare_four_content": "By law, applications for Medicaid, CHIP, and Marketplace plans can require your citizenship or immigration status information only if you are applying for coverage for yourself. The applications may not ask for your citizenship or immigration status information if you are applying to enroll another person, like your child, and are not applying for yourself. If you are asked about your immigration status but you are applying for coverage for someone else you can say, “I am not applying for health insurance for myself.”",
+    "@kyr_healthcare_four_content": {
+        "description": "Healthcare four content"
+    },
+    "kyr_healthcare_five_title": "You don't have to provide a Social Security number (SSN) if you don't have one.",
+    "@kyr_healthcare_five_title": {
+        "description": "Healthcare five title"
+    },
+    "kyr_healthcare_five_content": "Whether you are applying for health insurance for yourself or on behalf of another person, your health insurance application may not be delayed or denied because you don't have an SSN. Only people who have a valid SSN issued by the Social Security Administration are required to provide one.",
+    "@kyr_healthcare_five_content": {
+        "description": "Healthcare five content"
+    },
+    "kyr_healthcare_six_title": "You have a right to receive services in your language when you apply for health insurance and obtain health care.",
+    "@kyr_healthcare_six_title": {
+        "description": "Healthcare six title"
+    },
+    "kyr_healthcare_six_content": "You have a right to receive language assistance services at no cost when you seek health care at a hospital or community health center or are applying for Medicaid, CHIP, or a Marketplace plan. Hospitals, community health centers and government offices may use bilingual staff, telephone interpretation services, or qualified in-person interpreters to provide language assistance services. Children should not be asked to interpret for their family members, especially in health care settings.",
+    "@kyr_healthcare_six_content": {
+        "description": "Healthcare six content"
+    },
+    "kyr_healthcare_seven_title": "You have the following health care options regardless of your immigration status or whether you have health insurance:",
+    "@kyr_healthcare_seven_title": {
+        "description": "Healthcare seven title"
+    },
+    "kyr_healthcare_seven_content": "Basic emergency room treatment for serious medical emergencies, including labor and delivery. Health care services from community health centers, migrant health centers, and free clinics. Services from state or local departments of public health (including immunization, screening and treatment for communicable diseases). Programs providing health services necessary to protect life or safety: including emergency medical, food or shelter programs; mental health crisis services; assistance for people experiencing domestic violence; crime victim assistance services and disaster relief. Financial assistance or “charity care” programs at community health centers and most public and safety-net hospitals.",
+    "@kyr_healthcare_seven_content": {
+        "description": "Healthcare seven content"
+    },
+    "kyr_work_nlra_menu": "Your Rights under the National Labor Relations Act",
+    "@kyr_work_nlra_menu": {
+        "description": "Menu item for rights under the National Labor Relations Act (NLRA)"
+    },
+    "kyr_work_nlra_title": "Regardless of immigration status, you have the same rights under the National Labor Relations Act (NLRA) as all covered employees including the right to:",
+    "@kyr_work_nlra_title": {
+        "description": "Title for explanation of NLRA rights"
+    },
+    "kyr_work_nlra_content": "Organize with a union to negotiate with your employer concerning your wages, hours, benefits, and other working conditions. Talk about working conditions with your co-workers, the public, or a union. Take action with your co-workers to try to improve your working conditions. Choose not to do any of these actions.",
+    "@kyr_work_nlra_content": {
+        "description": "Content explaining rights under the NLRA"
+    },
+    "kyr_work_emp_menu": "Employer Cannot Use Your Status Against You",
+    "@kyr_work_emp_menu": {
+        "description": "Menu item for employer restrictions on using immigration status"
+    },
+    "kyr_work_emp_title": "Although employers must obey immigration laws, if you choose to talk to or take action with your co-workers to improve your working conditions, it is illegal for your employer to use your immigration status against you.",
+    "@kyr_work_emp_title": {
+        "description": "Title explaining employer restrictions on using immigration status"
+    },
+    "kyr_work_emp_content": "For example: Employers cannot threaten to call ICE because you and your co-workers tried to join a union. Employers cannot demand that you produce new immigration papers because you talked with your co-workers or a union about your working conditions.",
+    "@kyr_work_emp_content": {
+        "description": "Content with examples of employer restrictions on using immigration status"
+    },
+    "kyr_work_invest_menu": "Right to a NLRB Investigation",
+    "@kyr_work_invest_menu": {
+        "description": "Menu item for National Labor Relations Board (NLRB) investigation rights"
+    },
+    "kyr_work_invest_title": "If you believe that your employer has retaliated against you, your coworkers or your union, you can contact the National Labor Relations Board (NLRB) to file a charge. The NLRB will investigate the charge, which includes:",
+    "@kyr_work_invest_title": {
+        "description": "Title explaining the right to an NLRB investigation"
+    },
+    "kyr_work_invest_content": "Taking your affidavit and asking for your evidence. Because you are protected under the NLRA just the same as any other worker and because an individual’s immigration status is not relevant to whether the NLRA has been violated, the NLRB will not ask about your immigration status or the immigration status of others during our investigation or litigation to prove violations of the NLRA. The NLRB may take legal action against your employer if the evidence shows that your employer is unlawfully using your immigration status to threaten or retaliate against you because you exercised your rights under the NLRA. The NLRB may also work with other agencies to ensure that immigration laws are not being used to threaten or retaliate against workers for exercising their rights under the NLRA. If your employer has fired you because you exercised your rights under the NLRA, the NLRB will work to get your job back and to get you paid for your lost wages. But if the employer proves that you were not authorized to work, the NLRB cannot order the employer to pay you lost wages and may not be able to get you your job back. In those situations, the NLRB will seek other remedies and may work with immigration agencies to assist with employees who have been victims of labor rights violations. For example, the NLRB may consider whether you could be eligible for a U or T visa or deferred action and may work with immigration agencies to try and obtain this kind of relief.",
+    "@kyr_work_invest_content": {
+        "description": "Content explaining NLRB investigation rights and procedures"
+    },
+    "kyr_work_pay_menu": "Right to Be Paid Fairly",
+    "@kyr_work_pay_menu": {
+        "description": "Menu item for fair wage rights"
+    },
+    "kyr_work_pay_title": "The Fair Labor Standards Act (FLSA) prohibits employers from discriminating against workers on the basis of their immigration status.",
+    "@kyr_work_pay_title": {
+        "description": "Title explaining fair wage rights under FLSA"
+    },
+    "kyr_work_pay_content": "The Fair Labor Standards Act (FLSA) prohibits employers from discriminating against workers on the basis of their immigration status, meaning undocumented immigrants have the right to be paid the same wages for the same work as U.S. citizens and legal residents. Additionally, undocumented immigrants are entitled to overtime pay, minimum wage, and the same safety and health protections as other workers.",
+    "@kyr_work_pay_content": {
+        "description": "Content explaining fair wage rights under FLSA"
+    },
+    "kyr_work_safe_menu": "Right to a Safe Work Environment",
+    "@kyr_work_safe_menu": {
+        "description": "Menu item for workplace safety rights"
+    },
+    "kyr_work_safe_title": "The Occupational Safety and Health Act (OSHA) requires employers to provide a safe and healthy work environment for all of their employees.",
+    "@kyr_work_safe_title": {
+        "description": "Title explaining workplace safety rights under OSHA"
+    },
+    "kyr_work_safe_content": "The Occupational Safety and Health Act (OSHA) requires employers to provide a safe and healthy work environment for all of their employees, regardless of their legal status. Consequently, even undocumented immigrants have the right to report workplace hazards and discrimination without fear of retaliation. Furthermore, employers are prohibited from retaliating against undocumented immigrants who file OSHA complaints.",
+    "@kyr_work_safe_content": {
+        "description": "Content explaining workplace safety rights under OSHA"
+    },
+    "kyr_work_discrim_menu": "Right Against Discrimination",
+    "@kyr_work_discrim_menu": {
+        "description": "Menu item for workplace discrimination protections"
+    },
+    "kyr_work_discrim_title": "Title VII of the Civil Rights Act also protects undocumented immigrants against employment discrimination.",
+    "@kyr_work_discrim_title": {
+        "description": "Title explaining employment discrimination protections"
+    },
+    "kyr_work_discrim_content": "Title VII of the Civil Rights Act also protects undocumented immigrants against employment discrimination based on race, color, religion, sex, or national origin, further ensuring a fair and secure workplace.",
+    "@kyr_work_discrim_content": {
+        "description": "Content explaining employment discrimination protections"
+    },
+    "kyr_work_family_menu": "Right to Be with Family",
+    "@kyr_work_family_menu": {
+        "description": "Menu item for family unity rights"
+    },
+    "kyr_work_family_title": "The right to family unity is articulated in the Universal Declaration of Human Rights.",
+    "@kyr_work_family_title": {
+        "description": "Title explaining family unity rights"
+    },
+    "kyr_work_family_content": "The right to family unity is articulated in the Universal Declaration of Human Rights (UDHR) and is particularly relevant in cases where the deportation of one parent would result in the separation of their children. However, this right isn’t absolute and is often weighed against the government's interest in enforcing immigration laws. The tradeoff between family rights and immigration control can be complex and challenging, potentially leading to family separations and emotional hardship for undocumented immigrants and their loved ones.",
+    "@kyr_work_family_content": {
+        "description": "Content explaining family unity rights"
+    },
+    "kyr_work_education_menu": "Right to Education",
+    "@kyr_work_education_menu": {
+        "description": "Menu item for education rights"
+    },
+    "kyr_work_education_title": "Undocumented children have the right to access public education from kindergarten through 12th grade.",
+    "@kyr_work_education_title": {
+        "description": "Title explaining education rights for undocumented children"
+    },
+    "kyr_work_education_content": "Under the landmark decision Plyler v. Doe (1982), undocumented children have the right to access public education from kindergarten through 12th grade, based on the Fourteenth Amendment’s Equal Protection Clause. States cannot deny free public education based on immigration status, although undocumented students may face other barriers, such as language challenges or fear of deportation.",
+    "@kyr_work_education_content": {
+        "description": "Content explaining education rights for undocumented children"
+    },
+    "kyr_work_barrier_menu": "Barriers to Accessing Rights",
+    "@kyr_work_barrier_menu": {
+        "description": "Menu item for barriers to legal rights"
+    },
+    "kyr_work_barrier_title": "The role of public opinion and political discourse in influencing anti-immigrant sentiment cannot be overstated.",
+    "@kyr_work_barrier_title": {
+        "description": "Title explaining barriers to accessing legal rights"
+    },
+    "kyr_work_barrier_content": "The role of public opinion and political discourse in influencing anti-immigrant sentiment cannot be overstated. Such feelings directly and significantly impact policy formulation and the enforcement of individual rights. In societies where negative perceptions of immigrants prevail (often driven by political rhetoric and media portrayal), there’s a tendency for stricter immigration laws and policies. Environments of this sort can lead to increased difficulties for immigrants in accessing their legal rights, receiving fair treatment in judicial proceedings, and facing societal discrimination.",
+    "@kyr_work_barrier_content": {
+        "description": "Content explaining barriers to accessing legal rights"
     }
-    
 }

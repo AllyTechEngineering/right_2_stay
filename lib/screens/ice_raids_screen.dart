@@ -55,6 +55,7 @@ class IceRaidsScreen extends StatelessWidget {
     final localizations = AppLocalizations.of(context)!;
     return Scaffold(
       appBar: AppBar(
+        toolbarHeight: MediaQuery.of(context).size.height * 0.10,
         title: Text(localizations.ice_raids_title),
         actions: const [LanguageToggleButton()],
         leading: IconButton(
