@@ -1,5 +1,7 @@
 // import 'package:right_2_stay/screens/health_care_detail_screen.dart';
 
+import 'package:right_2_stay/screens/my_right_to_stay_screen.dart';
+
 import 'app.dart'; // Import the barrel file
 
 void main() {
@@ -20,7 +22,7 @@ class MyApp extends StatelessWidget {
         builder: (context, languageState) {
           return MaterialApp(
             debugShowCheckedModeBanner: false,
-            title: 'RightToStay',
+            title: 'MyRightToStay',
             theme: CustomAppTheme.appTheme,
             locale: languageState.locale,
             supportedLocales: const [Locale('en', 'US'), Locale('es', 'ES')],
@@ -47,6 +49,8 @@ class AppNavigator extends StatelessWidget {
       builder: (context, navigatorState) {
         switch (navigatorState.currentScreen) {
           case AppScreen.home:
+            return const MyRightToStayScreen();
+          case AppScreen.mrts:
             return HomeScreen();
           case AppScreen.contacts:
             return ContactsScreen();

@@ -3,13 +3,13 @@ import 'package:right_2_stay/utilities/url_launcher_helpers.dart';
 // import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 // import 'package:right_2_stay/widgets/language_toggle_button_widget.dart';
 
-class WorkRightsDetailScreen extends StatelessWidget {
+class CategoryDetailScreen extends StatelessWidget {
   final String menu;
   final String title;
   final String content;
   final String urlString;
 
-  const WorkRightsDetailScreen({
+  const CategoryDetailScreen({
     super.key,
     required this.menu,
     required this.title,

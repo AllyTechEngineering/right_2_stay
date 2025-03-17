@@ -5,12 +5,10 @@ class CustomDecorations {
   static BoxDecoration gradientContainer({required bool isActive}) {
     return BoxDecoration(
       gradient: LinearGradient(
-        colors:
-            isActive
-                ? [Constants.kColorDarkest, Constants.kColorDark]
-                : [Constants.kColorDarkRed, Constants.kColorDarkestRed],
-        begin: Alignment.topLeft,
-        end: Alignment.bottomRight,
+        colors: [Color(0xFF2463EB), Colors.white, Color(0xFF2463EB)],
+        stops: [0.0, 0.5, 1.0],
+        begin: Alignment.centerLeft,
+        end: Alignment.centerRight,
       ),
       borderRadius: BorderRadius.circular(12),
       boxShadow: [

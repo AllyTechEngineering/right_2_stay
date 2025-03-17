@@ -667,5 +667,9 @@
     "kyr_work_barrier_content": "El papel de la opinión pública y el discurso político en la influencia del sentimiento antiinmigrante no debe subestimarse. Estos sentimientos impactan directa y significativamente la formulación de políticas y la aplicación de los derechos individuales. En sociedades donde prevalecen percepciones negativas sobre los inmigrantes (a menudo impulsadas por la retórica política y la representación en los medios), existe una tendencia a implementar leyes y políticas migratorias más estrictas. Entornos de este tipo pueden generar mayores dificultades para que los inmigrantes accedan a sus derechos legales, reciban un trato justo en los procedimientos judiciales y enfrenten discriminación social.",
     "@kyr_work_barrier_content": {
         "description": "Contenido que explica las barreras para acceder a los derechos legales"
+    },
+    "my_right_to_stay_title": "Mi Derecho a Quedarme",
+    "@my_right_to_stay_title": {
+        "description": "Título sobre el derecho a quedarse"
     }
 }

@@ -1,12 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-// import 'package:lorem_ipsum/lorem_ipsum.dart';
 import 'package:right_2_stay/bloc/navigator_cubit/navigator_app_cubit.dart';
-// import 'package:right_2_stay/models/card_detail_model.dart';
-import 'package:right_2_stay/models/healthcare_model.dart';
-// import 'package:right_2_stay/screens/card_detail_screen.dart';
-import 'package:right_2_stay/screens/health_care_detail_screen.dart';
+import 'package:right_2_stay/models/category_model.dart';
+import 'package:right_2_stay/screens/category_detail_screen.dart';
 import 'package:right_2_stay/utilities/custom_decorations.dart';
+import 'package:right_2_stay/utilities/healthcare_cat_list.dart';
 import 'package:right_2_stay/widgets/custom_bottom_nav_bar.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:right_2_stay/widgets/language_toggle_button_widget.dart';
@@ -17,56 +15,7 @@ class HealthCareScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final localizations = AppLocalizations.of(context)!;
-    final List<HealthcareModel> rights = [
-      HealthcareModel(
-        menu: localizations.disclaimer_title,
-        title: localizations.disclaimer_title,
-        icon: Icons.gavel,
-        content: localizations.disclaimer_content,
-      ),
-      HealthcareModel(
-        menu: localizations.kyr_healthcare_one_menu,
-        title: localizations.kyr_healthcare_one_title,
-        icon: Icons.health_and_safety,
-        content: localizations.kyr_healthcare_one_content,
-      ),
-      HealthcareModel(
-        menu: localizations.kyr_healthcare_two_menu,
-        title: localizations.kyr_healthcare_two_title,
-        icon: Icons.verified,
-        content: localizations.kyr_healthcare_two_content,
-      ),
-      HealthcareModel(
-        menu: localizations.kyr_healthcare_three_menu,
-        title: localizations.kyr_healthcare_three_title,
-        icon: Icons.badge,
-        content: localizations.kyr_healthcare_three_content,
-      ),
-      HealthcareModel(
-        menu: localizations.kyr_healthcare_four_menu,
-        title: localizations.kyr_healthcare_four_title,
-        icon: Icons.family_restroom,
-        content: localizations.kyr_healthcare_four_content,
-      ),
-      HealthcareModel(
-        menu: localizations.kyr_healthcare_five_menu,
-        title: localizations.kyr_healthcare_five_title,
-        icon: Icons.fingerprint,
-        content: localizations.kyr_healthcare_five_content,
-      ),
-      HealthcareModel(
-        menu: localizations.kyr_healthcare_six_menu,
-        title: localizations.kyr_healthcare_six_title,
-        icon: Icons.translate,
-        content: localizations.kyr_healthcare_six_content,
-      ),
-      HealthcareModel(
-        menu: localizations.kyr_healthcare_seven_menu,
-        title: localizations.kyr_healthcare_seven_title,
-        icon: Icons.local_hospital,
-        content: localizations.kyr_healthcare_seven_content,
-      ),
-    ];
+     final List<CategoryModel> category = HealthcareCatList.getCategory(context);
     return Scaffold(
       appBar: AppBar(
         toolbarHeight: MediaQuery.of(context).size.height * 0.10,
@@ -106,9 +55,9 @@ class HealthCareScreen extends StatelessWidget {
             ),
           ),
           ListView.builder(
-            itemCount: rights.length,
+            itemCount: category.length,
             itemBuilder: (context, index) {
-              final item = rights[index];
+              final item = category[index];
               return Card(
                 margin: const EdgeInsets.all(8.0),
                 child: Container(
@@ -130,10 +79,11 @@ class HealthCareScreen extends StatelessWidget {
                         context,
                         MaterialPageRoute(
                           builder:
-                              (context) => HealthCareDetailScreen(
+                              (context) => CategoryDetailScreen(
                                 menu: item.menu,
                                 title: item.title,
                                 content: item.content,
+                                urlString: item.urlString,
                               ),
                         ),
                       );

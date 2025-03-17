@@ -1,6 +1,7 @@
 part of 'navigator_app_cubit.dart';
 
 enum AppScreen {
+  mrts,
   home,
   contacts,
   knowYourRights,

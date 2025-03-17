@@ -167,12 +167,14 @@ class CustomBottomNavBar extends StatelessWidget {
     required IconData icon,
     required AppScreen currentScreen,
   }) {
-    // final bool isActive = screen == currentScreen;
+    final bool isActive = screen == currentScreen;
     //final String label = isActive ? '' : _getLabelForScreen(context, screen);
     final String label = _getLabelForScreen(context, screen);
     return BottomNavigationBarItem(
       // icon: isActive ? const SizedBox.shrink() : Icon(icon),
-      icon: Icon(icon),
+      icon: Icon(icon,
+      color: isActive ? Colors.white70 : Colors.white,
+      size: isActive ? 30 : 24,),
       label: label,
     );
   }

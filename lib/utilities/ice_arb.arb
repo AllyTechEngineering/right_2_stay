@@ -1,0 +1,51 @@
+{
+    "@@locale": "en",
+    "ice_encounter_outside_menu": "ICE Agents Approach Me Outside",
+    "@ice_encounter_outside_menu": {
+        "description": "Menu item for ICE Encounter"
+    },
+    "ice_encounter_outside_title": "What should I do if ICE agents approach me on the street or in public?",
+    "@ice_encounter_outside_title": {
+        "description": "Title for ICE Encounter"
+    },
+    "ice_encounter_outside_content": "When ICE agents arrest someone in public (or after stopping a car), it typically happens quickly. They may call your name out loud and ask you to confirm your name and then detain you.\n\u2022 Before you say your name or anything else, ask, “AM I FREE TO GO?” \n\u2022 If they say YES: Say, “I don't want to answer your questions” or “I'd rather not speak with you right now.”Walk away. \n\u2022 If they say NO: Use your right to remain silent! Say, “I want to use my right not to answer questions” and then “I want to speak to a lawyer.” \n\u2022 If ICE starts to search inside your pockets or belongings, say, “I do not consent to a search.” \n\u2022 DON'T LIE or show false documents. Don't flee or resist arrest. \n\u2022 Don't answer questions about your immigration status or where you were born. They will use any information you provide against you. Do not hand over any foreign documents such as a passport, consular IDs, or expired visas.\n\u2022 If you are in Criminal Court for a court date, ask to speak to your defender before they take you away.\n",
+    "@ice_encounter_outside_content": {
+        "description": "Content for ICE Encounter"
+    },
+    "ice_encounter_outside_url": "https://www.immigrantdefenseproject.org/know-your-rights-with-ice/#ICE-at-Home-and-on-the-Street",
+    "@ice_encounter_outside_url": {
+        "description": "URL for ICE Encounter"
+    },
+    "kyr_ice_auth_menu": "ICE has Authority to Arrest & Detain",
+    "@kyr_ice_auth_menu": {
+        "description": "Menu item for ICE Authority"
+    },
+    "kyr_ice_auth_title": "ICE has the authority to arrest and detain people who are undocumented, whether or not they have prior removal orders.",
+    "@kyr_ice_auth_title": {
+        "description": "Title explaining ICE authority"
+    },
+    "kyr_ice_auth_content": "ICE officers are empowered to arrest people if they cannot prove that they have been in the United States for more than two years or who have immigration court proceedings already, or have legal status in the U.S.",
+    "@kyr_ice_auth_content": {
+        "description": "Content explaining ICE authority"
+    },
+    "kyr_ice_auth_url": "none",
+    "@kyr_ice_auth_url": {
+        "description": "URL for ICE authority"
+    },
+    "kyr_ice_prearrest_menu": "Before You Are Arrested by ICE",
+    "@kyr_ice_prearrest_menu": {
+        "description": "Menu item for ICE arrests"
+    },
+    "kyr_ice_prearrest_title": "Prepare your documents, contact lists, and power of attorney for minors and property",
+    "@kyr_ice_prearrest_title": {
+        "description": "Title explaining ICE arrests"
+    },
+    "kyr_ice_prearrest_content": "\u2022 Power of attorney for the care of minors\n\u2022 Power of attorney for decisions on property, bank accounts, etc.\n\u2022 Passports of parents' countries of origin\n\u2022 Children's passports\n\u2022 Permit to travel with minors\n\u2022 Birth certificates\n\u2022 Registration of birth (document that registers US-born children before the government of the parents' country of origin)\n\u2022 Marriage license\n\u2022 Social security cards or ITIN\n\u2022 Immigration cards and A-numbers\n\u2022 Driver's Licenses and other ID cards\n\u2022 Copies of vehicles' titles/registrations\n\u2022 Copy of home's mortgage or rent documents\n\u2022 Any restriction orders entered against other persons\n\u2022 Documents showing presence in the country for more than two years (for example, medical history documents, school reports, etc.)\n\u2022 Emergency contact list for your family\n",
+    "@kyr_ice_prearrest_content": {
+        "description": "Content explaining ICE arrests"
+    },
+    "kyr_ice_prearrest_url": "none",
+    "@kyr_ice_prearrest_url": {
+        "description": "URL for ICE arrests"
+    }
+}

@@ -21,9 +21,10 @@ class CustomAppTheme {
     // Elevated Button Theme
     elevatedButtonTheme: ElevatedButtonThemeData(
       style: ElevatedButton.styleFrom(
-        shadowColor: Colors.black,
-        foregroundColor: Colors.white,
-        backgroundColor: Colors.transparent,
+        // shadowColor: Colors.black,
+        // foregroundColor: Colors.black,
+        // backgroundColor: Colors.transparent,
+        // surfaceTintColor: Color(0xFFF2F7FF),
         elevation: 15.0,
         padding: EdgeInsets.zero,
         // shape: RoundedRectangleBorder(
@@ -42,6 +43,7 @@ class CustomAppTheme {
         fontWeight: FontWeight.bold,
         wordSpacing: 0.0,
         letterSpacing: 0.0,
+        color: Colors.black,
       ),
       titleTextStyle: TextStyle(
         fontSize: 22.0,
@@ -49,15 +51,21 @@ class CustomAppTheme {
         fontWeight: FontWeight.bold,
         wordSpacing: 0.0,
         letterSpacing: 0.0,
+        color: Colors.black,
       ),
       actionsIconTheme: IconThemeData(
         size: Constants.kActionsIconThemeIconSize,
-        color: Colors.white,
+        color: Colors.black,
       ),
-      iconTheme: IconThemeData(weight: 900.0, fill: 1.0, color: Colors.white),
+      iconTheme: IconThemeData(
+        size: 30.0,
+        weight: 900.0,
+        fill: 1.0,
+        color: Colors.black,
+      ),
       elevation: 4,
       centerTitle: true,
-      backgroundColor: Color(0xFF497D74),
+      backgroundColor: Color(0xFFF2F7FF),
       foregroundColor: Colors.white,
     ),
 
@@ -210,18 +218,20 @@ class CustomAppTheme {
       ),
     ),
     bottomNavigationBarTheme: BottomNavigationBarThemeData(
-      backgroundColor: const Color(0xFF497D74),
+      backgroundColor: const Color(0xFF2463EB),
       selectedItemColor: Colors.white,
       unselectedItemColor: Colors.white,
       selectedIconTheme: const IconThemeData(size: 30, color: Colors.white),
-      unselectedIconTheme: const IconThemeData(size: 30, color: Colors.white),
+      unselectedIconTheme: const IconThemeData(size: 30, color: Colors.grey),
       selectedLabelStyle: const TextStyle(
         fontWeight: FontWeight.bold,
         fontSize: 12,
+        color: Colors.white,
       ),
       unselectedLabelStyle: const TextStyle(
         fontWeight: FontWeight.bold,
         fontSize: 12,
+        color: Colors.grey,
       ),
       type: BottomNavigationBarType.fixed,
     ),

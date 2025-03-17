@@ -6,7 +6,7 @@ export 'screens/education_screen.dart';
 export 'screens/emergencies_screen.dart';
 export 'screens/financial_help_screen.dart';
 export 'screens/health_care_screen.dart';
-export 'screens/ice_raids_screen.dart';
+export 'screens/ice_encounters.dart';
 export 'screens/immigration_help_screen.dart';
 export 'screens/legal_help_screen.dart';
 export 'screens/police_stops_screen.dart';

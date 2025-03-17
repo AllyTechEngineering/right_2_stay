@@ -667,5 +667,9 @@
     "kyr_work_barrier_content": "The role of public opinion and political discourse in influencing anti-immigrant sentiment cannot be overstated. Such feelings directly and significantly impact policy formulation and the enforcement of individual rights. In societies where negative perceptions of immigrants prevail (often driven by political rhetoric and media portrayal), there’s a tendency for stricter immigration laws and policies. Environments of this sort can lead to increased difficulties for immigrants in accessing their legal rights, receiving fair treatment in judicial proceedings, and facing societal discrimination.",
     "@kyr_work_barrier_content": {
         "description": "Content explaining barriers to accessing legal rights"
+    },
+    "my_right_to_stay_title": "MyRightToStay",
+    "@my_right_to_stay_title": {
+        "description": "My Right to Stay title"
     }
 }
