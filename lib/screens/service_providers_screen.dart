@@ -4,8 +4,9 @@ import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:right_2_stay/bloc/data_cubit/service_provider_contact_info_cubit.dart';
 import 'package:right_2_stay/screens/service_provider_contact_screen.dart';
 import 'package:right_2_stay/utilities/custom_decorations.dart';
-import 'package:right_2_stay/widgets/custom_bottom_nav_bar.dart';
 import 'package:right_2_stay/utilities/list_of_states.dart';
+import 'package:right_2_stay/widgets/scrollable_bottom_nav_bar.dart';
+import 'package:right_2_stay/enums/app_screen.dart';
 
 // Helper function to return the localized state name.
 String getLocalizedState(BuildContext context, String stateKey) {
@@ -124,6 +125,7 @@ class ServiceProvidersScreen extends StatefulWidget {
 }
 
 class ServiceProvidersScreenState extends State<ServiceProvidersScreen> {
+  AppScreen currentScreen = AppScreen.services;
   String _selectedTypeFilter = '';
   String _selectedStateFilter = '';
 
@@ -405,8 +407,27 @@ class ServiceProvidersScreenState extends State<ServiceProvidersScreen> {
                 ),
               ],
             ),
-            bottomNavigationBar: const CustomBottomNavBar(
-              currentScreen: AppScreen.services
+            bottomNavigationBar: ScrollableBottomNavBar(
+              currentScreen: currentScreen,
+              onItemSelected: (selectedScreen) {
+                setState(() {
+                  currentScreen = selectedScreen;
+                });
+                final route =
+                    {
+                      AppScreen.home: '/home',
+                      AppScreen.contacts: '/contacts',
+                      AppScreen.rights: '/rights',
+                      AppScreen.legal: '/legal',
+                      AppScreen.resources: '/resources',
+                      AppScreen.services: '/services',
+                      AppScreen.jobs: '/jobs',
+                      AppScreen.settings: '/settings',
+                    }[selectedScreen];
+                if (route != null) {
+                  Navigator.pushNamed(context, route);
+                }
+              },
             ),
           );
         },

@@ -4,10 +4,17 @@ import 'package:right_2_stay/widgets/scrollable_bottom_nav_bar.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:right_2_stay/widgets/drawer_items_widget.dart';
 import 'package:right_2_stay/widgets/language_toggle_button_widget.dart';
-
-class HomeScreen extends StatelessWidget {
+import 'package:right_2_stay/enums/app_screen.dart';
+class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
 
+  @override
+  State<HomeScreen> createState() => _HomeScreenState();
+}
+
+class _HomeScreenState extends State<HomeScreen> {
+   // Hold the current screen in state.
+  AppScreen currentScreen = AppScreen.home;
   @override
   Widget build(BuildContext context) {
     final localizations = AppLocalizations.of(context)!;
@@ -115,11 +122,14 @@ class HomeScreen extends StatelessWidget {
         ),
       ),
       bottomNavigationBar: ScrollableBottomNavBar(
-        currentScreen: AppScreen.home,
+        currentScreen: currentScreen,
         onItemSelected: (selectedScreen) {
+          setState(() {
+            currentScreen = selectedScreen;
+          });
           final route =
               {
-                AppScreen.home: '/',
+                AppScreen.home: '/home',
                 AppScreen.contacts: '/contacts',
                 AppScreen.rights: '/rights',
                 AppScreen.legal: '/legal',

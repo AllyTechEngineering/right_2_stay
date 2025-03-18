@@ -3,47 +3,55 @@ import 'package:lorem_ipsum/lorem_ipsum.dart';
 import 'package:right_2_stay/models/card_detail_model.dart';
 import 'package:right_2_stay/screens/card_detail_screen.dart';
 import 'package:right_2_stay/utilities/custom_decorations.dart';
-import 'package:right_2_stay/widgets/custom_bottom_nav_bar.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:right_2_stay/widgets/language_toggle_button_widget.dart';
+import 'package:right_2_stay/widgets/scrollable_bottom_nav_bar.dart';
+import 'package:right_2_stay/enums/app_screen.dart';
 
-class LegalHelpScreen extends StatelessWidget {
-  LegalHelpScreen({super.key});
+class LegalHelpScreen extends StatefulWidget {
+  const LegalHelpScreen({super.key});
   static final String youHaveRights = loremIpsum(paragraphs: 2, words: 100);
   static final String whatToDoIfOne = loremIpsum(paragraphs: 2, words: 100);
   static final String whatToDoIfTwo = loremIpsum(paragraphs: 2, words: 100);
   static final String whatToDoThree = loremIpsum(paragraphs: 2, words: 100);
   static final String whatToDoFour = loremIpsum(paragraphs: 2, words: 100);
+
+  @override
+  State<LegalHelpScreen> createState() => _LegalHelpScreenState();
+}
+
+class _LegalHelpScreenState extends State<LegalHelpScreen> {
+  AppScreen currentScreen = AppScreen.legal;
   final List<CardDetailModel> rights = [
     CardDetailModel(
       title: 'You Have Rights',
       subtitle: 'No Matter Your Status You Have Rights',
       icon: Icons.gavel,
-      content: youHaveRights,
+      content: LegalHelpScreen.youHaveRights,
     ),
     CardDetailModel(
       title: 'What To Do If',
       subtitle: 'Immigration Police at Your Door',
       icon: Icons.home,
-      content: whatToDoIfOne,
+      content: LegalHelpScreen.whatToDoIfOne,
     ),
     CardDetailModel(
       title: 'What To Do If',
       subtitle: 'Stopped By Immigration or\nPolice While Driving',
       icon: Icons.directions_car,
-      content: whatToDoIfTwo,
+      content: LegalHelpScreen.whatToDoIfTwo,
     ),
     CardDetailModel(
       title: 'What To Do If',
       subtitle: 'Stopped By Immigration or\nPolice While Outdoors',
       icon: Icons.park_outlined,
-      content: whatToDoThree,
+      content: LegalHelpScreen.whatToDoThree,
     ),
     CardDetailModel(
       title: 'What To Do If',
       subtitle: 'Immigration or Police Come\nto Your Workplace',
       icon: Icons.handyman_rounded,
-      content: whatToDoFour,
+      content: LegalHelpScreen.whatToDoFour,
     ),
   ];
 
@@ -112,8 +120,27 @@ class LegalHelpScreen extends StatelessWidget {
           ),
         ],
       ),
-      bottomNavigationBar: const CustomBottomNavBar(
-        currentScreen: AppScreen.legal,
+      bottomNavigationBar: ScrollableBottomNavBar(
+        currentScreen: currentScreen,
+        onItemSelected: (selectedScreen) {
+          setState(() {
+            currentScreen = selectedScreen;
+          });
+          final route =
+              {
+                AppScreen.home: '/home',
+                AppScreen.contacts: '/contacts',
+                AppScreen.rights: '/rights',
+                AppScreen.legal: '/legal',
+                AppScreen.resources: '/resources',
+                AppScreen.services: '/services',
+                AppScreen.jobs: '/jobs',
+                AppScreen.settings: '/settings',
+              }[selectedScreen];
+          if (route != null) {
+            Navigator.pushNamed(context, route);
+          }
+        },
       ),
     );
   }

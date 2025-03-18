@@ -216,7 +216,7 @@
     "@legal_help_title": {
         "description": "Title for the Legal Help screen"
     },
-    "contacts_title": "Work Rights",
+    "contacts_title": "Contacts",
     "@contacts_title": {
         "description": "Title for the Work Rights screen"
     },

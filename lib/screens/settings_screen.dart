@@ -2,13 +2,19 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:right_2_stay/bloc/language_cubit/language_cubit.dart';
 import 'package:right_2_stay/utilities/custom_decorations.dart';
-import 'package:right_2_stay/widgets/custom_bottom_nav_bar.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:right_2_stay/widgets/language_toggle_button_widget.dart';
-
-class SettingsScreen extends StatelessWidget {
+import 'package:right_2_stay/widgets/scrollable_bottom_nav_bar.dart';
+import 'package:right_2_stay/enums/app_screen.dart';
+class SettingsScreen extends StatefulWidget {
   const SettingsScreen({super.key});
 
+  @override
+  State<SettingsScreen> createState() => _SettingsScreenState();
+}
+
+class _SettingsScreenState extends State<SettingsScreen> {
+  AppScreen currentScreen = AppScreen.settings;
   final List<Map<String, dynamic>> dummyData = const [
     {
       'title': 'Language',
@@ -107,8 +113,27 @@ class SettingsScreen extends StatelessWidget {
           ),
         ],
       ),
-      bottomNavigationBar: const CustomBottomNavBar(
-        currentScreen: AppScreen.contacts,
+      bottomNavigationBar: ScrollableBottomNavBar(
+        currentScreen: currentScreen,
+        onItemSelected: (selectedScreen) {
+          setState(() {
+            currentScreen = selectedScreen;
+          });
+          final route =
+              {
+                AppScreen.home: '/home',
+                AppScreen.contacts: '/contacts',
+                AppScreen.rights: '/rights',
+                AppScreen.legal: '/legal',
+                AppScreen.resources: '/resources',
+                AppScreen.services: '/services',
+                AppScreen.jobs: '/jobs',
+                AppScreen.settings: '/settings',
+              }[selectedScreen];
+          if (route != null) {
+            Navigator.pushNamed(context, route);
+          }
+        },
       ),
     );
   }

@@ -3,19 +3,21 @@ import 'package:right_2_stay/models/card_detail_model.dart';
 import 'package:right_2_stay/models/data_display_model.dart';
 import 'package:right_2_stay/utilities/custom_decorations.dart';
 import 'package:right_2_stay/utilities/url_launcher_helpers.dart';
-import 'package:right_2_stay/widgets/custom_bottom_nav_bar.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:right_2_stay/widgets/language_toggle_button_widget.dart';
+import 'package:right_2_stay/widgets/scrollable_bottom_nav_bar.dart';
 import 'package:right_2_stay/widgets/url_view_widget.dart';
-
-class KnowYourRightsScreen extends StatelessWidget {
+import 'package:right_2_stay/enums/app_screen.dart';
+class KnowYourRightsScreen extends StatefulWidget {
   const KnowYourRightsScreen({super.key});
-  // static final String youHaveRights = loremIpsum(paragraphs: 2, words: 100);
-  // static final String whatToDoIfOne = loremIpsum(paragraphs: 2, words: 100);
-  // static final String whatToDoIfTwo = loremIpsum(paragraphs: 2, words: 100);
-  // static final String whatToDoThree = loremIpsum(paragraphs: 2, words: 100);
-  // static final String whatToDoFour = loremIpsum(paragraphs: 2, words: 100);
 
+  @override
+  State<KnowYourRightsScreen> createState() => _KnowYourRightsScreenState();
+}
+
+class _KnowYourRightsScreenState extends State<KnowYourRightsScreen> {
+  AppScreen currentScreen = AppScreen.rights;
+  // static final String youHaveRights = loremIpsum(paragraphs: 2, words: 100);
   @override
   Widget build(BuildContext context) {
     final localizations = AppLocalizations.of(context)!;
@@ -86,8 +88,27 @@ class KnowYourRightsScreen extends StatelessWidget {
           UrlViewWidget(rights: rights),
         ],
       ),
-      bottomNavigationBar: const CustomBottomNavBar(
-        currentScreen: AppScreen.rights,
+      bottomNavigationBar: ScrollableBottomNavBar(
+        currentScreen: currentScreen,
+        onItemSelected: (selectedScreen) {
+          setState(() {
+            currentScreen = selectedScreen;
+          });
+          final route =
+              {
+                AppScreen.home: '/home',
+                AppScreen.contacts: '/contacts',
+                AppScreen.rights: '/rights',
+                AppScreen.legal: '/legal',
+                AppScreen.resources: '/resources',
+                AppScreen.services: '/services',
+                AppScreen.jobs: '/jobs',
+                AppScreen.settings: '/settings',
+              }[selectedScreen];
+          if (route != null) {
+            Navigator.pushNamed(context, route);
+          }
+        },
       ),
     );
   }
