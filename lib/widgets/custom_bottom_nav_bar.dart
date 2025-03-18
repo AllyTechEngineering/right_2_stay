@@ -1,190 +1,157 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:right_2_stay/bloc/navigator_cubit/navigator_app_cubit.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+
+/// Define an enum to represent the available screens.
+enum AppScreen {
+  home,
+  contacts,
+  rights,
+  legal,
+  resources,
+  services,
+  jobs,
+  settings,
+}
 
 class CustomBottomNavBar extends StatelessWidget {
   const CustomBottomNavBar({super.key, required this.currentScreen});
-
-  /// The current active screen
   final AppScreen currentScreen;
 
-  @override
-  Widget build(BuildContext context) {
-    // Build a different list of items depending on whether we're on Home.
-    final List<BottomNavigationBarItem> items =
-        currentScreen == AppScreen.home
-            ? _buildHomeItems(context)
-            : _buildNonHomeItems(context);
-
-    return BottomNavigationBar(
-      backgroundColor: Theme.of(context).primaryColor,
-      type: BottomNavigationBarType.fixed,
-      currentIndex: _getActiveIndex(items),
-      onTap: (index) {
-        // Handle tap based on which list is used.
-        if (currentScreen == AppScreen.home) {
-          // Items: Contacts, Know Your Rights, Legal Help, Resources.
-          switch (index) {
-            case 0:
-              context.read<NavigatorAppCubit>().navigateTo(
-                AppScreen.knowYourRights,
-              );
-              break;
-            case 1:
-              context.read<NavigatorAppCubit>().navigateTo(AppScreen.legalHelp);
-              break;
-            case 2:
-              context.read<NavigatorAppCubit>().navigateTo(
-                AppScreen.healthCare,
-              );
-              break;
-            case 3:
-              context.read<NavigatorAppCubit>().navigateTo(
-                AppScreen.immigrationHelp,
-              );
-              break;
-          }
-        } else {
-          // Items: Home, Contacts, Know Your Rights, Services, Resources.
-          switch (index) {
-            case 0:
-              context.read<NavigatorAppCubit>().navigateTo(AppScreen.home);
-              break;
-            case 1:
-              context.read<NavigatorAppCubit>().navigateTo(
-                AppScreen.knowYourRights,
-              );
-              break;
-            case 2:
-              context.read<NavigatorAppCubit>().navigateTo(AppScreen.legalHelp);
-              break;
-            case 3:
-              context.read<NavigatorAppCubit>().navigateTo(
-                AppScreen.healthCare,
-              );
-              break;
-            case 4:
-              context.read<NavigatorAppCubit>().navigateTo(
-                AppScreen.immigrationHelp,
-              );
-              break;
-          }
-        }
-      },
-      items: items,
-    );
+  // Map an AppScreen value to an index for the BottomNavigationBar.
+  int _mapScreenToIndex(AppScreen screen) {
+    switch (screen) {
+      case AppScreen.home:
+        return 0;
+      case AppScreen.contacts:
+        return 1;
+      case AppScreen.rights:
+        return 2;
+      case AppScreen.legal:
+        return 3;
+      case AppScreen.resources:
+        return 4;
+      case AppScreen.services:
+        return 5;
+      case AppScreen.jobs:
+        return 6;
+        case AppScreen.settings:
+        return 7;
+    }
   }
 
-  // Helper method to get the translated label for a given screen.
+  // Map an index back to an AppScreen value.
+  AppScreen _mapIndexToScreen(int index) {
+    switch (index) {
+      case 0:
+        return AppScreen.home;
+      case 1:
+        return AppScreen.contacts;
+      case 2:
+        return AppScreen.rights;
+      case 3:
+        return AppScreen.legal;
+      case 4:
+        return AppScreen.resources;
+      case 5:
+        return AppScreen.services;
+      case 6:
+        return AppScreen.jobs;
+      case 7:
+        return AppScreen.settings;
+      default:
+        return AppScreen.home;
+    }
+  }
+
+  // Return the label for a given screen.
   String _getLabelForScreen(BuildContext context, AppScreen screen) {
     final localizations = AppLocalizations.of(context)!;
     switch (screen) {
       case AppScreen.home:
         return localizations.home_title;
-      case AppScreen.knowYourRights:
+      case AppScreen.contacts:
+        return localizations.contacts_title;
+      case AppScreen.rights:
         return localizations.your_rights_title;
-      case AppScreen.legalHelp:
+      case AppScreen.legal:
         return localizations.legal_help_title;
-      case AppScreen.healthCare:
-        return localizations.healthcare_title;
-      case AppScreen.immigrationHelp:
-        return localizations.immigration_help_title;
-      default:
-        return '';
+      case AppScreen.resources:
+        return localizations.resources_title;
+      case AppScreen.services:
+        return localizations.service_providers_title;
+      case AppScreen.jobs:
+        return localizations.find_jobs_title;
+      case AppScreen.settings:
+        return localizations.settings_title;
     }
   }
 
-  // Build items for when on HomeScreen (do not include Home icon)
-  List<BottomNavigationBarItem> _buildHomeItems(BuildContext context) {
-    return [
-      _buildNavItem(
-        context,
-        screen: AppScreen.knowYourRights,
-        icon: Icons.scale,
-        currentScreen: currentScreen,
-      ),
-      _buildNavItem(
-        context,
-        screen: AppScreen.legalHelp,
-        icon: Icons.gavel,
-        currentScreen: currentScreen,
-      ),
-      _buildNavItem(
-        context,
-        screen: AppScreen.healthCare,
-        icon: Icons.local_hospital,
-        currentScreen: currentScreen,
-      ),
-      _buildNavItem(
-        context,
-        screen: AppScreen.immigrationHelp,
-        icon: Icons.how_to_reg,
-        currentScreen: currentScreen,
-      ),
-    ];
+  // Map an AppScreen value to its corresponding named route.
+  String _getRouteForScreen(AppScreen screen) {
+    switch (screen) {
+      case AppScreen.home:
+        return '/home';
+      case AppScreen.contacts:
+        return '/contacts';
+      case AppScreen.rights:
+        return '/rights';
+      case AppScreen.legal:
+        return '/legal';
+      case AppScreen.resources:
+        return '/resources';
+      case AppScreen.services:
+        return '/services';
+      case AppScreen.jobs:
+        return '/jobs';
+      case AppScreen.settings:
+        return '/settings';
+    }
   }
 
-  // Build items for when NOT on HomeScreen (include Home icon at the beginning)
-  List<BottomNavigationBarItem> _buildNonHomeItems(BuildContext context) {
-    return [
-      _buildNavItem(
-        context,
-        screen: AppScreen.home,
-        icon: Icons.home,
-        currentScreen: currentScreen,
+  @override
+  Widget build(BuildContext context) {
+    final int currentIndex = _mapScreenToIndex(currentScreen);
+
+    final List<BottomNavigationBarItem> items = [
+      BottomNavigationBarItem(
+        icon: const Icon(Icons.home),
+        label: _getLabelForScreen(context, AppScreen.home),
       ),
-      _buildNavItem(
-        context,
-        screen: AppScreen.knowYourRights,
-        icon: Icons.scale,
-        currentScreen: currentScreen,
+      BottomNavigationBarItem(
+        icon: const Icon(Icons.contacts),
+        label: _getLabelForScreen(context, AppScreen.contacts),
       ),
-      _buildNavItem(
-        context,
-        screen: AppScreen.legalHelp,
-        icon: Icons.gavel,
-        currentScreen: currentScreen,
+      BottomNavigationBarItem(
+        icon: const Icon(Icons.account_balance),
+        label: _getLabelForScreen(context, AppScreen.rights),
       ),
-      _buildNavItem(
-        context,
-        screen: AppScreen.healthCare,
-        icon: Icons.local_hospital,
-        currentScreen: currentScreen,
+      BottomNavigationBarItem(
+        icon: const Icon(Icons.gavel),
+        label: _getLabelForScreen(context, AppScreen.legal),
       ),
-      _buildNavItem(
-        context,
-        screen: AppScreen.immigrationHelp,
-        icon: Icons.how_to_reg,
-        currentScreen: currentScreen,
+      BottomNavigationBarItem(
+        icon: const Icon(Icons.book),
+        label: _getLabelForScreen(context, AppScreen.resources),
+      ),
+      BottomNavigationBarItem(
+        icon: const Icon(Icons.business_center),
+        label: _getLabelForScreen(context, AppScreen.services),
+      ),
+      BottomNavigationBarItem(
+        icon: const Icon(Icons.work),
+        label: _getLabelForScreen(context, AppScreen.jobs),
       ),
     ];
-  }
 
-  BottomNavigationBarItem _buildNavItem(
-    BuildContext context, {
-    required AppScreen screen,
-    required IconData icon,
-    required AppScreen currentScreen,
-  }) {
-    final bool isActive = screen == currentScreen;
-    //final String label = isActive ? '' : _getLabelForScreen(context, screen);
-    final String label = _getLabelForScreen(context, screen);
-    return BottomNavigationBarItem(
-      // icon: isActive ? const SizedBox.shrink() : Icon(icon),
-      icon: Icon(icon,
-      color: isActive ? Colors.white70 : Colors.white,
-      size: isActive ? 30 : 24,),
-      label: label,
+    return BottomNavigationBar(
+      type: BottomNavigationBarType.fixed,
+      currentIndex: currentIndex,
+      onTap: (index) {
+        final selectedScreen = _mapIndexToScreen(index);
+        final route = _getRouteForScreen(selectedScreen);
+        Navigator.pushNamed(context, route);
+      },
+      items: items,
     );
-  }
-
-  /// Determines the active index by finding the first item with an empty label.
-  /// If no item is active, defaults to 0.
-  int _getActiveIndex(List<BottomNavigationBarItem> items) {
-    for (int i = 0; i < items.length; i++) {
-      if (items[i].label == '') return i;
-    }
-    return 0;
   }
 }

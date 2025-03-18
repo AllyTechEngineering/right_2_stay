@@ -1,7 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lorem_ipsum/lorem_ipsum.dart';
-import 'package:right_2_stay/bloc/navigator_cubit/navigator_app_cubit.dart';
 import 'package:right_2_stay/models/card_detail_model.dart';
 import 'package:right_2_stay/screens/card_detail_screen.dart';
 import 'package:right_2_stay/utilities/custom_decorations.dart';
@@ -60,7 +58,7 @@ class ContactsScreen extends StatelessWidget {
         leading: IconButton(
           icon: const Icon(Icons.arrow_back),
           onPressed: () {
-            context.read<NavigatorAppCubit>().navigateTo(AppScreen.home);
+            Navigator.pop(context);
           },
         ),
       ),

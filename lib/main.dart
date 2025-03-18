@@ -1,7 +1,5 @@
 // import 'package:right_2_stay/screens/health_care_detail_screen.dart';
 
-import 'package:right_2_stay/screens/my_right_to_stay_screen.dart';
-
 import 'app.dart'; // Import the barrel file
 
 void main() {
@@ -32,7 +30,25 @@ class MyApp extends StatelessWidget {
               GlobalWidgetsLocalizations.delegate,
               GlobalCupertinoLocalizations.delegate,
             ],
-            home: const AppNavigator(),
+            initialRoute: '/',
+            routes: {
+              '/': (context) => const AppNavigator(),
+              '/home': (context) => const HomeScreen(),
+              '/contacts': (context) => ContactsScreen(),
+              '/rights': (context) => const KnowYourRightsScreen(),
+              '/legal': (context) =>  LegalHelpScreen(),
+              '/resources': (context) => ResourcesScreen(),
+              '/services': (context) => const ServiceProvidersScreen(),
+              '/jobs': (context) => FindJobsScreen(),
+              '/about': (context) => AboutUsScreen(),
+              '/settings': (context) => const SettingsScreen(),
+              '/community': (context) => CommunitySupportScreen(),
+              '/education': (context) => EducationScreen(),
+              '/emergencies': (context) => EmergenciesScreen(),
+              '/financial': (context) => FinancialHelpScreen(),
+              '/health': (context) => HealthCareScreen(),
+              '/ice': (context) => IceRaidsScreen(),
+            },
           );
         },
       ),
@@ -49,8 +65,6 @@ class AppNavigator extends StatelessWidget {
       builder: (context, navigatorState) {
         switch (navigatorState.currentScreen) {
           case AppScreen.home:
-            return const MyRightToStayScreen();
-          case AppScreen.mrts:
             return HomeScreen();
           case AppScreen.contacts:
             return ContactsScreen();

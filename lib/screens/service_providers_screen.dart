@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:right_2_stay/bloc/data_cubit/service_provider_contact_info_cubit.dart';
-import 'package:right_2_stay/bloc/navigator_cubit/navigator_app_cubit.dart';
 import 'package:right_2_stay/screens/service_provider_contact_screen.dart';
 import 'package:right_2_stay/utilities/custom_decorations.dart';
 import 'package:right_2_stay/widgets/custom_bottom_nav_bar.dart';
@@ -153,7 +152,7 @@ class ServiceProvidersScreenState extends State<ServiceProvidersScreen> {
               leading: IconButton(
                 icon: const Icon(Icons.arrow_back),
                 onPressed: () {
-                  context.read<NavigatorAppCubit>().navigateTo(AppScreen.home);
+                  Navigator.pop(context);
                 },
               ),
             ),
@@ -407,7 +406,7 @@ class ServiceProvidersScreenState extends State<ServiceProvidersScreen> {
               ],
             ),
             bottomNavigationBar: const CustomBottomNavBar(
-              currentScreen: AppScreen.services,
+              currentScreen: AppScreen.services
             ),
           );
         },

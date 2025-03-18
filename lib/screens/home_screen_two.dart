@@ -5,30 +5,28 @@ import 'package:right_2_stay/bloc/navigator_cubit/navigator_app_cubit.dart';
 //import 'package:right_2_stay/models/card_detail.dart';
 // import 'package:right_2_stay/screens/card_detail_screen.dart';
 import 'package:right_2_stay/utilities/custom_decorations.dart';
-import 'package:right_2_stay/widgets/custom_bottom_nav_bar.dart';
+import 'package:right_2_stay/widgets/custom_bottom_nav_bar_old.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:right_2_stay/widgets/drawer_items_widget.dart';
 import 'package:right_2_stay/widgets/language_toggle_button_widget.dart';
 import 'package:right_2_stay/widgets/menu_items_list_widget.dart';
 
-class MyRightToStayScreen extends StatefulWidget {
-  const MyRightToStayScreen({super.key});
+class HomeScreen extends StatelessWidget {
+  const HomeScreen({super.key});
+  static final String youHaveRights = loremIpsum(paragraphs: 2, words: 100);
+  static final String whatToDoIfOne = loremIpsum(paragraphs: 2, words: 100);
+  static final String whatToDoIfTwo = loremIpsum(paragraphs: 2, words: 100);
+  static final String whatToDoThree = loremIpsum(paragraphs: 2, words: 100);
+  static final String whatToDoFour = loremIpsum(paragraphs: 2, words: 100);
 
-  @override
-  State<MyRightToStayScreen> createState() => _MyRightToStayScreenState();
-}
-
-class _MyRightToStayScreenState extends State<MyRightToStayScreen> {
   @override
   Widget build(BuildContext context) {
     final localizations = AppLocalizations.of(context)!;
-
     return Scaffold(
       appBar: AppBar(
         toolbarHeight: MediaQuery.of(context).size.height * 0.10,
         title: Text(
-          'MyRightToStay',
-          // AppLocalizations.of(context)!.home_title,
+          AppLocalizations.of(context)!.home_title,
           // style: Theme.of(context).textTheme.titleLarge,
         ),
         actions: const [LanguageToggleButton()],
@@ -83,43 +81,17 @@ class _MyRightToStayScreenState extends State<MyRightToStayScreen> {
           ),
         ),
       ),
-      body: Center(
-        child: Column(
-          children: [
-            Container(
-              decoration: CustomDecorations.gradientContainer(isActive: true),
-              child: ElevatedButton(
-                onPressed: () {},
-                style: ElevatedButton.styleFrom(
-                  fixedSize: Size(
-                    MediaQuery.of(context).size.width * .90,
-                    100.0,
-                  ),
-                  elevation: 10.0,
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(10.0),
-                    side: BorderSide(width: 1.0, style: BorderStyle.solid),
-                  ),
-                ),
-                child: Row(
-                  crossAxisAlignment: CrossAxisAlignment.center,
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    SizedBox(width: 10.0),
-                    Icon(Icons.balance, size: 30.0),
-                    SizedBox(width: 10.0),
-                    Text(
-                      'Know Your Rights.\nExplore Your Options.\nOne Tap, Instant Protection',
-                      style: TextStyle(fontFamily: 'Open Sans', fontSize: 16.0),
-                      softWrap: true,
-                      textAlign: TextAlign.center,
-                    ),
-                  ],
-                ),
-              ),
+      body: Stack(
+        children: [
+          // Background image fills the entire body.
+          Positioned.fill(
+            child: Image.asset(
+              'assets/images/statue_liberty.png',
+              fit: BoxFit.cover,
             ),
-          ],
-        ),
+          ),
+          const MenuItemsList(),
+        ],
       ),
       bottomNavigationBar: const CustomBottomNavBar(
         currentScreen: AppScreen.home,

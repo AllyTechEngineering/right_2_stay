@@ -1,32 +1,23 @@
 import 'package:flutter/material.dart';
-// import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:lorem_ipsum/lorem_ipsum.dart';
-import 'package:right_2_stay/bloc/navigator_cubit/navigator_app_cubit.dart';
-//import 'package:right_2_stay/models/card_detail.dart';
-// import 'package:right_2_stay/screens/card_detail_screen.dart';
 import 'package:right_2_stay/utilities/custom_decorations.dart';
-import 'package:right_2_stay/widgets/custom_bottom_nav_bar.dart';
+import 'package:right_2_stay/widgets/scrollable_bottom_nav_bar.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:right_2_stay/widgets/drawer_items_widget.dart';
 import 'package:right_2_stay/widgets/language_toggle_button_widget.dart';
-import 'package:right_2_stay/widgets/menu_items_list_widget.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
-  static final String youHaveRights = loremIpsum(paragraphs: 2, words: 100);
-  static final String whatToDoIfOne = loremIpsum(paragraphs: 2, words: 100);
-  static final String whatToDoIfTwo = loremIpsum(paragraphs: 2, words: 100);
-  static final String whatToDoThree = loremIpsum(paragraphs: 2, words: 100);
-  static final String whatToDoFour = loremIpsum(paragraphs: 2, words: 100);
 
   @override
   Widget build(BuildContext context) {
     final localizations = AppLocalizations.of(context)!;
+
     return Scaffold(
+      backgroundColor: Colors.white,
       appBar: AppBar(
-       toolbarHeight: MediaQuery.of(context).size.height * 0.10,
+        toolbarHeight: MediaQuery.of(context).size.height * 0.10,
         title: Text(
-          AppLocalizations.of(context)!.home_title,
+          AppLocalizations.of(context)!.my_right_to_stay_title,
           // style: Theme.of(context).textTheme.titleLarge,
         ),
         actions: const [LanguageToggleButton()],
@@ -81,20 +72,66 @@ class HomeScreen extends StatelessWidget {
           ),
         ),
       ),
-      body: Stack(
-        children: [
-          // Background image fills the entire body.
-          Positioned.fill(
-            child: Image.asset(
-              'assets/images/statue_liberty.png',
-              fit: BoxFit.cover,
+      body: Center(
+        child: Column(
+          children: [
+            ElevatedButton(
+              onPressed: () {},
+              style: ElevatedButton.styleFrom(
+                fixedSize: Size(MediaQuery.of(context).size.width * .90, 100.0),
+                elevation: 10.0,
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(10.0),
+                  side: BorderSide(width: 1.0, style: BorderStyle.solid),
+                ),
+              ),
+              child: Container(
+                width: MediaQuery.of(context).size.width * .90,
+                height: 100.0,
+                decoration: CustomDecorations.gradientContainer(isActive: true),
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    SizedBox(width: 10.0),
+                    Icon(Icons.balance, size: 30.0, color: Colors.black),
+                    SizedBox(width: 10.0),
+                    Text(
+                      'Know Your Rights.\nExplore Your Options.\nOne Tap, Instant Protection',
+                      style: TextStyle(
+                        fontFamily: 'Open Sans',
+                        fontSize: 16.0,
+                        fontWeight: FontWeight.bold,
+                        color: Colors.black,
+                      ),
+                      softWrap: true,
+                      textAlign: TextAlign.center,
+                    ),
+                  ],
+                ),
+              ),
             ),
-          ),
-          const MenuItemsList(),
-        ],
+          ],
+        ),
       ),
-      bottomNavigationBar: const CustomBottomNavBar(
+      bottomNavigationBar: ScrollableBottomNavBar(
         currentScreen: AppScreen.home,
+        onItemSelected: (selectedScreen) {
+          final route =
+              {
+                AppScreen.home: '/',
+                AppScreen.contacts: '/contacts',
+                AppScreen.rights: '/rights',
+                AppScreen.legal: '/legal',
+                AppScreen.resources: '/resources',
+                AppScreen.services: '/services',
+                AppScreen.jobs: '/jobs',
+                AppScreen.settings: '/settings',
+              }[selectedScreen];
+          if (route != null) {
+            Navigator.pushNamed(context, route);
+          }
+        },
       ),
     );
   }

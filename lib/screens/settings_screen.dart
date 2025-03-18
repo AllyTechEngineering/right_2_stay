@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:right_2_stay/bloc/navigator_cubit/navigator_app_cubit.dart';
 import 'package:right_2_stay/bloc/language_cubit/language_cubit.dart';
 import 'package:right_2_stay/utilities/custom_decorations.dart';
 import 'package:right_2_stay/widgets/custom_bottom_nav_bar.dart';
@@ -38,7 +37,7 @@ class SettingsScreen extends StatelessWidget {
         leading: IconButton(
           icon: const Icon(Icons.arrow_back),
           onPressed: () {
-            context.read<NavigatorAppCubit>().navigateTo(AppScreen.home);
+            Navigator.pop(context);
           },
         ),
       ),
@@ -109,7 +108,7 @@ class SettingsScreen extends StatelessWidget {
         ],
       ),
       bottomNavigationBar: const CustomBottomNavBar(
-        currentScreen: AppScreen.settings,
+        currentScreen: AppScreen.contacts,
       ),
     );
   }
