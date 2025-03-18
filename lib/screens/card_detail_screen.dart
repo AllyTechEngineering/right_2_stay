@@ -19,6 +19,7 @@ class CardDetailScreen extends StatelessWidget {
     // ignore: unused_local_variable
     final localizations = AppLocalizations.of(context)!;
     return Scaffold(
+      backgroundColor: Color(0xffF8FAFC),
       appBar: AppBar(
         toolbarHeight: MediaQuery.of(context).size.height * 0.10,
         // actions: const [LanguageToggleButton()],

@@ -64,7 +64,7 @@ class _KnowYourRightsScreenState extends State<KnowYourRightsScreen> {
       ),
     ];
 
-    return Scaffold(
+    return Scaffold(backgroundColor: Color(0xffF8FAFC),
       appBar: AppBar(
         toolbarHeight: MediaQuery.of(context).size.height * 0.10,
         title: Text(localizations.your_rights_title),
@@ -79,12 +79,12 @@ class _KnowYourRightsScreenState extends State<KnowYourRightsScreen> {
       body: Stack(
         children: [
           // Background image fills the entire body.
-          Positioned.fill(
-            child: Image.asset(
-              'assets/images/statue_liberty.png',
-              fit: BoxFit.cover,
-            ),
-          ),
+          // Positioned.fill(
+          //   child: Image.asset(
+          //     'assets/images/statue_liberty.png',
+          //     fit: BoxFit.cover,
+          //   ),
+          // ),
           UrlViewWidget(rights: rights),
         ],
       ),

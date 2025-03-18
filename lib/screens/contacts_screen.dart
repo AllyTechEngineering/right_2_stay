@@ -65,7 +65,7 @@ class _ContactsScreenState extends State<ContactsScreen> {
   @override
   Widget build(BuildContext context) {
     final localizations = AppLocalizations.of(context)!;
-    return Scaffold(
+    return Scaffold(backgroundColor: Color(0xffF8FAFC),
       appBar: AppBar(
         toolbarHeight: MediaQuery.of(context).size.height * 0.10,
         title: Text(localizations.contacts_title),
@@ -80,12 +80,12 @@ class _ContactsScreenState extends State<ContactsScreen> {
       body: Stack(
         children: [
           // Background image fills the entire body.
-          Positioned.fill(
-            child: Image.asset(
-              'assets/images/statue_liberty.png',
-              fit: BoxFit.cover,
-            ),
-          ),
+          // Positioned.fill(
+          //   child: Image.asset(
+          //     'assets/images/statue_liberty.png',
+          //     fit: BoxFit.cover,
+          //   ),
+          // ),
           ListView.builder(
             itemCount: rights.length,
             itemBuilder: (context, index) {

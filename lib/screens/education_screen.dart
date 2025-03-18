@@ -1,52 +1,58 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lorem_ipsum/lorem_ipsum.dart';
-import 'package:right_2_stay/bloc/navigator_cubit/navigator_app_cubit.dart';
 import 'package:right_2_stay/models/card_detail_model.dart';
 import 'package:right_2_stay/screens/card_detail_screen.dart';
 import 'package:right_2_stay/utilities/custom_decorations.dart';
-import 'package:right_2_stay/widgets/custom_bottom_nav_bar_old.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:right_2_stay/widgets/language_toggle_button_widget.dart';
+import 'package:right_2_stay/widgets/scrollable_bottom_nav_bar.dart';
+import 'package:right_2_stay/enums/app_screen.dart';
 
-class EducationScreen extends StatelessWidget {
-  EducationScreen({super.key});
+class EducationScreen extends StatefulWidget {
+  const EducationScreen({super.key});
 
   static final String youHaveRights = loremIpsum(paragraphs: 2, words: 100);
   static final String whatToDoIfOne = loremIpsum(paragraphs: 2, words: 100);
   static final String whatToDoIfTwo = loremIpsum(paragraphs: 2, words: 100);
   static final String whatToDoThree = loremIpsum(paragraphs: 2, words: 100);
   static final String whatToDoFour = loremIpsum(paragraphs: 2, words: 100);
+
+  @override
+  State<EducationScreen> createState() => _EducationScreenState();
+}
+
+class _EducationScreenState extends State<EducationScreen> {
+  AppScreen currentScreen = AppScreen.resources;
   final List<CardDetailModel> rights = [
     CardDetailModel(
       title: 'You Have Rights',
       subtitle: 'No Matter Your Status You Have Rights',
       icon: Icons.gavel,
-      content: youHaveRights,
+      content: EducationScreen.youHaveRights,
     ),
     CardDetailModel(
       title: 'What To Do If',
       subtitle: 'Immigration Police at Your Door',
       icon: Icons.home,
-      content: whatToDoIfOne,
+      content: EducationScreen.whatToDoIfOne,
     ),
     CardDetailModel(
       title: 'What To Do If',
       subtitle: 'Stopped By Immigration or\nPolice While Driving',
       icon: Icons.directions_car,
-      content: whatToDoIfTwo,
+      content: EducationScreen.whatToDoIfTwo,
     ),
     CardDetailModel(
       title: 'What To Do If',
       subtitle: 'Stopped By Immigration or\nPolice While Outdoors',
       icon: Icons.park_outlined,
-      content: whatToDoThree,
+      content: EducationScreen.whatToDoThree,
     ),
     CardDetailModel(
       title: 'What To Do If',
       subtitle: 'Immigration or Police Come\nto Your Workplace',
       icon: Icons.handyman_rounded,
-      content: whatToDoFour,
+      content: EducationScreen.whatToDoFour,
     ),
   ];
 
@@ -54,6 +60,7 @@ class EducationScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final localizations = AppLocalizations.of(context)!;
     return Scaffold(
+      backgroundColor: Color(0xffF8FAFC),
       appBar: AppBar(
         toolbarHeight: MediaQuery.of(context).size.height * 0.10,
         title: Text(localizations.education_title),
@@ -61,19 +68,19 @@ class EducationScreen extends StatelessWidget {
         leading: IconButton(
           icon: const Icon(Icons.arrow_back),
           onPressed: () {
-            context.read<NavigatorAppCubit>().navigateTo(AppScreen.home);
+            Navigator.pop(context);
           },
         ),
       ),
       body: Stack(
         children: [
           // Background image fills the entire body.
-          Positioned.fill(
-            child: Image.asset(
-              'assets/images/statue_liberty.png',
-              fit: BoxFit.cover,
-            ),
-          ),
+          // Positioned.fill(
+          //   child: Image.asset(
+          //     'assets/images/statue_liberty.png',
+          //     fit: BoxFit.cover,
+          //   ),
+          // ),
           ListView.builder(
             itemCount: rights.length,
             itemBuilder: (context, index) {
@@ -115,8 +122,27 @@ class EducationScreen extends StatelessWidget {
           ),
         ],
       ),
-      bottomNavigationBar: const CustomBottomNavBar(
-        currentScreen: AppScreen.education,
+      bottomNavigationBar: ScrollableBottomNavBar(
+        currentScreen: currentScreen,
+        onItemSelected: (selectedScreen) {
+          setState(() {
+            currentScreen = selectedScreen;
+          });
+          final route =
+              {
+                AppScreen.home: '/home',
+                AppScreen.contacts: '/contacts',
+                AppScreen.rights: '/rights',
+                AppScreen.legal: '/legal',
+                AppScreen.resources: '/resources',
+                AppScreen.services: '/services',
+                AppScreen.jobs: '/jobs',
+                AppScreen.settings: '/settings',
+              }[selectedScreen];
+          if (route != null) {
+            Navigator.pushNamed(context, route);
+          }
+        },
       ),
     );
   }

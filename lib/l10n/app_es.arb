@@ -668,7 +668,7 @@
     "@kyr_work_barrier_content": {
         "description": "Contenido que explica las barreras para acceder a los derechos legales"
     },
-    "my_right_to_stay_title": "Mi Derecho a Quedarme",
+    "my_right_to_stay_title": " Mi Derecho\nA Quedar Me",
     "@my_right_to_stay_title": {
         "description": "Título sobre el derecho a quedarse"
     }

@@ -148,7 +148,7 @@ class ServiceProvidersScreenState extends State<ServiceProvidersScreen> {
       create: (_) => ServiceProviderContactInfoCubit(),
       child: Builder(
         builder: (context) {
-          return Scaffold(
+          return Scaffold(backgroundColor: Color(0xffF8FAFC),
             appBar: AppBar(
               title: Text(localizations.service_providers_title),
               leading: IconButton(

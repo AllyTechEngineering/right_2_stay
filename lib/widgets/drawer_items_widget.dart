@@ -1,64 +1,81 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
-import 'package:right_2_stay/bloc/navigator_cubit/navigator_app_cubit.dart';
 import 'package:right_2_stay/models/drawer_item_model.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
-// import 'package:right_2_stay/screens/know_your_rights_screen.dart';
-// import 'package:right_2_stay/screens/service_provider_contact_screen.dart';
-// import 'package:right_2_stay/screens/about_us_screen.dart';
-// import 'package:right_2_stay/screens/settings_screen.dart';
-// import 'package:right_2_stay/screens/find_jobs_screen.dart';
 
 List<DrawerItemModel> getDrawerItems(BuildContext context) {
   final localizations = AppLocalizations.of(context)!;
   return [
     DrawerItemModel(
+      icon: Icons.contact_phone,
+      title: localizations.contacts_title,
+      route: '/contacts',
+    ),
+    DrawerItemModel(
       icon: Icons.gavel,
       title: localizations.your_rights_title,
-      onTap: () {
-        context.read<NavigatorAppCubit>().navigateTo(AppScreen.knowYourRights);
-        Navigator.pop(context); // Close the drawer.
-      },
+      route: '/rights',
     ),
     DrawerItemModel(
-      icon: Icons.help,
+      icon: Icons.balance,
+      title: localizations.legal_help_title,
+      route: '/legal',
+    ),
+    DrawerItemModel(
+      icon: Icons.handyman,
+      title: localizations.resources_title,
+      route: '/resources',
+    ),
+    DrawerItemModel(
+      icon: Icons.info,
       title: localizations.service_providers_title,
-      onTap: () {
-        context.read<NavigatorAppCubit>().navigateTo(AppScreen.services);
-        Navigator.pop(context);
-      },
-    ),
-    DrawerItemModel(
-      icon: Icons.how_to_reg,
-      title: localizations.service_type_immigration,
-      onTap: () {
-        context.read<NavigatorAppCubit>().navigateTo(AppScreen.resources);
-        Navigator.pop(context);
-      },
+      route: '/services',
     ),
     DrawerItemModel(
       icon: Icons.handyman,
       title: localizations.find_jobs_title,
-      onTap: () {
-        context.read<NavigatorAppCubit>().navigateTo(AppScreen.findJobs);
-        Navigator.pop(context);
-      },
+      route: '/jobs',
     ),
     DrawerItemModel(
-      icon: Icons.info,
+      icon: Icons.handyman,
       title: localizations.about_us_title,
-      onTap: () {
-        context.read<NavigatorAppCubit>().navigateTo(AppScreen.aboutUs);
-        Navigator.pop(context);
-      },
+      route: '/about',
     ),
     DrawerItemModel(
       icon: Icons.settings,
       title: localizations.settings_title,
-      onTap: () {
-        context.read<NavigatorAppCubit>().navigateTo(AppScreen.settings);
-        Navigator.pop(context);
-      },
+      route: '/settings',
+    ),
+    DrawerItemModel(
+      icon: Icons.commute,
+      title: localizations.community_support_title,
+      route: '/community',
+    ),
+    DrawerItemModel(
+      icon: Icons.school,
+      title: localizations.education_title,
+      route: '/education',
+    ),
+    DrawerItemModel(
+      icon: Icons.emergency,
+      title: localizations.healthcare_title,
+
+      /// Add emergency title
+      route: '/emergency',
+    ),
+    DrawerItemModel(
+      icon: Icons.school,
+      title: localizations.education_title,
+      route: '/education',
+    ),
+    DrawerItemModel(
+      icon: Icons.local_hospital,
+      title: localizations.healthcare_title,
+      route: '/health',
+    ),
+    DrawerItemModel(
+      icon: Icons.policy,
+      title: localizations.ice_raids_title,
+      route: '/ice',
     ),
   ];
 }

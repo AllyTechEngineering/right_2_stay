@@ -1,22 +1,27 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:right_2_stay/bloc/navigator_cubit/navigator_app_cubit.dart';
 import 'package:right_2_stay/models/category_model.dart';
 import 'package:right_2_stay/screens/category_detail_screen.dart';
 import 'package:right_2_stay/utilities/custom_decorations.dart';
 import 'package:right_2_stay/utilities/healthcare_cat_list.dart';
-import 'package:right_2_stay/widgets/custom_bottom_nav_bar_old.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:right_2_stay/widgets/language_toggle_button_widget.dart';
+import 'package:right_2_stay/widgets/scrollable_bottom_nav_bar.dart';
+import 'package:right_2_stay/enums/app_screen.dart';
 
-class HealthCareScreen extends StatelessWidget {
+class HealthCareScreen extends StatefulWidget {
   const HealthCareScreen({super.key});
 
+  @override
+  State<HealthCareScreen> createState() => _HealthCareScreenState();
+}
+
+class _HealthCareScreenState extends State<HealthCareScreen> {
+  AppScreen currentScreen = AppScreen.resources;
   @override
   Widget build(BuildContext context) {
     final localizations = AppLocalizations.of(context)!;
      final List<CategoryModel> category = HealthcareCatList.getCategory(context);
-    return Scaffold(
+    return Scaffold(backgroundColor: Color(0xffF8FAFC),
       appBar: AppBar(
         toolbarHeight: MediaQuery.of(context).size.height * 0.10,
         title: Center(
@@ -41,19 +46,19 @@ class HealthCareScreen extends StatelessWidget {
         leading: IconButton(
           icon: const Icon(Icons.arrow_back),
           onPressed: () {
-            context.read<NavigatorAppCubit>().navigateTo(AppScreen.home);
+            Navigator.pop(context);
           },
         ),
       ),
       body: Stack(
         children: [
           // Background image fills the entire body.
-          Positioned.fill(
-            child: Image.asset(
-              'assets/images/statue_liberty.png',
-              fit: BoxFit.cover,
-            ),
-          ),
+          // Positioned.fill(
+          //   child: Image.asset(
+          //     'assets/images/statue_liberty.png',
+          //     fit: BoxFit.cover,
+          //   ),
+          // ),
           ListView.builder(
             itemCount: category.length,
             itemBuilder: (context, index) {
@@ -95,8 +100,27 @@ class HealthCareScreen extends StatelessWidget {
           ),
         ],
       ),
-      bottomNavigationBar: const CustomBottomNavBar(
-        currentScreen: AppScreen.healthCare,
+      bottomNavigationBar: ScrollableBottomNavBar(
+        currentScreen: currentScreen,
+        onItemSelected: (selectedScreen) {
+          setState(() {
+            currentScreen = selectedScreen;
+          });
+          final route =
+              {
+                AppScreen.home: '/home',
+                AppScreen.contacts: '/contacts',
+                AppScreen.rights: '/rights',
+                AppScreen.legal: '/legal',
+                AppScreen.resources: '/resources',
+                AppScreen.services: '/services',
+                AppScreen.jobs: '/jobs',
+                AppScreen.settings: '/settings',
+              }[selectedScreen];
+          if (route != null) {
+            Navigator.pushNamed(context, route);
+          }
+        },
       ),
     );
   }

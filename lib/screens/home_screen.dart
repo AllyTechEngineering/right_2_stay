@@ -5,6 +5,7 @@ import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:right_2_stay/widgets/drawer_items_widget.dart';
 import 'package:right_2_stay/widgets/language_toggle_button_widget.dart';
 import 'package:right_2_stay/enums/app_screen.dart';
+
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
 
@@ -13,14 +14,14 @@ class HomeScreen extends StatefulWidget {
 }
 
 class _HomeScreenState extends State<HomeScreen> {
-   // Hold the current screen in state.
+  // Hold the current screen in state.
   AppScreen currentScreen = AppScreen.home;
   @override
   Widget build(BuildContext context) {
     final localizations = AppLocalizations.of(context)!;
 
     return Scaffold(
-      backgroundColor: Colors.white,
+      backgroundColor: Color(0xffF8FAFC),
       appBar: AppBar(
         toolbarHeight: MediaQuery.of(context).size.height * 0.10,
         title: Text(
@@ -31,14 +32,10 @@ class _HomeScreenState extends State<HomeScreen> {
       ),
       drawer: Drawer(
         child: Container(
-          decoration: BoxDecoration(
-            image: DecorationImage(
-              image: AssetImage('assets/images/nature.png'),
-              fit: BoxFit.cover,
-            ),
-          ),
+          decoration: BoxDecoration(color: Color(0xffF8FAFC)),
           child: ListView(
             children: [
+              // Header for the drawer.
               SizedBox(
                 width: double.infinity,
                 height: 100.0,
@@ -49,12 +46,17 @@ class _HomeScreenState extends State<HomeScreen> {
                   ),
                   child: Text(
                     localizations.menu_title,
-                    style: Theme.of(context).textTheme.titleLarge,
+                    style: TextStyle(
+                      fontFamily: 'Open Sans',
+                      fontSize: 30.0,
+                      fontWeight: FontWeight.bold,
+                      color: Color.fromARGB(255, 25, 62, 99),
+                    ),
                   ),
                 ),
               ),
-              // Use ListView.builder if you have many items, or simply spread the list.
-              ...getDrawerItems(context).map((item) {
+              // Build the drawer items by spreading the list.
+              ...getDrawerItems(context).map((drawerItem) {
                 return Padding(
                   padding: const EdgeInsets.all(8.0),
                   child: Container(
@@ -63,14 +65,22 @@ class _HomeScreenState extends State<HomeScreen> {
                     ),
                     child: ListTile(
                       leading: Icon(
-                        item.icon,
-                        color: Theme.of(context).iconTheme.color,
+                        drawerItem.icon,
+                        color: Color.fromARGB(255, 25, 62, 99),
                       ),
                       title: Text(
-                        item.title,
-                        style: Theme.of(context).textTheme.titleMedium,
+                        drawerItem.title,
+                        style: TextStyle(
+                          fontFamily: 'Open Sans',
+                          fontSize: 16.0,
+                          fontWeight: FontWeight.bold,
+                          color: Color.fromARGB(255, 25, 62, 99),
+                        ),
                       ),
-                      onTap: item.onTap,
+                      onTap: () {
+                        Navigator.pushNamed(context, drawerItem.route);
+                      },
+                      enabled: true,
                     ),
                   ),
                 );
@@ -83,7 +93,9 @@ class _HomeScreenState extends State<HomeScreen> {
         child: Column(
           children: [
             ElevatedButton(
-              onPressed: () {},
+              onPressed: () {
+                Navigator.pushNamed(context, '/contacts');
+              },
               style: ElevatedButton.styleFrom(
                 fixedSize: Size(MediaQuery.of(context).size.width * .90, 100.0),
                 elevation: 10.0,

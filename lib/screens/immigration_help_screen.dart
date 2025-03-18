@@ -1,52 +1,58 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lorem_ipsum/lorem_ipsum.dart';
-import 'package:right_2_stay/bloc/navigator_cubit/navigator_app_cubit.dart';
 import 'package:right_2_stay/models/card_detail_model.dart';
 import 'package:right_2_stay/screens/card_detail_screen.dart';
 import 'package:right_2_stay/utilities/custom_decorations.dart';
-import 'package:right_2_stay/widgets/custom_bottom_nav_bar_old.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:right_2_stay/widgets/language_toggle_button_widget.dart';
+import 'package:right_2_stay/widgets/scrollable_bottom_nav_bar.dart';
+import 'package:right_2_stay/enums/app_screen.dart';
 
-class ImmigrationHelpScreen extends StatelessWidget {
-  ImmigrationHelpScreen({super.key});
+class ImmigrationHelpScreen extends StatefulWidget {
+  const ImmigrationHelpScreen({super.key});
 
   static final String youHaveRights = loremIpsum(paragraphs: 2, words: 100);
   static final String whatToDoIfOne = loremIpsum(paragraphs: 2, words: 100);
   static final String whatToDoIfTwo = loremIpsum(paragraphs: 2, words: 100);
   static final String whatToDoThree = loremIpsum(paragraphs: 2, words: 100);
   static final String whatToDoFour = loremIpsum(paragraphs: 2, words: 100);
+
+  @override
+  State<ImmigrationHelpScreen> createState() => _ImmigrationHelpScreenState();
+}
+
+class _ImmigrationHelpScreenState extends State<ImmigrationHelpScreen> {
+  AppScreen currentScreen = AppScreen.resources;
   final List<CardDetailModel> rights = [
     CardDetailModel(
       title: 'You Have Rights',
       subtitle: 'No Matter Your Status You Have Rights',
       icon: Icons.gavel,
-      content: youHaveRights,
+      content: ImmigrationHelpScreen.youHaveRights,
     ),
     CardDetailModel(
       title: 'What To Do If',
       subtitle: 'Immigration Police at Your Door',
       icon: Icons.home,
-      content: whatToDoIfOne,
+      content: ImmigrationHelpScreen.whatToDoIfOne,
     ),
     CardDetailModel(
       title: 'What To Do If',
       subtitle: 'Stopped By Immigration or\nPolice While Driving',
       icon: Icons.directions_car,
-      content: whatToDoIfTwo,
+      content: ImmigrationHelpScreen.whatToDoIfTwo,
     ),
     CardDetailModel(
       title: 'What To Do If',
       subtitle: 'Stopped By Immigration or\nPolice While Outdoors',
       icon: Icons.park_outlined,
-      content: whatToDoThree,
+      content: ImmigrationHelpScreen.whatToDoThree,
     ),
     CardDetailModel(
       title: 'What To Do If',
       subtitle: 'Immigration or Police Come\nto Your Workplace',
       icon: Icons.handyman_rounded,
-      content: whatToDoFour,
+      content: ImmigrationHelpScreen.whatToDoFour,
     ),
   ];
 
@@ -54,6 +60,7 @@ class ImmigrationHelpScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final localizations = AppLocalizations.of(context)!;
     return Scaffold(
+      backgroundColor: Color(0xffF8FAFC),
       appBar: AppBar(
         toolbarHeight: MediaQuery.of(context).size.height * 0.10,
         title: Text(localizations.immigration_help_title),
@@ -61,19 +68,19 @@ class ImmigrationHelpScreen extends StatelessWidget {
         leading: IconButton(
           icon: const Icon(Icons.arrow_back),
           onPressed: () {
-            context.read<NavigatorAppCubit>().navigateTo(AppScreen.home);
+            Navigator.pop(context);
           },
         ),
       ),
       body: Stack(
         children: [
           // Background image fills the entire body.
-          Positioned.fill(
-            child: Image.asset(
-              'assets/images/statue_liberty.png',
-              fit: BoxFit.cover,
-            ),
-          ),
+          // Positioned.fill(
+          //   child: Image.asset(
+          //     'assets/images/statue_liberty.png',
+          //     fit: BoxFit.cover,
+          //   ),
+          // ),
           ListView.builder(
             itemCount: rights.length,
             itemBuilder: (context, index) {
@@ -115,8 +122,27 @@ class ImmigrationHelpScreen extends StatelessWidget {
           ),
         ],
       ),
-      bottomNavigationBar: const CustomBottomNavBar(
-        currentScreen: AppScreen.immigrationHelp,
+      bottomNavigationBar: ScrollableBottomNavBar(
+        currentScreen: currentScreen,
+        onItemSelected: (selectedScreen) {
+          setState(() {
+            currentScreen = selectedScreen;
+          });
+          final route =
+              {
+                AppScreen.home: '/home',
+                AppScreen.contacts: '/contacts',
+                AppScreen.rights: '/rights',
+                AppScreen.legal: '/legal',
+                AppScreen.resources: '/resources',
+                AppScreen.services: '/services',
+                AppScreen.jobs: '/jobs',
+                AppScreen.settings: '/settings',
+              }[selectedScreen];
+          if (route != null) {
+            Navigator.pushNamed(context, route);
+          }
+        },
       ),
     );
   }

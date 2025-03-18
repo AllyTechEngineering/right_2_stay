@@ -58,7 +58,7 @@ class _FindJobsScreenState extends State<FindJobsScreen> {
   @override
   Widget build(BuildContext context) {
     final localizations = AppLocalizations.of(context)!;
-    return Scaffold(
+    return Scaffold(backgroundColor: Color(0xffF8FAFC),
       appBar: AppBar(
         toolbarHeight: MediaQuery.of(context).size.height * 0.10,
         title: Text(localizations.find_jobs_title),
@@ -73,12 +73,12 @@ class _FindJobsScreenState extends State<FindJobsScreen> {
       body: Stack(
         children: [
           // Background image fills the entire body.
-          Positioned.fill(
-            child: Image.asset(
-              'assets/images/statue_liberty.png',
-              fit: BoxFit.cover,
-            ),
-          ),
+          // Positioned.fill(
+          //   child: Image.asset(
+          //     'assets/images/statue_liberty.png',
+          //     fit: BoxFit.cover,
+          //   ),
+          // ),
           ListView.builder(
             itemCount: rights.length,
             itemBuilder: (context, index) {

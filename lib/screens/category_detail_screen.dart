@@ -19,7 +19,7 @@ class CategoryDetailScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
+    return Scaffold(backgroundColor: Color(0xffF8FAFC),
       appBar: AppBar(
         // actions: const [LanguageToggleButton()],
         toolbarHeight: MediaQuery.of(context).size.height * 0.08,

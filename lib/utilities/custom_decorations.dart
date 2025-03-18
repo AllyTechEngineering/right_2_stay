@@ -5,9 +5,9 @@ class CustomDecorations {
     return BoxDecoration(
       gradient: LinearGradient(
         colors: [
-          Color.fromARGB(255, 197, 212, 244),
+          Color(0xFFD9EAFD),
           Colors.white,
-          Color.fromARGB(255, 197, 212, 244),
+          Color(0xFFD9EAFD),
         ],
         stops: [0.0, 0.5, 1.0],
         begin: Alignment.centerLeft,

@@ -19,12 +19,13 @@ class DetailListViewWidget extends StatelessWidget {
           child: Container(
             decoration: CustomDecorations.gradientContainer(isActive: true),
             child: ListTile(
-              leading: Icon(item.icon, size: 40),
+              leading: Icon(item.icon, size: 40, color: Color(0xff09122C)),
               title: Text(
                 item.title,
                 style: const TextStyle(
                   fontSize: 16.0,
                   fontWeight: FontWeight.bold,
+                  color: Color(0xff09122C),
                 ),
               ),
               subtitle: Text(item.subtitle),

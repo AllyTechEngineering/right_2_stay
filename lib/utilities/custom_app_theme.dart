@@ -65,7 +65,7 @@ class CustomAppTheme {
       ),
       elevation: 4,
       centerTitle: true,
-      backgroundColor: Color(0xFFF2F7FF),
+      backgroundColor: Color(0xFFBCCCDC),
       foregroundColor: Colors.white,
     ),
 
@@ -218,7 +218,7 @@ class CustomAppTheme {
       ),
     ),
     bottomNavigationBarTheme: BottomNavigationBarThemeData(
-      backgroundColor: const Color(0xFFF3F8FF),
+      backgroundColor: const Color(0xFF9AA6B2),
       // selectedItemColor: Colors.black,
       // unselectedItemColor: Colors.grey,
       // selectedIconTheme: const IconThemeData(size: 30, color: Colors.black),
