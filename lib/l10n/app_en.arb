@@ -680,8 +680,36 @@
     "@do_not_deport_me_title": {
         "description": "Do Not Deport Me title"
     },
+    "mrts_home_screen_safe_title": "Stay Safe. Stay Informed. Get Help When You Need It.",
+    "@mrts_home_screen_safe_title": {
+        "description": "Title for Stay Safe"
+    },
     "mrts_home_screen_title": "MyRightToStay is a vital resource for immigrants, providing instant access to legal resources, emergency contacts, and local support—all 100% private and secure.",
     "@mrts_home_screen_title": {
         "description": "Title for the My Right to Stay screen"
+    },
+    "mrts_home_screen_content_1": "You Are Already Started. No Signup, No Fees, No Information Tracking.",
+    "@mrts_home_screen_content_1": {
+        "description": "Subtitle for the My Right to Stay screen"
+    },
+    "mrts_home_screen_content_2": "You ",
+    "@mrts_home_screen_content_2": {
+        "description": "Part 1 of content for the My Right to Stay screen"
+    },
+    "mrts_home_screen_content_3": "don't need to create an account ",
+    "@mrts_home_screen_content_3": {
+        "description": "Part 2 of content for the My Right to Stay screen"  
+    },
+    "mrts_home_screen_content_4": "to start using MyRightToStay. Just choose where you want to go next:",
+    "@mrts_home_screen_content_4": {
+        "description": "Part 3 of content for the My Right to Stay screen"
+    },
+    "mrts_home_screen_content_5": "How It Works - Stay Safe. Stay Informed. Stay in Control.",
+    "@mrts_home_screen_content_5": {
+        "description": "Part 4 of content for the My Right to Stay screen"
+    },
+    "mrts_home_screen_content_6": "MyRightToStay gives you instant access to emergency alerts, legal resources, and consular support—without tracking, fees, or sign-ups. Here's how you can use it to protect yourself.",
+    "@mrts_home_screen_content_6": {
+        "description": "Part 5 of content for the My Right to Stay screen"
     }
 }

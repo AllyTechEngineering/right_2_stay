@@ -19,7 +19,7 @@ class _HomeScreenState extends State<HomeScreen> {
   @override
   Widget build(BuildContext context) {
     final localizations = AppLocalizations.of(context)!;
-
+    double screenWidth = MediaQuery.of(context).size.width;
     return Scaffold(
       backgroundColor: Color(0xffF8FAFC),
       appBar: AppBar(
@@ -91,7 +91,7 @@ class _HomeScreenState extends State<HomeScreen> {
       ),
       body: SingleChildScrollView(
         child: Padding(
-          padding: const EdgeInsets.fromLTRB(8.0, 2.0, 8.0, 8.0),
+          padding: EdgeInsets.all(screenWidth * 0.02),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
@@ -129,7 +129,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 ), // Adds space inside the container
                 decoration: BoxDecoration(color: Color(0xffF8FAFC)),
                 child: Text(
-                  'Stay Safe. Stay Informed. Get Help When You Need It.',
+                  localizations.mrts_home_screen_safe_title,
                   style: TextStyle(
                     fontFamily: 'Open Sans',
                     fontSize: 16.0,
@@ -214,20 +214,52 @@ class _HomeScreenState extends State<HomeScreen> {
                 child: Column(
                   children: [
                     Text(
-                      "You Are Already Started. No Signup, No Fees, No Information Tracking.",
+                      localizations.mrts_home_screen_content_1,
                       style: TextStyle(
                         color: const Color.fromARGB(255, 52, 10, 168),
                         fontSize: 18.0,
                         fontWeight: FontWeight.bold,
+                        fontFamily: 'Open Sans',
                       ),
                     ),
                     SizedBox(height: 10.0),
-                    Text(
-                      "You don't need to create an account to start using MyRightToStay. Just choose where you want to go next:",
-                      style: TextStyle(
-                        color: Colors.black,
-                        fontSize: 14.0,
-                        fontWeight: FontWeight.normal,
+                    Text.rich(
+                      TextSpan(
+                        style: TextStyle(
+                          fontSize: 16.0,
+                          color: Colors.black,
+                        ), // Default style
+                        children: [
+                          TextSpan(
+                            text: localizations.mrts_home_screen_content_2,
+                            style: TextStyle(
+                              color: Color.fromARGB(255, 52, 10, 168),
+                              fontSize: 18.0,
+                              fontWeight: FontWeight.normal,
+                              fontFamily: 'Open Sans',
+                            ),
+                          ), // Normal text
+                          TextSpan(
+                            text:
+                                localizations
+                                    .mrts_home_screen_content_3, // Bold part
+                            style: TextStyle(
+                              color: Color.fromARGB(255, 56, 42, 245),
+                              fontSize: 18.0,
+                              fontWeight: FontWeight.bold,
+                              fontFamily: 'Open Sans',
+                            ),
+                          ),
+                          TextSpan(
+                            text: localizations.mrts_home_screen_content_4,
+                            style: TextStyle(
+                              color: Color.fromARGB(255, 52, 10, 168),
+                              fontSize: 18.0,
+                              fontWeight: FontWeight.normal,
+                              fontFamily: 'Open Sans',
+                            ),
+                          ), // Normal text
+                        ],
                       ),
                     ),
                   ],
@@ -241,7 +273,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 child: Column(
                   children: [
                     Text(
-                      "How It Works - Stay Safe. Stay Informed. Stay in Control.",
+                      localizations.mrts_home_screen_content_5,
                       style: TextStyle(
                         color: const Color.fromARGB(255, 52, 10, 168),
                         fontSize: 18.0,
@@ -250,7 +282,7 @@ class _HomeScreenState extends State<HomeScreen> {
                     ),
                     SizedBox(height: 10.0),
                     Text(
-                      "MyRightToStay gives you instant access to emergency alerts, legal resources, and consular support—without tracking, fees, or sign-ups. Here's how you can use it to protect yourself.",
+                      localizations.mrts_home_screen_content_6,
                       style: TextStyle(
                         color: Colors.black,
                         fontSize: 14.0,
@@ -260,6 +292,41 @@ class _HomeScreenState extends State<HomeScreen> {
                   ],
                 ),
               ),
+              SizedBox(height: 10.0),
+              Container(
+                width: double.infinity, // Full width
+                padding: EdgeInsets.all(screenWidth * 0.05), // Adaptive padding
+                decoration: BoxDecoration(
+                  gradient: LinearGradient(
+                    colors: [
+                      Color.fromARGB(255, 217, 241, 221),
+                      Colors.white,
+                      Color.fromARGB(255, 217, 241, 221),
+                    ],
+                    stops: [0.0, 0.5, 1.0],
+                    begin: Alignment.centerLeft,
+                    end: Alignment.centerRight,
+                  ),
+                  borderRadius: BorderRadius.circular(12),
+                  boxShadow: [
+                    BoxShadow(
+                      color: Colors.black.withAlpha(90), // Replaces withOpacity
+                      offset: const Offset(4, 4),
+                      blurRadius: 3,
+                    ),
+                  ],
+                ), // BoxDecoration
+                child: Column(
+                  children: [
+                    _legalHelpSection(context, screenWidth),
+                    _emergencyContactsSection(context, screenWidth),
+                    _knowYourRightsSection(context, screenWidth),
+                    _communitySupportSection(context, screenWidth),
+                    _findJobsSection(context, screenWidth),
+                    _healthcareServicesSection(context, screenWidth),
+                  ], // Column children
+                ), // Column
+              ), // Main Elevated Container
             ],
           ),
         ),
@@ -288,4 +355,152 @@ class _HomeScreenState extends State<HomeScreen> {
       ),
     );
   }
+
+  // Section 1: Legal Help
+  Widget _legalHelpSection(BuildContext context, double screenWidth) {
+    return _styledContainer(
+      screenWidth: screenWidth,
+      icon: Icons.gavel,
+      title: "Legal Help",
+      description: "Get access to legal aid and immigration lawyers.",
+      buttonText: "Find Legal Help",
+      buttonColor: Colors.redAccent,
+      onPressed: () => Navigator.pushNamed(context, "/legal"),
+    ); // _styledContainer
+  } // _legalHelpSection()
+
+  // Section 2: Emergency Contacts
+  Widget _emergencyContactsSection(BuildContext context, double screenWidth) {
+    return _styledContainer(
+      screenWidth: screenWidth,
+      icon: Icons.phone,
+      title: "Emergency Contacts",
+      description: "Set up emergency contacts in case of an arrest.",
+      buttonText: "Manage Contacts",
+      buttonColor: Colors.deepPurpleAccent,
+      onPressed: () => Navigator.pushNamed(context, "/contacts"),
+    ); // _styledContainer
+  } // _emergencyContactsSection()
+
+  // Section 3: Know Your Rights
+  Widget _knowYourRightsSection(BuildContext context, double screenWidth) {
+    return _styledContainer(
+      screenWidth: screenWidth,
+      icon: Icons.info,
+      title: "Know Your Rights",
+      description: "Learn your rights when dealing with law enforcement.",
+      buttonText: "Read More",
+      buttonColor: Colors.blueAccent,
+      onPressed: () => Navigator.pushNamed(context, "/rights"),
+    ); // _styledContainer
+  } // _knowYourRightsSection()
+
+  // Section 4: Community Support
+  Widget _communitySupportSection(BuildContext context, double screenWidth) {
+    return _styledContainer(
+      screenWidth: screenWidth,
+      icon: Icons.people,
+      title: "Community Support",
+      description: "Find resources and organizations that can help.",
+      buttonText: "Find Support",
+      buttonColor: Colors.green,
+      onPressed: () => Navigator.pushNamed(context, "/community"),
+    ); // _styledContainer
+  } // _communitySupportSection()
+
+  // Section 5: Find Jobs
+  Widget _findJobsSection(BuildContext context, double screenWidth) {
+    return _styledContainer(
+      screenWidth: screenWidth,
+      icon: Icons.work,
+      title: "Find Jobs",
+      description: "Explore job opportunities and work permits.",
+      buttonText: "Job Listings",
+      buttonColor: Colors.orange,
+      onPressed: () => Navigator.pushNamed(context, "/jobs"),
+    ); // _styledContainer
+  } // _findJobsSection()
+
+  // Section 6: Healthcare Services
+  Widget _healthcareServicesSection(BuildContext context, double screenWidth) {
+    return _styledContainer(
+      screenWidth: screenWidth,
+      icon: Icons.local_hospital,
+      title: "Healthcare Services",
+      description: "Find medical assistance and healthcare providers.",
+      buttonText: "View Services",
+      buttonColor: Colors.teal,
+      onPressed: () => Navigator.pushNamed(context, "/health"),
+    ); // _styledContainer
+  } // _healthcareServicesSection()
+
+  // Helper Function: Styled Inner Containers with Responsive Design
+  Widget _styledContainer({
+    required double screenWidth,
+    required IconData icon,
+    required String title,
+    required String description,
+    required String buttonText,
+    required Color buttonColor,
+    required VoidCallback onPressed,
+  }) {
+    return Container(
+      width: double.infinity, // Makes the container responsive
+      margin: EdgeInsets.symmetric(
+        vertical: screenWidth * 0.02,
+      ), // Responsive spacing
+      padding: EdgeInsets.symmetric(
+        horizontal: screenWidth * 0.03, // Responsive left-right padding
+        vertical: screenWidth * 0.02, // Responsive top-bottom padding
+      ), // EdgeInsets
+      decoration: BoxDecoration(
+        color: Colors.grey[100], // Background color
+        borderRadius: BorderRadius.circular(12.0), // Rounded corners
+      ), // BoxDecoration
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Icon(icon, size: 30, color: buttonColor), // Unique icon color
+              SizedBox(width: screenWidth * 0.03), // Spacing
+              Expanded(
+                child: Text(
+                  title,
+                  style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+                ), // Text
+              ), // Expanded
+            ], // Row children
+          ), // Row
+          SizedBox(height: screenWidth * 0.02), // Spacing
+          Padding(
+            padding: EdgeInsets.only(
+              left: screenWidth * 0.1,
+            ), // Align description
+            child: Text(
+              description,
+              style: TextStyle(fontSize: 14, color: Colors.black54),
+            ), // Text
+          ), // Padding
+          SizedBox(height: screenWidth * 0.04), // Spacing
+          Center(
+            child: ElevatedButton(
+              onPressed: onPressed,
+              style: ElevatedButton.styleFrom(
+                backgroundColor: buttonColor, // Unique button color
+                padding: EdgeInsets.symmetric(
+                  horizontal: screenWidth * 0.05,
+                  vertical: screenWidth * 0.03,
+                ), // EdgeInsets
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(12.0), // Rounded buttons
+                ), // RoundedRectangleBorder
+              ), // ElevatedButton.styleFrom
+              child: Text(buttonText), // Button Text
+            ), // ElevatedButton
+          ), // Center
+        ], // Column children
+      ), // Column
+    ); // Container
+  } // _styledContainer()
 }

@@ -212,7 +212,7 @@
     "@resources_title": {
         "description": "Etiqueta para la pestaña de recursos"
     },
-    "legal_help_title": "Ayuda legal",
+    "legal_help_title": "Ayuda Legal",
     "@legal_help_title": {
         "description": "Título de la barra de la pantalla de Ayuda legal"
     },
@@ -220,7 +220,7 @@
     "@contacts_title": {
         "description": "Título de la barra de la pantalla de Contactos"
     },
-    "your_rights_title": "Tus derechos",
+    "your_rights_title": "Tus Derechos",
     "@your_rights_title": {
         "description": "Título de la barra de la pantalla de Tus derechos"
     },
@@ -228,7 +228,7 @@
     "@find_jobs_title": {
         "description": "Título del menú para Buscar Empleos"
     },
-    "local_deals_title": "Ofertas locales",
+    "local_deals_title": "Ofertas Locales",
     "@local_deals_title": {
         "description": "Título del menú para Ofertas locales"
     },
@@ -244,7 +244,7 @@
     "@menu_title": {
         "description": "Título del menú principal de la aplicación"
     },
-    "about_us_title": "Acerca de nosotros",
+    "about_us_title": "Acerca de Nosotros",
     "@about_us_title": {
         "description": "Título del menú para la sección Acerca de nosotros"
     },
@@ -680,8 +680,36 @@
     "@do_not_deport_me_title": {
         "description": "Do Not Deport Me title"
     },
+    "mrts_home_screen_safe_title": "Mantente seguro Mantente informado Reciba ayuda cuando la necesite.",
+    "@mrts_home_screen_safe_title": {
+        "description": "Title for Stay Safe"
+    },
     "mrts_home_screen_title": "MyRightToStay es un recurso vital para inmigrantes, que proporciona acceso instantáneo a recursos legales, contactos de emergencia y apoyo local, todo 100% privado y seguro.",
     "@mrts_home_screen_title": {
         "description": "Title for the My Right to Stay screen"
+    },
+    "mrts_home_screen_content_1": "Ya has empezado. Sin registro, sin cuotas, sin seguimiento de información.",
+    "@mrts_home_screen_content_1": {
+        "description": "Subtitle for the My Right to Stay screen"
+    },
+    "mrts_home_screen_content_2": "No",
+    "@mrts_home_screen_content_2": {
+        "description": "Part 1 of content for the My Right to Stay screen"
+    },
+    "mrts_home_screen_content_3": " necesitas crear una cuenta ",
+    "@mrts_home_screen_content_3": {
+        "description": "Part 2 of content for the My Right to Stay screen"
+    },
+    "mrts_home_screen_content_4": "para empezar a usar MyRightToStay. Simplemente elige adónde quieres ir:",
+    "@mrts_home_screen_content_4": {
+        "description": "Part 3 of content for the My Right to Stay screen"
+    },
+    "mrts_home_screen_content_5": "Cómo funciona: Manténgase seguro. Manténgase informado. Manténgase en control.",
+    "@mrts_home_screen_content_5": {
+        "description": "Part 4 of content for the My Right to Stay screen"
+    },
+    "mrts_home_screen_content_6": "MyRightToStay te da acceso instantáneo a alertas de emergencia, recursos legales y asistencia consular, sin seguimiento, tarifas ni registros. Descubre cómo puedes usarlo para protegerte.",
+    "@mrts_home_screen_content_6": {
+        "description": "Part 5 of content for the My Right to Stay screen"
     }
 }
