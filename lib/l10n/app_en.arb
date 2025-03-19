@@ -727,5 +727,25 @@
     "mrts_home_screen_consular_url": "https://www.gob.mx/sre/documentos/list-of-mexican-consulates-in-the-united-states?idiom=en",
     "@mrts_home_screen_consular_url": {
         "description": "Consular url"
+    },
+    "emergency_lifeline_content_1": " 'Don't Deport Me'",
+    "@emergency_lifeline_content_1": {
+        "description": "Part 1 of content for the emergency lifeline"
+    },
+    "emergency_lifeline_content_2":"- Your Emergency Lifeline",
+    "@emergency_lifeline_content_2": {
+        "description": "Part 2 of content for the emergency lifeline"
+    },
+    "emergency_lifeline_content_3": "One tap alerts your emergency contacts and consular office that you are in danger or being detained. Your location is included for immediate response.",
+    "@emergency_lifeline_content_3": {
+        "description": "Part 3 of content for the emergency lifeline"
+    },
+    "emergency_lifeline_content_4": "Set Up",
+    "@emergency_lifeline_content_4": {
+        "description": "Menu title for setup"
+    },
+    "emergency_lifeline_content_5": "Set Up Emergency Alerts",
+    "@emergency_lifeline_content_5": {
+        "description": "Button text for setup emergency alerts"
     }
 }

@@ -8,12 +8,11 @@ class LiveSupportCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final localizations = AppLocalizations.of(context)!;
+    double screenWidth = MediaQuery.of(context).size.width;
     return Padding(
-      padding: const EdgeInsets.symmetric(
-        horizontal: 16.0,
-        vertical: 8.0,
-      ), // Outer padding
+      padding: EdgeInsets.all(screenWidth * 0.005),  // Outer padding
       child: Container(
+        width:double.infinity,
         decoration: BoxDecoration(
           color: Colors.green.shade50, // Light green background
           borderRadius: BorderRadius.circular(12.0), // Rounded corners
@@ -21,7 +20,7 @@ class LiveSupportCard extends StatelessWidget {
             color: Colors.green.shade200,
           ), // Light green border
         ),
-        padding: EdgeInsets.all(16.0), // Inner padding
+        padding: EdgeInsets.all(12.0), // Inner padding
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -95,6 +94,7 @@ class LiveSupportCard extends StatelessWidget {
                 ),
               ),
             ),
+            
           ],
         ),
       ),

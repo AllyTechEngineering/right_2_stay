@@ -7,18 +7,17 @@ class EmergencyLifeline extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final localizations = AppLocalizations.of(context)!;
+    double screenWidth = MediaQuery.of(context).size.width;
     return Padding(
-      padding: const EdgeInsets.symmetric(
-        horizontal: 16.0,
-        vertical: 8.0,
-      ), // Outer padding
+      padding: EdgeInsets.all(screenWidth * 0.005), // Outer padding
       child: Container(
+        width:double.infinity,
         decoration: BoxDecoration(
           color: Colors.white, // Background color
           borderRadius: BorderRadius.circular(12.0), // Rounded corners
           border: Border.all(color: Colors.grey.shade300), // Light border
         ),
-        padding: EdgeInsets.all(16.0), // Inner padding
+        padding: EdgeInsets.all(12.0), // Inner padding
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -41,9 +40,11 @@ class EmergencyLifeline extends StatelessWidget {
                         color: Colors.black,
                       ),
                       children: [
-                        TextSpan(text: "'Don't Deport Me' – "),
                         TextSpan(
-                          text: "Your Emergency Lifeline",
+                          text: localizations.emergency_lifeline_content_1,
+                        ),
+                        TextSpan(
+                          text: localizations.emergency_lifeline_content_2,
                           style: TextStyle(fontWeight: FontWeight.bold),
                         ),
                       ],
@@ -55,7 +56,7 @@ class EmergencyLifeline extends StatelessWidget {
             SizedBox(height: 12), // Space between title and description
             // Description
             Text(
-              "One tap alerts your emergency contacts and consular office that you are in danger or being detained. Your location is included for immediate response.",
+              localizations.emergency_lifeline_content_3,
               style: TextStyle(fontSize: 16, color: Colors.black87),
               softWrap: true, // Ensures text wraps properly
             ),
@@ -74,7 +75,7 @@ class EmergencyLifeline extends StatelessWidget {
                 ),
                 SizedBox(width: 8), // Space between progress bar and text
                 Text(
-                  "Setup 30%",
+                  "${localizations.emergency_lifeline_content_4} 30%", // 30% completion
                   style: TextStyle(fontSize: 14, color: Colors.black54),
                 ),
               ],
@@ -97,7 +98,7 @@ class EmergencyLifeline extends StatelessWidget {
                   ),
                 ),
                 child: Text(
-                  "Set Up Emergency Alerts",
+                  localizations.emergency_lifeline_content_4,
                   style: TextStyle(
                     fontSize: 16,
                     fontWeight: FontWeight.bold,
@@ -106,6 +107,7 @@ class EmergencyLifeline extends StatelessWidget {
                 ),
               ),
             ),
+            
           ],
         ),
       ),

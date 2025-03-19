@@ -8,6 +8,7 @@ class CallToActionButtons extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final localizations = AppLocalizations.of(context)!;
+    double screenWidth = MediaQuery.of(context).size.width;
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 8.0), // Outer padding
       child: Column(
@@ -32,7 +33,7 @@ class CallToActionButtons extends StatelessWidget {
               ),
             ),
           ),
-          SizedBox(height: 12), // Space between buttons
+          SizedBox(height: 8), // Space between buttons
 
           // Secondary "Share This App" Button (Outlined)
           SizedBox(

@@ -8,15 +8,17 @@ class ConsularOfficeCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final localizations = AppLocalizations.of(context)!;
+    double screenWidth = MediaQuery.of(context).size.width;
     return Padding(
-      padding: const EdgeInsets.all(8.0), // Outer padding
+      padding: EdgeInsets.all(screenWidth * 0.005), // Outer padding
       child: Container(
+        width: double.infinity,
         decoration: BoxDecoration(
           color: Colors.white, // Background color
           borderRadius: BorderRadius.circular(12.0), // Rounded corners
           border: Border.all(color: Colors.blue.shade100), // Light border
         ),
-        padding: EdgeInsets.all(16.0), // Inner padding
+        padding: EdgeInsets.all(12.0), // Inner padding
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -70,11 +72,13 @@ class ConsularOfficeCard extends StatelessWidget {
               width: double.infinity, // Makes the button full width
               child: ElevatedButton(
                 onPressed: () async {
-                await UrlLauncherHelper.tryLaunchAction(
-                  () => UrlLauncherHelper.launchWebsite(localizations.mrts_home_screen_consular_url),
-                  context,
-                  'Could not launch website',
-                );// Navigate to EmergenciesScreen
+                  await UrlLauncherHelper.tryLaunchAction(
+                    () => UrlLauncherHelper.launchWebsite(
+                      localizations.mrts_home_screen_consular_url,
+                    ),
+                    context,
+                    'Could not launch website',
+                  ); // Navigate to EmergenciesScreen
                 },
                 style: ElevatedButton.styleFrom(
                   backgroundColor: Colors.blue, // Button color

@@ -8,18 +8,17 @@ class PrivateSecureCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final localizations = AppLocalizations.of(context)!;
+    double screenWidth = MediaQuery.of(context).size.width;
     return Padding(
-      padding: const EdgeInsets.symmetric(
-        horizontal: 16.0,
-        vertical: 8.0,
-      ), // Outer padding
+      padding: EdgeInsets.all(screenWidth * 0.005), // Outer padding
       child: Container(
+        width: double.infinity,
         decoration: BoxDecoration(
           color: Colors.white, // Background color
           borderRadius: BorderRadius.circular(12.0), // Rounded corners
           border: Border.all(color: Colors.blue.shade100), // Light border
         ),
-        padding: EdgeInsets.all(16.0), // Inner padding
+        padding: EdgeInsets.all(12.0), // Inner padding
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -62,30 +61,33 @@ class PrivateSecureCard extends StatelessWidget {
             SizedBox(height: 12), // Space between title and description
             // Description
             Text(
-              "No personal info required—completely anonymous.\n"
-              "No tracking, no data collection—your safety comes first.\n"
-              "No government ties—MyRightToStay is completely independent.",
+              "\u2023 No personal info required—completely anonymous.\n"
+              "\u2023 No tracking, no data collection—your safety comes first.\n"
+              "\u2023 No government ties—MyRightToStay is completely independent.",
               style: TextStyle(fontSize: 16, color: Colors.black87),
               softWrap: true, // Ensures text wraps properly
             ),
             SizedBox(height: 16), // Space before the link
             // Tappable Text Link
-            GestureDetector(
-              onTap: () {
-                Navigator.of(context).pushNamed(
-                  '/privacy-policy',
-                ); // Navigate to privacy policy screen
-              },
-              child: Text(
-                "How We Protect Your Privacy",
-                style: TextStyle(
-                  fontSize: 16,
-                  color: Colors.blue,
-                  fontWeight: FontWeight.bold,
-                  decoration: TextDecoration.underline,
+            Center(
+              child: GestureDetector(
+                onTap: () {
+                  Navigator.of(context).pushNamed(
+                    '/privacy-policy',
+                  ); // Navigate to privacy policy screen
+                },
+                child: Text(
+                  "How We Protect Your Privacy",
+                  style: TextStyle(
+                    fontSize: 16,
+                    color: Colors.blue,
+                    fontWeight: FontWeight.bold,
+                    decoration: TextDecoration.underline,
+                  ),
                 ),
               ),
             ),
+            // Space before button
           ],
         ),
       ),

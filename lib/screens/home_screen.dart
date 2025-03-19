@@ -359,10 +359,15 @@ class _HomeScreenState extends State<HomeScreen> {
                       ),
                     ),
                     EmergencyLifeline(),
+                    SizedBox(height: 10.0),
                     ConsularOfficeCard(),
+                    SizedBox(height: 10.0),
                     KnowYourRightsCard(),
+                    SizedBox(height: 10.0),
                     LiveSupportCard(),
+                    SizedBox(height: 10.0),
                     PrivateSecureCard(),
+                    SizedBox(height: 10.0),
                     CallToActionButtons(),
                   ], // Column children
                 ), // Column
