@@ -6,7 +6,7 @@ List<DrawerItemModel> getDrawerItems(BuildContext context) {
   final localizations = AppLocalizations.of(context)!;
   return [
     DrawerItemModel(
-      icon: Icons.contact_phone,
+      icon: Icons.contact_emergency,
       title: localizations.contacts_title,
       route: '/contacts',
     ),
@@ -21,7 +21,7 @@ List<DrawerItemModel> getDrawerItems(BuildContext context) {
       route: '/legal',
     ),
     DrawerItemModel(
-      icon: Icons.handyman,
+      icon: Icons.miscellaneous_services,
       title: localizations.resources_title,
       route: '/resources',
     ),
@@ -36,7 +36,7 @@ List<DrawerItemModel> getDrawerItems(BuildContext context) {
       route: '/jobs',
     ),
     DrawerItemModel(
-      icon: Icons.handyman,
+      icon: Icons.settings_accessibility,
       title: localizations.about_us_title,
       route: '/about',
     ),
@@ -57,7 +57,7 @@ List<DrawerItemModel> getDrawerItems(BuildContext context) {
     ),
     DrawerItemModel(
       icon: Icons.emergency,
-      title: localizations.healthcare_title,
+      title: localizations.deportation_title,
 
       /// Add emergency title
       route: '/emergency',
@@ -68,7 +68,7 @@ List<DrawerItemModel> getDrawerItems(BuildContext context) {
       route: '/education',
     ),
     DrawerItemModel(
-      icon: Icons.local_hospital,
+      icon: Icons.medical_information,
       title: localizations.healthcare_title,
       route: '/health',
     ),

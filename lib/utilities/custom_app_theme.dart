@@ -3,7 +3,11 @@ import 'package:google_fonts/google_fonts.dart';
 import 'constants.dart';
 
 /// Custom Theme for the app
-/// Color Palette: https://colorhunt.co/palette/053b50176b8764ccc5eeeeee
+/// Color Palette: https://colorhunt.co/palette/f8fafcd9eafdbcccdc9aa6b2
+/// Color(0xFF9AA6B2) -
+/// Color(0xFFBBCCCDC) -
+/// Color(0xFFD9EAFD) -
+/// Color(0xFFF8FAFC) -
 
 class CustomAppTheme {
   static final ThemeData appTheme = ThemeData(

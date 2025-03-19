@@ -671,5 +671,17 @@
     "my_right_to_stay_title": "MyRightToStay",
     "@my_right_to_stay_title": {
         "description": "My Right to Stay title"
+    },
+    "kyr_home_screen_title": "Know your rights.\nExplore your options.\nOne touch, instant protection.",
+    "@kyr_home_screen_title": {
+        "description": "Title for the Know Your Rights screen"
+    },
+    "do_not_deport_me_title": "DON'T\nDEPORT\nME",
+    "@do_not_deport_me_title": {
+        "description": "Do Not Deport Me title"
+    },
+    "mrts_home_screen_title": "MyRightToStay is a vital resource for immigrants, providing instant access to legal resources, emergency contacts, and local support—all 100% private and secure.",
+    "@mrts_home_screen_title": {
+        "description": "Title for the My Right to Stay screen"
     }
 }

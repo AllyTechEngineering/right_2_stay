@@ -118,11 +118,11 @@ class CustomBottomNavBar extends StatelessWidget {
         label: _getLabelForScreen(context, AppScreen.home),
       ),
       BottomNavigationBarItem(
-        icon: const Icon(Icons.contacts),
+        icon: const Icon(Icons.contact_emergency),
         label: _getLabelForScreen(context, AppScreen.contacts),
       ),
       BottomNavigationBarItem(
-        icon: const Icon(Icons.account_balance),
+        icon: const Icon(Icons.balance),
         label: _getLabelForScreen(context, AppScreen.rights),
       ),
       BottomNavigationBarItem(

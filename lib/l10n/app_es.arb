@@ -671,5 +671,17 @@
     "my_right_to_stay_title": " Mi Derecho\nA Quedar Me",
     "@my_right_to_stay_title": {
         "description": "Título sobre el derecho a quedarse"
+    },
+    "kyr_home_screen_title": "Conozca sus derechos.\nExplore sus opciones.\nUn toque, protección instantánea.",
+    "@kyr_home_screen_title": {
+        "description": "Title for the Know Your Rights screen"
+    },
+    "do_not_deport_me_title": "¡NO\nME DEPORTEN!",
+    "@do_not_deport_me_title": {
+        "description": "Do Not Deport Me title"
+    },
+    "mrts_home_screen_title": "MyRightToStay es un recurso vital para inmigrantes, que proporciona acceso instantáneo a recursos legales, contactos de emergencia y apoyo local, todo 100% privado y seguro.",
+    "@mrts_home_screen_title": {
+        "description": "Title for the My Right to Stay screen"
     }
 }

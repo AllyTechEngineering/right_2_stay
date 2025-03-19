@@ -89,23 +89,14 @@ class _HomeScreenState extends State<HomeScreen> {
           ),
         ),
       ),
-      body: Center(
-        child: Column(
-          children: [
-            ElevatedButton(
-              onPressed: () {
-                Navigator.pushNamed(context, '/contacts');
-              },
-              style: ElevatedButton.styleFrom(
-                fixedSize: Size(MediaQuery.of(context).size.width * .90, 100.0),
-                elevation: 10.0,
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(10.0),
-                  side: BorderSide(width: 1.0, style: BorderStyle.solid),
-                ),
-              ),
-              child: Container(
-                width: MediaQuery.of(context).size.width * .90,
+      body: SingleChildScrollView(
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(8.0, 2.0, 8.0, 8.0),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.center,
+            children: [
+              Container(
+                width: MediaQuery.of(context).size.width * .95,
                 height: 100.0,
                 decoration: CustomDecorations.gradientContainer(isActive: true),
                 child: Row(
@@ -116,7 +107,7 @@ class _HomeScreenState extends State<HomeScreen> {
                     Icon(Icons.balance, size: 30.0, color: Colors.black),
                     SizedBox(width: 10.0),
                     Text(
-                      'Know Your Rights.\nExplore Your Options.\nOne Tap, Instant Protection',
+                      localizations.kyr_home_screen_title,
                       style: TextStyle(
                         fontFamily: 'Open Sans',
                         fontSize: 16.0,
@@ -129,8 +120,148 @@ class _HomeScreenState extends State<HomeScreen> {
                   ],
                 ),
               ),
-            ),
-          ],
+              SizedBox(height: 10.0),
+              Container(
+                width: MediaQuery.of(context).size.width * .95,
+                padding: EdgeInsets.symmetric(
+                  horizontal: 16.0,
+                  vertical: 4.0,
+                ), // Adds space inside the container
+                decoration: BoxDecoration(color: Color(0xffF8FAFC)),
+                child: Text(
+                  'Stay Safe. Stay Informed. Get Help When You Need It.',
+                  style: TextStyle(
+                    fontFamily: 'Open Sans',
+                    fontSize: 16.0,
+                    fontWeight: FontWeight.bold,
+                    color: Color.fromARGB(255, 9, 62, 114),
+                  ),
+                  textAlign: TextAlign.center,
+                ),
+              ),
+              SizedBox(height: 10.0),
+              Container(
+                width: MediaQuery.of(context).size.width * .95,
+                padding: EdgeInsets.symmetric(
+                  horizontal: 16.0,
+                  vertical: 4.0,
+                ), // Adds space inside the container
+                decoration: BoxDecoration(color: Color(0xffF8FAFC)),
+                child: Text(
+                  localizations.mrts_home_screen_title,
+                  style: TextStyle(
+                    fontFamily: 'Open Sans',
+                    fontSize: 16.0,
+                    fontWeight: FontWeight.normal,
+                    color: Colors.black,
+                  ),
+                  textAlign: TextAlign.center,
+                ),
+              ),
+              Stack(
+                alignment: Alignment.center,
+                children: [
+                  Material(
+                    shape: CircleBorder(), // Keeps it circular
+                    elevation: 8.0, // Controls the shadow effect
+                    shadowColor: Colors.black, // Shadow color
+                    child: Container(
+                      width: 150.0,
+                      height: 150.0,
+                      decoration: BoxDecoration(
+                        shape: BoxShape.circle,
+                        gradient: RadialGradient(
+                          colors: [
+                            const Color.fromARGB(255, 234, 144, 144),
+                            Colors.redAccent,
+                          ], // Adjust gradient colors
+                          center: Alignment.center,
+                          radius: 0.4, // Adjust spread of gradient
+                        ),
+                      ),
+                    ),
+                  ),
+                  ElevatedButton(
+                    onPressed: () {
+                      Navigator.pushNamed(context, '/contacts');
+                    },
+                    style: ElevatedButton.styleFrom(
+                      shape: CircleBorder(),
+                      padding: EdgeInsets.all(20),
+                      backgroundColor:
+                          Colors.transparent, // Transparent to show gradient
+                      shadowColor:
+                          Colors.transparent, // Remove ElevatedButton shadow
+                    ),
+                    child: Text(
+                      localizations.do_not_deport_me_title,
+                      textAlign: TextAlign.center,
+                      style: TextStyle(
+                        color: Colors.black,
+                        fontSize: 16.0,
+                        fontWeight: FontWeight.bold,
+                        fontFamily: 'Open Sans',
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+              SizedBox(height: 10.0),
+              Container(
+                width: MediaQuery.of(context).size.width * .95,
+                padding: EdgeInsets.symmetric(vertical: 16.0, horizontal: 20.0),
+                decoration: CustomDecorations.gradientContainer(isActive: true),
+                child: Column(
+                  children: [
+                    Text(
+                      "You Are Already Started. No Signup, No Fees, No Information Tracking.",
+                      style: TextStyle(
+                        color: const Color.fromARGB(255, 52, 10, 168),
+                        fontSize: 18.0,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                    SizedBox(height: 10.0),
+                    Text(
+                      "You don't need to create an account to start using MyRightToStay. Just choose where you want to go next:",
+                      style: TextStyle(
+                        color: Colors.black,
+                        fontSize: 14.0,
+                        fontWeight: FontWeight.normal,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              SizedBox(height: 10.0),
+              Container(
+                width: MediaQuery.of(context).size.width * .95,
+                padding: EdgeInsets.symmetric(vertical: 16.0, horizontal: 20.0),
+                decoration: CustomDecorations.gradientContainer(isActive: true),
+                child: Column(
+                  children: [
+                    Text(
+                      "How It Works - Stay Safe. Stay Informed. Stay in Control.",
+                      style: TextStyle(
+                        color: const Color.fromARGB(255, 52, 10, 168),
+                        fontSize: 18.0,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                    SizedBox(height: 10.0),
+                    Text(
+                      "MyRightToStay gives you instant access to emergency alerts, legal resources, and consular support—without tracking, fees, or sign-ups. Here's how you can use it to protect yourself.",
+                      style: TextStyle(
+                        color: Colors.black,
+                        fontSize: 14.0,
+                        fontWeight: FontWeight.normal,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
         ),
       ),
       bottomNavigationBar: ScrollableBottomNavBar(
