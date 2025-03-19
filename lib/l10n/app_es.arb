@@ -711,5 +711,21 @@
     "mrts_home_screen_content_6": "MyRightToStay te da acceso instantáneo a alertas de emergencia, recursos legales y asistencia consular, sin seguimiento, tarifas ni registros. Descubre cómo puedes usarlo para protegerte.",
     "@mrts_home_screen_content_6": {
         "description": "Part 5 of content for the My Right to Stay screen"
+    },
+    "mrts_home_screen_consular_1": "Contacte a su Oficina Consular: Por Qué es Importante",   
+    "@mrts_home_screen_consular_1": {
+        "description": "Consular Office section title"
+    },
+    "mrts_home_screen_consular_2": "Si lo detienen, tiene derecho a contactar a su oficina consular. Ellos pueden brindarle apoyo legal, notificar a su familia y abogar por un trato justo. Su consulado puede ayudarle a prevenir la deportación, garantizar los procedimientos legales adecuados y ponerlo en contacto con un abogado.",
+    "@mrts_home_screen_consular_2": {
+        "description": "Consular Office section content"
+    },
+    "mrts_home_screen_consular_3": "Encuentra Mi\nConsulado Más Cercano",
+    "@mrts_home_screen_consular_3": {
+        "description": "Find Your Consulate button"
+    },
+    "mrts_home_screen_consular_url": "https://www.gob.mx/sre/documentos/list-of-mexican-consulates-in-the-united-states?idiom=es",
+    "@mrts_home_screen_consular_url": {
+        "description": "Consular url"
     }
 }

@@ -711,5 +711,21 @@
     "mrts_home_screen_content_6": "MyRightToStay gives you instant access to emergency alerts, legal resources, and consular support—without tracking, fees, or sign-ups. Here's how you can use it to protect yourself.",
     "@mrts_home_screen_content_6": {
         "description": "Part 5 of content for the My Right to Stay screen"
+    },
+    "mrts_home_screen_consular_1": "Contact Your Consular Office - Why It's Important",   
+    "@mrts_home_screen_consular_1": {
+        "description": "Consular Office section title"
+    },
+    "mrts_home_screen_consular_2": "If detained, you have the right to contact your consular office. They can provide legal support, notify your family, and advocate for fair treatment. Your consulate may help prevent deportation, ensure proper legal procedures, and connect you with an attorney.",
+    "@mrts_home_screen_consular_2": {
+        "description": "Consular Office section content"
+    },
+    "mrts_home_screen_consular_3": "Find My Nearest Consulate",
+    "@mrts_home_screen_consular_3": {
+        "description": "Find Your Consulate button"
+    },
+    "mrts_home_screen_consular_url": "https://www.gob.mx/sre/documentos/list-of-mexican-consulates-in-the-united-states?idiom=en",
+    "@mrts_home_screen_consular_url": {
+        "description": "Consular url"
     }
 }

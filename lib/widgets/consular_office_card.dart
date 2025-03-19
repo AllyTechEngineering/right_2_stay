@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:right_2_stay/enums/app_screen.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import 'package:right_2_stay/utilities/url_launcher_helpers.dart';
 
 class ConsularOfficeCard extends StatelessWidget {
   const ConsularOfficeCard({super.key});
@@ -9,7 +9,7 @@ class ConsularOfficeCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final localizations = AppLocalizations.of(context)!;
     return Padding(
-      padding: const EdgeInsets.all(16.0), // Outer padding
+      padding: const EdgeInsets.all(8.0), // Outer padding
       child: Container(
         decoration: BoxDecoration(
           color: Colors.white, // Background color
@@ -48,7 +48,8 @@ class ConsularOfficeCard extends StatelessWidget {
                         ),
                         TextSpan(
                           text:
-                              "Contact Your Consular Office - Why It's Important",
+                              localizations
+                                  .mrts_home_screen_consular_1, // Title text from ARB
                         ),
                       ],
                     ),
@@ -59,7 +60,7 @@ class ConsularOfficeCard extends StatelessWidget {
             SizedBox(height: 12), // Space between title and description
             // Description Text
             Text(
-              "If detained, you have the right to contact your consular office. They can provide legal support, notify your family, and advocate for fair treatment. Your consulate may help prevent deportation, ensure proper legal procedures, and connect you with an attorney.",
+              localizations.mrts_home_screen_consular_2,
               style: TextStyle(fontSize: 16, color: Colors.black87),
               softWrap: true, // Ensures text wraps properly
             ),
@@ -68,10 +69,12 @@ class ConsularOfficeCard extends StatelessWidget {
             SizedBox(
               width: double.infinity, // Makes the button full width
               child: ElevatedButton(
-                onPressed: () {
-                  Navigator.of(
-                    context,
-                  ).pushNamed('/emergencies'); // Navigate to EmergenciesScreen
+                onPressed: () async {
+                await UrlLauncherHelper.tryLaunchAction(
+                  () => UrlLauncherHelper.launchWebsite(localizations.mrts_home_screen_consular_url),
+                  context,
+                  'Could not launch website',
+                );// Navigate to EmergenciesScreen
                 },
                 style: ElevatedButton.styleFrom(
                   backgroundColor: Colors.blue, // Button color
@@ -84,18 +87,28 @@ class ConsularOfficeCard extends StatelessWidget {
                   padding: const EdgeInsets.all(8.0),
                   child: Row(
                     mainAxisAlignment:
-                        MainAxisAlignment.spaceBetween, // Spreads elements evenly
+                        MainAxisAlignment
+                            .spaceBetween, // Spreads elements evenly
                     children: [
                       Icon(Icons.location_on, color: Colors.white), // Left icon
-                      Text(
-                        "Find My Nearest Consulate",
-                        style: TextStyle(
-                          color: Colors.white,
-                          fontSize: 16,
-                          fontWeight: FontWeight.bold,
+                      Flexible(
+                        child: Text(
+                          localizations.mrts_home_screen_consular_3,
+                          style: TextStyle(
+                            color: Colors.white,
+                            fontSize: 16,
+                            fontWeight: FontWeight.bold,
+                          ),
+                          softWrap: true, // Ensures text wraps properly
+                          maxLines: 3,
+                          overflow: TextOverflow.ellipsis,
+                          textAlign: TextAlign.center,
                         ),
                       ),
-                      Icon(Icons.open_in_new, color: Colors.white), // Right icon
+                      Icon(
+                        Icons.open_in_new,
+                        color: Colors.white,
+                      ), // Right icon
                     ],
                   ),
                 ),

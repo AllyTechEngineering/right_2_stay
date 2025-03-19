@@ -1,6 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:right_2_stay/utilities/custom_decorations.dart';
+import 'package:right_2_stay/widgets/call_to_action_buttons.dart';
 import 'package:right_2_stay/widgets/consular_office_card.dart';
+import 'package:right_2_stay/widgets/emergency_lifeline_card.dart';
+import 'package:right_2_stay/widgets/know_your_rights_card.dart';
+import 'package:right_2_stay/widgets/live_support_card.dart';
+import 'package:right_2_stay/widgets/private_secure_card.dart';
 import 'package:right_2_stay/widgets/scrollable_bottom_nav_bar.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:right_2_stay/widgets/drawer_items_widget.dart';
@@ -174,7 +179,7 @@ class _HomeScreenState extends State<HomeScreen> {
                         gradient: RadialGradient(
                           colors: [
                             const Color.fromARGB(255, 234, 144, 144),
-                            Colors.redAccent,
+                            const Color.fromARGB(255, 176, 3, 3),
                           ], // Adjust gradient colors
                           center: Alignment.center,
                           radius: 0.4, // Adjust spread of gradient
@@ -198,7 +203,7 @@ class _HomeScreenState extends State<HomeScreen> {
                       localizations.do_not_deport_me_title,
                       textAlign: TextAlign.center,
                       style: TextStyle(
-                        color: Colors.black,
+                        color: Colors.white,
                         fontSize: 16.0,
                         fontWeight: FontWeight.bold,
                         fontFamily: 'Open Sans',
@@ -217,11 +222,15 @@ class _HomeScreenState extends State<HomeScreen> {
                     Text(
                       localizations.mrts_home_screen_content_1,
                       style: TextStyle(
-                        color: const Color.fromARGB(255, 52, 10, 168),
-                        fontSize: 18.0,
+                        color: Color.fromARGB(255, 52, 10, 168),
+                        fontSize: 20.0,
                         fontWeight: FontWeight.bold,
                         fontFamily: 'Open Sans',
                       ),
+                      softWrap: true, // Ensures text wraps properly
+                      maxLines: 3,
+                      overflow: TextOverflow.ellipsis,
+                      textAlign: TextAlign.left,
                     ),
                     SizedBox(height: 10.0),
                     Text.rich(
@@ -267,33 +276,8 @@ class _HomeScreenState extends State<HomeScreen> {
                 ),
               ),
               SizedBox(height: 10.0),
-              Container(
-                width: MediaQuery.of(context).size.width * .95,
-                padding: EdgeInsets.symmetric(vertical: 16.0, horizontal: 20.0),
-                decoration: CustomDecorations.gradientContainer(isActive: true),
-                child: Column(
-                  children: [
-                    Text(
-                      localizations.mrts_home_screen_content_5,
-                      style: TextStyle(
-                        color: const Color.fromARGB(255, 52, 10, 168),
-                        fontSize: 18.0,
-                        fontWeight: FontWeight.bold,
-                      ),
-                    ),
-                    SizedBox(height: 10.0),
-                    Text(
-                      localizations.mrts_home_screen_content_6,
-                      style: TextStyle(
-                        color: Colors.black,
-                        fontSize: 14.0,
-                        fontWeight: FontWeight.normal,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-              SizedBox(height: 10.0),
+
+              /// Main Elevated Container
               Container(
                 width: double.infinity, // Full width
                 padding: EdgeInsets.all(screenWidth * 0.05), // Adaptive padding
@@ -330,15 +314,56 @@ class _HomeScreenState extends State<HomeScreen> {
                         vertical:
                             screenWidth * 0.02, // Responsive top-bottom padding
                       ), // EdgeInsets
-                      decoration: BoxDecoration(
-                        color: Colors.grey[100], // Background color
-                        borderRadius: BorderRadius.circular(
-                          12.0,
-                        ), // Rounded corners
+                      child: Column(
+                        children: [
+                          Row(
+                            mainAxisAlignment: MainAxisAlignment.start,
+                            children: [
+                              Icon(
+                                Icons.shield_outlined,
+                                size: 20,
+                                color: Colors.blue,
+                              ),
+                              SizedBox(width: 5),
+                              Flexible(
+                                child: Text(
+                                  localizations.mrts_home_screen_content_5,
+                                  style: TextStyle(
+                                    color: const Color.fromARGB(
+                                      255,
+                                      52,
+                                      10,
+                                      168,
+                                    ),
+                                    fontSize: 18.0,
+                                    fontWeight: FontWeight.bold,
+                                  ),
+                                  softWrap: true, // Ensures text wraps properly
+                                  maxLines: 3,
+                                  overflow: TextOverflow.ellipsis,
+                                  textAlign: TextAlign.left,
+                                ),
+                              ),
+                            ],
+                          ),
+                          SizedBox(height: 10.0),
+                          Text(
+                            localizations.mrts_home_screen_content_6,
+                            style: TextStyle(
+                              color: Colors.black,
+                              fontSize: 14.0,
+                              fontWeight: FontWeight.normal,
+                            ),
+                          ),
+                        ],
                       ),
-                      // BoxDecoration
                     ),
-                    ConsularOfficeCard(), // Container
+                    EmergencyLifeline(),
+                    ConsularOfficeCard(),
+                    KnowYourRightsCard(),
+                    LiveSupportCard(),
+                    PrivateSecureCard(),
+                    CallToActionButtons(),
                   ], // Column children
                 ), // Column
               ),
@@ -368,6 +393,38 @@ class _HomeScreenState extends State<HomeScreen> {
             Navigator.pushNamed(context, route);
           }
         },
+      ),
+    );
+  }
+
+  Container customContainerDualText(
+    BuildContext context,
+    AppLocalizations localizations,
+  ) {
+    return Container(
+      width: MediaQuery.of(context).size.width * .95,
+      padding: EdgeInsets.symmetric(vertical: 16.0, horizontal: 20.0),
+      decoration: CustomDecorations.gradientContainer(isActive: true),
+      child: Column(
+        children: [
+          Text(
+            localizations.mrts_home_screen_content_5,
+            style: TextStyle(
+              color: const Color.fromARGB(255, 52, 10, 168),
+              fontSize: 18.0,
+              fontWeight: FontWeight.bold,
+            ),
+          ),
+          SizedBox(height: 10.0),
+          Text(
+            localizations.mrts_home_screen_content_6,
+            style: TextStyle(
+              color: Colors.black,
+              fontSize: 14.0,
+              fontWeight: FontWeight.normal,
+            ),
+          ),
+        ],
       ),
     );
   }
