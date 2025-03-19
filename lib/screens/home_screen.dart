@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:right_2_stay/utilities/custom_decorations.dart';
+import 'package:right_2_stay/widgets/consular_office_card.dart';
 import 'package:right_2_stay/widgets/scrollable_bottom_nav_bar.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:right_2_stay/widgets/drawer_items_widget.dart';
@@ -318,15 +319,30 @@ class _HomeScreenState extends State<HomeScreen> {
                 ), // BoxDecoration
                 child: Column(
                   children: [
-                    _legalHelpSection(context, screenWidth),
-                    _emergencyContactsSection(context, screenWidth),
-                    _knowYourRightsSection(context, screenWidth),
-                    _communitySupportSection(context, screenWidth),
-                    _findJobsSection(context, screenWidth),
-                    _healthcareServicesSection(context, screenWidth),
+                    Container(
+                      width: double.infinity, // Makes the container responsive
+                      margin: EdgeInsets.symmetric(
+                        vertical: screenWidth * 0.02,
+                      ), // Responsive spacing
+                      padding: EdgeInsets.symmetric(
+                        horizontal:
+                            screenWidth * 0.03, // Responsive left-right padding
+                        vertical:
+                            screenWidth * 0.02, // Responsive top-bottom padding
+                      ), // EdgeInsets
+                      decoration: BoxDecoration(
+                        color: Colors.grey[100], // Background color
+                        borderRadius: BorderRadius.circular(
+                          12.0,
+                        ), // Rounded corners
+                      ),
+                      // BoxDecoration
+                    ),
+                    ConsularOfficeCard(), // Container
                   ], // Column children
                 ), // Column
-              ), // Main Elevated Container
+              ),
+              // Main Elevated Container
             ],
           ),
         ),
@@ -355,152 +371,4 @@ class _HomeScreenState extends State<HomeScreen> {
       ),
     );
   }
-
-  // Section 1: Legal Help
-  Widget _legalHelpSection(BuildContext context, double screenWidth) {
-    return _styledContainer(
-      screenWidth: screenWidth,
-      icon: Icons.gavel,
-      title: "Legal Help",
-      description: "Get access to legal aid and immigration lawyers.",
-      buttonText: "Find Legal Help",
-      buttonColor: Colors.redAccent,
-      onPressed: () => Navigator.pushNamed(context, "/legal"),
-    ); // _styledContainer
-  } // _legalHelpSection()
-
-  // Section 2: Emergency Contacts
-  Widget _emergencyContactsSection(BuildContext context, double screenWidth) {
-    return _styledContainer(
-      screenWidth: screenWidth,
-      icon: Icons.phone,
-      title: "Emergency Contacts",
-      description: "Set up emergency contacts in case of an arrest.",
-      buttonText: "Manage Contacts",
-      buttonColor: Colors.deepPurpleAccent,
-      onPressed: () => Navigator.pushNamed(context, "/contacts"),
-    ); // _styledContainer
-  } // _emergencyContactsSection()
-
-  // Section 3: Know Your Rights
-  Widget _knowYourRightsSection(BuildContext context, double screenWidth) {
-    return _styledContainer(
-      screenWidth: screenWidth,
-      icon: Icons.info,
-      title: "Know Your Rights",
-      description: "Learn your rights when dealing with law enforcement.",
-      buttonText: "Read More",
-      buttonColor: Colors.blueAccent,
-      onPressed: () => Navigator.pushNamed(context, "/rights"),
-    ); // _styledContainer
-  } // _knowYourRightsSection()
-
-  // Section 4: Community Support
-  Widget _communitySupportSection(BuildContext context, double screenWidth) {
-    return _styledContainer(
-      screenWidth: screenWidth,
-      icon: Icons.people,
-      title: "Community Support",
-      description: "Find resources and organizations that can help.",
-      buttonText: "Find Support",
-      buttonColor: Colors.green,
-      onPressed: () => Navigator.pushNamed(context, "/community"),
-    ); // _styledContainer
-  } // _communitySupportSection()
-
-  // Section 5: Find Jobs
-  Widget _findJobsSection(BuildContext context, double screenWidth) {
-    return _styledContainer(
-      screenWidth: screenWidth,
-      icon: Icons.work,
-      title: "Find Jobs",
-      description: "Explore job opportunities and work permits.",
-      buttonText: "Job Listings",
-      buttonColor: Colors.orange,
-      onPressed: () => Navigator.pushNamed(context, "/jobs"),
-    ); // _styledContainer
-  } // _findJobsSection()
-
-  // Section 6: Healthcare Services
-  Widget _healthcareServicesSection(BuildContext context, double screenWidth) {
-    return _styledContainer(
-      screenWidth: screenWidth,
-      icon: Icons.local_hospital,
-      title: "Healthcare Services",
-      description: "Find medical assistance and healthcare providers.",
-      buttonText: "View Services",
-      buttonColor: Colors.teal,
-      onPressed: () => Navigator.pushNamed(context, "/health"),
-    ); // _styledContainer
-  } // _healthcareServicesSection()
-
-  // Helper Function: Styled Inner Containers with Responsive Design
-  Widget _styledContainer({
-    required double screenWidth,
-    required IconData icon,
-    required String title,
-    required String description,
-    required String buttonText,
-    required Color buttonColor,
-    required VoidCallback onPressed,
-  }) {
-    return Container(
-      width: double.infinity, // Makes the container responsive
-      margin: EdgeInsets.symmetric(
-        vertical: screenWidth * 0.02,
-      ), // Responsive spacing
-      padding: EdgeInsets.symmetric(
-        horizontal: screenWidth * 0.03, // Responsive left-right padding
-        vertical: screenWidth * 0.02, // Responsive top-bottom padding
-      ), // EdgeInsets
-      decoration: BoxDecoration(
-        color: Colors.grey[100], // Background color
-        borderRadius: BorderRadius.circular(12.0), // Rounded corners
-      ), // BoxDecoration
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            children: [
-              Icon(icon, size: 30, color: buttonColor), // Unique icon color
-              SizedBox(width: screenWidth * 0.03), // Spacing
-              Expanded(
-                child: Text(
-                  title,
-                  style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
-                ), // Text
-              ), // Expanded
-            ], // Row children
-          ), // Row
-          SizedBox(height: screenWidth * 0.02), // Spacing
-          Padding(
-            padding: EdgeInsets.only(
-              left: screenWidth * 0.1,
-            ), // Align description
-            child: Text(
-              description,
-              style: TextStyle(fontSize: 14, color: Colors.black54),
-            ), // Text
-          ), // Padding
-          SizedBox(height: screenWidth * 0.04), // Spacing
-          Center(
-            child: ElevatedButton(
-              onPressed: onPressed,
-              style: ElevatedButton.styleFrom(
-                backgroundColor: buttonColor, // Unique button color
-                padding: EdgeInsets.symmetric(
-                  horizontal: screenWidth * 0.05,
-                  vertical: screenWidth * 0.03,
-                ), // EdgeInsets
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(12.0), // Rounded buttons
-                ), // RoundedRectangleBorder
-              ), // ElevatedButton.styleFrom
-              child: Text(buttonText), // Button Text
-            ), // ElevatedButton
-          ), // Center
-        ], // Column children
-      ), // Column
-    ); // Container
-  } // _styledContainer()
 }
