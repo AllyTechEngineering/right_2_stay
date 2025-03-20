@@ -82,7 +82,7 @@ class _ContactsScreenState extends State<AddEmergencyContactsScreen> {
                     size: 24,
                   ),
                   label: Text(
-                    "View My Contacts",
+                    localizations.add_emergency_view_button_title,
                     style: TextStyle(
                       fontFamily: 'Open Sans',
                       fontSize: 16.0,
@@ -113,7 +113,7 @@ class _ContactsScreenState extends State<AddEmergencyContactsScreen> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      "Set Up Your Emergency Contacts",
+                      localizations.add_emergency_contacts_title,
                       style: TextStyle(
                         fontFamily: 'Open Sans',
                         fontSize: 23.0,
@@ -126,7 +126,7 @@ class _ContactsScreenState extends State<AddEmergencyContactsScreen> {
                     ),
                     SizedBox(height: 8),
                     Text(
-                      'When you press the Don\'t \'Deport Me button\', your emergency contacts will instantly receive an alert. Here, you can customize your message for each contact and attach important documents they may need to act on your behalf.',
+                      localizations.add_emergency_contacts_subtitle_1,
                       style: TextStyle(
                         fontFamily: 'Open Sans',
                         fontSize: 14.0,
@@ -138,9 +138,7 @@ class _ContactsScreenState extends State<AddEmergencyContactsScreen> {
                     ),
                     SizedBox(height: 12),
                     Text(
-                      "• Add the people you trust to be notified in case of an emergency.\n\n"
-                      "• Customize your emergency message for each contact or use the default message.\n\n"
-                      "• Upload documents like a Power of Attorney (POA) or identification so they have what they need to help you immediately.",
+                      localizations.add_emergency_contacts_subtitle_2,
                       style: TextStyle(
                         fontFamily: 'Open Sans',
                         fontSize: 12.0,
@@ -212,9 +210,20 @@ class _ContactsScreenState extends State<AddEmergencyContactsScreen> {
   } // // Contact Fields Form
 
   Widget _buildContactFields() {
+    final localizations = AppLocalizations.of(context)!;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
+        Text(
+         localizations.add_emergency_contact_section_title,
+          style: TextStyle(
+            fontFamily: 'Open Sans',
+            fontSize: 16.0,
+            fontWeight: FontWeight.bold,
+            color: Color(0xFF000000),
+            wordSpacing: 0.0,
+          ),
+        ),
         // First Name
         TextField(
           controller: _firstNameController,

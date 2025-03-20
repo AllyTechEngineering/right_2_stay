@@ -795,5 +795,25 @@
     "call_to_action_content_2": "Ayuda a Alguien a Mantenerse a Salvo\n- Comparte Esta App",
     "@call_to_action_content_2": {
         "description": "Part 2 of content for the call to action card"
+    },
+    "add_emergency_contacts_title": "Configure Sus Contactos de Emergencia",
+    "@add_emergency_contacts_title": {
+        "description": "Title for the Add Emergency Contacts screen"
+    },
+    "add_emergency_view_button_title": "Ver Tus Contactos",
+    "@add_emergency_view_button_title": {
+        "description": "Title for view your contacts button"
+    },
+    "add_emergency_contacts_subtitle_1": "Al presionar el botón \"No me deporte\", sus contactos de emergencia recibirán una alerta al instante. Aquí puede personalizar el mensaje para cada contacto y adjuntar documentos importantes que puedan necesitar para actuar en su nombre.",
+    "@add_emergency_contacts_subtitle_1": {
+        "description": "Subtitle 1 for the Add Emergency Contacts screen"
+    },
+    "add_emergency_contacts_subtitle_2": "• Agrega a las personas de tu confianza para que sean notificadas en caso de una emergencia.\n\n • Personaliza tu mensaje de emergencia para cada contacto o usa el mensaje predeterminado.\n\n• Carga documentos como un poder notarial (POA) o una identificación para que tengan lo que necesitan para ayudarte de inmediato.",
+    "@add_emergency_contacts_subtitle_2": {
+        "description": "Button text for adding emergency contacts"
+    },
+    "add_emergency_contact_section_title": "Información del Contacto",
+    "@add_emergency_contact_section_title": {
+        "description": "Add new contact section title"
     }
 }

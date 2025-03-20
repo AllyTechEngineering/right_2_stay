@@ -795,5 +795,25 @@
     "call_to_action_content_2": "Help Someone Stay Safe - Share this App",
     "@call_to_action_content_2": {
         "description": "Part 2 of content for the call to action card"
+    },
+    "add_emergency_contacts_title": "Set Up Your Emergency Contacts",
+    "@add_emergency_contacts_title": {
+        "description": "Title for the Add Emergency Contacts screen"
+    },
+    "add_emergency_view_button_title": "View Your Contacts",
+    "@add_emergency_view_button_title": {
+        "description": "Title for view your contacts button"
+    },
+    "add_emergency_contacts_subtitle_1": "When you press the Don't 'Deport Me button', your emergency contacts will instantly receive an alert. Here, you can customize your message for each contact and attach important documents they may need to act on your behalf.",
+    "@add_emergency_contacts_subtitle_1": {
+        "description": "Subtitle 1 for the Add Emergency Contacts screen"
+    },
+    "add_emergency_contacts_subtitle_2": "• Add the people you trust to be notified in case of an emergency.\n\n • Customize your emergency message for each contact or use the default message.\n\n• Upload documents like a Power of Attorney (POA) or identification so they have what they need to help you immediately.",
+    "@add_emergency_contacts_subtitle_2": {
+        "description": "Button text for adding emergency contacts"
+    },
+    "add_emergency_contact_section_title": "Contact Information",
+    "@add_emergency_contact_section_title": {
+        "description": "Add new contact section title"
     }
 }
