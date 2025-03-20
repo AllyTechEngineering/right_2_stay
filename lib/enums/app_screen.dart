@@ -1,6 +1,7 @@
 enum AppScreen {
   home,
   addContacts,
+  viewContacts,
   rights,
   legal,
   resources,

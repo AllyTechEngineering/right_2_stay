@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
-import 'package:right_2_stay/utilities/url_launcher_helpers.dart';
+// import 'package:right_2_stay/utilities/url_launcher_helpers.dart';
 
 class PrivateSecureCard extends StatelessWidget {
   const PrivateSecureCard({super.key});
@@ -75,7 +75,7 @@ class PrivateSecureCard extends StatelessWidget {
                   ); // Navigate to privacy policy screen
                 },
                 child: Text(
-                 localizations.private_secure_content_3,
+                  localizations.private_secure_content_3,
                   style: TextStyle(
                     fontSize: 16,
                     color: Colors.blue,

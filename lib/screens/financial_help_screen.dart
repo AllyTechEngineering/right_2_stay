@@ -68,7 +68,7 @@ class _FinancialHelpScreenState extends State<FinancialHelpScreen> {
         leading: IconButton(
           icon: const Icon(Icons.arrow_back),
           onPressed: () {
-            Navigator.pop(context);
+            Navigator.pushNamed(context, '/home');
           },
         ),
       ),

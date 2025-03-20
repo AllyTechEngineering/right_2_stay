@@ -20,20 +20,21 @@ class _HealthCareScreenState extends State<HealthCareScreen> {
   @override
   Widget build(BuildContext context) {
     final localizations = AppLocalizations.of(context)!;
-     final List<CategoryModel> category = HealthcareCatList.getCategory(context);
-    return Scaffold(backgroundColor: Color(0xffF8FAFC),
+    final List<CategoryModel> category = HealthcareCatList.getCategory(context);
+    return Scaffold(
+      backgroundColor: Color(0xffF8FAFC),
       appBar: AppBar(
         toolbarHeight: MediaQuery.of(context).size.height * 0.10,
         title: Center(
           child: SizedBox(
             width: MediaQuery.of(context).size.width * 1.0,
             child: Text(
-               style: TextStyle(
-                  fontSize: 18.0,
-                  color: Colors.white,
-                  fontFamily: 'OpenSans',
-                  fontWeight: FontWeight.bold,
-                ),
+              style: TextStyle(
+                fontSize: 18.0,
+                color: Colors.white,
+                fontFamily: 'OpenSans',
+                fontWeight: FontWeight.bold,
+              ),
               localizations.kyr_healthcare_title,
               textAlign: TextAlign.center,
               maxLines: 4,
@@ -46,7 +47,7 @@ class _HealthCareScreenState extends State<HealthCareScreen> {
         leading: IconButton(
           icon: const Icon(Icons.arrow_back),
           onPressed: () {
-            Navigator.pop(context);
+            Navigator.pushNamed(context, '/home');
           },
         ),
       ),

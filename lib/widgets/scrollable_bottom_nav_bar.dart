@@ -45,7 +45,9 @@ class _ScrollableBottomNavBarState extends State<ScrollableBottomNavBar> {
     if (oldWidget.currentScreen != widget.currentScreen) {
       // debugPrint('Scrolling to ${widget.currentScreen}');
       // Find the active nav item.
-      final activeItem = _items.firstWhere((item) => item.screen == widget.currentScreen);
+      final activeItem = _items.firstWhere(
+        (item) => item.screen == widget.currentScreen,
+      );
       // debugPrint('Active item: $activeItem');
       if (activeItem.key.currentContext != null) {
         // debugPrint('Active item context: ${activeItem.key.currentContext}');
@@ -74,6 +76,8 @@ class _ScrollableBottomNavBarState extends State<ScrollableBottomNavBar> {
         return localizations.home_title;
       case AppScreen.addContacts:
         return localizations.contacts_title;
+      case AppScreen.viewContacts:
+        return localizations.contacts_title;
       case AppScreen.rights:
         return localizations.your_rights_title;
       case AppScreen.legal:
@@ -98,38 +102,48 @@ class _ScrollableBottomNavBarState extends State<ScrollableBottomNavBar> {
         controller: _scrollController,
         scrollDirection: Axis.horizontal,
         child: Row(
-          children: _items.map((item) {
-            final bool isActive = item.screen == widget.currentScreen;
-            return GestureDetector(
-              onTap: () => widget.onItemSelected(item.screen),
-              child: Container(
-                key: item.key, // Attach the GlobalKey here.
-                width: itemWidth,
-                padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 8),
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  crossAxisAlignment: CrossAxisAlignment.center,
-                  children: [
-                    Icon(
-                      item.icon,
-                      color: isActive ? Color.fromARGB(255, 34, 104, 175) : Color.fromARGB(255, 152, 144, 144),
-                      size: isActive ? 32 : 25,
+          children:
+              _items.map((item) {
+                final bool isActive = item.screen == widget.currentScreen;
+                return GestureDetector(
+                  onTap: () => widget.onItemSelected(item.screen),
+                  child: Container(
+                    key: item.key, // Attach the GlobalKey here.
+                    width: itemWidth,
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 4,
+                      vertical: 8,
                     ),
-                    const SizedBox(height: 4),
-                    Text(
-                      _getLabelForScreen(context, item.screen),
-                      textAlign: TextAlign.center,
-                      style: TextStyle(
-                        color: isActive ? Color.fromARGB(255, 34, 104, 175) : Color.fromARGB(255, 152, 144, 144),
-                        fontSize: isActive ? 14.0 : 12.0,
-                        fontWeight: FontWeight.bold,
-                      ),
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      crossAxisAlignment: CrossAxisAlignment.center,
+                      children: [
+                        Icon(
+                          item.icon,
+                          color:
+                              isActive
+                                  ? Color.fromARGB(255, 34, 104, 175)
+                                  : Color.fromARGB(255, 152, 144, 144),
+                          size: isActive ? 32 : 25,
+                        ),
+                        const SizedBox(height: 4),
+                        Text(
+                          _getLabelForScreen(context, item.screen),
+                          textAlign: TextAlign.center,
+                          style: TextStyle(
+                            color:
+                                isActive
+                                    ? Color.fromARGB(255, 34, 104, 175)
+                                    : Color.fromARGB(255, 152, 144, 144),
+                            fontSize: isActive ? 14.0 : 12.0,
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                      ],
                     ),
-                  ],
-                ),
-              ),
-            );
-          }).toList(),
+                  ),
+                );
+              }).toList(),
         ),
       ),
     );

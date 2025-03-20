@@ -48,6 +48,7 @@ class EmergencyContactsService {
     try {
       List<EmergencyContactsModel> contacts = await loadContacts();
       contacts.add(contact);
+      debugPrint("Added contact: ${contact.toString()}");
       await saveContacts(contacts, onError: onError);
     } catch (e) {
       debugPrint("Error adding contact: $e");

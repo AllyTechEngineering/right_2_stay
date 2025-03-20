@@ -67,7 +67,7 @@ class _PoliceStopsScreenState extends State<PoliceStopsScreen> {
         leading: IconButton(
           icon: const Icon(Icons.arrow_back),
           onPressed: () {
-            Navigator.pop(context);
+            Navigator.pushNamed(context, '/home');
           },
         ),
       ),

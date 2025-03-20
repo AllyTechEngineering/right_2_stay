@@ -8,6 +8,7 @@ import 'package:right_2_stay/widgets/language_toggle_button_widget.dart';
 import 'package:right_2_stay/widgets/scrollable_bottom_nav_bar.dart';
 import 'package:right_2_stay/widgets/url_view_widget.dart';
 import 'package:right_2_stay/enums/app_screen.dart';
+
 class KnowYourRightsScreen extends StatefulWidget {
   const KnowYourRightsScreen({super.key});
 
@@ -64,7 +65,8 @@ class _KnowYourRightsScreenState extends State<KnowYourRightsScreen> {
       ),
     ];
 
-    return Scaffold(backgroundColor: Color(0xffF8FAFC),
+    return Scaffold(
+      backgroundColor: Color(0xffF8FAFC),
       appBar: AppBar(
         toolbarHeight: MediaQuery.of(context).size.height * 0.10,
         title: Text(localizations.your_rights_title),
@@ -72,7 +74,7 @@ class _KnowYourRightsScreenState extends State<KnowYourRightsScreen> {
         leading: IconButton(
           icon: const Icon(Icons.arrow_back),
           onPressed: () {
-            Navigator.pop(context);
+            Navigator.pushNamed(context, '/home');
           },
         ),
       ),

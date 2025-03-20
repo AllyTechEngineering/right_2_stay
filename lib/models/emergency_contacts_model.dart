@@ -1,20 +1,20 @@
 class EmergencyContactsModel {
-  final String firstName;
-  final String lastName;
-  final String mobilePhoneNumber;
-  final String emailAddress;
-  final String counsulateContactName;
-  final String counsulatePhoneNumber;
-  final String emergencyMessage;
+  String firstName = '-';
+  String lastName = '-';
+  String mobilePhoneNumber = '-';
+  String emailAddress = '-';
+  String emergencyMessage = '-';
+  bool isConsulate = false;
+  String counsulateCountry = '-';
 
-  const EmergencyContactsModel({
+  EmergencyContactsModel({
     required this.firstName,
     required this.lastName,
     required this.mobilePhoneNumber,
     required this.emailAddress,
-    required this.counsulateContactName,
-    required this.counsulatePhoneNumber,
     required this.emergencyMessage,
+    this.isConsulate = false,
+    this.counsulateCountry = '',
   });
 
   // Convert object to JSON Map
@@ -24,9 +24,9 @@ class EmergencyContactsModel {
       'lastName': lastName,
       'mobilePhoneNumber': mobilePhoneNumber,
       'emailAddress': emailAddress,
-      'counsulateContactName': counsulateContactName,
-      'counsulatePhoneNumber': counsulatePhoneNumber,
       'emergencyMessage': emergencyMessage,
+      'isConsulate': isConsulate,
+      'counsulateCountry': counsulateCountry,
     };
   }
 
@@ -37,9 +37,14 @@ class EmergencyContactsModel {
       lastName: json['lastName'],
       mobilePhoneNumber: json['mobilePhoneNumber'],
       emailAddress: json['emailAddress'],
-      counsulateContactName: json['counsulateContactName'],
-      counsulatePhoneNumber: json['counsulatePhoneNumber'],
       emergencyMessage: json['emergencyMessage'],
+      isConsulate: json['isConsulate'],
+      counsulateCountry: json['counsulateCountry'],
     );
+  }
+
+  @override
+  String toString() {
+    return 'EmergencyContactsModel(firstName: $firstName, lastName: $lastName, mobilePhoneNumber: $mobilePhoneNumber, emailAddress: $emailAddress,isConsulate: $isConsulate, counsulateCountry: $counsulateCountry,emergencyMessage: $emergencyMessage)';
   }
 }

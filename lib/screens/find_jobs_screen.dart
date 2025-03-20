@@ -58,7 +58,8 @@ class _FindJobsScreenState extends State<FindJobsScreen> {
   @override
   Widget build(BuildContext context) {
     final localizations = AppLocalizations.of(context)!;
-    return Scaffold(backgroundColor: Color(0xffF8FAFC),
+    return Scaffold(
+      backgroundColor: Color(0xffF8FAFC),
       appBar: AppBar(
         toolbarHeight: MediaQuery.of(context).size.height * 0.10,
         title: Text(localizations.find_jobs_title),
@@ -66,7 +67,7 @@ class _FindJobsScreenState extends State<FindJobsScreen> {
         leading: IconButton(
           icon: const Icon(Icons.arrow_back),
           onPressed: () {
-            Navigator.pop(context);
+            Navigator.pushNamed(context, '/home');
           },
         ),
       ),
