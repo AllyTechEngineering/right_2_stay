@@ -672,7 +672,7 @@
     "@my_right_to_stay_title": {
         "description": "Título sobre el derecho a quedarse"
     },
-    "kyr_home_screen_title": "Conozca sus derechos.\nExplore sus opciones.\nUn toque, protección instantánea.",
+    "kyr_home_screen_title": "Conozca sus derechos. Explore sus opciones. Un toque, protección instantánea.",
     "@kyr_home_screen_title": {
         "description": "Title for the Know Your Rights screen"
     },
@@ -747,5 +747,53 @@
     "emergency_lifeline_content_5": "Configurar Alertas de Emergencia",
     "@emergency_lifeline_content_5": {
         "description": "Button text for setup emergency alerts"
+    },
+    "kyr_card_content_1": "Conozca Sus Derechos ",
+    "@kyr_card_content_1": {
+        "description": "Part 1 of content for the Know Your Rights card"
+    },
+    "kyr_card_content_1a": " - Incluso Sin Internet",
+    "@kyr_card_content_1a": {
+        "description": "Part 1 of content for the Know Your Rights card"
+    },
+    "kyr_card_content_2": "Acceda a información legal clara en cualquier momento para saber exactamente qué hacer si las autoridades le interrogan.",
+    "@kyr_card_content_2": {
+        "description": "Part 2 of content for the Know Your Rights card"
+    },
+    "kyr_card_content_3": "Descargar una Tarjeta\nde Derechos Imprimible",
+    "@kyr_card_content_3": {
+        "description": "Button text for learn more"
+    },
+    "live_support_content_1": "Obtenga Soporte en Vivo 24/7",
+    "@live_support_content_1": {
+        "description": "Part 1 of content for the live support card"
+    },
+    "live_support_content_2": "Conéctese con expertos legales del CIAM para obtener apoyo migratorio de emergencia.",
+    "@live_support_content_2": {
+        "description": "Part 2 of content for the live support card"
+    },
+    "live_support_content_3": "Llamada Para Ayuda Inmediata",
+    "@live_support_content_3": {
+        "description": "Button text for get help now"
+    },
+    "private_secure_content_1": "Manténgase 100% Privado y Seguro",
+    "@private_secure_content_1": {
+        "description": "Part 1 of content for the private and secure card"
+    },
+    "private_secure_content_2": "\u2023 No se requiere información personal: completamente anónimo.\n\u2023 Sin seguimiento, sin recopilación de datos: su seguridad es lo primero.\n\u2023 Sin vínculos con el gobierno: MyRightToStay es completamente independiente.",
+    "@private_secure_content_2": {
+        "description": "Part 2 of content for the private and secure card"
+    },
+    "private_secure_content_3": "Cómo Protegemos su Privacidad",
+    "@private_secure_content_3": {
+        "description": "Button text for learn more"
+    },
+    "call_to_action_content_1": "Empieza Ahora",
+    "@call_to_action_content_1": {
+        "description": "Part 1 of content for the call to action card"
+    },
+    "call_to_action_content_2": "Ayuda a Alguien a Mantenerse a Salvo\n- Comparte Esta App",
+    "@call_to_action_content_2": {
+        "description": "Part 2 of content for the call to action card"
     }
 }

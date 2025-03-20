@@ -10,7 +10,7 @@ class CallToActionButtons extends StatelessWidget {
     final localizations = AppLocalizations.of(context)!;
     double screenWidth = MediaQuery.of(context).size.width;
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 8.0), // Outer padding
+      padding: EdgeInsets.all(screenWidth * 0.005), // Outer padding
       child: Column(
         children: [
           // Primary "Get Started Now" Button
@@ -21,37 +21,54 @@ class CallToActionButtons extends StatelessWidget {
                 Navigator.of(context).pushNamed(''); // Navigate to Get Started
               },
               style: ElevatedButton.styleFrom(
-                backgroundColor: Colors.blue, // Button color
-                padding: EdgeInsets.symmetric(vertical: 14), // Padding
+                backgroundColor: Color.fromARGB(
+                  255,
+                  29,
+                  122,
+                  199,
+                ), // Button color
+                padding: EdgeInsets.symmetric(vertical: 7), // Padding
                 shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(25.0), // Rounded corners
+                  borderRadius: BorderRadius.circular(16.0), // Rounded corners
                 ),
               ),
               child: Text(
-                "Get Started Now",
-                style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: Colors.white),
+                localizations.call_to_action_content_1,
+                style: TextStyle(
+                  fontSize: 16,
+                  fontWeight: FontWeight.bold,
+                  color: Colors.white,
+                  fontFamily: 'Open Sans', // Custom font
+                ),
               ),
             ),
           ),
           SizedBox(height: 8), // Space between buttons
-
           // Secondary "Share This App" Button (Outlined)
           SizedBox(
             width: double.infinity, // Full width
-            child: OutlinedButton.icon(
+            child: ElevatedButton.icon(
               onPressed: () {
                 Navigator.of(context).pushNamed(''); // Navigate to Share App
               },
-              icon: Icon(Icons.share, color: Colors.blue), // Left icon
+              icon: Icon(
+                Icons.share,
+                color: const Color.fromARGB(255, 6, 89, 156),
+              ), // Left icon
               label: Text(
-                "Help Someone Stay Safe - Share This App",
-                style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: Colors.blue),
+                localizations.call_to_action_content_2,
+                style: TextStyle(
+                  fontSize: 14,
+                  fontWeight: FontWeight.bold,
+                  color: Color.fromARGB(255, 29, 122, 199),
+                ),
+                textAlign: TextAlign.center,
               ),
-              style: OutlinedButton.styleFrom(
-                padding: EdgeInsets.symmetric(vertical: 14), // Padding
+              style: ElevatedButton.styleFrom(
+                padding: EdgeInsets.symmetric(vertical: 7), // Padding
                 side: BorderSide(color: Colors.blue.shade300), // Border color
                 shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(25.0), // Rounded corners
+                  borderRadius: BorderRadius.circular(16.0), // Rounded corners
                 ),
               ),
             ),

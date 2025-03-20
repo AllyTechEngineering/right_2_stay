@@ -88,7 +88,7 @@ class EmergencyLifeline extends StatelessWidget {
                 onPressed: () {
                   Navigator.of(
                     context,
-                  ).pushNamed('/setup-emergency'); // Navigate to setup screen
+                  ).pushNamed('/contacts'); // Navigate to setup screen
                 },
                 style: ElevatedButton.styleFrom(
                   backgroundColor: Colors.green, // Button color

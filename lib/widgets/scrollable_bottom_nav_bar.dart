@@ -24,10 +24,10 @@ class _ScrollableBottomNavBarState extends State<ScrollableBottomNavBar> {
   // Create a list of navigation items with GlobalKeys.
   final List<_NavBarItem> _items = [
     _NavBarItem(icon: Icons.home, screen: AppScreen.home),
-    _NavBarItem(icon: Icons.contacts, screen: AppScreen.contacts),
-    _NavBarItem(icon: Icons.info, screen: AppScreen.rights),
+    _NavBarItem(icon: Icons.contact_emergency, screen: AppScreen.contacts),
+    _NavBarItem(icon: Icons.assured_workload, screen: AppScreen.rights),
     _NavBarItem(icon: Icons.gavel, screen: AppScreen.legal),
-    _NavBarItem(icon: Icons.book, screen: AppScreen.resources),
+    _NavBarItem(icon: Icons.manage_accounts, screen: AppScreen.resources),
     _NavBarItem(icon: Icons.business_center, screen: AppScreen.services),
     _NavBarItem(icon: Icons.work, screen: AppScreen.jobs),
     _NavBarItem(icon: Icons.settings, screen: AppScreen.settings),
@@ -93,7 +93,7 @@ class _ScrollableBottomNavBarState extends State<ScrollableBottomNavBar> {
   Widget build(BuildContext context) {
     return Container(
       height: 100.0, // Adjust height as needed.
-      color: Theme.of(context).bottomNavigationBarTheme.backgroundColor ?? Colors.blue,
+      color: Color(0xffF8FAFC),
       child: SingleChildScrollView(
         controller: _scrollController,
         scrollDirection: Axis.horizontal,
@@ -112,7 +112,7 @@ class _ScrollableBottomNavBarState extends State<ScrollableBottomNavBar> {
                   children: [
                     Icon(
                       item.icon,
-                      color: isActive ? Colors.black : Color(0xffF8FAFC),
+                      color: isActive ? Color.fromARGB(255, 34, 104, 175) : Color.fromARGB(255, 152, 144, 144),
                       size: isActive ? 32 : 25,
                     ),
                     const SizedBox(height: 4),
@@ -120,7 +120,7 @@ class _ScrollableBottomNavBarState extends State<ScrollableBottomNavBar> {
                       _getLabelForScreen(context, item.screen),
                       textAlign: TextAlign.center,
                       style: TextStyle(
-                        color: isActive ? Colors.black : Color(0xffF8FAFC),
+                        color: isActive ? Color.fromARGB(255, 34, 104, 175) : Color.fromARGB(255, 152, 144, 144),
                         fontSize: isActive ? 14.0 : 12.0,
                         fontWeight: FontWeight.bold,
                       ),

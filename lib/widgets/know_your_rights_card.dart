@@ -9,9 +9,9 @@ class KnowYourRightsCard extends StatelessWidget {
     final localizations = AppLocalizations.of(context)!;
     double screenWidth = MediaQuery.of(context).size.width;
     return Padding(
-      padding: EdgeInsets.all(screenWidth * 0.005),  // Outer padding
+      padding: EdgeInsets.all(screenWidth * 0.005), // Outer padding
       child: Container(
-        width:double.infinity,
+        width: double.infinity,
         decoration: BoxDecoration(
           color: Colors.white, // Background color
           borderRadius: BorderRadius.circular(12.0), // Rounded corners
@@ -40,11 +40,12 @@ class KnowYourRightsCard extends StatelessWidget {
                         fontSize: 18,
                         fontWeight: FontWeight.bold,
                         color: Colors.black,
+                        fontFamily: 'OpenSans',
                       ),
                       children: [
-                        TextSpan(text: "Know Your Rights – "),
+                        TextSpan(text: localizations.kyr_card_content_1),
                         TextSpan(
-                          text: "Even Without Internet",
+                          text: localizations.kyr_card_content_1a,
                           style: TextStyle(fontWeight: FontWeight.bold),
                         ),
                       ],
@@ -56,7 +57,7 @@ class KnowYourRightsCard extends StatelessWidget {
             SizedBox(height: 12), // Space between title and description
             // Description
             Text(
-              "Access clear legal information anytime so you know exactly what to do if questioned by authorities.",
+              localizations.kyr_card_content_2,
               style: TextStyle(fontSize: 16, color: Colors.black87),
               softWrap: true, // Ensures text wraps properly
             ),
@@ -74,17 +75,27 @@ class KnowYourRightsCard extends StatelessWidget {
                   Icons.file_download,
                   color: Colors.white,
                 ), // Left icon
-                label: Text("Download a Printable Rights Card"),
+                label: Text(
+                  localizations.kyr_card_content_3,
+                  style: TextStyle(
+                    color: Colors.white,
+                    fontSize: 12,
+                    fontFamily: 'OpenSans',
+                    wordSpacing: -1.0,
+                  ),
+                  softWrap: true,
+                  maxLines: 2,
+                  textAlign: TextAlign.center,
+                ),
                 style: ElevatedButton.styleFrom(
                   backgroundColor: Colors.purple, // Button color
-                  padding: EdgeInsets.symmetric(vertical: 14), // Padding
+                  padding: EdgeInsets.symmetric(vertical: 7), // Padding
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(8.0), // Rounded corners
                   ),
                 ),
               ),
             ),
-            
           ],
         ),
       ),

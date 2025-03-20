@@ -672,7 +672,7 @@
     "@my_right_to_stay_title": {
         "description": "My Right to Stay title"
     },
-    "kyr_home_screen_title": "Know your rights.\nExplore your options.\nOne touch, instant protection.",
+    "kyr_home_screen_title": "Know your rights. Explore your options. One touch, instant protection.",
     "@kyr_home_screen_title": {
         "description": "Title for the Know Your Rights screen"
     },
@@ -747,5 +747,53 @@
     "emergency_lifeline_content_5": "Set Up Emergency Alerts",
     "@emergency_lifeline_content_5": {
         "description": "Button text for setup emergency alerts"
+    },
+    "kyr_card_content_1": "Know Your Rights ",
+    "@kyr_card_content_1": {
+        "description": "Part 1 of content for the Know Your Rights card"
+    },
+    "kyr_card_content_1a": "- Even Without Internet",
+    "@kyr_card_content_1a": {
+        "description": "Part 1 of content for the Know Your Rights card"
+    },
+    "kyr_card_content_2": "Access clear legal information anytime so you know exactly what to do if questioned by authorities.",
+    "@kyr_card_content_2": {
+        "description": "Part 2 of content for the Know Your Rights card"
+    },
+    "kyr_card_content_3": "Download a Printable Rights Card",
+    "@kyr_card_content_3": {
+        "description": "Button text for learn more"
+    },
+    "live_support_content_1": "Get 24/7 Live Support",
+    "@live_support_content_1": {
+        "description": "Part 1 of content for the live support card"
+    },
+    "live_support_content_2": "Connect with legal experts at CIAM for emergency immigration support.",
+    "@live_support_content_2": {
+        "description": "Part 2 of content for the live support card"
+    },
+    "live_support_content_3": "Call For Immediate Help",
+    "@live_support_content_3": {
+        "description": "Button text for get help now"
+    },
+    "private_secure_content_1": "Stay 100% Private & Secure",
+    "@private_secure_content_1": {
+        "description": "Part 1 of content for the private and secure card"
+    },
+    "private_secure_content_2": "\u2023 No personal info required—completely anonymous.\n\u2023 No tracking, no data collection—your safety comes first.\n\u2023 No government ties—MyRightToStay is completely independent.",
+    "@private_secure_content_2": {
+        "description": "Part 2 of content for the private and secure card"
+    },
+    "private_secure_content_3": "How We Protect Your Privacy",
+    "@private_secure_content_3": {
+        "description": "Button text for learn more"
+    },
+    "call_to_action_content_1": "Get Started Now",
+    "@call_to_action_content_1": {
+        "description": "Part 1 of content for the call to action card"
+    },
+    "call_to_action_content_2": "Help Someone Stay Safe - Share this App",
+    "@call_to_action_content_2": {
+        "description": "Part 2 of content for the call to action card"
     }
 }

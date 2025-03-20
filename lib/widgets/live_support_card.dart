@@ -53,7 +53,7 @@ class LiveSupportCard extends StatelessWidget {
                             ),
                           ),
                         ),
-                        TextSpan(text: "Get 24/7 Live Support"),
+                        TextSpan(text: localizations.live_support_content_1),
                       ],
                     ),
                   ),
@@ -63,7 +63,7 @@ class LiveSupportCard extends StatelessWidget {
             SizedBox(height: 12), // Space between title and description
             // Description
             Text(
-              "Connect with legal experts at CIAM for emergency immigration support.",
+              localizations.live_support_content_2,
               style: TextStyle(fontSize: 16, color: Colors.black87),
               softWrap: true, // Ensures text wraps properly
             ),
@@ -85,7 +85,7 @@ class LiveSupportCard extends StatelessWidget {
                   ),
                 ),
                 child: Text(
-                  "Call for Immediate Help",
+                  localizations.live_support_content_3,
                   style: TextStyle(
                     fontSize: 16,
                     fontWeight: FontWeight.bold,

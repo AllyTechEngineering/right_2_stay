@@ -107,21 +107,24 @@ class _HomeScreenState extends State<HomeScreen> {
                 decoration: CustomDecorations.gradientContainer(isActive: true),
                 child: Row(
                   crossAxisAlignment: CrossAxisAlignment.center,
-                  mainAxisAlignment: MainAxisAlignment.center,
+                  mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                   children: [
                     SizedBox(width: 10.0),
                     Icon(Icons.balance, size: 30.0, color: Colors.black),
                     SizedBox(width: 10.0),
-                    Text(
-                      localizations.kyr_home_screen_title,
-                      style: TextStyle(
-                        fontFamily: 'Open Sans',
-                        fontSize: 16.0,
-                        fontWeight: FontWeight.bold,
-                        color: Colors.black,
+                    Flexible(
+                      child: Text(
+                        localizations.kyr_home_screen_title,
+                        style: TextStyle(
+                          fontFamily: 'Open Sans',
+                          fontSize: 18.0,
+                          fontWeight: FontWeight.bold,
+                          color: Color.fromARGB(255, 7, 71, 135),
+                          wordSpacing: -1.0,
+                        ),
+                        softWrap: true,
+                        textAlign: TextAlign.center,
                       ),
-                      softWrap: true,
-                      textAlign: TextAlign.center,
                     ),
                   ],
                 ),
@@ -138,9 +141,9 @@ class _HomeScreenState extends State<HomeScreen> {
                   localizations.mrts_home_screen_safe_title,
                   style: TextStyle(
                     fontFamily: 'Open Sans',
-                    fontSize: 16.0,
+                    fontSize: 18.0,
                     fontWeight: FontWeight.bold,
-                    color: Color.fromARGB(255, 9, 62, 114),
+                    color: Color.fromARGB(255, 7, 71, 135),
                   ),
                   textAlign: TextAlign.center,
                 ),
@@ -172,8 +175,8 @@ class _HomeScreenState extends State<HomeScreen> {
                     elevation: 8.0, // Controls the shadow effect
                     shadowColor: Colors.black, // Shadow color
                     child: Container(
-                      width: 150.0,
-                      height: 150.0,
+                      width: 140.0,
+                      height: 140.0,
                       decoration: BoxDecoration(
                         shape: BoxShape.circle,
                         gradient: RadialGradient(
@@ -226,6 +229,7 @@ class _HomeScreenState extends State<HomeScreen> {
                         fontSize: 20.0,
                         fontWeight: FontWeight.bold,
                         fontFamily: 'Open Sans',
+                        wordSpacing: -2.1,
                       ),
                       softWrap: true, // Ensures text wraps properly
                       maxLines: 3,
@@ -247,7 +251,9 @@ class _HomeScreenState extends State<HomeScreen> {
                               fontSize: 18.0,
                               fontWeight: FontWeight.normal,
                               fontFamily: 'Open Sans',
+                              wordSpacing: -2.1,
                             ),
+                            
                           ), // Normal text
                           TextSpan(
                             text:
@@ -258,6 +264,7 @@ class _HomeScreenState extends State<HomeScreen> {
                               fontSize: 18.0,
                               fontWeight: FontWeight.bold,
                               fontFamily: 'Open Sans',
+                              wordSpacing: -2.1,
                             ),
                           ),
                           TextSpan(
@@ -267,6 +274,7 @@ class _HomeScreenState extends State<HomeScreen> {
                               fontSize: 18.0,
                               fontWeight: FontWeight.normal,
                               fontFamily: 'Open Sans',
+                              wordSpacing: -2.1,
                             ),
                           ), // Normal text
                         ],

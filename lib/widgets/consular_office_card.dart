@@ -63,7 +63,7 @@ class ConsularOfficeCard extends StatelessWidget {
             // Description Text
             Text(
               localizations.mrts_home_screen_consular_2,
-              style: TextStyle(fontSize: 16, color: Colors.black87),
+              style: TextStyle(fontSize: 16, color: Colors.black),
               softWrap: true, // Ensures text wraps properly
             ),
             SizedBox(height: 16), // Space between text and button
@@ -81,8 +81,8 @@ class ConsularOfficeCard extends StatelessWidget {
                   ); // Navigate to EmergenciesScreen
                 },
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: Colors.blue, // Button color
-                  padding: EdgeInsets.symmetric(vertical: 14), // Padding
+                  backgroundColor: const Color.fromARGB(255, 9, 101, 175), // Button color
+                  padding: EdgeInsets.symmetric(vertical: 7), // Padding
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(8.0), // Rounded corners
                   ),

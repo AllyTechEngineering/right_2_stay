@@ -14,7 +14,7 @@ class PrivateSecureCard extends StatelessWidget {
       child: Container(
         width: double.infinity,
         decoration: BoxDecoration(
-          color: Colors.white, // Background color
+          color: Color.fromARGB(255, 219, 241, 243), // Background color
           borderRadius: BorderRadius.circular(12.0), // Rounded corners
           border: Border.all(color: Colors.blue.shade100), // Light border
         ),
@@ -51,7 +51,7 @@ class PrivateSecureCard extends StatelessWidget {
                             ), // Small lock emoji
                           ),
                         ),
-                        TextSpan(text: "Stay 100% Private & Secure"),
+                        TextSpan(text: localizations.private_secure_content_1),
                       ],
                     ),
                   ),
@@ -61,9 +61,7 @@ class PrivateSecureCard extends StatelessWidget {
             SizedBox(height: 12), // Space between title and description
             // Description
             Text(
-              "\u2023 No personal info required—completely anonymous.\n"
-              "\u2023 No tracking, no data collection—your safety comes first.\n"
-              "\u2023 No government ties—MyRightToStay is completely independent.",
+              localizations.private_secure_content_2,
               style: TextStyle(fontSize: 16, color: Colors.black87),
               softWrap: true, // Ensures text wraps properly
             ),
@@ -77,7 +75,7 @@ class PrivateSecureCard extends StatelessWidget {
                   ); // Navigate to privacy policy screen
                 },
                 child: Text(
-                  "How We Protect Your Privacy",
+                 localizations.private_secure_content_3,
                   style: TextStyle(
                     fontSize: 16,
                     color: Colors.blue,
