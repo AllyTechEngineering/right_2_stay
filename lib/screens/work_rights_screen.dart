@@ -94,7 +94,7 @@ class _WorkRightsScreenState extends State<WorkRightsScreen> {
           final route =
               {
                 AppScreen.home: '/home',
-                AppScreen.contacts: '/contacts',
+                AppScreen.addContacts: '/contacts',
                 AppScreen.rights: '/rights',
                 AppScreen.legal: '/legal',
                 AppScreen.resources: '/resources',

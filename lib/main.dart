@@ -1,6 +1,7 @@
 // import 'package:right_2_stay/screens/health_care_detail_screen.dart';
 
-import 'package:right_2_stay/screens/contacts_screen.dart';
+
+import 'package:right_2_stay/screens/add_emergency_contacts_screen.dart';
 
 import 'app.dart'; // Import the barrel file
 
@@ -36,7 +37,7 @@ class MyApp extends StatelessWidget {
             routes: {
               '/': (context) => const HomeScreen(),
               '/home': (context) => const HomeScreen(),
-              '/contacts': (context) => ContactsScreen(),
+              '/contacts': (context) => AddEmergencyContactsScreen(),
               '/rights': (context) => const KnowYourRightsScreen(),
               '/legal': (context) => LegalHelpScreen(),
               '/resources': (context) => ResourcesScreen(),

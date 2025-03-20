@@ -24,7 +24,7 @@ class _ScrollableBottomNavBarState extends State<ScrollableBottomNavBar> {
   // Create a list of navigation items with GlobalKeys.
   final List<_NavBarItem> _items = [
     _NavBarItem(icon: Icons.home, screen: AppScreen.home),
-    _NavBarItem(icon: Icons.contact_emergency, screen: AppScreen.contacts),
+    _NavBarItem(icon: Icons.contact_emergency, screen: AppScreen.addContacts),
     _NavBarItem(icon: Icons.assured_workload, screen: AppScreen.rights),
     _NavBarItem(icon: Icons.gavel, screen: AppScreen.legal),
     _NavBarItem(icon: Icons.manage_accounts, screen: AppScreen.resources),
@@ -72,7 +72,7 @@ class _ScrollableBottomNavBarState extends State<ScrollableBottomNavBar> {
     switch (screen) {
       case AppScreen.home:
         return localizations.home_title;
-      case AppScreen.contacts:
+      case AppScreen.addContacts:
         return localizations.contacts_title;
       case AppScreen.rights:
         return localizations.your_rights_title;
