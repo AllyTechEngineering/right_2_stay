@@ -45,5 +45,9 @@
 			<string>UIInterfaceOrientationPortrait</string>
 			<string>UIInterfaceOrientationPortraitUpsideDown</string>
 		</array>
+		<key>NSPhotoLibraryUsageDescription</key>
+		<string>This app needs access to save captured document images.</string>
+		<key>NSCameraUsageDescription</key>
+		<string>This app needs camera access to take document photos.</string>
 	</dict>
 </plist>

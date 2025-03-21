@@ -815,5 +815,53 @@
     "add_emergency_contact_section_title": "Contact Information",
     "@add_emergency_contact_section_title": {
         "description": "Add new contact section title"
+    },
+    "add_emergency_contact_first_name": "First Name",
+    "@add_emergency_contact_first_name": {
+        "description": "Label for the contact name field"
+    },
+    "add_emergency_contact_last_name": "Last Name",
+    "@add_emergency_contact_last_name": {
+        "description": "Label for the contact name field"
+    },
+    "add_emergency_contact_phone": "Phone Number",
+    "@add_emergency_contact_phone": {
+        "description": "Label for the contact phone field"
+    },
+    "add_emergency_contact_email": "Email Address",
+    "@add_emergency_contact_email": {
+        "description": "Label for the contact email field"
+    },
+    "add_emergency_contact_consulate_title": "This is a consulate contact.",
+    "@add_emergency_contact_consulate_title": {
+        "description": "Label for the contact consulate_title field"
+    },
+    "add_emergency_contact_consulate_country": "Consulate Country",
+    "@add_emergency_contact_consulate_country": {
+        "description": "Label for the contact consulate_country field"
+    },
+    "add_emergency_contact_message_title": "Emergency Message",
+    "@add_emergency_contact_message_title": {
+        "description": "Label for the emergency message field"
+    },
+    "add_emergency_contact_message": "I need your help immediately! I am being detained or in danger. Please follow our plan. My location is included. Contact legal help or my consular office now!",
+    "@add_emergency_contact_message": {
+        "description": "Label for the custom message field"
+    },
+    "add_emergency_contact_char_cnt": "Max 350 characters",
+    "@add_emergency_contact_char_cnt": {
+        "description": "Label for the char count field"
+    },
+    "add_emergency_contact_upload_title": "Important Documents",
+    "@add_emergency_contact_upload_title": {
+        "description": "Label for the upload field"
+    },
+    "add_emergency_add_contact": "Add Contact",
+    "@add_emergency_add_contact": {
+        "description": "Label for the upload button"
+    },
+    "add_emergency_contact_upload": "Tap to take a document photo",
+    "@add_emergency_contact_upload": {
+        "description": "Label for the upload button"
     }
 }

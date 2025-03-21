@@ -712,7 +712,7 @@
     "@mrts_home_screen_content_6": {
         "description": "Part 5 of content for the My Right to Stay screen"
     },
-    "mrts_home_screen_consular_1": "Contacte a su Oficina Consular: Por Qué es Importante",   
+    "mrts_home_screen_consular_1": "Contacte a su Oficina Consular: Por Qué es Importante",
     "@mrts_home_screen_consular_1": {
         "description": "Consular Office section title"
     },
@@ -732,7 +732,7 @@
     "@emergency_lifeline_content_1": {
         "description": "Part 1 of content for the emergency lifeline"
     },
-    "emergency_lifeline_content_2":"- Su Línea de Vida de Emergencia",
+    "emergency_lifeline_content_2": "- Su Línea de Vida de Emergencia",
     "@emergency_lifeline_content_2": {
         "description": "Part 2 of content for the emergency lifeline"
     },
@@ -815,5 +815,53 @@
     "add_emergency_contact_section_title": "Información del Contacto",
     "@add_emergency_contact_section_title": {
         "description": "Add new contact section title"
+    },
+    "add_emergency_contact_first_name": "Nombre de Pila",
+    "@add_emergency_contact_first_name": {
+        "description": "Label for the contact first name field"
+    },
+    "add_emergency_contact_last_name": "Apellido",
+    "@add_emergency_contact_last_name": {
+        "description": "Label for the contact name field"
+    },
+    "add_emergency_contact_phone": "Número de Teléfono",
+    "@add_emergency_contact_phone": {
+        "description": "Label for the contact phone field"
+    },
+    "add_emergency_contact_email": "Dirección de Correo Electrónico",
+    "@add_emergency_contact_email": {
+        "description": "Label for the contact email field"
+    },
+    "add_emergency_contact_consulate_title": "Este es un contacto del consulado",
+    "@add_emergency_contact_consulate_title": {
+        "description": "Label for the contact consulate_title field"
+    },
+    "add_emergency_contact_consulate_country": "Consulado País",
+    "@add_emergency_contact_consulate_country": {
+        "description": "Label for the contact consulate_country field"
+    },
+    "add_emergency_contact_message_title": "Mensaje de Emergencia",
+    "@add_emergency_contact_message_title": {
+        "description": "Label for the emergency message field"
+    },
+    "add_emergency_contact_message": "¡Necesito su ayuda de inmediato! Estoy detenido o en peligro. Por favor, siga nuestro plan. Mi ubicación está incluida. ¡Contacte con asistencia legal o con mi oficina consular ahora!",
+    "@add_emergency_contact_message": {
+        "description": "Label for the custom message field"
+    },
+    "add_emergency_contact_char_cnt": "Máximo 350 caracteres",
+    "@add_emergency_contact_char_cnt": {
+        "description": "Label for the char count field"
+    },
+    "add_emergency_contact_upload_title": "Documentos Importantes",
+    "@add_emergency_contact_upload_title": {
+        "description": "Label for the upload field"
+    },
+    "add_emergency_add_contact": "Agregar Contacto",
+    "@add_emergency_add_contact": {
+        "description": "Label for the upload button"
+    },
+    "add_emergency_contact_upload": "Toque para tomar una foto del documento",
+    "@add_emergency_contact_upload": {
+        "description": "Label for the upload button"
     }
 }

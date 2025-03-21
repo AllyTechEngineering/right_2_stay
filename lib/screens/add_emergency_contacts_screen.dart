@@ -5,6 +5,8 @@ import 'package:right_2_stay/utilities/emergency_contacts_services.dart';
 import 'package:right_2_stay/widgets/language_toggle_button_widget.dart';
 import 'package:right_2_stay/widgets/scrollable_bottom_nav_bar.dart';
 import 'package:right_2_stay/enums/app_screen.dart';
+import 'package:right_2_stay/widgets/document_capture_widget.dart';
+import 'dart:io';
 
 class AddEmergencyContactsScreen extends StatefulWidget {
   const AddEmergencyContactsScreen({super.key});
@@ -46,6 +48,7 @@ class _ContactsScreenState extends State<AddEmergencyContactsScreen> {
   ];
   String? _selectedCountry;
   bool _isChecked = false;
+  File? _uploadedDocument;
   @override
   Widget build(BuildContext context) {
     final localizations = AppLocalizations.of(context)!;
@@ -152,12 +155,45 @@ class _ContactsScreenState extends State<AddEmergencyContactsScreen> {
                 ),
               ),
               SizedBox(height: 24),
-
               // Contact Fields
               _buildContactFields(),
-
               SizedBox(height: 20),
+              // Document Capture
+              Text(
+                localizations.add_emergency_contact_upload_title,
+                style: TextStyle(
+                  fontFamily: 'Open Sans',
+                  fontSize: 20.0,
+                  fontWeight: FontWeight.bold,
+                  color: Color(0xFF000000),
+                ),
+              ),
+              SizedBox(height: 8),
 
+              // Use the modular DocumentCapture widget
+              DocumentCaptureWidget(
+                onFileSelected: (File? file) {
+                  setState(() {
+                    _uploadedDocument = file;
+                    debugPrint("File path: ${_uploadedDocument!.path}");
+                  });
+                },
+              ),
+              SizedBox(height: 20),
+              // ElevatedButton(
+              //   onPressed: () {
+              //     if (_uploadedDocument == null) {
+              //       ScaffoldMessenger.of(context).showSnackBar(
+              //         SnackBar(content: Text("Please take a document photo.")),
+              //       );
+              //     } else {
+              //       ScaffoldMessenger.of(context).showSnackBar(
+              //         SnackBar(content: Text("Document saved to Photos!")),
+              //       );
+              //     }
+              //   },
+              //   child: Text("Save Contact"),
+              // ),
               // Save Contact Button
               SizedBox(
                 width: double.infinity,
@@ -171,7 +207,7 @@ class _ContactsScreenState extends State<AddEmergencyContactsScreen> {
                     ),
                   ),
                   child: Text(
-                    "Save Contact",
+                    localizations.add_emergency_add_contact,
                     style: TextStyle(
                       fontSize: 16,
                       fontWeight: FontWeight.bold,
@@ -215,7 +251,7 @@ class _ContactsScreenState extends State<AddEmergencyContactsScreen> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-         localizations.add_emergency_contact_section_title,
+          localizations.add_emergency_contact_section_title,
           style: TextStyle(
             fontFamily: 'Open Sans',
             fontSize: 16.0,
@@ -247,7 +283,7 @@ class _ContactsScreenState extends State<AddEmergencyContactsScreen> {
               borderRadius: BorderRadius.circular(8.0),
               borderSide: BorderSide(color: Colors.grey, width: 1.5),
             ),
-            labelText: "First Name",
+            labelText: localizations.add_emergency_contact_first_name,
             labelStyle: TextStyle(fontSize: 14, color: Colors.grey.shade700),
           ),
         ),
@@ -274,7 +310,7 @@ class _ContactsScreenState extends State<AddEmergencyContactsScreen> {
               borderRadius: BorderRadius.circular(8.0),
               borderSide: BorderSide(color: Colors.grey, width: 1.5),
             ),
-            labelText: "Last Name",
+            labelText: localizations.add_emergency_contact_last_name,
             labelStyle: TextStyle(fontSize: 14, color: Colors.grey.shade700),
           ),
         ),
@@ -301,7 +337,7 @@ class _ContactsScreenState extends State<AddEmergencyContactsScreen> {
               borderRadius: BorderRadius.circular(8.0),
               borderSide: BorderSide(color: Colors.grey, width: 1.5),
             ),
-            labelText: "Phone Number",
+            labelText: localizations.add_emergency_contact_phone,
             labelStyle: TextStyle(fontSize: 14, color: Colors.grey.shade700),
           ),
         ),
@@ -328,7 +364,7 @@ class _ContactsScreenState extends State<AddEmergencyContactsScreen> {
               borderRadius: BorderRadius.circular(8.0),
               borderSide: BorderSide(color: Colors.grey, width: 1.5),
             ),
-            labelText: "Email Address",
+            labelText: localizations.add_emergency_contact_email,
             labelStyle: TextStyle(fontSize: 14, color: Colors.grey.shade700),
           ),
         ),
@@ -344,9 +380,9 @@ class _ContactsScreenState extends State<AddEmergencyContactsScreen> {
               },
             ),
             SizedBox(height: 12),
-            const Text(
-              'This is a consulate contact.',
-              style: TextStyle(
+            Text(
+              localizations.add_emergency_contact_consulate_title,
+              style: const TextStyle(
                 fontFamily: 'Open Sans',
                 fontSize: 14.0,
                 fontWeight: FontWeight.normal,
@@ -378,7 +414,7 @@ class _ContactsScreenState extends State<AddEmergencyContactsScreen> {
               borderRadius: BorderRadius.circular(8.0),
               borderSide: BorderSide(color: Colors.grey, width: 1.5),
             ),
-            labelText: "Consulate Country",
+            labelText: localizations.add_emergency_contact_consulate_country,
             labelStyle: TextStyle(fontSize: 14, color: Colors.grey.shade700),
           ),
           value: _selectedCountry, // current value
@@ -420,12 +456,11 @@ class _ContactsScreenState extends State<AddEmergencyContactsScreen> {
               borderRadius: BorderRadius.circular(8.0),
               borderSide: BorderSide(color: Colors.grey, width: 1.5),
             ),
-            labelText: "Emergency Message",
+            labelText: localizations.add_emergency_contact_message_title,
             labelStyle: TextStyle(fontSize: 14, color: Colors.grey.shade700),
-            hintText:
-                'I need your help immediately! I am being detained or in danager. Please follow our plan. My location is included. Contact legal help or my consular office now!',
+            hintText: localizations.add_emergency_contact_message,
             hintStyle: TextStyle(fontSize: 14, color: Colors.grey.shade700),
-            helperText: 'Max 350 characters',
+            helperText: localizations.add_emergency_contact_char_cnt,
             helperStyle: TextStyle(fontSize: 14, color: Colors.grey.shade700),
             counterStyle: TextStyle(fontSize: 14, color: Colors.grey.shade700),
           ),
