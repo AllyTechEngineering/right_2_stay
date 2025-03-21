@@ -1,7 +1,8 @@
 import 'dart:convert';
 import 'package:flutter/foundation.dart' show debugPrint;
 import 'package:right_2_stay/models/emergency_contacts_model.dart';
-import 'package:shared_preferences/shared_preferences.dart';// Import the model
+import 'package:shared_preferences/shared_preferences.dart';
+
 
 class EmergencyContactsService {
   static const String _contactsKey = 'emergency_contacts';
@@ -43,12 +44,12 @@ class EmergencyContactsService {
     }
   }
 
-  // Add a new contact
+  // Add a new contact with a generated UUID
   Future<void> addContact(EmergencyContactsModel contact, {Function(String)? onError}) async {
     try {
       List<EmergencyContactsModel> contacts = await loadContacts();
       contacts.add(contact);
-      debugPrint("Added contact: ${contact.toString()}");
+      debugPrint("Added contact: ${contacts.toString()}");
       await saveContacts(contacts, onError: onError);
     } catch (e) {
       debugPrint("Error adding contact: $e");
@@ -56,11 +57,27 @@ class EmergencyContactsService {
     }
   }
 
-  // Remove a contact by phone number
-  Future<void> removeContact(String phoneNumber, {Function(String)? onError}) async {
+  // Update a contact using UUID
+  Future<void> updateContact(EmergencyContactsModel updatedContact, {Function(String)? onError}) async {
     try {
       List<EmergencyContactsModel> contacts = await loadContacts();
-      contacts.removeWhere((contact) => contact.mobilePhoneNumber == phoneNumber);
+      int index = contacts.indexWhere((contact) => contact.uuid == updatedContact.uuid);
+      if (index != -1) {
+        contacts[index] = updatedContact;
+         debugPrint("Added contact: ${contacts.toString()}");
+        await saveContacts(contacts, onError: onError);
+      }
+    } catch (e) {
+      debugPrint("Error updating contact: $e");
+      if (onError != null) onError("Failed to update emergency contact.");
+    }
+  }
+
+  // Remove a contact by UUID
+  Future<void> removeContact(String uuid, {Function(String)? onError}) async {
+    try {
+      List<EmergencyContactsModel> contacts = await loadContacts();
+      contacts.removeWhere((contact) => contact.uuid == uuid);
       await saveContacts(contacts, onError: onError);
     } catch (e) {
       debugPrint("Error removing contact: $e");

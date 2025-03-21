@@ -8,6 +8,8 @@ import 'package:right_2_stay/enums/app_screen.dart';
 import 'package:right_2_stay/widgets/document_capture_widget.dart';
 import 'dart:io';
 
+import 'package:uuid/uuid.dart';
+
 class AddEmergencyContactsScreen extends StatefulWidget {
   const AddEmergencyContactsScreen({super.key});
 
@@ -474,12 +476,13 @@ class _ContactsScreenState extends State<AddEmergencyContactsScreen> {
 
     // Get user input
     final newContact = EmergencyContactsModel(
+       uuid: const Uuid().v4(), // Generates a stable, unique ID
       firstName: _firstNameController.text.trim(),
       lastName: _lastNameController.text.trim(),
       mobilePhoneNumber: _phoneNumberController.text.trim(),
       emailAddress: _emailController.text.trim(),
       isConsulate: _isChecked,
-      counsulateCountry: _selectedCountry.toString(),
+      consulateCountry: _selectedCountry.toString(),
       emergencyMessage: _messageController.text.trim(),
     );
 

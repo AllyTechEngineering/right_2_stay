@@ -126,62 +126,33 @@ class _ViewEmergencyContactsState extends State<ViewEmergencyContactsScreen> {
                               isActive: true,
                             ),
                             child: ListTile(
-                              title: Text(
-                                'Full Name: ${contact.firstName} ${contact.lastName}',
-                                style: TextStyle(
-                                  fontFamily: 'Open Sans',
-                                  fontSize: 16.0,
-                                  fontWeight: FontWeight.bold,
-                                  color: Color(0xFF000000),
-                                ),
-                              ),
                               subtitle: Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
-                                  Text(
-                                    'Phone: ${contact.mobilePhoneNumber}',
-                                    style: TextStyle(
-                                      fontFamily: 'Open Sans',
-                                      fontSize: 16.0,
-                                      fontWeight: FontWeight.bold,
-                                      color: Color(0xFF000000),
-                                    ),
+                                  buildContactText(
+                                    label: 'Name: ',
+                                    value:
+                                        '${contact.firstName} ${contact.lastName}',
                                   ),
-                                  Text(
-                                    'Email: ${contact.emailAddress}',
-                                    style: TextStyle(
-                                      fontFamily: 'Open Sans',
-                                      fontSize: 16.0,
-                                      fontWeight: FontWeight.bold,
-                                      color: Color(0xFF000000),
-                                    ),
+                                  buildContactText(
+                                    label: 'Phone:',
+                                    value: contact.mobilePhoneNumber,
                                   ),
-                                  Text(
-                                    'Country: ${contact.counsulateCountry}',
-                                    style: TextStyle(
-                                      fontFamily: 'Open Sans',
-                                      fontSize: 16.0,
-                                      fontWeight: FontWeight.bold,
-                                      color: Color(0xFF000000),
-                                    ),
+                                  buildContactText(
+                                    label: 'Email: ',
+                                    value: contact.emailAddress,
                                   ),
-                                  Text(
-                                    'Emergency Message: ${contact.emergencyMessage}',
-                                    style: TextStyle(
-                                      fontFamily: 'Open Sans',
-                                      fontSize: 16.0,
-                                      fontWeight: FontWeight.bold,
-                                      color: Color(0xFF000000),
-                                    ),
+                                  buildContactText(
+                                    label: 'Country: ',
+                                    value: contact.consulateCountry,
                                   ),
-                                  Text(
-                                    'Consulate Contact: ${boolToYesNo(contact.isConsulate)}',
-                                    style: TextStyle(
-                                      fontFamily: 'Open Sans',
-                                      fontSize: 16.0,
-                                      fontWeight: FontWeight.bold,
-                                      color: Color(0xFF000000),
-                                    ),
+                                  buildContactText(
+                                    label: 'Emergency Message: ',
+                                    value: contact.emergencyMessage,
+                                  ),
+                                  buildContactText(
+                                    label: 'Consulate Contact: ',
+                                    value: boolToYesNo(contact.isConsulate),
                                   ),
                                 ],
                               ),
@@ -241,6 +212,33 @@ class _ViewEmergencyContactsState extends State<ViewEmergencyContactsScreen> {
             Navigator.pushNamed(context, route);
           }
         },
+      ),
+    );
+  }
+
+  RichText buildContactText({required String label, required String value}) {
+    return RichText(
+      text: TextSpan(
+        children: [
+          TextSpan(
+            text: '$label ',
+            style: const TextStyle(
+              fontFamily: 'Open Sans',
+              fontSize: 16.0,
+              fontWeight: FontWeight.bold,
+              color: Colors.black,
+            ),
+          ),
+          TextSpan(
+            text: value,
+            style: const TextStyle(
+              fontFamily: 'Open Sans',
+              fontSize: 16.0,
+              fontWeight: FontWeight.normal,
+              color: Colors.black87,
+            ),
+          ),
+        ],
       ),
     );
   }

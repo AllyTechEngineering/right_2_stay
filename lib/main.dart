@@ -6,6 +6,7 @@ import 'package:right_2_stay/screens/view_emergency_contacts_screen.dart';
 import 'app.dart'; // Import the barrel file
 
 void main() {
+  WidgetsFlutterBinding.ensureInitialized();
   runApp(const MyApp());
 }
 
