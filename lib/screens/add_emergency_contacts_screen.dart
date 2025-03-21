@@ -25,29 +25,7 @@ class _ContactsScreenState extends State<AddEmergencyContactsScreen> {
   final TextEditingController _phoneNumberController = TextEditingController();
   final TextEditingController _emailController = TextEditingController();
   final TextEditingController _messageController = TextEditingController();
-  final List<String> spanishSpeakingCountries = [
-    'Argentina',
-    'Bolivia',
-    'Chile',
-    'Colombia',
-    'Costa Rica',
-    'Cuba',
-    'Dominican Republic',
-    'Ecuador',
-    'El Salvador',
-    'Equatorial Guinea',
-    'Guatemala',
-    'Honduras',
-    'Mexico',
-    'Nicaragua',
-    'Panama',
-    'Paraguay',
-    'Peru',
-    'Puerto Rico',
-    'Spain',
-    'Uruguay',
-    'Venezuela',
-  ];
+
   String? _selectedCountry;
   bool _isChecked = false;
   File? _uploadedDocument;
@@ -395,44 +373,7 @@ class _ContactsScreenState extends State<AddEmergencyContactsScreen> {
           ],
         ),
         SizedBox(height: 12),
-        DropdownButtonFormField<String>(
-          style: TextStyle(
-            fontFamily: 'Open Sans',
-            fontSize: 14.0,
-            fontWeight: FontWeight.normal,
-            color: Color(0xFF000000),
-            wordSpacing: 0.0,
-          ),
-          decoration: InputDecoration(
-            border: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(8.0),
-              borderSide: BorderSide(color: Colors.blue, width: 2.0),
-            ),
-            focusedBorder: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(8.0),
-              borderSide: BorderSide(color: Colors.blueAccent, width: 2.5),
-            ),
-            enabledBorder: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(8.0),
-              borderSide: BorderSide(color: Colors.grey, width: 1.5),
-            ),
-            labelText: localizations.add_emergency_contact_consulate_country,
-            labelStyle: TextStyle(fontSize: 14, color: Colors.grey.shade700),
-          ),
-          value: _selectedCountry, // current value
-          items:
-              spanishSpeakingCountries.map((String country) {
-                return DropdownMenuItem<String>(
-                  value: country,
-                  child: Text(country),
-                );
-              }).toList(),
-          onChanged: (String? newValue) {
-            setState(() {
-              _selectedCountry = newValue;
-            });
-          },
-        ),
+        countryDropDown(localizations),
         SizedBox(height: 12),
         TextField(
           controller: _messageController,
@@ -471,12 +412,78 @@ class _ContactsScreenState extends State<AddEmergencyContactsScreen> {
     );
   }
 
+  DropdownButtonFormField<String> countryDropDown(
+    AppLocalizations localizations,
+  ) {
+    final List<String> spanishSpeakingCountries = [
+      'Argentina',
+      'Bolivia',
+      'Chile',
+      'Colombia',
+      'Costa Rica',
+      'Cuba',
+      'Dominican Republic',
+      'Ecuador',
+      'El Salvador',
+      'Equatorial Guinea',
+      'Guatemala',
+      'Honduras',
+      'Mexico',
+      'Nicaragua',
+      'Panama',
+      'Paraguay',
+      'Peru',
+      'Puerto Rico',
+      'Spain',
+      'Uruguay',
+      'Venezuela',
+    ];
+    return DropdownButtonFormField<String>(
+      style: TextStyle(
+        fontFamily: 'Open Sans',
+        fontSize: 14.0,
+        fontWeight: FontWeight.normal,
+        color: Color(0xFF000000),
+        wordSpacing: 0.0,
+      ),
+      decoration: InputDecoration(
+        border: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(8.0),
+          borderSide: BorderSide(color: Colors.blue, width: 2.0),
+        ),
+        focusedBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(8.0),
+          borderSide: BorderSide(color: Colors.blueAccent, width: 2.5),
+        ),
+        enabledBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(8.0),
+          borderSide: BorderSide(color: Colors.grey, width: 1.5),
+        ),
+        labelText: localizations.add_emergency_contact_consulate_country,
+        labelStyle: TextStyle(fontSize: 14, color: Colors.grey.shade700),
+      ),
+      value: _selectedCountry, // current value
+      items:
+          spanishSpeakingCountries.map((String country) {
+            return DropdownMenuItem<String>(
+              value: country,
+              child: Text(country),
+            );
+          }).toList(),
+      onChanged: (String? newValue) {
+        setState(() {
+          _selectedCountry = newValue;
+        });
+      },
+    );
+  }
+
   void _saveContact() async {
     final service = EmergencyContactsService();
 
     // Get user input
     final newContact = EmergencyContactsModel(
-       uuid: const Uuid().v4(), // Generates a stable, unique ID
+      uuid: const Uuid().v4(), // Generates a stable, unique ID
       firstName: _firstNameController.text.trim(),
       lastName: _lastNameController.text.trim(),
       mobilePhoneNumber: _phoneNumberController.text.trim(),

@@ -1,4 +1,3 @@
-import 'package:flutter/material.dart';
 import 'package:right_2_stay/models/emergency_contacts_model.dart';
 import 'package:right_2_stay/screens_utilities.dart';
 import 'package:right_2_stay/utilities/emergency_contacts_services.dart';
@@ -24,9 +23,9 @@ class _EditEmergencyContactDialogState
   late TextEditingController _lastNameController;
   late TextEditingController _phoneController;
   late TextEditingController _emailController;
-  late TextEditingController _countryController;
   late TextEditingController _messageController;
   bool isConsulateContact = false;
+  String? _selectedCountry;
 
   @override
   void initState() {
@@ -39,13 +38,11 @@ class _EditEmergencyContactDialogState
       text: widget.contact.mobilePhoneNumber,
     );
     _emailController = TextEditingController(text: widget.contact.emailAddress);
-    _countryController = TextEditingController(
-      text: widget.contact.consulateCountry,
-    );
     _messageController = TextEditingController(
       text: widget.contact.emergencyMessage,
     );
     isConsulateContact = widget.contact.isConsulate;
+    _selectedCountry = widget.contact.consulateCountry;
   }
 
   @override
@@ -54,7 +51,6 @@ class _EditEmergencyContactDialogState
     _lastNameController.dispose();
     _phoneController.dispose();
     _emailController.dispose();
-    _countryController.dispose();
     _messageController.dispose();
     super.dispose();
   }
@@ -67,7 +63,7 @@ class _EditEmergencyContactDialogState
       mobilePhoneNumber: _phoneController.text.trim(),
       emailAddress: _emailController.text.trim(),
       isConsulate: isConsulateContact,
-      consulateCountry: _countryController.text.trim(),
+      consulateCountry: _selectedCountry ?? '',
       emergencyMessage: _messageController.text.trim(),
     );
 
@@ -80,6 +76,29 @@ class _EditEmergencyContactDialogState
   @override
   Widget build(BuildContext context) {
     final localizations = AppLocalizations.of(context)!;
+    final List<String> spanishSpeakingCountries = [
+      'Argentina',
+      'Bolivia',
+      'Chile',
+      'Colombia',
+      'Costa Rica',
+      'Cuba',
+      'Dominican Republic',
+      'Ecuador',
+      'El Salvador',
+      'Equatorial Guinea',
+      'Guatemala',
+      'Honduras',
+      'Mexico',
+      'Nicaragua',
+      'Panama',
+      'Paraguay',
+      'Peru',
+      'Puerto Rico',
+      'Spain',
+      'Uruguay',
+      'Venezuela',
+    ];
     return AlertDialog(
       title: const Text("Edit Contact"),
       content: SingleChildScrollView(
@@ -89,7 +108,51 @@ class _EditEmergencyContactDialogState
             _buildTextField("Last Name", _lastNameController),
             _buildTextField("Phone", _phoneController),
             _buildTextField("Email (Optional)", _emailController),
-            _buildTextField("Country (Optional)", _countryController),
+            DropdownButtonFormField<String>(
+              style: const TextStyle(
+                fontFamily: 'Open Sans',
+                fontSize: 14.0,
+                fontWeight: FontWeight.normal,
+                color: Color(0xFF000000),
+                wordSpacing: 0.0,
+              ),
+              decoration: InputDecoration(
+                border: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(8.0),
+                  borderSide: const BorderSide(color: Colors.blue, width: 2.0),
+                ),
+                focusedBorder: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(8.0),
+                  borderSide: const BorderSide(
+                    color: Colors.blueAccent,
+                    width: 2.5,
+                  ),
+                ),
+                enabledBorder: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(8.0),
+                  borderSide: const BorderSide(color: Colors.grey, width: 1.5),
+                ),
+                labelText:
+                    localizations.add_emergency_contact_consulate_country,
+                labelStyle: TextStyle(
+                  fontSize: 14,
+                  color: Colors.grey.shade700,
+                ),
+              ),
+              value: _selectedCountry,
+              items:
+                  spanishSpeakingCountries.map((String country) {
+                    return DropdownMenuItem<String>(
+                      value: country,
+                      child: Text(country),
+                    );
+                  }).toList(),
+              onChanged: (String? newValue) {
+                setState(() {
+                  _selectedCountry = newValue;
+                });
+              },
+            ),
             _buildTextField(
               "Emergency Message",
               _messageController,
@@ -124,7 +187,7 @@ class _EditEmergencyContactDialogState
       actions: [
         ElevatedButton(
           onPressed: () {
-            () => Navigator.pop(context);
+            Navigator.pop(context);
           },
           style: ElevatedButton.styleFrom(
             fixedSize: Size(120, 50),
