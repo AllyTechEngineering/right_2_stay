@@ -3,6 +3,7 @@ import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:right_2_stay/models/emergency_contacts_model.dart';
 import 'package:right_2_stay/utilities/custom_decorations.dart';
 import 'package:right_2_stay/utilities/emergency_contacts_services.dart';
+import 'package:right_2_stay/widgets/edit_emergency_contacts_dialog_widget.dart';
 import 'package:right_2_stay/widgets/language_toggle_button_widget.dart';
 import 'package:right_2_stay/widgets/scrollable_bottom_nav_bar.dart';
 import 'package:right_2_stay/enums/app_screen.dart';
@@ -165,7 +166,22 @@ class _ViewEmergencyContactsState extends State<ViewEmergencyContactsScreen> {
                                       color: Colors.blue,
                                     ),
                                     onPressed: () {
-                                      // Edit logic will go here
+                                      showDialog(
+                                        context: context,
+                                        builder:
+                                            (
+                                              context,
+                                            ) => EditEmergencyContactDialog(
+                                              contact: contact,
+                                              onContactUpdated: () {
+                                                setState(() {
+                                                  _contactsFuture =
+                                                      EmergencyContactsService()
+                                                          .loadContacts();
+                                                });
+                                              },
+                                            ),
+                                      );
                                     },
                                   ),
                                   IconButton(
