@@ -160,21 +160,6 @@ class _ContactsScreenState extends State<AddEmergencyContactsScreen> {
                 },
               ),
               SizedBox(height: 20),
-              // ElevatedButton(
-              //   onPressed: () {
-              //     if (_uploadedDocument == null) {
-              //       ScaffoldMessenger.of(context).showSnackBar(
-              //         SnackBar(content: Text("Please take a document photo.")),
-              //       );
-              //     } else {
-              //       ScaffoldMessenger.of(context).showSnackBar(
-              //         SnackBar(content: Text("Document saved to Photos!")),
-              //       );
-              //     }
-              //   },
-              //   child: Text("Save Contact"),
-              // ),
-              // Save Contact Button
               SizedBox(
                 width: double.infinity,
                 child: ElevatedButton(
@@ -295,6 +280,8 @@ class _ContactsScreenState extends State<AddEmergencyContactsScreen> {
           ),
         ),
         SizedBox(height: 12),
+        countryDropDown(localizations),
+        SizedBox(height: 12),
         TextField(
           controller: _phoneNumberController,
           style: TextStyle(
@@ -373,8 +360,6 @@ class _ContactsScreenState extends State<AddEmergencyContactsScreen> {
           ],
         ),
         SizedBox(height: 12),
-        countryDropDown(localizations),
-        SizedBox(height: 12),
         TextField(
           controller: _messageController,
           maxLines: 4,
@@ -415,7 +400,8 @@ class _ContactsScreenState extends State<AddEmergencyContactsScreen> {
   DropdownButtonFormField<String> countryDropDown(
     AppLocalizations localizations,
   ) {
-    final List<String> spanishSpeakingCountries = [
+    final List<String> getSpanishSpeakingCountries = [
+      'America',
       'Argentina',
       'Bolivia',
       'Chile',
@@ -459,12 +445,12 @@ class _ContactsScreenState extends State<AddEmergencyContactsScreen> {
           borderRadius: BorderRadius.circular(8.0),
           borderSide: BorderSide(color: Colors.grey, width: 1.5),
         ),
-        labelText: localizations.add_emergency_contact_consulate_country,
+        labelText: 'Phone Number Country',
         labelStyle: TextStyle(fontSize: 14, color: Colors.grey.shade700),
       ),
       value: _selectedCountry, // current value
       items:
-          spanishSpeakingCountries.map((String country) {
+          getSpanishSpeakingCountries.map((String country) {
             return DropdownMenuItem<String>(
               value: country,
               child: Text(country),
@@ -489,7 +475,7 @@ class _ContactsScreenState extends State<AddEmergencyContactsScreen> {
       mobilePhoneNumber: _phoneNumberController.text.trim(),
       emailAddress: _emailController.text.trim(),
       isConsulate: _isChecked,
-      consulateCountry: _selectedCountry.toString(),
+      country: _selectedCountry.toString(),
       emergencyMessage: _messageController.text.trim(),
     );
 

@@ -6,7 +6,7 @@ class EmergencyContactsModel {
   final String lastName;
   final String mobilePhoneNumber;
   final String emailAddress;
-  final String consulateCountry;
+  final String country;
   final String emergencyMessage;
   final bool isConsulate;
 
@@ -16,7 +16,7 @@ class EmergencyContactsModel {
     required this.lastName,
     required this.mobilePhoneNumber,
     required this.emailAddress,
-    required this.consulateCountry,
+    required this.country,
     required this.emergencyMessage,
     required this.isConsulate,
   });
@@ -27,7 +27,7 @@ class EmergencyContactsModel {
     required String lastName,
     required String mobilePhoneNumber,
     required String emailAddress,
-    required String consulateCountry,
+    required String country,
     required String emergencyMessage,
     required bool isConsulate,
   }) {
@@ -37,7 +37,7 @@ class EmergencyContactsModel {
       lastName: lastName,
       mobilePhoneNumber: mobilePhoneNumber,
       emailAddress: emailAddress,
-      consulateCountry: consulateCountry,
+      country: country,
       emergencyMessage: emergencyMessage,
       isConsulate: isConsulate,
     );
@@ -50,7 +50,7 @@ class EmergencyContactsModel {
       'lastName': lastName,
       'mobilePhoneNumber': mobilePhoneNumber,
       'emailAddress': emailAddress,
-      'consulateCountry': consulateCountry,
+      'country': country,
       'emergencyMessage': emergencyMessage,
       'isConsulate': isConsulate,
     };
@@ -63,7 +63,7 @@ class EmergencyContactsModel {
       lastName: json['lastName'],
       mobilePhoneNumber: json['mobilePhoneNumber'],
       emailAddress: json['emailAddress'],
-      consulateCountry: json['consulateCountry'],
+      country: json['country'],
       emergencyMessage: json['emergencyMessage'],
       isConsulate: json['isConsulate'],
     );
@@ -71,6 +71,6 @@ class EmergencyContactsModel {
 
   @override
   String toString() {
-    return 'EmergencyContactsModel(uuid: $uuid, firstName: $firstName,lastName:,$lastName,mobilePhoneNumber: $mobilePhoneNumber, emailAddress: $emailAddress, consulateCountry: $consulateCountry, emergencyMessage: $emergencyMessage, isConsulate: $isConsulate)';
+    return 'EmergencyContactsModel(uuid: $uuid, firstName: $firstName,lastName:,$lastName,mobilePhoneNumber: $mobilePhoneNumber, emailAddress: $emailAddress, country: $country, emergencyMessage: $emergencyMessage, isConsulate: $isConsulate)';
   }
 }

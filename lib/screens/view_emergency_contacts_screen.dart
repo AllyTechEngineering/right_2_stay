@@ -145,7 +145,7 @@ class _ViewEmergencyContactsState extends State<ViewEmergencyContactsScreen> {
                                   ),
                                   buildContactText(
                                     label: 'Country: ',
-                                    value: contact.consulateCountry,
+                                    value: contact.country,
                                   ),
                                   buildContactText(
                                     label: 'Emergency Message: ',

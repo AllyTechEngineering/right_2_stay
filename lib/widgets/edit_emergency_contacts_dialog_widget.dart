@@ -1,6 +1,7 @@
 import 'package:right_2_stay/models/emergency_contacts_model.dart';
 import 'package:right_2_stay/screens_utilities.dart';
 import 'package:right_2_stay/utilities/emergency_contacts_services.dart';
+import 'package:right_2_stay/widgets/phone_number_input_with_country.dart';
 
 class EditEmergencyContactDialog extends StatefulWidget {
   final EmergencyContactsModel contact;
@@ -42,7 +43,7 @@ class _EditEmergencyContactDialogState
       text: widget.contact.emergencyMessage,
     );
     isConsulateContact = widget.contact.isConsulate;
-    _selectedCountry = widget.contact.consulateCountry;
+    _selectedCountry = widget.contact.country;
   }
 
   @override
@@ -63,7 +64,7 @@ class _EditEmergencyContactDialogState
       mobilePhoneNumber: _phoneController.text.trim(),
       emailAddress: _emailController.text.trim(),
       isConsulate: isConsulateContact,
-      consulateCountry: _selectedCountry ?? '',
+      country: _selectedCountry ?? '',
       emergencyMessage: _messageController.text.trim(),
     );
 
@@ -76,29 +77,6 @@ class _EditEmergencyContactDialogState
   @override
   Widget build(BuildContext context) {
     final localizations = AppLocalizations.of(context)!;
-    final List<String> spanishSpeakingCountries = [
-      'Argentina',
-      'Bolivia',
-      'Chile',
-      'Colombia',
-      'Costa Rica',
-      'Cuba',
-      'Dominican Republic',
-      'Ecuador',
-      'El Salvador',
-      'Equatorial Guinea',
-      'Guatemala',
-      'Honduras',
-      'Mexico',
-      'Nicaragua',
-      'Panama',
-      'Paraguay',
-      'Peru',
-      'Puerto Rico',
-      'Spain',
-      'Uruguay',
-      'Venezuela',
-    ];
     return AlertDialog(
       title: const Text("Edit Contact"),
       content: SingleChildScrollView(
@@ -106,53 +84,15 @@ class _EditEmergencyContactDialogState
           children: [
             _buildTextField("First Name", _firstNameController),
             _buildTextField("Last Name", _lastNameController),
+            PhoneNumberInputWithCountry(
+              phoneController: _phoneController,
+              selectedCountry: _selectedCountry,
+              onCountryChanged:
+                  (value) => setState(() => _selectedCountry = value),
+            ),
             _buildTextField("Phone", _phoneController),
             _buildTextField("Email (Optional)", _emailController),
-            DropdownButtonFormField<String>(
-              style: const TextStyle(
-                fontFamily: 'Open Sans',
-                fontSize: 14.0,
-                fontWeight: FontWeight.normal,
-                color: Color(0xFF000000),
-                wordSpacing: 0.0,
-              ),
-              decoration: InputDecoration(
-                border: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(8.0),
-                  borderSide: const BorderSide(color: Colors.blue, width: 2.0),
-                ),
-                focusedBorder: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(8.0),
-                  borderSide: const BorderSide(
-                    color: Colors.blueAccent,
-                    width: 2.5,
-                  ),
-                ),
-                enabledBorder: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(8.0),
-                  borderSide: const BorderSide(color: Colors.grey, width: 1.5),
-                ),
-                labelText:
-                    localizations.add_emergency_contact_consulate_country,
-                labelStyle: TextStyle(
-                  fontSize: 14,
-                  color: Colors.grey.shade700,
-                ),
-              ),
-              value: _selectedCountry,
-              items:
-                  spanishSpeakingCountries.map((String country) {
-                    return DropdownMenuItem<String>(
-                      value: country,
-                      child: Text(country),
-                    );
-                  }).toList(),
-              onChanged: (String? newValue) {
-                setState(() {
-                  _selectedCountry = newValue;
-                });
-              },
-            ),
+
             _buildTextField(
               "Emergency Message",
               _messageController,
@@ -190,9 +130,9 @@ class _EditEmergencyContactDialogState
             Navigator.pop(context);
           },
           style: ElevatedButton.styleFrom(
-            fixedSize: Size(120, 50),
-            maximumSize: Size(120, 50),
-            minimumSize: Size(120, 50),
+            // fixedSize: Size(120, 50),
+            // maximumSize: Size(120, 50),
+            // minimumSize: Size(120, 50),
             backgroundColor: Colors.blue,
             padding: EdgeInsets.symmetric(vertical: 14),
             shape: RoundedRectangleBorder(
@@ -213,8 +153,8 @@ class _EditEmergencyContactDialogState
                     fontWeight: FontWeight.normal,
                     color: Colors.black87,
                   ),
-                  softWrap: true,
-                  maxLines: 2,
+                  // softWrap: true,
+                  // maxLines: 2,
                   textAlign: TextAlign.center,
                 ),
               ),
@@ -225,9 +165,9 @@ class _EditEmergencyContactDialogState
         ElevatedButton(
           onPressed: _saveChanges,
           style: ElevatedButton.styleFrom(
-            fixedSize: Size(140, 50),
-            maximumSize: Size(120, 50),
-            minimumSize: Size(120, 50),
+            // fixedSize: Size(140, 50),
+            // maximumSize: Size(120, 50),
+            // minimumSize: Size(120, 50),
             backgroundColor: Colors.blue,
             padding: EdgeInsets.symmetric(vertical: 14),
             shape: RoundedRectangleBorder(
@@ -235,14 +175,15 @@ class _EditEmergencyContactDialogState
             ),
           ),
           child: const Row(
+            mainAxisAlignment: MainAxisAlignment.center,
             children: [
               Icon(Icons.check, color: Colors.white),
-              SizedBox(width: 2),
+              SizedBox(width: 10),
               Text(
                 "Save Changes",
                 style: TextStyle(
                   fontFamily: 'Open Sans',
-                  fontSize: 14.0,
+                  fontSize: 18.0,
                   fontWeight: FontWeight.normal,
                   color: Colors.black87,
                 ),
@@ -254,6 +195,50 @@ class _EditEmergencyContactDialogState
           ),
         ),
       ],
+    );
+  }
+
+  DropdownButtonFormField<String> dropDownCountryList(
+    AppLocalizations localizations,
+    List<String> spanishSpeakingCountries,
+  ) {
+    return DropdownButtonFormField<String>(
+      style: const TextStyle(
+        fontFamily: 'Open Sans',
+        fontSize: 14.0,
+        fontWeight: FontWeight.normal,
+        color: Color(0xFF000000),
+        wordSpacing: 0.0,
+      ),
+      decoration: InputDecoration(
+        border: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(8.0),
+          borderSide: const BorderSide(color: Colors.blue, width: 2.0),
+        ),
+        focusedBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(8.0),
+          borderSide: const BorderSide(color: Colors.blueAccent, width: 2.5),
+        ),
+        enabledBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(8.0),
+          borderSide: const BorderSide(color: Colors.grey, width: 1.5),
+        ),
+        labelText: 'Phone Number Country',
+        labelStyle: TextStyle(fontSize: 14, color: Colors.grey.shade700),
+      ),
+      value: _selectedCountry,
+      items:
+          spanishSpeakingCountries.map((String country) {
+            return DropdownMenuItem<String>(
+              value: country,
+              child: Text(country),
+            );
+          }).toList(),
+      onChanged: (String? newValue) {
+        setState(() {
+          _selectedCountry = newValue;
+        });
+      },
     );
   }
 
