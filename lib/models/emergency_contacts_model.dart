@@ -27,7 +27,7 @@ class EmergencyContactsModel {
     required String lastName,
     required String mobilePhoneNumber,
     required String emailAddress,
-    required String country,
+    required String? country,
     required String emergencyMessage,
     required bool isConsulate,
   }) {
@@ -37,7 +37,7 @@ class EmergencyContactsModel {
       lastName: lastName,
       mobilePhoneNumber: mobilePhoneNumber,
       emailAddress: emailAddress,
-      country: country,
+      country: country ?? 'Unknown', // Provide a default value if null
       emergencyMessage: emergencyMessage,
       isConsulate: isConsulate,
     );

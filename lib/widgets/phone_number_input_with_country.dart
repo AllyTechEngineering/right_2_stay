@@ -50,13 +50,14 @@ class _PhoneNumberInputWithCountryState
   @override
   Widget build(BuildContext context) {
     final localizations = AppLocalizations.of(context)!;
-    final String isoCode = countryIsoCodes[widget.selectedCountry] ?? 'US';
+    final String selectedCountry = widget.selectedCountry ?? 'USA';
+    final String isoCode = countryIsoCodes[selectedCountry] ?? 'US';
 
     return Column(
       children: [
         // Country Dropdown
         DropdownButtonFormField<String>(
-          value: widget.selectedCountry,
+          value: selectedCountry,
           isExpanded: true,
           decoration: InputDecoration(
             labelText: localizations.add_emergency_contact_consulate_country,
@@ -111,7 +112,7 @@ class _PhoneNumberInputWithCountryState
               color: Colors.black,
             ),
             hintText:
-                '${widget.selectedCountry ?? ''} ${getPhonePrefixForCountry(widget.selectedCountry)}',
+                '$selectedCountry ${getPhonePrefixForCountry(widget.selectedCountry)}',
             hintStyle: TextStyle(
               fontFamily: 'Open Sans',
               fontSize: 16.0,

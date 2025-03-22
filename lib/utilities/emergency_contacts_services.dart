@@ -89,7 +89,7 @@ class EmergencyContactsService {
   }
 
   // Remove a contact by UUID
-  Future<void> removeContact(
+  Future<void> deleteContact(
     String uuid, {
     void Function(String)? onError,
   }) async {

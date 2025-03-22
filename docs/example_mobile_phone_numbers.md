@@ -1,0 +1,24 @@
+# Example Mobile Phone Numbers by Country
+
+- **USA**: `+1 555 123 4567`
+- **Argentina**: `+54 9 11 2345 6789`
+- **Bolivia**: `+591 71234567`
+- **Chile**: `+56 9 9123 4567`
+- **Colombia**: `+57 300 1234567`
+- **Costa Rica**: `+506 6123 4567`
+- **Cuba**: `+53 5 1234567`
+- **Dominican Republic**: `+1 809 234 5678`
+- **Ecuador**: `+593 99 123 4567`
+- **El Salvador**: `+503 7012 3456`
+- **Equatorial Guinea**: `+240 222 123 456`
+- **Guatemala**: `+502 5123 4567`
+- **Honduras**: `+504 9123 4567`
+- **Mexico**: `+52 1 55 1234 5678`
+- **Nicaragua**: `+505 8123 4567`
+- **Panama**: `+507 6123 4567`
+- **Paraguay**: `+595 981 123456`
+- **Peru**: `+51 912 345 678`
+- **Puerto Rico**: `+1 787 234 5678`
+- **Spain**: `+34 612 34 56 78`
+- **Uruguay**: `+598 91 234 567`
+- **Venezuela**: `+58 412 1234567`

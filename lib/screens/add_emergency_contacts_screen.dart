@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:right_2_stay/models/emergency_contacts_model.dart';
 import 'package:right_2_stay/utilities/emergency_contacts_services.dart';
+import 'package:right_2_stay/widgets/contact_success_dialog.dart';
 import 'package:right_2_stay/widgets/language_toggle_button_widget.dart';
 import 'package:right_2_stay/widgets/phone_number_input_with_country.dart';
 import 'package:right_2_stay/widgets/scrollable_bottom_nav_bar.dart';
@@ -161,10 +162,22 @@ class _ContactsScreenState extends State<AddEmergencyContactsScreen> {
                 },
               ),
               SizedBox(height: 20),
+              //_saveContact
               SizedBox(
                 width: double.infinity,
                 child: ElevatedButton(
-                  onPressed: _saveContact,
+                  onPressed: () {
+                    showDialog<ContactSuccessDialog>(
+                      context: context,
+                      builder:
+                          (context) => const ContactSuccessDialog(
+                            title: '✅ Contact Added Successfully!',
+                            message:
+                                'Your emergency contact has been saved and will be notified immediately when you activate the "Don\'t Deport Me" button.',
+                          ),
+                    );
+                    _saveContact();
+                  },
                   style: ElevatedButton.styleFrom(
                     backgroundColor: Colors.blue,
                     padding: EdgeInsets.symmetric(vertical: 14),
@@ -286,33 +299,6 @@ class _ContactsScreenState extends State<AddEmergencyContactsScreen> {
           selectedCountry: _selectedCountry,
           onCountryChanged: (value) => setState(() => _selectedCountry = value),
         ),
-        SizedBox(height: 12),
-        // TextField(
-        //   controller: _phoneNumberController,
-        //   style: TextStyle(
-        //     fontFamily: 'Open Sans',
-        //     fontSize: 14.0,
-        //     fontWeight: FontWeight.normal,
-        //     color: Color(0xFF000000),
-        //     wordSpacing: 0.0,
-        //   ),
-        //   decoration: InputDecoration(
-        //     border: OutlineInputBorder(
-        //       borderRadius: BorderRadius.circular(8.0),
-        //       borderSide: BorderSide(color: Colors.blue, width: 2.0),
-        //     ),
-        //     focusedBorder: OutlineInputBorder(
-        //       borderRadius: BorderRadius.circular(8.0),
-        //       borderSide: BorderSide(color: Colors.blueAccent, width: 2.5),
-        //     ),
-        //     enabledBorder: OutlineInputBorder(
-        //       borderRadius: BorderRadius.circular(8.0),
-        //       borderSide: BorderSide(color: Colors.grey, width: 1.5),
-        //     ),
-        //     labelText: localizations.add_emergency_contact_phone,
-        //     labelStyle: TextStyle(fontSize: 14, color: Colors.grey.shade700),
-        //   ),
-        // ),
         SizedBox(height: 12),
         TextField(
           controller: _emailController,
@@ -480,7 +466,7 @@ class _ContactsScreenState extends State<AddEmergencyContactsScreen> {
       mobilePhoneNumber: _phoneNumberController.text.trim(),
       emailAddress: _emailController.text.trim(),
       isConsulate: _isChecked,
-      country: _selectedCountry.toString(),
+      country: _selectedCountry ?? 'USA',
       emergencyMessage: _messageController.text.trim(),
     );
 

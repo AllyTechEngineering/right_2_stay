@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:right_2_stay/models/emergency_contacts_model.dart';
+import 'package:right_2_stay/screens/edit_emergency_contacts_screen.dart';
 import 'package:right_2_stay/utilities/custom_decorations.dart';
 import 'package:right_2_stay/utilities/emergency_contacts_services.dart';
-import 'package:right_2_stay/widgets/edit_emergency_contacts_dialog_widget.dart';
+import 'package:right_2_stay/widgets/delete_emergency_contact_dialog.dart';
+// import 'package:right_2_stay/widgets/edit_emergency_contacts_dialog_widget.dart';
 import 'package:right_2_stay/widgets/language_toggle_button_widget.dart';
 import 'package:right_2_stay/widgets/scrollable_bottom_nav_bar.dart';
 import 'package:right_2_stay/enums/app_screen.dart';
@@ -23,6 +25,12 @@ class _ViewEmergencyContactsState extends State<ViewEmergencyContactsScreen> {
   void initState() {
     super.initState();
     _contactsFuture = EmergencyContactsService().loadContacts();
+  }
+
+  void _refreshContactList() {
+    setState(() {
+      _contactsFuture = EmergencyContactsService().loadContacts();
+    });
   }
 
   AppScreen currentScreen = AppScreen.viewContacts;
@@ -194,21 +202,19 @@ class _ViewEmergencyContactsState extends State<ViewEmergencyContactsScreen> {
                                       color: Colors.blue,
                                     ),
                                     onPressed: () {
-                                      showDialog<EditEmergencyContactDialog>(
-                                        context: context,
-                                        builder:
-                                            (
-                                              context,
-                                            ) => EditEmergencyContactDialog(
-                                              contact: contact,
-                                              onContactUpdated: () {
-                                                setState(() {
-                                                  _contactsFuture =
-                                                      EmergencyContactsService()
-                                                          .loadContacts();
-                                                });
-                                              },
-                                            ),
+                                      Navigator.push(
+                                        context,
+                                        MaterialPageRoute<
+                                          EditEmergencyContactsScreen
+                                        >(
+                                          builder:
+                                              (context) =>
+                                                  EditEmergencyContactsScreen(
+                                                    contact: contact,
+                                                    onContactUpdated:
+                                                        _refreshContactList,
+                                                  ),
+                                        ),
                                       );
                                     },
                                   ),
@@ -218,7 +224,16 @@ class _ViewEmergencyContactsState extends State<ViewEmergencyContactsScreen> {
                                       color: Colors.red,
                                     ),
                                     onPressed: () {
-                                      // Delete logic will go here
+                                      showDialog<DeleteEmergencyContactDialog>(
+                                        context: context,
+                                        builder:
+                                            (context) =>
+                                                DeleteEmergencyContactDialog(
+                                                  contact: contact,
+                                                  onDeleteSuccess:
+                                                      _refreshContactList,
+                                                ),
+                                      );
                                     },
                                   ),
                                 ],

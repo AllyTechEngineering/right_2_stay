@@ -1,6 +1,7 @@
 import 'package:right_2_stay/models/emergency_contacts_model.dart';
 import 'package:right_2_stay/screens_utilities.dart';
 import 'package:right_2_stay/utilities/emergency_contacts_services.dart';
+import 'package:right_2_stay/widgets/contact_success_dialog.dart';
 import 'package:right_2_stay/widgets/phone_number_input_with_country.dart';
 
 class EditEmergencyContactDialog extends StatefulWidget {
@@ -176,7 +177,22 @@ class _EditEmergencyContactDialogState
         ),
         SizedBox(height: 10),
         ElevatedButton(
-          onPressed: _saveChanges,
+          onPressed: () async {
+            _saveChanges();
+            Navigator.pop(context);
+
+            if (mounted) {
+              showDialog<ContactSuccessDialog>(
+                context: context,
+                builder:
+                    (context) => const ContactSuccessDialog(
+                      title: '✅ Contact Updated Successfully!',
+                      message:
+                          'Your emergency contact has been updated and will be notified immediately when you activate the "Don\'t Deport Me" button.',
+                    ),
+              );
+            }
+          },
           style: ElevatedButton.styleFrom(
             // fixedSize: Size(140, 50),
             // maximumSize: Size(120, 50),
