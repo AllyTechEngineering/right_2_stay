@@ -3,7 +3,6 @@ import 'package:flutter/foundation.dart' show debugPrint;
 import 'package:right_2_stay/models/emergency_contacts_model.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-
 class EmergencyContactsService {
   static const String _contactsKey = 'emergency_contacts';
 
@@ -15,12 +14,18 @@ class EmergencyContactsService {
   // Convert JSON string to list of contacts
   List<EmergencyContactsModel> _decodeContacts(List<String> storedContacts) {
     return storedContacts
-        .map((contactString) => EmergencyContactsModel.fromJson(jsonDecode(contactString)))
+        .map(
+          (contactString) =>
+              EmergencyContactsModel.fromJson(jsonDecode(contactString)),
+        )
         .toList();
   }
 
   // Save contacts list to SharedPreferences
-  Future<void> saveContacts(List<EmergencyContactsModel> contacts, {Function(String)? onError}) async {
+  Future<void> saveContacts(
+    List<EmergencyContactsModel> contacts, {
+    void Function(String)? onError,
+  }) async {
     try {
       final prefs = await SharedPreferences.getInstance();
       await prefs.setStringList(_contactsKey, _encodeContacts(contacts));
@@ -31,10 +36,12 @@ class EmergencyContactsService {
   }
 
   // Load contacts from SharedPreferences
-  Future<List<EmergencyContactsModel>> loadContacts({Function(String)? onError}) async {
+  Future<List<EmergencyContactsModel>> loadContacts({
+    void Function(String)? onError,
+  }) async {
     try {
       final prefs = await SharedPreferences.getInstance();
-      List<String>? storedContacts = prefs.getStringList(_contactsKey);
+      final List<String>? storedContacts = prefs.getStringList(_contactsKey);
       if (storedContacts == null) return [];
       return _decodeContacts(storedContacts);
     } catch (e) {
@@ -45,9 +52,12 @@ class EmergencyContactsService {
   }
 
   // Add a new contact with a generated UUID
-  Future<void> addContact(EmergencyContactsModel contact, {Function(String)? onError}) async {
+  Future<void> addContact(
+    EmergencyContactsModel contact, {
+    void Function(String)? onError,
+  }) async {
     try {
-      List<EmergencyContactsModel> contacts = await loadContacts();
+      final List<EmergencyContactsModel> contacts = await loadContacts();
       contacts.add(contact);
       debugPrint("Added contact: ${contacts.toString()}");
       await saveContacts(contacts, onError: onError);
@@ -58,13 +68,18 @@ class EmergencyContactsService {
   }
 
   // Update a contact using UUID
-  Future<void> updateContact(EmergencyContactsModel updatedContact, {Function(String)? onError}) async {
+  Future<void> updateContact(
+    EmergencyContactsModel updatedContact, {
+    void Function(String)? onError,
+  }) async {
     try {
-      List<EmergencyContactsModel> contacts = await loadContacts();
-      int index = contacts.indexWhere((contact) => contact.uuid == updatedContact.uuid);
+      final List<EmergencyContactsModel> contacts = await loadContacts();
+      final int index = contacts.indexWhere(
+        (contact) => contact.uuid == updatedContact.uuid,
+      );
       if (index != -1) {
         contacts[index] = updatedContact;
-         debugPrint("Added contact: ${contacts.toString()}");
+        debugPrint("Added contact: ${contacts.toString()}");
         await saveContacts(contacts, onError: onError);
       }
     } catch (e) {
@@ -74,9 +89,12 @@ class EmergencyContactsService {
   }
 
   // Remove a contact by UUID
-  Future<void> removeContact(String uuid, {Function(String)? onError}) async {
+  Future<void> removeContact(
+    String uuid, {
+    void Function(String)? onError,
+  }) async {
     try {
-      List<EmergencyContactsModel> contacts = await loadContacts();
+      final List<EmergencyContactsModel> contacts = await loadContacts();
       contacts.removeWhere((contact) => contact.uuid == uuid);
       await saveContacts(contacts, onError: onError);
     } catch (e) {
@@ -86,7 +104,7 @@ class EmergencyContactsService {
   }
 
   // Clear all contacts
-  Future<void> clearContacts({Function(String)? onError}) async {
+  Future<void> clearContacts({void Function(String)? onError}) async {
     try {
       final prefs = await SharedPreferences.getInstance();
       await prefs.remove(_contactsKey);

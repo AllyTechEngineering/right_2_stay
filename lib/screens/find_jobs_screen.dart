@@ -104,7 +104,7 @@ class _FindJobsScreenState extends State<FindJobsScreen> {
                     onTap: () {
                       Navigator.push(
                         context,
-                        MaterialPageRoute(
+                        MaterialPageRoute<CardDetailScreen>(
                           builder:
                               (context) => CardDetailScreen(
                                 title: item.title,

@@ -104,7 +104,7 @@ class _LocalDealsScreenState extends State<LocalDealsScreen> {
                     onTap: () {
                       Navigator.push(
                         context,
-                        MaterialPageRoute(
+                        MaterialPageRoute<CardDetailScreen>(
                           builder:
                               (context) => CardDetailScreen(
                                 title: item.title,

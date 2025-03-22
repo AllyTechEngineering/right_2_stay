@@ -3,6 +3,7 @@ import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:right_2_stay/models/emergency_contacts_model.dart';
 import 'package:right_2_stay/utilities/emergency_contacts_services.dart';
 import 'package:right_2_stay/widgets/language_toggle_button_widget.dart';
+import 'package:right_2_stay/widgets/phone_number_input_with_country.dart';
 import 'package:right_2_stay/widgets/scrollable_bottom_nav_bar.dart';
 import 'package:right_2_stay/enums/app_screen.dart';
 import 'package:right_2_stay/widgets/document_capture_widget.dart';
@@ -32,7 +33,7 @@ class _ContactsScreenState extends State<AddEmergencyContactsScreen> {
   @override
   Widget build(BuildContext context) {
     final localizations = AppLocalizations.of(context)!;
-    double screenWidth = MediaQuery.of(context).size.width;
+    final double screenWidth = MediaQuery.of(context).size.width;
     return Scaffold(
       backgroundColor: Color(0xffF8FAFC),
       appBar: AppBar(
@@ -152,7 +153,7 @@ class _ContactsScreenState extends State<AddEmergencyContactsScreen> {
 
               // Use the modular DocumentCapture widget
               DocumentCaptureWidget(
-                onFileSelected: (File? file) {
+                onFileSelected: (file) {
                   setState(() {
                     _uploadedDocument = file;
                     debugPrint("File path: ${_uploadedDocument!.path}");
@@ -280,34 +281,38 @@ class _ContactsScreenState extends State<AddEmergencyContactsScreen> {
           ),
         ),
         SizedBox(height: 12),
-        countryDropDown(localizations),
-        SizedBox(height: 12),
-        TextField(
-          controller: _phoneNumberController,
-          style: TextStyle(
-            fontFamily: 'Open Sans',
-            fontSize: 14.0,
-            fontWeight: FontWeight.normal,
-            color: Color(0xFF000000),
-            wordSpacing: 0.0,
-          ),
-          decoration: InputDecoration(
-            border: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(8.0),
-              borderSide: BorderSide(color: Colors.blue, width: 2.0),
-            ),
-            focusedBorder: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(8.0),
-              borderSide: BorderSide(color: Colors.blueAccent, width: 2.5),
-            ),
-            enabledBorder: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(8.0),
-              borderSide: BorderSide(color: Colors.grey, width: 1.5),
-            ),
-            labelText: localizations.add_emergency_contact_phone,
-            labelStyle: TextStyle(fontSize: 14, color: Colors.grey.shade700),
-          ),
+        PhoneNumberInputWithCountry(
+          phoneController: _phoneNumberController,
+          selectedCountry: _selectedCountry,
+          onCountryChanged: (value) => setState(() => _selectedCountry = value),
         ),
+        SizedBox(height: 12),
+        // TextField(
+        //   controller: _phoneNumberController,
+        //   style: TextStyle(
+        //     fontFamily: 'Open Sans',
+        //     fontSize: 14.0,
+        //     fontWeight: FontWeight.normal,
+        //     color: Color(0xFF000000),
+        //     wordSpacing: 0.0,
+        //   ),
+        //   decoration: InputDecoration(
+        //     border: OutlineInputBorder(
+        //       borderRadius: BorderRadius.circular(8.0),
+        //       borderSide: BorderSide(color: Colors.blue, width: 2.0),
+        //     ),
+        //     focusedBorder: OutlineInputBorder(
+        //       borderRadius: BorderRadius.circular(8.0),
+        //       borderSide: BorderSide(color: Colors.blueAccent, width: 2.5),
+        //     ),
+        //     enabledBorder: OutlineInputBorder(
+        //       borderRadius: BorderRadius.circular(8.0),
+        //       borderSide: BorderSide(color: Colors.grey, width: 1.5),
+        //     ),
+        //     labelText: localizations.add_emergency_contact_phone,
+        //     labelStyle: TextStyle(fontSize: 14, color: Colors.grey.shade700),
+        //   ),
+        // ),
         SizedBox(height: 12),
         TextField(
           controller: _emailController,
@@ -340,7 +345,7 @@ class _ContactsScreenState extends State<AddEmergencyContactsScreen> {
           children: [
             Checkbox(
               value: _isChecked,
-              onChanged: (bool? value) {
+              onChanged: (value) {
                 setState(() {
                   _isChecked = value ?? false;
                 });
@@ -450,13 +455,13 @@ class _ContactsScreenState extends State<AddEmergencyContactsScreen> {
       ),
       value: _selectedCountry, // current value
       items:
-          getSpanishSpeakingCountries.map((String country) {
+          getSpanishSpeakingCountries.map((country) {
             return DropdownMenuItem<String>(
               value: country,
               child: Text(country),
             );
           }).toList(),
-      onChanged: (String? newValue) {
+      onChanged: (newValue) {
         setState(() {
           _selectedCountry = newValue;
         });

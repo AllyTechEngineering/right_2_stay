@@ -28,11 +28,11 @@ class ServiceProviderContactInfoRepository {
     final path = join(documentsDirectory.path, fileName);
 
     // Check if the database file already exists.
-    if (await File(path).exists()) {
+    if (File(path).existsSync()) {
       debugPrint('Database already exists.');
       // Open the database temporarily to get its version.
-      Database tempDb = await openDatabase(path);
-      int currentVersion = await tempDb.getVersion();
+      final Database tempDb = await openDatabase(path);
+      final int currentVersion = await tempDb.getVersion();
       debugPrint('Current version: $currentVersion');
       await tempDb.close();
 
@@ -44,12 +44,12 @@ class ServiceProviderContactInfoRepository {
     }
 
     // If the file does not exist (or was just deleted), copy the pre-populated database from assets.
-    if (!await File(path).exists()) {
+    if (File(path).existsSync()) {
       debugPrint('Copying database from assets.');
-      ByteData data = await rootBundle.load(
+      final ByteData data = await rootBundle.load(
         'assets/databases/service_provider_contact_info.db',
       );
-      List<int> bytes = data.buffer.asUint8List(
+      final List<int> bytes = data.buffer.asUint8List(
         data.offsetInBytes,
         data.lengthInBytes,
       );
@@ -69,7 +69,7 @@ class ServiceProviderContactInfoRepository {
   }) async {
     final db = await instance.database;
     String whereClause = '';
-    List<dynamic> whereArgs = [];
+    final List<dynamic> whereArgs = [];
 
     // We're not using a free-text query in this new version, so only use type and state.
     if (typeFilter != null && typeFilter.isNotEmpty) {
@@ -99,7 +99,7 @@ class ServiceProviderContactInfoRepository {
     return providers;
   }
 
-  Future close() async {
+  Future<void> close() async {
     final db = await instance.database;
     db.close();
   }

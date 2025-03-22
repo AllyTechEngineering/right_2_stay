@@ -104,7 +104,7 @@ class _ResourcesScreenState extends State<ResourcesScreen> {
                     onTap: () {
                       Navigator.push(
                         context,
-                        MaterialPageRoute(
+                        MaterialPageRoute<CardDetailScreen>(
                           builder:
                               (context) => CardDetailScreen(
                                 title: item.title,

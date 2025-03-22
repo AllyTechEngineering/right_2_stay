@@ -34,7 +34,7 @@ class _ViewEmergencyContactsState extends State<ViewEmergencyContactsScreen> {
       appBar: AppBar(
         toolbarHeight: MediaQuery.of(context).size.height * 0.10,
         title: Text(
-          'My Emergency Contacts',
+          localizations.view_emergency_contacts_title,
           softWrap: true,
           textAlign: TextAlign.center,
           maxLines: 2,
@@ -58,7 +58,7 @@ class _ViewEmergencyContactsState extends State<ViewEmergencyContactsScreen> {
               children: [
                 Flexible(
                   child: Text(
-                    'Manage your trusted emergency contacts who will be notified in an emergency.',
+                    localizations.view_emergency_contacts_subtitle,
                     style: TextStyle(
                       fontSize: 12,
                       fontWeight: FontWeight.bold,
@@ -74,16 +74,19 @@ class _ViewEmergencyContactsState extends State<ViewEmergencyContactsScreen> {
                   icon: const Icon(
                     Icons.arrow_back,
                     color: Colors.white,
-                    size: 24,
+                    size: 20,
                   ),
-                  label: const Text(
-                    'Add New Contact',
+                  label: Text(
+                    localizations.view_emergency_contacts_add,
                     style: TextStyle(
                       fontFamily: 'Open Sans',
-                      fontSize: 16.0,
+                      fontSize: 12.0,
                       fontWeight: FontWeight.bold,
                       color: Color(0xFFFFFFFF),
                     ),
+                    softWrap: true,
+                    maxLines: 2,
+                    textAlign: TextAlign.center,
                   ),
                   onPressed: () {
                     Navigator.pushNamed(context, '/contacts');
@@ -108,10 +111,28 @@ class _ViewEmergencyContactsState extends State<ViewEmergencyContactsScreen> {
                   if (snapshot.connectionState == ConnectionState.waiting) {
                     return const Center(child: CircularProgressIndicator());
                   } else if (snapshot.hasError) {
-                    return Center(child: Text('Error: ${snapshot.error}'));
+                    return Center(
+                      child: Text(
+                        '${localizations.view_emergency_contacts_error}: ${snapshot.error}',
+                        style: const TextStyle(
+                          fontFamily: 'Open Sans',
+                          fontSize: 16.0,
+                          fontWeight: FontWeight.bold,
+                          color: Colors.black,
+                        ),
+                      ),
+                    );
                   } else if (!snapshot.hasData || snapshot.data!.isEmpty) {
-                    return const Center(
-                      child: Text('No emergency contacts available.'),
+                    return Center(
+                      child: Text(
+                        localizations.view_emergency_contacts_none_found,
+                        style: const TextStyle(
+                          fontFamily: 'Open Sans',
+                          fontSize: 16.0,
+                          fontWeight: FontWeight.bold,
+                          color: Colors.black,
+                        ),
+                      ),
                     );
                   } else {
                     final contacts = snapshot.data!;
@@ -131,28 +152,35 @@ class _ViewEmergencyContactsState extends State<ViewEmergencyContactsScreen> {
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
                                   buildContactText(
-                                    label: 'Name: ',
+                                    label:
+                                        '${localizations.add_emergency_contact_name}:',
                                     value:
                                         '${contact.firstName} ${contact.lastName}',
                                   ),
                                   buildContactText(
-                                    label: 'Phone:',
+                                    label:
+                                        '${localizations.add_emergency_contact_phone}:',
                                     value: contact.mobilePhoneNumber,
                                   ),
                                   buildContactText(
-                                    label: 'Email: ',
+                                    label:
+                                        '${localizations.add_emergency_contact_email}:',
                                     value: contact.emailAddress,
                                   ),
                                   buildContactText(
-                                    label: 'Country: ',
+                                    label:
+                                        '${localizations.add_emergency_contact_consulate_country}:',
                                     value: contact.country,
                                   ),
                                   buildContactText(
-                                    label: 'Emergency Message: ',
+                                    label:
+                                        '${localizations.add_emergency_contact_message_title}:',
                                     value: contact.emergencyMessage,
                                   ),
                                   buildContactText(
-                                    label: 'Consulate Contact: ',
+                                    label:
+                                        localizations
+                                            .add_emergency_contact_consulate_title,
                                     value: boolToYesNo(contact.isConsulate),
                                   ),
                                 ],
@@ -166,7 +194,7 @@ class _ViewEmergencyContactsState extends State<ViewEmergencyContactsScreen> {
                                       color: Colors.blue,
                                     ),
                                     onPressed: () {
-                                      showDialog(
+                                      showDialog<EditEmergencyContactDialog>(
                                         context: context,
                                         builder:
                                             (

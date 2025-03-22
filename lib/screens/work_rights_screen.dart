@@ -67,7 +67,7 @@ class _WorkRightsScreenState extends State<WorkRightsScreen> {
                     onTap: () {
                       Navigator.push(
                         context,
-                        MaterialPageRoute(
+                        MaterialPageRoute<CategoryDetailScreen>(
                           builder:
                               (context) => CategoryDetailScreen(
                                 menu: item.menu,

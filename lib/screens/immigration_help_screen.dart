@@ -105,7 +105,7 @@ class _ImmigrationHelpScreenState extends State<ImmigrationHelpScreen> {
                     onTap: () {
                       Navigator.push(
                         context,
-                        MaterialPageRoute(
+                        MaterialPageRoute<CardDetailScreen>(
                           builder:
                               (context) => CardDetailScreen(
                                 title: item.title,

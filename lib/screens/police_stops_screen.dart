@@ -104,7 +104,7 @@ class _PoliceStopsScreenState extends State<PoliceStopsScreen> {
                     onTap: () {
                       Navigator.push(
                         context,
-                        MaterialPageRoute(
+                        MaterialPageRoute<CardDetailScreen>(
                           builder:
                               (context) => CardDetailScreen(
                                 title: item.title,

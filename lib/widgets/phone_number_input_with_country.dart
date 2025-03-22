@@ -1,5 +1,6 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_libphonenumber/flutter_libphonenumber.dart';
+import 'package:right_2_stay/screens_utilities.dart';
+import 'package:right_2_stay/utilities/get_phone_prefix_for_country.dart';
 
 /// ISO code map (you can move this to a shared utility file later)
 const Map<String, String> countryIsoCodes = {
@@ -27,7 +28,7 @@ const Map<String, String> countryIsoCodes = {
   'Venezuela': 'VE',
 };
 
-class PhoneNumberInputWithCountry extends StatelessWidget {
+class PhoneNumberInputWithCountry extends StatefulWidget {
   final TextEditingController phoneController;
   final String? selectedCountry;
   final void Function(String?) onCountryChanged;
@@ -40,54 +41,90 @@ class PhoneNumberInputWithCountry extends StatelessWidget {
   });
 
   @override
-  Widget build(BuildContext context) {
-    final String isoCode = countryIsoCodes[selectedCountry] ?? 'US';
+  State<PhoneNumberInputWithCountry> createState() =>
+      _PhoneNumberInputWithCountryState();
+}
 
-    return Row(
+class _PhoneNumberInputWithCountryState
+    extends State<PhoneNumberInputWithCountry> {
+  @override
+  Widget build(BuildContext context) {
+    final localizations = AppLocalizations.of(context)!;
+    final String isoCode = countryIsoCodes[widget.selectedCountry] ?? 'US';
+
+    return Column(
       children: [
         // Country Dropdown
-        Expanded(
-          flex: 4,
-          child: DropdownButtonFormField<String>(
-            value: selectedCountry,
-            isExpanded: true,
-            decoration: const InputDecoration(
-              labelText: 'Phone Number Country',
-              border: OutlineInputBorder(),
+        DropdownButtonFormField<String>(
+          value: widget.selectedCountry,
+          isExpanded: true,
+          decoration: InputDecoration(
+            labelText: localizations.add_emergency_contact_consulate_country,
+            labelStyle: TextStyle(
+              fontFamily: 'Open Sans',
+              fontSize: 16.0,
+              fontWeight: FontWeight.bold,
+              color: Colors.black,
             ),
-            items: countryIsoCodes.keys.map((String country) {
-              return DropdownMenuItem<String>(
-                value: country,
-                child: Text(country),
-              );
-            }).toList(),
-            onChanged: onCountryChanged,
+            border: OutlineInputBorder(),
           ),
+          items:
+              countryIsoCodes.keys.map((country) {
+                return DropdownMenuItem<String>(
+                  value: country,
+                  child: Text(
+                    country,
+                    style: TextStyle(
+                      fontFamily: 'Open Sans',
+                      fontSize: 16.0,
+                      fontWeight: FontWeight.bold,
+                      color: Colors.black,
+                    ),
+                  ),
+                );
+              }).toList(),
+          onChanged: widget.onCountryChanged,
         ),
         const SizedBox(width: 12),
-
+        SizedBox(height: 8.0),
         // Phone Input
-        Expanded(
-          flex: 6,
-          child: TextField(
-            controller: phoneController,
-            keyboardType: TextInputType.phone,
-            inputFormatters: [
-              LibPhonenumberTextFormatter(
-                country: CountryManager().countries.firstWhere(
-                  (c) => c.countryCode == isoCode,
-                  orElse: () => CountryWithPhoneCode.us(),
-                ),
-                phoneNumberType: PhoneNumberType.mobile,
-                phoneNumberFormat: PhoneNumberFormat.international,
-                inputContainsCountryCode: true,
+        TextField(
+          controller: widget.phoneController,
+          keyboardType: TextInputType.phone,
+          inputFormatters: [
+            LibPhonenumberTextFormatter(
+              country: CountryManager().countries.firstWhere(
+                (c) => c.countryCode == isoCode,
+                orElse: () => CountryWithPhoneCode.us(),
               ),
-            ],
-            decoration: const InputDecoration(
-              labelText: 'Phone Number',
-              hintText: 'e.g. +1 555 123 4567 or +52 55 1234 5678',
-              border: OutlineInputBorder(),
+              phoneNumberType: PhoneNumberType.mobile,
+              phoneNumberFormat: PhoneNumberFormat.international,
+              inputContainsCountryCode: true,
             ),
+          ],
+          decoration: InputDecoration(
+            labelText: localizations.add_emergency_contact_phone,
+            labelStyle: TextStyle(
+              fontFamily: 'Open Sans',
+              fontSize: 16.0,
+              fontWeight: FontWeight.bold,
+              color: Colors.black,
+            ),
+            hintText:
+                '${widget.selectedCountry ?? ''} ${getPhonePrefixForCountry(widget.selectedCountry)}',
+            hintStyle: TextStyle(
+              fontFamily: 'Open Sans',
+              fontSize: 16.0,
+              fontWeight: FontWeight.bold,
+              color: Colors.black,
+            ),
+            border: OutlineInputBorder(),
+          ),
+          style: const TextStyle(
+            fontFamily: 'Open Sans',
+            fontSize: 16.0,
+            fontWeight: FontWeight.bold,
+            color: Colors.black,
           ),
         ),
       ],

@@ -7,7 +7,7 @@ import 'dart:typed_data';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class DocumentCaptureWidget extends StatefulWidget {
-  final Function(File?) onFileSelected;
+  final void Function(File?) onFileSelected;
 
   const DocumentCaptureWidget({super.key, required this.onFileSelected});
 
@@ -34,11 +34,11 @@ class _DocumentCaptureStateWidget extends State<DocumentCaptureWidget> {
 
     if (pickedFile == null) return;
 
-    File imageFile = File(pickedFile.path);
-    Uint8List bytes = await imageFile.readAsBytes();
+    final File imageFile = File(pickedFile.path);
+    final Uint8List bytes = await imageFile.readAsBytes();
 
     // Save to gallery
-    final result = await ImageGallerySaver.saveImage(
+    final Map<String, dynamic> result = await ImageGallerySaver.saveImage(
       bytes,
       quality: 90,
       name: "document_${DateTime.now().millisecondsSinceEpoch}.jpg",
@@ -68,7 +68,7 @@ class _DocumentCaptureStateWidget extends State<DocumentCaptureWidget> {
 
   @override
   Widget build(BuildContext context) {
-     final localizations = AppLocalizations.of(context)!;
+    final localizations = AppLocalizations.of(context)!;
     return GestureDetector(
       onTap: _captureImage,
       child: Container(
@@ -102,6 +102,7 @@ class _DocumentCaptureStateWidget extends State<DocumentCaptureWidget> {
     );
   }
 }
+
 /*
             border: OutlineInputBorder(
               borderRadius: BorderRadius.circular(8.0),

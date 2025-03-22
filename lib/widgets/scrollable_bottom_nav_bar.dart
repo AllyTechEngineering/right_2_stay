@@ -4,7 +4,7 @@ import 'package:right_2_stay/enums/app_screen.dart'; // Ensure you import your s
 
 class ScrollableBottomNavBar extends StatefulWidget {
   final AppScreen currentScreen;
-  final Function(AppScreen) onItemSelected;
+  final void Function(AppScreen) onItemSelected;
   const ScrollableBottomNavBar({
     super.key,
     required this.currentScreen,

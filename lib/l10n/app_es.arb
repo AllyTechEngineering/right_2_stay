@@ -824,6 +824,10 @@
     "@add_emergency_contact_last_name": {
         "description": "Label for the contact name field"
     },
+    "add_emergency_contact_name": "Nombre",
+    "@add_emergency_contact_name": {
+        "description": "Label for the contact name field"
+    },
     "add_emergency_contact_phone": "Número de Teléfono",
     "@add_emergency_contact_phone": {
         "description": "Label for the contact phone field"
@@ -836,7 +840,7 @@
     "@add_emergency_contact_consulate_title": {
         "description": "Label for the contact consulate_title field"
     },
-    "add_emergency_contact_consulate_country": "Consulado País",
+    "add_emergency_contact_consulate_country": "País",
     "@add_emergency_contact_consulate_country": {
         "description": "Label for the contact consulate_country field"
     },
@@ -863,5 +867,37 @@
     "add_emergency_contact_upload": "Toque para tomar una foto del documento",
     "@add_emergency_contact_upload": {
         "description": "Label for the upload button"
+    },
+    "edit_emergency_contact_cancel": "Cancelar",
+    "@edit_emergency_contact_cancel": {
+        "description": "Title for the Cancel"
+    },
+    "edit_emergency_contact_add": "Guardar Cambios",
+    "@edit_emergency_contact_add": {
+        "description": "Label for the add button"
+    },
+    "edit_emergency_contact_title": "Editar Contacto",
+    "@edit_emergency_contact_title": {
+        "description": "Title for the Edit Contact"
+    },
+    "view_emergency_contacts_title": "Mis Contactos de Emergencia",
+    "@view_emergency_contacts_title": {
+        "description": "Title for the View Emergency Contacts screen"
+    },
+    "view_emergency_contacts_subtitle": "Administra tus contactos de confianza que serán notificados en caso de emergencias.",
+    "@view_emergency_contacts_subtitle": {
+        "description": "Subtitle for the View Emergency Contacts screen"
+    },
+    "view_emergency_contacts_add": "Agregar Nuevo Contacto",
+    "@view_emergency_contacts_add": {
+        "description": "Label for the add button"
+    },
+    "view_emergency_contacts_none_found": "No se Encontraron Contactos",
+    "@view_emergency_contacts_none_found": {
+        "description": "Label for the No Contacts Found"
+    },
+    "view_emergency_contacts_error": "Error al cargar contactos",
+    "@view_emergency_contacts_error": {
+        "description": "Label for the Error"
     }
 }

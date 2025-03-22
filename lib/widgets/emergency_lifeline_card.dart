@@ -7,7 +7,7 @@ class EmergencyLifeline extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final localizations = AppLocalizations.of(context)!;
-    double screenWidth = MediaQuery.of(context).size.width;
+   final double screenWidth = MediaQuery.of(context).size.width;
     return Padding(
       padding: EdgeInsets.all(screenWidth * 0.005), // Outer padding
       child: Container(

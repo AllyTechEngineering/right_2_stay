@@ -83,7 +83,7 @@ class _HealthCareScreenState extends State<HealthCareScreen> {
                     onTap: () {
                       Navigator.push(
                         context,
-                        MaterialPageRoute(
+                        MaterialPageRoute<CategoryDetailScreen>(
                           builder:
                               (context) => CategoryDetailScreen(
                                 menu: item.menu,

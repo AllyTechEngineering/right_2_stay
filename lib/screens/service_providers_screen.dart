@@ -387,7 +387,7 @@ class ServiceProvidersScreenState extends State<ServiceProvidersScreen> {
                                     onTap: () {
                                       Navigator.push(
                                         context,
-                                        MaterialPageRoute(
+                                        MaterialPageRoute<ServiceProviderDetailScreen>(
                                           builder:
                                               (context) =>
                                                   ServiceProviderDetailScreen(
