@@ -34,7 +34,7 @@ class CustomBottomNavBar extends StatelessWidget {
         return 5;
       case AppScreen.jobs:
         return 6;
-        case AppScreen.settings:
+      case AppScreen.settings:
         return 7;
     }
   }
@@ -149,7 +149,12 @@ class CustomBottomNavBar extends StatelessWidget {
       onTap: (index) {
         final selectedScreen = _mapIndexToScreen(index);
         final route = _getRouteForScreen(selectedScreen);
-        Navigator.pushNamed(context, route);
+        // Navigator.pushNamed(context, route);
+        Navigator.pushNamedAndRemoveUntil(
+          context,
+          route,
+          (route) => route.isFirst,
+        );
       },
       items: items,
     );

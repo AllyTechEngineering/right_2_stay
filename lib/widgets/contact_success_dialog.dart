@@ -46,7 +46,11 @@ class _ContactSuccessDialogState extends State<ContactSuccessDialog> {
           const SizedBox(height: 24.0),
           ElevatedButton.icon(
             onPressed: () {
-              Navigator.pop(context);
+              Navigator.pushNamedAndRemoveUntil(
+                context,
+                '/contacts',
+                (route) => route.isFirst,
+              );
             },
             icon: const Icon(Icons.add),
             label: const Text("Add Another Contact"),
@@ -58,7 +62,13 @@ class _ContactSuccessDialogState extends State<ContactSuccessDialog> {
           ),
           const SizedBox(height: 12.0),
           ElevatedButton.icon(
-            onPressed: () => Navigator.pushNamed(context, '/viewContacts'),
+            onPressed: () {
+              Navigator.pushNamedAndRemoveUntil(
+                context,
+                '/viewContacts',
+                (route) => route.isFirst,
+              );
+            },
             icon: const Icon(Icons.contact_page),
             label: const Text("Review My Contacts"),
             style: ElevatedButton.styleFrom(
@@ -69,7 +79,13 @@ class _ContactSuccessDialogState extends State<ContactSuccessDialog> {
           ),
           const SizedBox(height: 12.0),
           OutlinedButton.icon(
-            onPressed: () => Navigator.pushNamed(context, '/home'),
+            onPressed: () {
+              Navigator.pushNamedAndRemoveUntil(
+                context,
+                '/',
+                (route) => route.isFirst,
+              );
+            },
             icon: const Icon(Icons.home),
             label: const Text("Return to Home"),
             style: OutlinedButton.styleFrom(

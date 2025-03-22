@@ -25,7 +25,7 @@ class _HomeScreenState extends State<HomeScreen> {
   @override
   Widget build(BuildContext context) {
     final localizations = AppLocalizations.of(context)!;
-   final double screenWidth = MediaQuery.of(context).size.width;
+    final double screenWidth = MediaQuery.of(context).size.width;
     return Scaffold(
       backgroundColor: Color(0xffF8FAFC),
       appBar: AppBar(
@@ -84,7 +84,13 @@ class _HomeScreenState extends State<HomeScreen> {
                         ),
                       ),
                       onTap: () {
-                        Navigator.pushNamed(context, drawerItem.route);
+                        debugPrint('Navigating to ${drawerItem.route}');
+                        // Navigator.pushNamed(context, drawerItem.route);
+                        Navigator.pushNamedAndRemoveUntil(
+                          context,
+                          drawerItem.route,
+                          (route) => route.isFirst,
+                        );
                       },
                       enabled: true,
                     ),
@@ -253,7 +259,6 @@ class _HomeScreenState extends State<HomeScreen> {
                               fontFamily: 'Open Sans',
                               wordSpacing: -2.1,
                             ),
-                            
                           ), // Normal text
                           TextSpan(
                             text:
