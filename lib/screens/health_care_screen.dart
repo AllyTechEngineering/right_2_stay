@@ -29,9 +29,9 @@ class _HealthCareScreenState extends State<HealthCareScreen> {
           child: SizedBox(
             width: MediaQuery.of(context).size.width * 1.0,
             child: Text(
-              style: TextStyle(
-                fontSize: 18.0,
-                color: Colors.white,
+              style: const TextStyle(
+                fontSize: 16.0,
+                color: Colors.black,
                 fontFamily: 'OpenSans',
                 fontWeight: FontWeight.bold,
               ),
@@ -76,6 +76,8 @@ class _HealthCareScreenState extends State<HealthCareScreen> {
                       item.menu,
                       style: const TextStyle(
                         fontSize: 16.0,
+                        color: Colors.black,
+                        fontFamily: 'OpenSans',
                         fontWeight: FontWeight.bold,
                       ),
                     ),

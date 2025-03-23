@@ -81,10 +81,26 @@ class _SettingsScreenState extends State<SettingsScreen> {
                           isActive: true,
                         ),
                         child: ListTile(
-                          leading: Icon(item['icon'], size: 40),
-                          title: Text(item['title']),
-                          subtitle: Text(currentLanguage),
-                          trailing: const Icon(Icons.chevron_right),
+                          leading: Icon(item['icon'], size: 40,color: Colors.black,),
+                          title: Text(
+                            item['title'],
+                            style: const TextStyle(
+                              fontSize: 16.0,
+                              color: Colors.black,
+                              fontFamily: 'OpenSans',
+                              fontWeight: FontWeight.bold,
+                            ),
+                          ),
+                          subtitle: Text(
+                            currentLanguage,
+                            style: const TextStyle(
+                              fontSize: 16.0,
+                              color: Colors.black,
+                              fontFamily: 'OpenSans',
+                              fontWeight: FontWeight.bold,
+                            ),
+                          ),
+                          trailing: const Icon(Icons.chevron_right,color: Colors.black,),
                           onTap: () {
                             context.read<LanguageCubit>().toggleLanguage();
                           },
@@ -101,10 +117,26 @@ class _SettingsScreenState extends State<SettingsScreen> {
                     vertical: 8,
                   ),
                   child: ListTile(
-                    leading: Icon(item['icon'], size: 40),
-                    title: Text(item['title']),
-                    subtitle: Text(item['subtitle']),
-                    trailing: const Icon(Icons.chevron_right),
+                    leading: Icon(item['icon'], size: 40,color: Colors.black,),
+                    title: Text(
+                      item['title'],
+                      style: const TextStyle(
+                        fontSize: 16.0,
+                        color: Colors.black,
+                        fontFamily: 'OpenSans',
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                    subtitle: Text(
+                      item['subtitle'],
+                      style: const TextStyle(
+                        fontSize: 16.0,
+                        color: Colors.black,
+                        fontFamily: 'OpenSans',
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                    trailing: const Icon(Icons.chevron_right,color: Colors.black,),
                     onTap: () {
                       // Other settings actions here.
                     },

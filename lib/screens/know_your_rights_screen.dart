@@ -22,6 +22,7 @@ class _KnowYourRightsScreenState extends State<KnowYourRightsScreen> {
   @override
   Widget build(BuildContext context) {
     final localizations = AppLocalizations.of(context)!;
+    
     final List<DataDisplayModel> rights = [
       DataDisplayModel(
         title: localizations.detained_ice_text,
@@ -132,16 +133,26 @@ class DetailListViewWidget extends StatelessWidget {
           child: Container(
             decoration: CustomDecorations.gradientContainer(isActive: true),
             child: ListTile(
-              leading: Icon(item.icon, size: 40),
+              leading: Icon(item.icon, size: 40,color: Colors.black,),
               title: Text(
                 item.title,
                 style: const TextStyle(
                   fontSize: 16.0,
+                  color: Colors.black,
+                  fontFamily: 'OpenSans',
                   fontWeight: FontWeight.bold,
                 ),
               ),
-              subtitle: Text(item.subtitle),
-              trailing: const Icon(Icons.chevron_right),
+              subtitle: Text(
+                item.subtitle,
+                style: const TextStyle(
+                  fontSize: 16.0,
+                  color: Colors.black,
+                  fontFamily: 'OpenSans',
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+              trailing: const Icon(Icons.chevron_right,color: Colors.black,),
               onTap: () async {
                 await UrlLauncherHelper.tryLaunchAction(
                   () => UrlLauncherHelper.launchWebsite(item.content),

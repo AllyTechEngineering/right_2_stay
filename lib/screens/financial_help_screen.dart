@@ -95,12 +95,19 @@ class _FinancialHelpScreenState extends State<FinancialHelpScreen> {
                     leading: Icon(item.icon, size: 40),
                     title: Text(
                       item.title,
-                      style: const TextStyle(
-                        fontSize: 16.0,
-                        fontWeight: FontWeight.bold,
-                      ),
+                                      style: const TextStyle(
+                    fontSize: 16.0,
+                    color: Colors.black,
+                    fontFamily: 'OpenSans',
+                    fontWeight: FontWeight.bold,
+                  ),
                     ),
-                    subtitle: Text(item.subtitle),
+                    subtitle: Text(item.subtitle,                  style: const TextStyle(
+                    fontSize: 16.0,
+                    color: Colors.black,
+                    fontFamily: 'OpenSans',
+                    fontWeight: FontWeight.bold,
+                  ),),
                     trailing: const Icon(Icons.chevron_right),
                     onTap: () {
                       Navigator.push(

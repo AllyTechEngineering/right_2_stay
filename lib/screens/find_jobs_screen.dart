@@ -65,7 +65,7 @@ class _FindJobsScreenState extends State<FindJobsScreen> {
         title: Text(localizations.find_jobs_title),
         actions: const [LanguageToggleButton()],
         leading: IconButton(
-          icon: const Icon(Icons.arrow_back),
+          icon: const Icon(Icons.arrow_back, color: Colors.black),
           onPressed: () {
             Navigator.pushNamed(context, '/home');
           },
@@ -91,16 +91,26 @@ class _FindJobsScreenState extends State<FindJobsScreen> {
                     isActive: true,
                   ),
                   child: ListTile(
-                    leading: Icon(item.icon, size: 40),
+                    leading: Icon(item.icon, size: 40, color: Colors.black),
                     title: Text(
                       item.title,
                       style: const TextStyle(
                         fontSize: 16.0,
+                        color: Colors.black,
+                        fontFamily: 'OpenSans',
                         fontWeight: FontWeight.bold,
                       ),
                     ),
-                    subtitle: Text(item.subtitle),
-                    trailing: const Icon(Icons.chevron_right),
+                    subtitle: Text(
+                      item.subtitle,
+                      style: const TextStyle(
+                        fontSize: 16.0,
+                        color: Colors.black,
+                        fontFamily: 'OpenSans',
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                    trailing: const Icon(Icons.chevron_right, color: Colors.black),
                     onTap: () {
                       Navigator.push(
                         context,

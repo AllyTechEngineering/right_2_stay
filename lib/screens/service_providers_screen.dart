@@ -182,9 +182,11 @@ class ServiceProvidersScreenState extends State<ServiceProvidersScreen> {
                           height: 70.0,
                           child: DropdownButtonFormField<String>(
                             itemHeight: 48.0,
-                            style: TextStyle(
-                              color: Colors.black,
+                            style: const TextStyle(
                               fontSize: 16.0,
+                              color: Colors.black,
+                              fontFamily: 'OpenSans',
+                              fontWeight: FontWeight.bold,
                             ),
                             alignment: Alignment.center,
                             value:
@@ -194,8 +196,10 @@ class ServiceProvidersScreenState extends State<ServiceProvidersScreen> {
                             decoration: InputDecoration(
                               labelText: localizations.filter_service_type,
                               labelStyle: const TextStyle(
+                                fontSize: 16.0,
                                 color: Colors.black,
-                                fontSize: 12.0,
+                                fontFamily: 'OpenSans',
+                                fontWeight: FontWeight.bold,
                               ),
                               border: OutlineInputBorder(
                                 borderRadius: BorderRadius.circular(10),
@@ -352,10 +356,11 @@ class ServiceProvidersScreenState extends State<ServiceProvidersScreen> {
                         return Center(
                           child: Text(
                             localizations.no_providers_found,
-                            style: TextStyle(
-                              fontSize: 20.0,
-                              fontWeight: FontWeight.bold,
+                            style: const TextStyle(
+                              fontSize: 16.0,
                               color: Colors.black,
+                              fontFamily: 'OpenSans',
+                              fontWeight: FontWeight.bold,
                             ),
                           ),
                         );
@@ -381,13 +386,31 @@ class ServiceProvidersScreenState extends State<ServiceProvidersScreen> {
                                         isActive: true,
                                       ),
                                   child: ListTile(
-                                    title: Text(provider.companyName),
-                                    subtitle: Text(provider.contactName),
+                                    title: Text(
+                                      provider.companyName,
+                                      style: const TextStyle(
+                                        fontSize: 16.0,
+                                        color: Colors.black,
+                                        fontFamily: 'OpenSans',
+                                        fontWeight: FontWeight.bold,
+                                      ),
+                                    ),
+                                    subtitle: Text(
+                                      provider.contactName,
+                                      style: const TextStyle(
+                                        fontSize: 16.0,
+                                        color: Colors.black,
+                                        fontFamily: 'OpenSans',
+                                        fontWeight: FontWeight.bold,
+                                      ),
+                                    ),
                                     trailing: const Icon(Icons.chevron_right),
                                     onTap: () {
                                       Navigator.push(
                                         context,
-                                        MaterialPageRoute<ServiceProviderDetailScreen>(
+                                        MaterialPageRoute<
+                                          ServiceProviderDetailScreen
+                                        >(
                                           builder:
                                               (context) =>
                                                   ServiceProviderDetailScreen(

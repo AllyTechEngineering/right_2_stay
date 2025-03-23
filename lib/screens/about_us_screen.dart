@@ -97,6 +97,8 @@ class _AboutUsScreenState extends State<AboutUsScreen> {
                       item.title,
                       style: const TextStyle(
                         fontSize: 16.0,
+                        color: Colors.black,
+                        fontFamily: 'OpenSans',
                         fontWeight: FontWeight.bold,
                       ),
                     ),

@@ -60,9 +60,7 @@ class ServiceProviderDetailScreen extends StatelessWidget {
       backgroundColor: Color(0xffF8FAFC),
       appBar: AppBar(
         toolbarHeight: MediaQuery.of(context).size.height * 0.10,
-        title: Text(
-          localizations.provider_detail_title,
-        ),
+        title: Text(localizations.provider_detail_title),
         actions: const [LanguageToggleButton()],
       ),
       body: Padding(
@@ -71,26 +69,31 @@ class ServiceProviderDetailScreen extends StatelessWidget {
           children: [
             Text(
               provider.companyName,
-              style: Theme.of(context).textTheme.titleLarge,
+              style: TextStyle(
+                fontSize: 16.0,
+                color: Colors.black,
+                fontFamily: 'OpenSans',
+                fontWeight: FontWeight.bold,
+              ),
             ),
             const SizedBox(height: 8),
             Text(
               '${localizations.label_type_of_business}: ${provider.typeOfBusiness},',
-              style: TextStyle(
-                fontFamily: 'Open Sans',
-                fontWeight: FontWeight.bold,
-                color: Colors.white,
+              style: const TextStyle(
                 fontSize: 16.0,
+                color: Colors.black,
+                fontFamily: 'OpenSans',
+                fontWeight: FontWeight.bold,
               ),
             ),
             const SizedBox(height: 8),
             Text(
               '${localizations.label_contact_name}: ${provider.contactName}',
-              style: TextStyle(
-                fontFamily: 'Open Sans',
-                fontWeight: FontWeight.bold,
-                color: Colors.white,
+              style: const TextStyle(
                 fontSize: 16.0,
+                color: Colors.black,
+                fontFamily: 'OpenSans',
+                fontWeight: FontWeight.bold,
               ),
             ),
             const SizedBox(height: 8),
@@ -105,22 +108,22 @@ class ServiceProviderDetailScreen extends StatelessWidget {
               },
               child: Text(
                 '${localizations.label_website}: ${provider.websiteUrl}',
-                style: TextStyle(
-                  fontFamily: 'Open Sans',
-                  fontWeight: FontWeight.bold,
-                  color: Colors.white,
+                style: const TextStyle(
                   fontSize: 16.0,
+                  color: Colors.black,
+                  fontFamily: 'OpenSans',
+                  fontWeight: FontWeight.bold,
                 ),
               ),
             ),
             const SizedBox(height: 8),
             Text(
               '${localizations.label_address}: ${provider.streetAddress}, ${provider.city}, ${provider.state} ${provider.zipCode}',
-              style: TextStyle(
-                fontFamily: 'Open Sans',
-                fontWeight: FontWeight.bold,
-                color: Colors.white,
+              style: const TextStyle(
                 fontSize: 16.0,
+                color: Colors.black,
+                fontFamily: 'OpenSans',
+                fontWeight: FontWeight.bold,
               ),
             ),
             const SizedBox(height: 8),
@@ -135,11 +138,11 @@ class ServiceProviderDetailScreen extends StatelessWidget {
               },
               child: Text(
                 '${localizations.label_mobile_phone}: ${provider.mobilePhoneNumber}',
-                style: TextStyle(
-                  fontFamily: 'Open Sans',
-                  fontWeight: FontWeight.bold,
-                  color: Colors.white,
+                style: const TextStyle(
                   fontSize: 16.0,
+                  color: Colors.black,
+                  fontFamily: 'OpenSans',
+                  fontWeight: FontWeight.bold,
                 ),
               ),
             ),
@@ -155,11 +158,11 @@ class ServiceProviderDetailScreen extends StatelessWidget {
               },
               child: Text(
                 '${localizations.label_office_phone}: ${provider.officePhoneNumber}',
-                style: TextStyle(
-                  fontFamily: 'Open Sans',
-                  fontWeight: FontWeight.bold,
-                  color: Colors.white,
+                style: const TextStyle(
                   fontSize: 16.0,
+                  color: Colors.black,
+                  fontFamily: 'OpenSans',
+                  fontWeight: FontWeight.bold,
                 ),
               ),
             ),
@@ -175,11 +178,11 @@ class ServiceProviderDetailScreen extends StatelessWidget {
               },
               child: Text(
                 '${localizations.label_email}: ${provider.emailAddress}',
-                style: TextStyle(
-                  fontFamily: 'Open Sans',
-                  fontWeight: FontWeight.bold,
-                  color: Colors.white,
+                style: const TextStyle(
                   fontSize: 16.0,
+                  color: Colors.black,
+                  fontFamily: 'OpenSans',
+                  fontWeight: FontWeight.bold,
                 ),
               ),
             ),

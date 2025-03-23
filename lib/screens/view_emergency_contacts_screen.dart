@@ -67,11 +67,11 @@ class _ViewEmergencyContactsState extends State<ViewEmergencyContactsScreen> {
                 Flexible(
                   child: Text(
                     localizations.view_emergency_contacts_subtitle,
-                    style: TextStyle(
-                      fontSize: 12,
+                    style: const TextStyle(
+                      fontSize: 16.0,
+                      color: Colors.black,
+                      fontFamily: 'OpenSans',
                       fontWeight: FontWeight.bold,
-                      color: Color(0xFF000000),
-                      wordSpacing: -1.5,
                     ),
                     softWrap: true,
                     textAlign: TextAlign.left,
@@ -86,11 +86,11 @@ class _ViewEmergencyContactsState extends State<ViewEmergencyContactsScreen> {
                   ),
                   label: Text(
                     localizations.view_emergency_contacts_add,
-                    style: TextStyle(
-                      fontFamily: 'Open Sans',
-                      fontSize: 12.0,
+                    style: const TextStyle(
+                      fontSize: 16.0,
+                      color: Colors.black,
+                      fontFamily: 'OpenSans',
                       fontWeight: FontWeight.bold,
-                      color: Color(0xFFFFFFFF),
                     ),
                     softWrap: true,
                     maxLines: 2,

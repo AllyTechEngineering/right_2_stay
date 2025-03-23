@@ -8,7 +8,6 @@ import 'package:right_2_stay/widgets/language_toggle_button_widget.dart';
 import 'package:right_2_stay/widgets/scrollable_bottom_nav_bar.dart';
 import 'package:right_2_stay/enums/app_screen.dart';
 
-
 class CommunitySupportScreen extends StatefulWidget {
   const CommunitySupportScreen({super.key});
 
@@ -23,8 +22,8 @@ class CommunitySupportScreen extends StatefulWidget {
 }
 
 class _CommunitySupportScreenState extends State<CommunitySupportScreen> {
-AppScreen currentScreen = AppScreen.resources;
-  
+  AppScreen currentScreen = AppScreen.resources;
+
   final List<CardDetailModel> rights = [
     CardDetailModel(
       title: 'You Have Rights',
@@ -61,7 +60,8 @@ AppScreen currentScreen = AppScreen.resources;
   @override
   Widget build(BuildContext context) {
     final localizations = AppLocalizations.of(context)!;
-    return Scaffold(backgroundColor: Color(0xffF8FAFC),
+    return Scaffold(
+      backgroundColor: Color(0xffF8FAFC),
       appBar: AppBar(
         toolbarHeight: MediaQuery.of(context).size.height * 0.10,
         title: Text(localizations.community_support_title),
@@ -98,10 +98,20 @@ AppScreen currentScreen = AppScreen.resources;
                       item.title,
                       style: const TextStyle(
                         fontSize: 16.0,
+                        color: Colors.black,
+                        fontFamily: 'OpenSans',
                         fontWeight: FontWeight.bold,
                       ),
                     ),
-                    subtitle: Text(item.subtitle),
+                    subtitle: Text(
+                      item.subtitle,
+                      style: const TextStyle(
+                        fontSize: 16.0,
+                        color: Colors.black,
+                        fontFamily: 'OpenSans',
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
                     trailing: const Icon(Icons.chevron_right),
                     onTap: () {
                       Navigator.push(
@@ -123,7 +133,7 @@ AppScreen currentScreen = AppScreen.resources;
           ),
         ],
       ),
-    bottomNavigationBar: ScrollableBottomNavBar(
+      bottomNavigationBar: ScrollableBottomNavBar(
         currentScreen: currentScreen,
         onItemSelected: (selectedScreen) {
           setState(() {

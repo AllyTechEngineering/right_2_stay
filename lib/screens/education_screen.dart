@@ -92,16 +92,29 @@ class _EducationScreenState extends State<EducationScreen> {
                     isActive: true,
                   ),
                   child: ListTile(
-                    leading: Icon(item.icon, size: 40),
+                    leading: Icon(item.icon, size: 40, color: Colors.black),
                     title: Text(
                       item.title,
                       style: const TextStyle(
                         fontSize: 16.0,
+                        color: Colors.black,
+                        fontFamily: 'OpenSans',
                         fontWeight: FontWeight.bold,
                       ),
                     ),
-                    subtitle: Text(item.subtitle),
-                    trailing: const Icon(Icons.chevron_right),
+                    subtitle: Text(
+                      item.subtitle,
+                      style: const TextStyle(
+                        fontSize: 16.0,
+                        color: Colors.black,
+                        fontFamily: 'OpenSans',
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                    trailing: const Icon(
+                      Icons.chevron_right,
+                      color: Colors.black,
+                    ),
                     onTap: () {
                       Navigator.push(
                         context,

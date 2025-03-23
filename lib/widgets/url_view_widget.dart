@@ -19,20 +19,19 @@ class UrlViewWidget extends StatelessWidget {
           child: Container(
             decoration: CustomDecorations.gradientContainer(isActive: true),
             child: ListTile(
-              leading: Icon(item.icon, size: 40),
+              leading: Icon(item.icon, size: 40, color: Colors.black),
               title: Text(
                 item.title,
                 style: const TextStyle(
                   fontSize: 16.0,
                   fontWeight: FontWeight.bold,
+                  color: Colors.black,
                 ),
               ),
-              trailing: const Icon(Icons.chevron_right),
+              trailing: const Icon(Icons.chevron_right, color: Colors.black),
               onTap: () async {
                 await UrlLauncherHelper.tryLaunchAction(
-                  () => UrlLauncherHelper.launchWebsite(
-                    item.urlString,
-                  ),
+                  () => UrlLauncherHelper.launchWebsite(item.urlString),
                   context,
                   'Could not launch website',
                 );
