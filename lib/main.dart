@@ -1,8 +1,10 @@
 // import 'package:right_2_stay/screens/health_care_detail_screen.dart';
 
 import 'package:right_2_stay/screens/add_emergency_contacts_screen.dart';
+import 'package:right_2_stay/screens/srv_prov_menu_screen.dart';
 import 'package:right_2_stay/screens/view_emergency_contacts_screen.dart';
 import 'package:flutter_libphonenumber/flutter_libphonenumber.dart';
+import 'package:right_2_stay/screens/view_service_providers_screen.dart';
 import 'app.dart'; // Import the barrel file
 
 void main() async {
@@ -56,8 +58,7 @@ class _MyAppState extends State<MyApp> {
                     '/viewContacts': (context) => ViewEmergencyContactsScreen(),
                     '/rights': (context) => const KnowYourRightsScreen(),
                     '/legal': (context) => LegalHelpScreen(),
-                    '/resources': (context) => ResourcesScreen(),
-                    '/services': (context) => const ServiceProvidersScreen(),
+                    '/services': (context) => const SrvProvMenuScreen(),
                     '/jobs': (context) => FindJobsScreen(),
                     '/about': (context) => AboutUsScreen(),
                     '/settings': (context) => const SettingsScreen(),
@@ -67,6 +68,18 @@ class _MyAppState extends State<MyApp> {
                     '/financial': (context) => FinancialHelpScreen(),
                     '/health': (context) => HealthCareScreen(),
                     '/ice': (context) => IceRaidsScreen(),
+                  },
+                  onGenerateRoute: (settings) {
+                    if (settings.name == '/resources') {
+                      final providerType = settings.arguments as String;
+                      return MaterialPageRoute(
+                        builder:
+                            (context) => ViewServiceProvidersScreen(
+                              providerType: providerType,
+                            ),
+                      );
+                    }
+                    return null;
                   },
                 );
               },

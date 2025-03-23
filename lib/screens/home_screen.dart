@@ -84,8 +84,6 @@ class _HomeScreenState extends State<HomeScreen> {
                         ),
                       ),
                       onTap: () {
-                        debugPrint('Navigating to ${drawerItem.route}');
-                        // Navigator.pushNamed(context, drawerItem.route);
                         Navigator.pushNamedAndRemoveUntil(
                           context,
                           drawerItem.route,
@@ -396,19 +394,27 @@ class _HomeScreenState extends State<HomeScreen> {
           setState(() {
             currentScreen = selectedScreen;
           });
-          final route =
-              {
+          switch (selectedScreen) {
+            case AppScreen.resources:
+              Navigator.pushNamed(
+                context,
+                '/resources',
+                arguments: 'legal', // You can change 'legal' dynamically as needed
+              );
+              break;
+            default:
+              final route = {
                 AppScreen.home: '/home',
                 AppScreen.addContacts: '/contacts',
                 AppScreen.rights: '/rights',
                 AppScreen.legal: '/legal',
-                AppScreen.resources: '/resources',
                 AppScreen.services: '/services',
                 AppScreen.jobs: '/jobs',
                 AppScreen.settings: '/settings',
               }[selectedScreen];
-          if (route != null) {
-            Navigator.pushNamed(context, route);
+              if (route != null) {
+                Navigator.pushNamed(context, route);
+              }
           }
         },
       ),
