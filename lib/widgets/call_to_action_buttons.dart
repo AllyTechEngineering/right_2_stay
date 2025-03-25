@@ -49,7 +49,7 @@ class CallToActionButtons extends StatelessWidget {
             width: double.infinity, // Full width
             child: ElevatedButton.icon(
               onPressed: () {
-                Navigator.of(context).pushNamed(''); // Navigate to Share App
+                Navigator.of(context).pushNamed('/home'); // Navigate to Share App
               },
               icon: Icon(
                 Icons.share,

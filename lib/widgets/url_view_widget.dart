@@ -11,8 +11,8 @@ class UrlViewWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-     final localizations = AppLocalizations.of(context)!;
-   final double screenWidth = MediaQuery.of(context).size.width;
+    final localizations = AppLocalizations.of(context)!;
+    final double screenWidth = MediaQuery.of(context).size.width;
     return ListView.builder(
       itemCount: rights.length,
       itemBuilder: (context, index) {
@@ -20,6 +20,7 @@ class UrlViewWidget extends StatelessWidget {
         return Card(
           margin: const EdgeInsets.all(8.0),
           child: Container(
+            width: screenWidth * 0.9,
             decoration: CustomDecorations.gradientContainer(isActive: true),
             child: ListTile(
               leading: Icon(item.icon, size: 40, color: Colors.black),
@@ -36,7 +37,7 @@ class UrlViewWidget extends StatelessWidget {
                 await UrlLauncherHelper.tryLaunchAction(
                   () => UrlLauncherHelper.launchWebsite(item.urlString),
                   context,
-                  'Could not launch website',
+                  localizations.label_could_not_launch_website,
                 );
                 // Navigator.push(
                 //   context,

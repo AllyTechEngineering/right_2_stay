@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
-// import 'package:right_2_stay/utilities/url_launcher_helpers.dart';
+import 'package:right_2_stay/utilities/url_launcher_helpers.dart';
 
 class LiveSupportCard extends StatelessWidget {
   const LiveSupportCard({super.key});
@@ -8,11 +8,11 @@ class LiveSupportCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final localizations = AppLocalizations.of(context)!;
-   final double screenWidth = MediaQuery.of(context).size.width;
+    final double screenWidth = MediaQuery.of(context).size.width;
     return Padding(
-      padding: EdgeInsets.all(screenWidth * 0.005),  // Outer padding
+      padding: EdgeInsets.all(screenWidth * 0.005), // Outer padding
       child: Container(
-        width:double.infinity,
+        width: double.infinity,
         decoration: BoxDecoration(
           color: Colors.green.shade50, // Light green background
           borderRadius: BorderRadius.circular(12.0), // Rounded corners
@@ -37,11 +37,7 @@ class LiveSupportCard extends StatelessWidget {
                 Expanded(
                   child: RichText(
                     text: TextSpan(
-                      style: TextStyle(
-                        fontSize: 18,
-                        fontWeight: FontWeight.bold,
-                        color: Colors.black,
-                      ),
+                      style: Theme.of(context).textTheme.displayMedium,
                       children: [
                         WidgetSpan(
                           child: Padding(
@@ -53,7 +49,10 @@ class LiveSupportCard extends StatelessWidget {
                             ),
                           ),
                         ),
-                        TextSpan(text: localizations.live_support_content_1),
+                        TextSpan(
+                          text: localizations.live_support_content_1,
+                          style: Theme.of(context).textTheme.displayMedium,
+                        ),
                       ],
                     ),
                   ),
@@ -64,18 +63,21 @@ class LiveSupportCard extends StatelessWidget {
             // Description
             Text(
               localizations.live_support_content_2,
-              style: TextStyle(fontSize: 16, color: Colors.black87),
+              style: Theme.of(context).textTheme.displaySmall,
               softWrap: true, // Ensures text wraps properly
             ),
             SizedBox(height: 16), // Space before button
             // Full-Width Button
             SizedBox(
               width: double.infinity, // Full width
+              //1-800-288-6763
               child: ElevatedButton(
                 onPressed: () {
-                  Navigator.of(
+                  UrlLauncherHelper.tryLaunchAction(
+                    () => UrlLauncherHelper.launchPhone('+1-800-288-6763'),
                     context,
-                  ).pushNamed('/call-support'); // Navigate to call screen
+                    'localizations.live_support_error',
+                  );
                 },
                 style: ElevatedButton.styleFrom(
                   backgroundColor: Colors.green, // Button color
@@ -86,15 +88,10 @@ class LiveSupportCard extends StatelessWidget {
                 ),
                 child: Text(
                   localizations.live_support_content_3,
-                  style: TextStyle(
-                    fontSize: 16,
-                    fontWeight: FontWeight.bold,
-                    color: Colors.white,
-                  ),
+                  style: Theme.of(context).textTheme.labelSmall,
                 ),
               ),
             ),
-            
           ],
         ),
       ),

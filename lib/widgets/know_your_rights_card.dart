@@ -1,5 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import 'package:flutter/services.dart';
+import 'package:image_gallery_saver/image_gallery_saver.dart';
+import 'package:permission_handler/permission_handler.dart';
+import 'dart:typed_data';
 
 class KnowYourRightsCard extends StatelessWidget {
   const KnowYourRightsCard({super.key});
@@ -60,9 +64,27 @@ class KnowYourRightsCard extends StatelessWidget {
               width: double.infinity, // Full width
               child: ElevatedButton.icon(
                 onPressed: () {
-                  Navigator.of(context).pushNamed(
-                    '/download-rights-card',
-                  ); // Navigate to download screen
+                  showDialog<AlertDialog>(
+                    context: context,
+                    builder:
+                        (context) => AlertDialog(
+                          title: const Text('Know Your Rights Card'),
+                          content: Image.asset(
+                            'assets/images/kyr_card.jpg',
+                            fit: BoxFit.contain,
+                          ),
+                          actions: [
+                            TextButton(
+                              onPressed: () => Navigator.pop(context),
+                              child: const Text('Close'),
+                            ),
+                            TextButton(
+                              onPressed: () => saveImageToGallery(context),
+                              child: const Text('Save to Gallery'),
+                            ),
+                          ],
+                        ),
+                  );
                 },
                 icon: Icon(
                   Icons.file_download,
@@ -88,5 +110,37 @@ class KnowYourRightsCard extends StatelessWidget {
         ),
       ),
     );
+  }
+
+  Future<void> saveImageToGallery(BuildContext context) async {
+    final status = await Permission.photos.request();
+    debugPrint('Permission status: $status');
+
+    if (status.isGranted) {
+      final ByteData imageData = await rootBundle.load(
+        'assets/images/kyr_card.jpg',
+      );
+      final Uint8List bytes = imageData.buffer.asUint8List();
+
+      final result = await ImageGallerySaver.saveImage(
+        bytes,
+        quality: 100,
+        name: "KnowYourRightsCard",
+      );
+
+      if (result['isSuccess']) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('Image saved to gallery!')),
+        );
+      } else {
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(const SnackBar(content: Text('Failed to save image.')));
+      }
+    } else {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Permission denied to access gallery.')),
+      );
+    }
   }
 }
