@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:right_2_stay/screens_utilities.dart';
 
 class AdaptiveGradientContainer extends StatelessWidget {
   final IconData icon;
@@ -12,8 +13,9 @@ class AdaptiveGradientContainer extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final localizations = AppLocalizations.of(context)!;
+    final double screenWidth = MediaQuery.of(context).size.width;
     // Get the screen width using MediaQuery
-    final screenWidth = MediaQuery.of(context).size.width;
     // Use 90% of the screen width for the container
     final containerWidth = screenWidth * 0.9;
 
@@ -40,10 +42,7 @@ class AdaptiveGradientContainer extends StatelessWidget {
             Text(
               text,
               textAlign: TextAlign.center,
-              style: const TextStyle(
-                fontSize: 18.0,
-                color: Colors.white,
-              ),
+              style: const TextStyle(fontSize: 18.0, color: Colors.white),
             ),
           ],
         ),

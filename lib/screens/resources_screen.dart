@@ -58,8 +58,8 @@ class _ResourcesScreenState extends State<ResourcesScreen> {
   @override
   Widget build(BuildContext context) {
     final localizations = AppLocalizations.of(context)!;
+    final double screenWidth = MediaQuery.of(context).size.width;
     return Scaffold(
-      backgroundColor: Color(0xffF8FAFC),
       appBar: AppBar(
         toolbarHeight: MediaQuery.of(context).size.height * 0.10,
         title: Text(localizations.legal_help_title),

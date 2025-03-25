@@ -899,5 +899,65 @@
     "view_emergency_contacts_error": "Error loading contacts",
     "@view_emergency_contacts_error": {
         "description": "Label for the Error"
+    },
+    "label_additional_info": "Additional Information",
+    "@label_additional_info": {
+        "description": "Additional Information"
+    },
+   "label_could_not_launch_website": "Could not launch website",
+    "@label_could_not_launch_website": {
+        "description": "Could not launch website"
+    },
+    "label_could_not_launch_email": "Could not launch email",
+    "@label_could_not_launch_email": {
+        "description": "Could not launch email"
+    },
+    "label_could_not_launch_phone": "Could not launch phone",
+    "@label_could_not_launch_phone": {
+        "description": "Could not launch phone"
+    },
+    "label_could_not_launch_map": "Could not launch map",
+    "@label_could_not_launch_map": {
+        "description": "Could not launch map"
+    },
+    "label_could_not_launch_sms": "Could not launch SMS",
+    "@label_could_not_launch_sms": {
+        "description": "Could not launch SMS"
+    },
+    "label_could_not_launch_contact": "Could not launch contact",
+    "@label_could_not_launch_contact": {
+        "description": "Could not launch contact"
+    },
+    "label_could_not_launch_consulate": "Could not launch consulate",
+    "@label_could_not_launch_consulate": {
+        "description": "Could not launch consulate"
+    },
+    "label_could_not_launch_document": "Could not launch document",
+    "@label_could_not_launch_document": {
+        "description": "Could not launch document"
+    },
+    "label_could_not_launch_alert": "Could not launch alert",
+    "@label_could_not_launch_alert": {
+        "description": "Could not launch alert"
+    },
+    "label_could_not_launch_contact_info": "Could not launch contact info",
+    "@label_could_not_launch_contact_info": {
+        "description": "Could not launch contact info"
+    },
+    "label_could_not_launch_emergency": "Could not launch emergency",
+    "@label_could_not_launch_emergency": {
+        "description": "Could not launch emergency"
+    },
+    "label_could_not_launch_legal": "Could not launch legal",
+    "@label_could_not_launch_legal": {
+        "description": "Could not launch legal"
+    },
+    "label_could_not_launch_map_location": "Could not launch map location",
+    "@label_could_not_launch_map_location": {
+        "description": "Could not launch map location"
+    },
+    "label_could_not_launch_phone_number": "Could not launch phone",
+    "@label_could_not_launch_phone_number": {
+        "description": "Could not launch phone number"
     }
 }

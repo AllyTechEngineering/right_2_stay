@@ -20,9 +20,9 @@ class _WorkRightsScreenState extends State<WorkRightsScreen> {
   @override
   Widget build(BuildContext context) {
     final localizations = AppLocalizations.of(context)!;
+    final double screenWidth = MediaQuery.of(context).size.width;
     final List<CategoryModel> category = WorkRightCatList.getCategory(context);
     return Scaffold(
-      backgroundColor: Color(0xffF8FAFC),
       appBar: AppBar(
         toolbarHeight: MediaQuery.of(context).size.height * 0.10,
         title: Text(localizations.work_rights_title),

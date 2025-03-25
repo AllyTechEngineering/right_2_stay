@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-//import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:right_2_stay/models/service_provider_contact_info.dart';
 import 'package:right_2_stay/utilities/database_service.dart';
 import 'package:right_2_stay/widgets/language_toggle_button_widget.dart';
@@ -28,9 +28,9 @@ class _ViewServiceProvidersScreenState
 
   @override
   Widget build(BuildContext context) {
-    // final localizations = AppLocalizations.of(context)!;
+    final localizations = AppLocalizations.of(context)!;
+    final double screenWidth = MediaQuery.of(context).size.width;
     return Scaffold(
-      backgroundColor: Color(0xffF8FAFC),
       appBar: AppBar(
         toolbarHeight: MediaQuery.of(context).size.height * 0.10,
         title: Text(

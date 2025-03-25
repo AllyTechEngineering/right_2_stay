@@ -13,15 +13,11 @@ class CustomAppTheme {
   static final ThemeData appTheme = ThemeData(
     useMaterial3: true,
     fontFamily: GoogleFonts.openSans().fontFamily,
-
-    // Define color scheme
     colorScheme: ColorScheme.fromSeed(
-      seedColor: Colors.white,
+      seedColor: Color(0xFF9AA6B2),
       brightness: Brightness.light,
     ),
-
-    scaffoldBackgroundColor: const Color(0xFFEFE9D5),
-
+    textTheme: customTextTheme,
     // Elevated Button Theme
     elevatedButtonTheme: ElevatedButtonThemeData(
       style: ElevatedButton.styleFrom(
@@ -39,38 +35,25 @@ class CustomAppTheme {
     ),
 
     // AppBar Theme
-    appBarTheme: const AppBarTheme(
-      toolbarHeight: 100.0,
-      toolbarTextStyle: TextStyle(
-        fontSize: 22.0,
-        fontFamily: 'Open Sans',
-        fontWeight: FontWeight.bold,
-        wordSpacing: 0.0,
-        letterSpacing: 0.0,
-        color: Colors.black,
-      ),
-      titleTextStyle: TextStyle(
-        fontSize: 22.0,
-        fontFamily: 'Open Sans',
-        fontWeight: FontWeight.bold,
-        wordSpacing: 0.0,
-        letterSpacing: 0.0,
-        color: Colors.black,
-      ),
+    appBarTheme: AppBarTheme(
+      // toolbarHeight: 100.0,
+      titleTextStyle: customTextTheme.titleLarge,
+      toolbarTextStyle: customTextTheme.titleMedium,
       actionsIconTheme: IconThemeData(
         size: Constants.kActionsIconThemeIconSize,
-        color: Colors.black,
+        // color: Colors.black,
       ),
       iconTheme: IconThemeData(
         size: 30.0,
         weight: 900.0,
         fill: 1.0,
-        color: Colors.black,
+        // color: Colors.black,
       ),
       elevation: 4,
       centerTitle: true,
-      backgroundColor: Color(0xFFBCCCDC),
-      foregroundColor: Colors.white,
+      shadowColor: Colors.black,
+      // backgroundColor: Color(0xFF9AA6B2),
+      // foregroundColor: Colors.white,
     ),
 
     // Text Theme
@@ -79,55 +62,6 @@ class CustomAppTheme {
     Poppins (titles) + Lato (body)
     Raleway (titles) + Nunito (body)
     */
-    textTheme: TextTheme(
-      bodyLarge: GoogleFonts.openSans(
-        fontWeight: FontWeight.w900,
-        fontSize: 18.0,
-        color: Colors.white,
-      ),
-      bodyMedium: GoogleFonts.openSans(
-        fontWeight: FontWeight.w400,
-        fontSize: 16.0,
-        color: Colors.white,
-      ),
-      bodySmall: GoogleFonts.openSans(
-        fontWeight: FontWeight.w100,
-        fontSize: 10.0,
-        color: Colors.white,
-      ),
-      displayLarge: GoogleFonts.lato(
-        fontWeight: FontWeight.w900,
-        fontSize: 20.0,
-        color: Colors.white,
-      ),
-      displayMedium: GoogleFonts.lato(
-        fontWeight: FontWeight.w400,
-        fontSize: 18.0,
-        color: Colors.black,
-      ),
-      displaySmall: GoogleFonts.lato(
-        fontWeight: FontWeight.w100,
-        fontSize: 12.0,
-        color: Colors.black,
-      ),
-      titleLarge: GoogleFonts.montserrat(
-        fontWeight: FontWeight.bold,
-        fontSize: 24.0,
-        color: Colors.white,
-      ),
-      titleMedium: GoogleFonts.montserrat(
-        fontWeight: FontWeight.bold,
-        fontSize: 20.0,
-        color: Colors.white,
-      ),
-      titleSmall: GoogleFonts.montserrat(
-        fontWeight: FontWeight.w100,
-        fontSize: 16.0,
-        color: Colors.white,
-        //Color(0xFF176B87),
-      ),
-    ),
-
     // Input Decoration Theme
     inputDecorationTheme: const InputDecorationTheme(
       border: OutlineInputBorder(
@@ -135,20 +69,20 @@ class CustomAppTheme {
         borderSide: BorderSide(color: Colors.white, width: 2.0),
       ),
       filled: true,
-      fillColor: Colors.white,
+
       labelStyle: TextStyle(color: Colors.white),
-      hintStyle: TextStyle(fontStyle: FontStyle.italic, color: Colors.white),
+      hintStyle: TextStyle(fontStyle: FontStyle.italic),
     ),
 
     // ListTile Theme
     listTileTheme: ListTileThemeData(
-      iconColor: Colors.white,
-      textColor: Colors.white,
-      titleTextStyle: GoogleFonts.roboto(color: Colors.white),
-      subtitleTextStyle: GoogleFonts.roboto(color: Color(0xFFEEEEEE)),
-      tileColor: Color(0xFF053B50),
+      // iconColor: Colors.white,
+      // textColor: Colors.white,
+      titleTextStyle: customTextTheme.titleSmall,
+      subtitleTextStyle: customTextTheme.bodySmall,
+      // tileColor: Color(0xFF053B50),
       shape: RoundedRectangleBorder(
-        side: const BorderSide(width: 2, color: Colors.black),
+        side: const BorderSide(width: 2),
         borderRadius: BorderRadius.circular(20.0),
       ),
     ),
@@ -162,82 +96,141 @@ class CustomAppTheme {
     // Icon Button Theme
     iconButtonTheme: IconButtonThemeData(
       style: ButtonStyle(
-        foregroundColor: WidgetStateProperty.all<Color>(Colors.white),
+        // foregroundColor: WidgetStateProperty.all<Color>(Colors.white),
         iconSize: WidgetStateProperty.all<double>(30.0),
+        iconColor: WidgetStateProperty.all<Color>(Color(0xFF000000)),
         elevation: WidgetStateProperty.all<double>(16.0),
       ),
     ),
     timePickerTheme: TimePickerThemeData(
-      backgroundColor: Color(0xFFEEEEEE),
-      dayPeriodTextStyle: TextStyle(
-        fontSize: 16,
-        fontWeight: FontWeight.bold,
-        color: Color(0xFF053B50),
-      ),
+      // backgroundColor: Color(0xFFEEEEEE),
+      dayPeriodTextStyle: customTextTheme.bodyMedium,
+      hourMinuteTextStyle: customTextTheme.bodyMedium,
+      helpTextStyle: customTextTheme.bodyMedium,
       hourMinuteShape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.all(Radius.circular(12.0)),
-        side: BorderSide(color: Colors.black, width: 2.0),
+        side: BorderSide(width: 2.0),
       ),
       dayPeriodShape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.all(Radius.circular(12.0)),
-        side: BorderSide(color: Colors.black, width: 2.0),
-      ),
-      helpTextStyle: TextStyle(
-        fontSize: 16,
-        fontWeight: FontWeight.bold,
-        color: Color(0xFF053B50),
+        side: BorderSide(width: 2.0),
       ),
     ),
     datePickerTheme: const DatePickerThemeData(
-      backgroundColor: Color(0xFFEEEEEE),
-      rangePickerBackgroundColor: Color(0xFFEEEEEE),
+      // backgroundColor: Color(0xFFEEEEEE),
+      // rangePickerBackgroundColor: Color(0xFFEEEEEE),
       rangePickerElevation: 4,
-      rangePickerShadowColor: Colors.black,
+      // rangePickerShadowColor: Colors.black,
       elevation: 4,
-      shadowColor: Colors.black,
+      // shadowColor: Colors.black,
       dayStyle: TextStyle(
         fontSize: 12,
         fontWeight: FontWeight.normal,
-        color: Color(0xFF053B50),
+        // color: Color(0xFF053B50),
       ),
       weekdayStyle: TextStyle(
         fontSize: 12,
         fontWeight: FontWeight.normal,
-        color: Color(0xFF053B50),
+        // color: Color(0xFF053B50),
       ),
       yearStyle: TextStyle(
         fontSize: 16,
         fontWeight: FontWeight.normal,
-        color: Color(0xFF053B50),
+        // color: Color(0xFF053B50),
       ),
       headerHelpStyle: TextStyle(
         fontSize: 16,
         fontWeight: FontWeight.bold,
-        color: Color(0xFF053B50),
+        // color: Color(0xFF053B50),
       ),
       headerHeadlineStyle: TextStyle(
         fontSize: 16,
         fontWeight: FontWeight.bold,
-        color: Color(0xFF053B50),
+        // color: Color(0xFF053B50),
       ),
     ),
     bottomNavigationBarTheme: BottomNavigationBarThemeData(
-      backgroundColor: const Color(0xFF9AA6B2),
+      // backgroundColor: const Color(0xFF9AA6B2),
       // selectedItemColor: Colors.black,
       // unselectedItemColor: Colors.grey,
       // selectedIconTheme: const IconThemeData(size: 30, color: Colors.black),
       // unselectedIconTheme: const IconThemeData(size: 30, color: Colors.grey),
-      selectedLabelStyle: const TextStyle(
-        fontWeight: FontWeight.bold,
-        fontSize: 12,
-        color: Colors.black,
-      ),
-      unselectedLabelStyle: const TextStyle(
-        fontWeight: FontWeight.bold,
-        fontSize: 12,
-        color: Colors.red,
-      ),
+      selectedLabelStyle: customTextTheme.labelSmall,
+      unselectedLabelStyle: customTextTheme.labelSmall,
       type: BottomNavigationBarType.fixed,
+    ),
+  );
+
+  static final customTextTheme = TextTheme(
+    bodyLarge: GoogleFonts.openSans(
+      fontSize: 16.0,
+      fontWeight: FontWeight.bold,
+      color: Color(0xFF0B13AF),
+      wordSpacing: -1.0,
+    ),
+    bodyMedium: GoogleFonts.openSans(
+      fontSize: 14.0,
+      fontWeight: FontWeight.bold,
+      color: Color(0xFF0B13AF),
+      wordSpacing: 0.0,
+    ),
+    bodySmall: GoogleFonts.openSans(
+      fontSize: 12.0,
+      fontWeight: FontWeight.normal,
+      color: Color(0xFF0B13AF),
+      wordSpacing: 0.0,
+    ),
+    displayLarge: GoogleFonts.openSans(
+      fontWeight: FontWeight.bold,
+      fontSize: 16.0,
+      color: Colors.white,
+    ),
+    displayMedium: GoogleFonts.openSans(
+      fontWeight: FontWeight.bold,
+      fontSize: 16.0,
+      color: Colors.black,
+    ),
+    displaySmall: GoogleFonts.openSans(
+      fontWeight: FontWeight.w100,
+      fontSize: 12.0,
+      // color: Colors.black,
+    ),
+    titleLarge: GoogleFonts.montserrat(
+      fontWeight: FontWeight.bold,
+      fontSize: 14.0,
+      color: Color(0xFF000000),
+    ),
+    titleMedium: GoogleFonts.openSans(
+      fontWeight: FontWeight.bold,
+      fontSize: 20.0,
+      // color: Colors.white,
+    ),
+    titleSmall: GoogleFonts.openSans(
+      fontWeight: FontWeight.w100,
+      fontSize: 16.0,
+      // color: Colors.white,
+      // //Color(0xFF176B87),
+    ),
+    labelLarge: GoogleFonts.openSans(
+      fontWeight: FontWeight.bold,
+      fontSize: 24.0,
+      // color: Colors.white,
+    ),
+    labelMedium: GoogleFonts.openSans(
+      fontWeight: FontWeight.bold,
+      fontSize: 20.0,
+      // color: Colors.white,
+    ),
+    labelSmall: GoogleFonts.openSans(
+      fontWeight: FontWeight.bold,
+      fontSize: 14.0,
+      color: Colors.white,
+      /*
+       fontSize: 16.0,
+                    color: Colors.black,
+                    fontFamily: 'OpenSans',
+                    fontWeight: FontWeight.bold,
+      */
     ),
   );
 }

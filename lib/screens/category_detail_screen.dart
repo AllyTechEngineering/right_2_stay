@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:right_2_stay/utilities/url_launcher_helpers.dart';
-// import 'package:flutter_gen/gen_l10n/app_localizations.dart';
-// import 'package:right_2_stay/widgets/language_toggle_button_widget.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import 'package:right_2_stay/screens/service_provider_contact_screen.dart'
+    as UrlLauncherHelper;
 
 class CategoryDetailScreen extends StatelessWidget {
   final String menu;
@@ -19,12 +19,14 @@ class CategoryDetailScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(backgroundColor: Color(0xffF8FAFC),
+    final localizations = AppLocalizations.of(context)!;
+    final double screenWidth = MediaQuery.of(context).size.width;
+    return Scaffold(
       appBar: AppBar(
         // actions: const [LanguageToggleButton()],
-        toolbarHeight: MediaQuery.of(context).size.height * 0.08,
+        toolbarHeight: MediaQuery.of(context).size.height * 0.10,
         title: SizedBox(
-          width: MediaQuery.of(context).size.width * 1.0,
+          width: screenWidth * 1.0,
           child: Text(
             menu,
             textAlign: TextAlign.left,
@@ -77,17 +79,12 @@ class CategoryDetailScreen extends StatelessWidget {
                   await UrlLauncherHelper.tryLaunchAction(
                     () => UrlLauncherHelper.launchWebsite(urlString),
                     context,
-                    'Could not launch website',
+                    localizations.label_could_not_launch_website,
                   );
                 },
-                child: const Text(
-                  'Additional Information',
-                  style: TextStyle(
-                    fontSize: 16.0,
-                    color: Colors.black,
-                    fontFamily: 'OpenSans',
-                    fontWeight: FontWeight.bold,
-                  ),
+                child: Text(
+                  localizations.label_additional_info,
+                  style: Theme.of(context).textTheme.labelSmall,
                 ),
               ),
             ],

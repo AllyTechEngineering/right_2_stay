@@ -11,6 +11,7 @@ class MenuItemsList extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final localizations = AppLocalizations.of(context)!;
+   final double screenWidth = MediaQuery.of(context).size.width;
 
     final List<MenuItem> menuItems = [
       MenuItem(

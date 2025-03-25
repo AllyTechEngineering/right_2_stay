@@ -95,6 +95,8 @@ class _ScrollableBottomNavBarState extends State<ScrollableBottomNavBar> {
 
   @override
   Widget build(BuildContext context) {
+    final localizations = AppLocalizations.of(context)!;
+   final double screenWidth = MediaQuery.of(context).size.width;
     return Container(
       height: 100.0, // Adjust height as needed.
       color: Color(0xffF8FAFC),

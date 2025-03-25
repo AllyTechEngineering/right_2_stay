@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:right_2_stay/models/card_detail_model.dart';
 import 'package:right_2_stay/screens/card_detail_screen.dart';
+import 'package:right_2_stay/screens_utilities.dart';
 import 'package:right_2_stay/utilities/custom_decorations.dart';
 
 class DetailListViewWidget extends StatelessWidget {
@@ -10,6 +11,8 @@ class DetailListViewWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final localizations = AppLocalizations.of(context)!;
+    final double screenWidth = MediaQuery.of(context).size.width;
     return ListView.builder(
       itemCount: rights.length,
       itemBuilder: (context, index) {

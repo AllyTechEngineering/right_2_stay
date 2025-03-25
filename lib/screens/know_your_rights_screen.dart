@@ -22,6 +22,7 @@ class _KnowYourRightsScreenState extends State<KnowYourRightsScreen> {
   @override
   Widget build(BuildContext context) {
     final localizations = AppLocalizations.of(context)!;
+    final double screenWidth = MediaQuery.of(context).size.width;
     
     final List<DataDisplayModel> rights = [
       DataDisplayModel(
@@ -67,7 +68,6 @@ class _KnowYourRightsScreenState extends State<KnowYourRightsScreen> {
     ];
 
     return Scaffold(
-      backgroundColor: Color(0xffF8FAFC),
       appBar: AppBar(
         toolbarHeight: MediaQuery.of(context).size.height * 0.10,
         title: Text(localizations.your_rights_title),

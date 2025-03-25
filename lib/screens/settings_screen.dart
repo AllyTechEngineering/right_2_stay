@@ -16,6 +16,7 @@ class SettingsScreen extends StatefulWidget {
 
 class _SettingsScreenState extends State<SettingsScreen> {
   AppScreen currentScreen = AppScreen.settings;
+  
   final List<Map<String, dynamic>> dummyData = const [
     {
       'title': 'Language',
@@ -36,6 +37,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final localizations = AppLocalizations.of(context)!;
+    final double screenWidth = MediaQuery.of(context).size.width;
     return Scaffold(
       backgroundColor: Color(0xffF8FAFC),
       appBar: AppBar(
@@ -81,7 +84,11 @@ class _SettingsScreenState extends State<SettingsScreen> {
                           isActive: true,
                         ),
                         child: ListTile(
-                          leading: Icon(item['icon'], size: 40,color: Colors.black,),
+                          leading: Icon(
+                            item['icon'],
+                            size: 40,
+                            color: Colors.black,
+                          ),
                           title: Text(
                             item['title'],
                             style: const TextStyle(
@@ -100,7 +107,10 @@ class _SettingsScreenState extends State<SettingsScreen> {
                               fontWeight: FontWeight.bold,
                             ),
                           ),
-                          trailing: const Icon(Icons.chevron_right,color: Colors.black,),
+                          trailing: const Icon(
+                            Icons.chevron_right,
+                            color: Colors.black,
+                          ),
                           onTap: () {
                             context.read<LanguageCubit>().toggleLanguage();
                           },
@@ -116,30 +126,42 @@ class _SettingsScreenState extends State<SettingsScreen> {
                     horizontal: 16,
                     vertical: 8,
                   ),
-                  child: ListTile(
-                    leading: Icon(item['icon'], size: 40,color: Colors.black,),
-                    title: Text(
-                      item['title'],
-                      style: const TextStyle(
-                        fontSize: 16.0,
-                        color: Colors.black,
-                        fontFamily: 'OpenSans',
-                        fontWeight: FontWeight.bold,
-                      ),
+                  child: Container(
+                    decoration: CustomDecorations.gradientContainer(
+                      isActive: true,
                     ),
-                    subtitle: Text(
-                      item['subtitle'],
-                      style: const TextStyle(
-                        fontSize: 16.0,
+                    child: ListTile(
+                      leading: Icon(
+                        item['icon'],
+                        size: 40,
                         color: Colors.black,
-                        fontFamily: 'OpenSans',
-                        fontWeight: FontWeight.bold,
                       ),
+                      title: Text(
+                        item['title'],
+                        style: const TextStyle(
+                          fontSize: 16.0,
+                          color: Colors.black,
+                          fontFamily: 'OpenSans',
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                      subtitle: Text(
+                        item['subtitle'],
+                        style: const TextStyle(
+                          fontSize: 16.0,
+                          color: Colors.black,
+                          fontFamily: 'OpenSans',
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                      trailing: const Icon(
+                        Icons.chevron_right,
+                        color: Colors.black,
+                      ),
+                      onTap: () {
+                        // Other settings actions here.
+                      },
                     ),
-                    trailing: const Icon(Icons.chevron_right,color: Colors.black,),
-                    onTap: () {
-                      // Other settings actions here.
-                    },
                   ),
                 );
               }

@@ -740,9 +740,9 @@
     "@emergency_lifeline_content_3": {
         "description": "Part 3 of content for the emergency lifeline"
     },
-    "emergency_lifeline_content_4": "Configurar",
+    "emergency_lifeline_content_4": "Configuración",
     "@emergency_lifeline_content_4": {
-        "description": "Menu title for setup"
+        "description": "Título del menú de configuración"
     },
     "emergency_lifeline_content_5": "Configurar Alertas de Emergencia",
     "@emergency_lifeline_content_5": {
@@ -899,5 +899,65 @@
     "view_emergency_contacts_error": "Error al cargar contactos",
     "@view_emergency_contacts_error": {
         "description": "Label for the Error"
+    },
+    "label_additional_info": "Información adicional",
+    "@label_additional_info": {
+        "description": "Información adicional"
+    },
+    "label_could_not_launch_website": "No se pudo iniciar el sitio web",
+    "@label_could_not_launch_website": {
+        "description": "No se pudo iniciar el sitio web"
+    },
+    "label_could_not_launch_email": "No se pudo iniciar el correo electrónico",
+    "@label_could_not_launch_email": {
+        "description": "No se pudo iniciar el correo electrónico"
+    },
+    "label_could_not_launch_phone": "No se pudo iniciar el teléfono",
+    "@label_could_not_launch_phone": {
+        "description": "No se pudo iniciar el teléfono"
+    },
+    "label_could_not_launch_map": "No se pudo iniciar el mapa",
+    "@label_could_not_launch_map": {
+        "description": "No se pudo iniciar el mapa"
+    },
+    "label_could_not_launch_sms": "No se pudieron iniciar los SMS",
+    "@label_could_not_launch_sms": {
+        "description": "No se pudieron iniciar los SMS"
+    },
+    "label_could_not_launch_contact": "No se pudo iniciar el contacto",
+    "@label_could_not_launch_contact": {
+        "description": "No se pudo iniciar el contacto"
+    },
+    "label_could_not_launch_consulate": "No se pudo iniciar el consulado",
+    "@label_could_not_launch_consulate": {
+        "description": "No se pudo iniciar el consulado"
+    },
+    "label_could_not_launch_document": "No se pudo iniciar el documento",
+    "@label_could_not_launch_document": {
+        "description": "No se pudo iniciar el documento"
+    },
+    "label_could_not_launch_alert": "No se pudo iniciar la alerta",
+    "@label_could_not_launch_alert": {
+        "description": "No se pudo iniciar la alerta"
+    },
+    "label_could_not_launch_contact_info": "No se pudo acceder a la información de contacto",
+    "@label_could_not_launch_contact_info": {
+        "description": "No se pudo acceder a la información de contacto"
+    },
+    "label_could_not_launch_emergency": "No se pudo acceder a la emergencia",
+    "@label_could_not_launch_emergency": {
+        "description": "No se pudo acceder a la emergencia"
+    },
+    "label_could_not_launch_legal": "No se pudo acceder a la legal",
+    "@label_could_not_launch_legal": {
+        "description": "No se pudo acceder a la legal"
+    },
+    "label_could_not_launch_map_location": "No se pudo acceder a la ubicación del mapa",
+    "@label_could_not_launch_map_location": {
+        "description": "No se pudo acceder a la ubicación del mapa"
+    },
+    "label_could_not_launch_phone_number": "No se pudo iniciar el teléfono",
+    "@label_could_not_launch_phone_number": {
+        "description": "No se pudo iniciar el número de teléfono"
     }
 }

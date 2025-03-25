@@ -110,6 +110,8 @@ class CustomBottomNavBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final localizations = AppLocalizations.of(context)!;
+    final double screenWidth = MediaQuery.of(context).size.width;
     final int currentIndex = _mapScreenToIndex(currentScreen);
 
     final List<BottomNavigationBarItem> items = [

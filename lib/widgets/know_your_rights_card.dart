@@ -7,17 +7,15 @@ class KnowYourRightsCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final localizations = AppLocalizations.of(context)!;
-   final double screenWidth = MediaQuery.of(context).size.width;
+    final double screenWidth = MediaQuery.of(context).size.width;
     return Padding(
       padding: EdgeInsets.all(screenWidth * 0.005), // Outer padding
       child: Container(
         width: double.infinity,
         decoration: BoxDecoration(
-          color: Colors.white, // Background color
+          color: Color(0xFFF4ECF8), // Background color
           borderRadius: BorderRadius.circular(12.0), // Rounded corners
-          border: Border.all(
-            color: Colors.purple.shade100,
-          ), // Light purple border
+          border: Border.all(color: Color(0xFFF4ECF8)), // Light purple border
         ),
         padding: EdgeInsets.all(12.0), // Inner padding
         child: Column(
@@ -36,17 +34,12 @@ class KnowYourRightsCard extends StatelessWidget {
                 Expanded(
                   child: RichText(
                     text: TextSpan(
-                      style: TextStyle(
-                        fontSize: 18,
-                        fontWeight: FontWeight.bold,
-                        color: Colors.black,
-                        fontFamily: 'OpenSans',
-                      ),
+                      style: Theme.of(context).textTheme.displayMedium,
                       children: [
                         TextSpan(text: localizations.kyr_card_content_1),
                         TextSpan(
                           text: localizations.kyr_card_content_1a,
-                          style: TextStyle(fontWeight: FontWeight.bold),
+                          style: Theme.of(context).textTheme.displayMedium,
                         ),
                       ],
                     ),
@@ -58,7 +51,7 @@ class KnowYourRightsCard extends StatelessWidget {
             // Description
             Text(
               localizations.kyr_card_content_2,
-              style: TextStyle(fontSize: 16, color: Colors.black87),
+              style: Theme.of(context).textTheme.displaySmall,
               softWrap: true, // Ensures text wraps properly
             ),
             SizedBox(height: 16), // Space before button
@@ -77,12 +70,7 @@ class KnowYourRightsCard extends StatelessWidget {
                 ), // Left icon
                 label: Text(
                   localizations.kyr_card_content_3,
-                  style: TextStyle(
-                    color: Colors.white,
-                    fontSize: 12,
-                    fontFamily: 'OpenSans',
-                    wordSpacing: -1.0,
-                  ),
+                  style: Theme.of(context).textTheme.labelSmall,
                   softWrap: true,
                   maxLines: 2,
                   textAlign: TextAlign.center,

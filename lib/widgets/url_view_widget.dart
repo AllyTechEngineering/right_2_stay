@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:right_2_stay/models/data_display_model.dart';
+import 'package:right_2_stay/screens_utilities.dart';
 import 'package:right_2_stay/utilities/custom_decorations.dart';
 import 'package:right_2_stay/utilities/url_launcher_helpers.dart';
 
@@ -10,6 +11,8 @@ class UrlViewWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+     final localizations = AppLocalizations.of(context)!;
+   final double screenWidth = MediaQuery.of(context).size.width;
     return ListView.builder(
       itemCount: rights.length,
       itemBuilder: (context, index) {

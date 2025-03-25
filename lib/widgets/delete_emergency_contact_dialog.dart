@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:right_2_stay/models/emergency_contacts_model.dart';
+import 'package:right_2_stay/screens_utilities.dart';
 import 'package:right_2_stay/utilities/emergency_contacts_services.dart';
 
 class DeleteEmergencyContactDialog extends StatelessWidget {
@@ -14,6 +15,8 @@ class DeleteEmergencyContactDialog extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final localizations = AppLocalizations.of(context)!;
+    final double screenWidth = MediaQuery.of(context).size.width;
     return AlertDialog(
       title: const Text(
         'Delete Contact',

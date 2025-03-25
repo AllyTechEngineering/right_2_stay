@@ -14,9 +14,9 @@ class ConsularOfficeCard extends StatelessWidget {
       child: Container(
         width: double.infinity,
         decoration: BoxDecoration(
-          color: Colors.white, // Background color
+          color: Color(0xFFEDF2F4), // Background color
           borderRadius: BorderRadius.circular(12.0), // Rounded corners
-          border: Border.all(color: Colors.blue.shade100), // Light border
+          border: Border.all(color: Color(0xFFEDF2F4)), // Light border
         ),
         padding: EdgeInsets.all(12.0), // Inner padding
         child: Column(
@@ -32,11 +32,7 @@ class ConsularOfficeCard extends StatelessWidget {
                   // Ensures text wraps inside Row
                   child: RichText(
                     text: TextSpan(
-                      style: TextStyle(
-                        fontSize: 18,
-                        fontWeight: FontWeight.bold,
-                        color: Colors.black,
-                      ),
+                      style: Theme.of(context).textTheme.displayMedium,
                       children: [
                         WidgetSpan(
                           child: Padding(
@@ -51,7 +47,8 @@ class ConsularOfficeCard extends StatelessWidget {
                         TextSpan(
                           text:
                               localizations
-                                  .mrts_home_screen_consular_1, // Title text from ARB
+                                  .mrts_home_screen_consular_1, 
+                                  style: Theme.of(context).textTheme.displayMedium,
                         ),
                       ],
                     ),
@@ -63,7 +60,7 @@ class ConsularOfficeCard extends StatelessWidget {
             // Description Text
             Text(
               localizations.mrts_home_screen_consular_2,
-              style: TextStyle(fontSize: 16, color: Colors.black),
+              style: Theme.of(context).textTheme.displaySmall,
               softWrap: true, // Ensures text wraps properly
             ),
             SizedBox(height: 16), // Space between text and button
@@ -77,7 +74,7 @@ class ConsularOfficeCard extends StatelessWidget {
                       localizations.mrts_home_screen_consular_url,
                     ),
                     context,
-                    'Could not launch website',
+                    localizations.label_could_not_launch_website,
                   ); // Navigate to EmergenciesScreen
                 },
                 style: ElevatedButton.styleFrom(
@@ -98,11 +95,7 @@ class ConsularOfficeCard extends StatelessWidget {
                       Flexible(
                         child: Text(
                           localizations.mrts_home_screen_consular_3,
-                          style: TextStyle(
-                            color: Colors.white,
-                            fontSize: 16,
-                            fontWeight: FontWeight.bold,
-                          ),
+                          style: Theme.of(context).textTheme.labelSmall,
                           softWrap: true, // Ensures text wraps properly
                           maxLines: 3,
                           overflow: TextOverflow.ellipsis,

@@ -144,13 +144,14 @@ class ServiceProvidersScreenState extends State<ServiceProvidersScreen> {
   @override
   Widget build(BuildContext context) {
     final localizations = AppLocalizations.of(context)!;
+    final double screenWidth = MediaQuery.of(context).size.width;
     return BlocProvider<ServiceProviderContactInfoCubit>(
       create: (_) => ServiceProviderContactInfoCubit(),
       child: Builder(
         builder: (context) {
           return Scaffold(
-            backgroundColor: Color(0xffF8FAFC),
             appBar: AppBar(
+              toolbarHeight: MediaQuery.of(context).size.height * 0.10,
               title: Text(localizations.service_providers_title),
               leading: IconButton(
                 icon: const Icon(Icons.arrow_back),

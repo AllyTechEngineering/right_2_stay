@@ -26,14 +26,11 @@ class _HomeScreenState extends State<HomeScreen> {
   Widget build(BuildContext context) {
     final localizations = AppLocalizations.of(context)!;
     final double screenWidth = MediaQuery.of(context).size.width;
+    final double screenHeight = MediaQuery.of(context).size.height;
     return Scaffold(
-      backgroundColor: Color(0xffF8FAFC),
       appBar: AppBar(
         toolbarHeight: MediaQuery.of(context).size.height * 0.10,
-        title: Text(
-          AppLocalizations.of(context)!.my_right_to_stay_title,
-          // style: Theme.of(context).textTheme.titleLarge,
-        ),
+        title: Text(AppLocalizations.of(context)!.my_right_to_stay_title),
         actions: const [LanguageToggleButton()],
       ),
       drawer: Drawer(
@@ -52,12 +49,7 @@ class _HomeScreenState extends State<HomeScreen> {
                   ),
                   child: Text(
                     localizations.menu_title,
-                    style: TextStyle(
-                      fontFamily: 'Open Sans',
-                      fontSize: 30.0,
-                      fontWeight: FontWeight.bold,
-                      color: Color.fromARGB(255, 25, 62, 99),
-                    ),
+                    style: Theme.of(context).textTheme.bodyLarge,
                   ),
                 ),
               ),
@@ -76,12 +68,7 @@ class _HomeScreenState extends State<HomeScreen> {
                       ),
                       title: Text(
                         drawerItem.title,
-                        style: TextStyle(
-                          fontFamily: 'Open Sans',
-                          fontSize: 16.0,
-                          fontWeight: FontWeight.bold,
-                          color: Color.fromARGB(255, 25, 62, 99),
-                        ),
+                        style: Theme.of(context).textTheme.bodyLarge,
                       ),
                       onTap: () {
                         Navigator.pushNamedAndRemoveUntil(
@@ -106,8 +93,8 @@ class _HomeScreenState extends State<HomeScreen> {
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
               Container(
-                width: MediaQuery.of(context).size.width * .95,
-                height: 100.0,
+                width: screenWidth * .95,
+                height: screenHeight * 0.10,
                 decoration: CustomDecorations.gradientContainer(isActive: true),
                 child: Row(
                   crossAxisAlignment: CrossAxisAlignment.center,
@@ -119,13 +106,7 @@ class _HomeScreenState extends State<HomeScreen> {
                     Flexible(
                       child: Text(
                         localizations.kyr_home_screen_title,
-                        style: TextStyle(
-                          fontFamily: 'Open Sans',
-                          fontSize: 18.0,
-                          fontWeight: FontWeight.bold,
-                          color: Color.fromARGB(255, 7, 71, 135),
-                          wordSpacing: -1.0,
-                        ),
+                        style: Theme.of(context).textTheme.bodyLarge,
                         softWrap: true,
                         textAlign: TextAlign.center,
                       ),
@@ -143,12 +124,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 decoration: BoxDecoration(color: Color(0xffF8FAFC)),
                 child: Text(
                   localizations.mrts_home_screen_safe_title,
-                  style: TextStyle(
-                    fontFamily: 'Open Sans',
-                    fontSize: 18.0,
-                    fontWeight: FontWeight.bold,
-                    color: Color.fromARGB(255, 7, 71, 135),
-                  ),
+                  style: Theme.of(context).textTheme.bodyMedium,
                   textAlign: TextAlign.center,
                 ),
               ),
@@ -162,12 +138,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 decoration: BoxDecoration(color: Color(0xffF8FAFC)),
                 child: Text(
                   localizations.mrts_home_screen_title,
-                  style: TextStyle(
-                    fontFamily: 'Open Sans',
-                    fontSize: 16.0,
-                    fontWeight: FontWeight.normal,
-                    color: Colors.black,
-                  ),
+                  style: Theme.of(context).textTheme.bodySmall,
                   textAlign: TextAlign.center,
                 ),
               ),
@@ -209,12 +180,7 @@ class _HomeScreenState extends State<HomeScreen> {
                     child: Text(
                       localizations.do_not_deport_me_title,
                       textAlign: TextAlign.center,
-                      style: TextStyle(
-                        color: Colors.white,
-                        fontSize: 16.0,
-                        fontWeight: FontWeight.bold,
-                        fontFamily: 'Open Sans',
-                      ),
+                      style: Theme.of(context).textTheme.displayLarge,
                     ),
                   ),
                 ],
@@ -228,13 +194,7 @@ class _HomeScreenState extends State<HomeScreen> {
                   children: [
                     Text(
                       localizations.mrts_home_screen_content_1,
-                      style: TextStyle(
-                        color: Color.fromARGB(255, 52, 10, 168),
-                        fontSize: 20.0,
-                        fontWeight: FontWeight.bold,
-                        fontFamily: 'Open Sans',
-                        wordSpacing: -2.1,
-                      ),
+                      style: Theme.of(context).textTheme.bodyLarge,
                       softWrap: true, // Ensures text wraps properly
                       maxLines: 3,
                       overflow: TextOverflow.ellipsis,
@@ -243,42 +203,24 @@ class _HomeScreenState extends State<HomeScreen> {
                     SizedBox(height: 10.0),
                     Text.rich(
                       TextSpan(
-                        style: TextStyle(
-                          fontSize: 16.0,
-                          color: Colors.black,
-                        ), // Default style
+                        style:
+                            Theme.of(
+                              context,
+                            ).textTheme.bodyMedium, // Default style
                         children: [
                           TextSpan(
                             text: localizations.mrts_home_screen_content_2,
-                            style: TextStyle(
-                              color: Color.fromARGB(255, 52, 10, 168),
-                              fontSize: 18.0,
-                              fontWeight: FontWeight.normal,
-                              fontFamily: 'Open Sans',
-                              wordSpacing: -2.1,
-                            ),
+                            style: Theme.of(context).textTheme.bodySmall,
                           ), // Normal text
                           TextSpan(
                             text:
                                 localizations
                                     .mrts_home_screen_content_3, // Bold part
-                            style: TextStyle(
-                              color: Color.fromARGB(255, 56, 42, 245),
-                              fontSize: 18.0,
-                              fontWeight: FontWeight.bold,
-                              fontFamily: 'Open Sans',
-                              wordSpacing: -2.1,
-                            ),
+                            style: Theme.of(context).textTheme.bodyLarge,
                           ),
                           TextSpan(
                             text: localizations.mrts_home_screen_content_4,
-                            style: TextStyle(
-                              color: Color.fromARGB(255, 52, 10, 168),
-                              fontSize: 18.0,
-                              fontWeight: FontWeight.normal,
-                              fontFamily: 'Open Sans',
-                              wordSpacing: -2.1,
-                            ),
+                            style: Theme.of(context).textTheme.bodySmall,
                           ), // Normal text
                         ],
                       ),
@@ -295,9 +237,9 @@ class _HomeScreenState extends State<HomeScreen> {
                 decoration: BoxDecoration(
                   gradient: LinearGradient(
                     colors: [
-                      Color.fromARGB(255, 217, 241, 221),
+                      Color(0xFFD9F1DD),
                       Colors.white,
-                      Color.fromARGB(255, 217, 241, 221),
+                      Color(0xFFD9F1DD),
                     ],
                     stops: [0.0, 0.5, 1.0],
                     begin: Alignment.centerLeft,
@@ -339,16 +281,7 @@ class _HomeScreenState extends State<HomeScreen> {
                               Flexible(
                                 child: Text(
                                   localizations.mrts_home_screen_content_5,
-                                  style: TextStyle(
-                                    color: const Color.fromARGB(
-                                      255,
-                                      52,
-                                      10,
-                                      168,
-                                    ),
-                                    fontSize: 18.0,
-                                    fontWeight: FontWeight.bold,
-                                  ),
+                                  style: Theme.of(context).textTheme.displayMedium,
                                   softWrap: true, // Ensures text wraps properly
                                   maxLines: 3,
                                   overflow: TextOverflow.ellipsis,
@@ -360,11 +293,7 @@ class _HomeScreenState extends State<HomeScreen> {
                           SizedBox(height: 10.0),
                           Text(
                             localizations.mrts_home_screen_content_6,
-                            style: TextStyle(
-                              color: Colors.black,
-                              fontSize: 14.0,
-                              fontWeight: FontWeight.normal,
-                            ),
+                            style: Theme.of(context).textTheme.displaySmall,
                           ),
                         ],
                       ),
@@ -399,19 +328,21 @@ class _HomeScreenState extends State<HomeScreen> {
               Navigator.pushNamed(
                 context,
                 '/resources',
-                arguments: 'legal', // You can change 'legal' dynamically as needed
+                arguments:
+                    'legal', // You can change 'legal' dynamically as needed
               );
               break;
             default:
-              final route = {
-                AppScreen.home: '/home',
-                AppScreen.addContacts: '/contacts',
-                AppScreen.rights: '/rights',
-                AppScreen.legal: '/legal',
-                AppScreen.services: '/services',
-                AppScreen.jobs: '/jobs',
-                AppScreen.settings: '/settings',
-              }[selectedScreen];
+              final route =
+                  {
+                    AppScreen.home: '/home',
+                    AppScreen.addContacts: '/contacts',
+                    AppScreen.rights: '/rights',
+                    AppScreen.legal: '/legal',
+                    AppScreen.services: '/services',
+                    AppScreen.jobs: '/jobs',
+                    AppScreen.settings: '/settings',
+                  }[selectedScreen];
               if (route != null) {
                 Navigator.pushNamed(context, route);
               }

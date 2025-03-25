@@ -59,8 +59,8 @@ class _AboutUsScreenState extends State<AboutUsScreen> {
   @override
   Widget build(BuildContext context) {
     final localizations = AppLocalizations.of(context)!;
+    final double screenWidth = MediaQuery.of(context).size.width;
     return Scaffold(
-      backgroundColor: Color(0xffF8FAFC),
       appBar: AppBar(
         toolbarHeight: MediaQuery.of(context).size.height * 0.10,
         title: Text(localizations.about_us_title),
@@ -88,6 +88,7 @@ class _AboutUsScreenState extends State<AboutUsScreen> {
               return Card(
                 margin: const EdgeInsets.all(8.0),
                 child: Container(
+                  width: screenWidth * 0.90,
                   decoration: CustomDecorations.gradientContainer(
                     isActive: true,
                   ),

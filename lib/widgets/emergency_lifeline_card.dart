@@ -42,10 +42,11 @@ class EmergencyLifeline extends StatelessWidget {
                       children: [
                         TextSpan(
                           text: localizations.emergency_lifeline_content_1,
+                          style: Theme.of(context).textTheme.displayMedium
                         ),
                         TextSpan(
                           text: localizations.emergency_lifeline_content_2,
-                          style: TextStyle(fontWeight: FontWeight.bold),
+                          style: Theme.of(context).textTheme.displayMedium,
                         ),
                       ],
                     ),
@@ -57,7 +58,7 @@ class EmergencyLifeline extends StatelessWidget {
             // Description
             Text(
               localizations.emergency_lifeline_content_3,
-              style: TextStyle(fontSize: 16, color: Colors.black87),
+              style: Theme.of(context).textTheme.displaySmall,
               softWrap: true, // Ensures text wraps properly
             ),
             SizedBox(height: 16), // Space before progress indicator
@@ -76,7 +77,7 @@ class EmergencyLifeline extends StatelessWidget {
                 SizedBox(width: 8), // Space between progress bar and text
                 Text(
                   "${localizations.emergency_lifeline_content_4} 30%", // 30% completion
-                  style: TextStyle(fontSize: 14, color: Colors.black54),
+                  style: Theme.of(context).textTheme.bodySmall,
                 ),
               ],
             ),
@@ -98,12 +99,9 @@ class EmergencyLifeline extends StatelessWidget {
                   ),
                 ),
                 child: Text(
-                  localizations.emergency_lifeline_content_4,
-                  style: TextStyle(
-                    fontSize: 16,
-                    fontWeight: FontWeight.bold,
-                    color: Colors.white,
-                  ),
+                  localizations.emergency_lifeline_content_5,
+                  style: Theme.of(context).textTheme.displayLarge,
+                  textAlign: TextAlign.center,
                 ),
               ),
             ),

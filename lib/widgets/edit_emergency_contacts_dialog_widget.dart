@@ -78,6 +78,7 @@ class _EditEmergencyContactDialogState
   @override
   Widget build(BuildContext context) {
     final localizations = AppLocalizations.of(context)!;
+    final double screenWidth = MediaQuery.of(context).size.width;
     return AlertDialog(
       title: Text(localizations.edit_emergency_contact_title),
       content: SingleChildScrollView(
