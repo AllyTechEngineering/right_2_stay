@@ -17,7 +17,7 @@ class KnowYourRightsCard extends StatelessWidget {
         width: double.infinity,
         decoration: BoxDecoration(
           color: Color(0xFFF4ECF8), // Background color
-          borderRadius: BorderRadius.circular(12.0), // Rounded corners
+          borderRadius: BorderRadius.circular(8.0), // Rounded corners
           border: Border.all(color: Color(0xFFF4ECF8)), // Light purple border
         ),
         padding: EdgeInsets.all(12.0), // Inner padding

@@ -65,7 +65,7 @@ class _ViewServiceProvidersScreenState
               return Card(
                 margin: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
                 shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(10),
+                  borderRadius: BorderRadius.circular(8),
                 ),
                 elevation: 3,
                 child: ListTile(

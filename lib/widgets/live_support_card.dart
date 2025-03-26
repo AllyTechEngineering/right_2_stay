@@ -15,7 +15,7 @@ class LiveSupportCard extends StatelessWidget {
         width: double.infinity,
         decoration: BoxDecoration(
           color: Colors.green.shade50, // Light green background
-          borderRadius: BorderRadius.circular(12.0), // Rounded corners
+          borderRadius: BorderRadius.circular(8.0), // Rounded corners
           border: Border.all(
             color: Colors.green.shade200,
           ), // Light green border

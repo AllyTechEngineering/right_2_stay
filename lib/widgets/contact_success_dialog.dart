@@ -22,7 +22,7 @@ class _ContactSuccessDialogState extends State<ContactSuccessDialog> {
       final localizations = AppLocalizations.of(context)!;
     final double screenWidth = MediaQuery.of(context).size.width;
     return AlertDialog(
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16.0)),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8.0)),
       contentPadding: const EdgeInsets.all(24.0),
       content: Column(
         mainAxisSize: MainAxisSize.min,

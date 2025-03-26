@@ -9,7 +9,7 @@ class CustomButtonDecorations {
         begin: Alignment.topLeft,
         end: Alignment.bottomRight,
       ),
-      borderRadius: BorderRadius.circular(12),
+      borderRadius: BorderRadius.circular(8),
       boxShadow: [
         BoxShadow(
           color: Colors.black.withAlpha(90), // Replaces withOpacity

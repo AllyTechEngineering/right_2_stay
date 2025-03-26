@@ -16,7 +16,7 @@ class PrivateSecureCard extends StatelessWidget {
         width: double.infinity,
         decoration: BoxDecoration(
           color: Color(0xFFDBF1F3), // Background color
-          borderRadius: BorderRadius.circular(12.0), // Rounded corners
+          borderRadius: BorderRadius.circular(8.0), // Rounded corners
           border: Border.all(color: Colors.blue.shade100), // Light border
         ),
         padding: EdgeInsets.all(8.0), // Inner padding

@@ -47,7 +47,7 @@ class _SrvProvMenuScreenState extends State<SrvProvMenuScreen> {
           return Card(
             elevation: 2,
             margin: const EdgeInsets.symmetric(vertical: 6),
-            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
             child: ListTile(
               title: Text(
                 type[0].toUpperCase() + type.substring(1),

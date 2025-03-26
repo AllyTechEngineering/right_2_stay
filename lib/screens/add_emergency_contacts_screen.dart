@@ -90,7 +90,7 @@ class _ContactsScreenState extends State<AddEmergencyContactsScreen> {
                 padding: EdgeInsets.all(16.0),
                 decoration: BoxDecoration(
                   color: Colors.white,
-                  borderRadius: BorderRadius.circular(12.0),
+                  borderRadius: BorderRadius.circular(8.0),
                   border: Border.all(color: Colors.blue.shade100),
                 ),
                 child: Column(

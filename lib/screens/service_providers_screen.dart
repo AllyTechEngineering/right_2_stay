@@ -203,7 +203,7 @@ class ServiceProvidersScreenState extends State<ServiceProvidersScreen> {
                                 fontWeight: FontWeight.bold,
                               ),
                               border: OutlineInputBorder(
-                                borderRadius: BorderRadius.circular(10),
+                                borderRadius: BorderRadius.circular(8),
                               ),
                             ),
                             items:
@@ -303,7 +303,7 @@ class ServiceProvidersScreenState extends State<ServiceProvidersScreen> {
                                 fontSize: 12.0,
                               ),
                               border: OutlineInputBorder(
-                                borderRadius: BorderRadius.circular(10),
+                                borderRadius: BorderRadius.circular(8),
                               ),
                             ),
                             items:

@@ -120,7 +120,7 @@ class _GetStartedScreenState extends State<GetStartedScreen> {
             child: Card(
               color: option.color,
               shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(10),
+                borderRadius: BorderRadius.circular(8),
               ),
               child: ListTile(
                 contentPadding: const EdgeInsets.symmetric(

@@ -15,7 +15,7 @@ class ConsularOfficeCard extends StatelessWidget {
         width: double.infinity,
         decoration: BoxDecoration(
           color: Color(0xFFF0FDF4), // Background color
-          borderRadius: BorderRadius.circular(12.0), // Rounded corners
+          borderRadius: BorderRadius.circular(8.0), // Rounded corners
           border: Border.all(color: Color(0xFFEDF2F4)), // Light border
         ),
         padding: EdgeInsets.all(12.0), // Inner padding

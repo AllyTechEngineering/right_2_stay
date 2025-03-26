@@ -83,7 +83,7 @@ class CustomAppTheme {
       // tileColor: Color(0xFF053B50),
       shape: RoundedRectangleBorder(
         side: const BorderSide(width: 0.1),
-        borderRadius: BorderRadius.circular(10.0),
+        borderRadius: BorderRadius.circular(8.0),
       ),
     ),
 

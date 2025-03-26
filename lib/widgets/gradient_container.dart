@@ -24,7 +24,7 @@ class AdaptiveGradientContainer extends StatelessWidget {
         width: containerWidth,
         padding: const EdgeInsets.all(16.0),
         decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(16.0),
+          borderRadius: BorderRadius.circular(8.0),
           gradient: const LinearGradient(
             colors: [Colors.blue, Colors.purple],
             begin: Alignment.topLeft,
