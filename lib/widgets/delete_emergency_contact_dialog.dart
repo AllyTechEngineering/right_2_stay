@@ -18,8 +18,8 @@ class DeleteEmergencyContactDialog extends StatelessWidget {
     final localizations = AppLocalizations.of(context)!;
     final double screenWidth = MediaQuery.of(context).size.width;
     return AlertDialog(
-      title: const Text(
-        'Delete Contact',
+      title: Text(
+        localizations.label_delete_contact,
         style: TextStyle(
           fontFamily: 'Open Sans',
           fontWeight: FontWeight.bold,
@@ -27,8 +27,8 @@ class DeleteEmergencyContactDialog extends StatelessWidget {
         ),
         textAlign: TextAlign.center,
       ),
-      content: const Text(
-        'Are you sure you want to remove this contact? This action cannot be undone.',
+      content: Text(
+        localizations.label_delete_contact_message,
         style: TextStyle(
           fontFamily: 'Open Sans',
           fontSize: 14,
@@ -57,8 +57,8 @@ class DeleteEmergencyContactDialog extends StatelessWidget {
                 Navigator.of(context).pop(); // Close the dialog
                 onDeleteSuccess(); // Refresh list or notify parent
               },
-              child: const Text(
-                'Delete',
+              child: Text(
+                localizations.label_delete,
                 style: TextStyle(
                   fontFamily: 'Open Sans',
                   fontSize: 16,
@@ -84,8 +84,8 @@ class DeleteEmergencyContactDialog extends StatelessWidget {
               onPressed: () {
                 Navigator.of(context).pop(); // Dismiss dialog
               },
-              child: const Text(
-                'Cancel',
+              child: Text(
+                localizations.label_cancel,
                 style: TextStyle(
                   fontFamily: 'Open Sans',
                   fontSize: 16,

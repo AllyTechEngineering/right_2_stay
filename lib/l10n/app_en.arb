@@ -748,6 +748,10 @@
     "@emergency_lifeline_content_5": {
         "description": "Button text for setup emergency alerts"
     },
+    "kyr_view_your_rights_label": "View Your Rights Now",
+    "@kyr_view_your_rights_label": {
+        "description": "Label for the View Your Rights button"
+    },
     "kyr_card_content_1": "Know Your Rights ",
     "@kyr_card_content_1": {
         "description": "Part 1 of content for the Know Your Rights card"
@@ -795,6 +799,10 @@
     "call_to_action_content_2": "Help Someone Stay Safe - Share this App",
     "@call_to_action_content_2": {
         "description": "Part 2 of content for the call to action card"
+    },
+    "add_emergency_contacts_label": "Add Emergency Contacts",
+    "@add_emergency_contacts_label": {
+        "description": "Label for the Add Emergency Contacts"
     },
     "add_emergency_contacts_title": "Set Up Your Emergency Contacts",
     "@add_emergency_contacts_title": {
@@ -959,5 +967,45 @@
     "label_could_not_launch_phone_number": "Could not launch phone",
     "@label_could_not_launch_phone_number": {
         "description": "Could not launch phone number"
+    },
+    "label_imaged_saved": "Image saved to gallery!",
+    "@label_imaged_saved": {
+        "description": "Image saved"
+    },
+    "label_image_not_saved": "Failed to save image",
+    "@label_image_not_saved": {
+        "description": "Image not saved"
+    },
+    "label_permission_denied": "Permission denied to access gallery.",
+    "@label_permission_denied": {
+        "description": "Permission denied"
+    },
+    "label_kyr_card": "Know Your Rights Card",
+    "@label_kyr_card": {
+        "description": "Know Your Rights"
+    },
+    "label_save_gallery": "Save to Photo Gallery",
+    "@label_save_gallery": {
+        "description": "Save to Photo Gallery"
+    },
+    "label_close_dialog": "Close",
+    "@label_close_dialog": {
+        "description": "Close"
+    },
+    "label_delete_contact": "Delete Contact",
+    "@label_delete_contact": {
+        "description": "Delete Contact"
+    },
+    "label_delete_contact_message": "Are you sure you want to delete this contact? This action cannot be undone",
+    "@label_delete_contact_message": {
+        "description": "Delete Contact Message"
+    },
+    "label_cancel": "Cancel",
+    "@label_cancel": {
+        "description": "Cancel"
+    },
+    "label_delete": "Delete",
+    "@label_delete": {
+        "description": "Delete"
     }
 }

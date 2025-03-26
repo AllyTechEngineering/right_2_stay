@@ -18,7 +18,7 @@ class CallToActionButtons extends StatelessWidget {
             width: double.infinity, // Full width
             child: ElevatedButton(
               onPressed: () {
-                Navigator.of(context).pushNamed(''); // Navigate to Get Started
+                Navigator.of(context).pushNamed('/getStarted'); // Navigate to Get Started
               },
               style: ElevatedButton.styleFrom(
                 backgroundColor: Color.fromARGB(

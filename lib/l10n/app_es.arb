@@ -748,6 +748,10 @@
     "@emergency_lifeline_content_5": {
         "description": "Button text for setup emergency alerts"
     },
+    "kyr_view_your_rights_label": "Consulta tus derechos ahora",
+    "@kyr_view_your_rights_label": {
+        "description": "Etiqueta para el botón Consulta tus derechos"
+    },
     "kyr_card_content_1": "Conozca Sus Derechos ",
     "@kyr_card_content_1": {
         "description": "Part 1 of content for the Know Your Rights card"
@@ -795,6 +799,10 @@
     "call_to_action_content_2": "Ayuda a Alguien a Mantenerse a Salvo\n- Comparte Esta App",
     "@call_to_action_content_2": {
         "description": "Part 2 of content for the call to action card"
+    },
+    "add_emergency_contacts_label": "Añadir contactos de emergencia",
+    "@add_emergency_contacts_label": {
+        "description": "Etiqueta para añadir contactos de emergencia"
     },
     "add_emergency_contacts_title": "Configure Sus Contactos de Emergencia",
     "@add_emergency_contacts_title": {
@@ -959,5 +967,45 @@
     "label_could_not_launch_phone_number": "No se pudo iniciar el teléfono",
     "@label_could_not_launch_phone_number": {
         "description": "No se pudo iniciar el número de teléfono"
+    },
+    "label_imaged_saved": "¡Imagen guardada en la galería!",
+    "@label_imaged_saved": {
+        "description": "Imagen guardada"
+    },
+    "label_image_not_saved": "Error al guardar la imagen",
+    "@label_image_not_saved": {
+        "description": "Imagen no guardada"
+    },
+    "label_permission_denied": "Permiso denegado para acceder a la galería.",
+    "@label_permission_denied": {
+        "description": "Permiso denegado"
+    },
+    "label_kyr_card": "Tarjeta de Conoce tus Derechos",
+    "@label_kyr_card": {
+        "description": "Conoce tus Derechos"
+    },
+    "label_save_gallery": "Guardar en la Galería de Fotos",
+    "@label_save_gallery": {
+        "description": "Guardar en la Galería de Fotos"
+    },
+    "label_close_dialog": "Cerrar",
+    "@label_close_dialog": {
+        "description": "Cerrar"
+    },
+    "label_delete_contact": "Eliminar contacto",
+    "@label_delete_contact": {
+        "description": "Eliminar contacto"
+    },
+    "label_delete_contact_message": "¿Seguro que quieres eliminar este contacto? Esta acción no se puede deshacer",
+    "@label_delete_contact_message": {
+        "description": "Eliminar mensaje del contacto"
+    },
+    "label_cancel": "Cancelar",
+    "@label_cancel": {
+        "description": "Cancelar"
+    },
+    "label_delete": "Eliminar",
+    "@label_delete": {
+        "description": "Eliminar"
     }
 }

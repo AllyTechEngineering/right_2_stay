@@ -1,6 +1,7 @@
 // import 'package:right_2_stay/screens/health_care_detail_screen.dart';
 
 import 'package:right_2_stay/screens/add_emergency_contacts_screen.dart';
+import 'package:right_2_stay/screens/get_started_screen.dart';
 import 'package:right_2_stay/screens/srv_prov_menu_screen.dart';
 import 'package:right_2_stay/screens/view_emergency_contacts_screen.dart';
 import 'package:flutter_libphonenumber/flutter_libphonenumber.dart';
@@ -68,6 +69,7 @@ class _MyAppState extends State<MyApp> {
                     '/financial': (context) => FinancialHelpScreen(),
                     '/health': (context) => HealthCareScreen(),
                     '/ice': (context) => IceRaidsScreen(),
+                    '/getStarted': (context) => const GetStartedScreen(),
                   },
                   onGenerateRoute: (settings) {
                     if (settings.name == '/resources') {

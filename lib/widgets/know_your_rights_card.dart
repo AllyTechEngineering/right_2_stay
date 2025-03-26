@@ -3,7 +3,6 @@ import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:flutter/services.dart';
 import 'package:image_gallery_saver/image_gallery_saver.dart';
 import 'package:permission_handler/permission_handler.dart';
-import 'dart:typed_data';
 
 class KnowYourRightsCard extends StatelessWidget {
   const KnowYourRightsCard({super.key});
@@ -68,7 +67,7 @@ class KnowYourRightsCard extends StatelessWidget {
                     context: context,
                     builder:
                         (context) => AlertDialog(
-                          title: const Text('Know Your Rights Card'),
+                          title:  Text('Know Your Rights Card'),
                           content: Image.asset(
                             'assets/images/kyr_card.jpg',
                             fit: BoxFit.contain,
@@ -76,11 +75,11 @@ class KnowYourRightsCard extends StatelessWidget {
                           actions: [
                             TextButton(
                               onPressed: () => Navigator.pop(context),
-                              child: const Text('Close'),
+                              child:  Text(localizations.label_close_dialog),
                             ),
                             TextButton(
                               onPressed: () => saveImageToGallery(context),
-                              child: const Text('Save to Gallery'),
+                              child:  Text('Save to Gallery'),
                             ),
                           ],
                         ),
@@ -113,6 +112,7 @@ class KnowYourRightsCard extends StatelessWidget {
   }
 
   Future<void> saveImageToGallery(BuildContext context) async {
+    final localizations = AppLocalizations.of(context)!;
     final status = await Permission.photos.request();
     debugPrint('Permission status: $status');
 
@@ -125,21 +125,21 @@ class KnowYourRightsCard extends StatelessWidget {
       final result = await ImageGallerySaver.saveImage(
         bytes,
         quality: 100,
-        name: "KnowYourRightsCard",
+        name: localizations.label_kyr_card,
       );
 
-      if (result['isSuccess']) {
+      if (result is Map && result['isSuccess'] == true) {
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('Image saved to gallery!')),
+           SnackBar(content: Text(localizations.label_save_gallery)),
         );
       } else {
         ScaffoldMessenger.of(
           context,
-        ).showSnackBar(const SnackBar(content: Text('Failed to save image.')));
+        ).showSnackBar( SnackBar(content: Text(localizations.label_image_not_saved)));
       }
     } else {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Permission denied to access gallery.')),
+         SnackBar(content: Text(localizations.label_permission_denied)),
       );
     }
   }
