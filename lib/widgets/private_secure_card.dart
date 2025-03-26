@@ -15,11 +15,11 @@ class PrivateSecureCard extends StatelessWidget {
       child: Container(
         width: double.infinity,
         decoration: BoxDecoration(
-          color: Color.fromARGB(255, 219, 241, 243), // Background color
+          color: Color(0xFFDBF1F3), // Background color
           borderRadius: BorderRadius.circular(12.0), // Rounded corners
           border: Border.all(color: Colors.blue.shade100), // Light border
         ),
-        padding: EdgeInsets.all(12.0), // Inner padding
+        padding: EdgeInsets.all(8.0), // Inner padding
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -36,11 +36,8 @@ class PrivateSecureCard extends StatelessWidget {
                 Expanded(
                   child: RichText(
                     text: TextSpan(
-                      style: TextStyle(
-                        fontSize: 18,
-                        fontWeight: FontWeight.bold,
-                        color: Colors.black,
-                      ),
+                      // Title for card
+                      style: Theme.of(context).textTheme.bodyMedium,
                       children: [
                         WidgetSpan(
                           child: Padding(
@@ -52,21 +49,24 @@ class PrivateSecureCard extends StatelessWidget {
                             ), // Small lock emoji
                           ),
                         ),
-                        TextSpan(text: localizations.private_secure_content_1),
+                        TextSpan(
+                          text: localizations.private_secure_content_1,
+                          style: Theme.of(context).textTheme.bodyMedium,
+                        ),
                       ],
                     ),
                   ),
                 ),
               ],
             ),
-            SizedBox(height: 12), // Space between title and description
+            SizedBox(height: 8), // Space between title and description
             // Description
             Text(
               localizations.private_secure_content_2,
-              style: TextStyle(fontSize: 16, color: Colors.black87),
+              style: Theme.of(context).textTheme.bodyMedium,
               softWrap: true, // Ensures text wraps properly
             ),
-            SizedBox(height: 16), // Space before the link
+            SizedBox(height: 8), // Space before the link
             // Tappable Text Link
             Center(
               child: GestureDetector(
@@ -76,7 +76,7 @@ class PrivateSecureCard extends StatelessWidget {
                 child: Text(
                   localizations.private_secure_content_3,
                   style: TextStyle(
-                    fontSize: 16,
+                    fontSize: 14,
                     color: Colors.blue,
                     fontWeight: FontWeight.bold,
                     decoration: TextDecoration.underline,

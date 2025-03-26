@@ -163,21 +163,21 @@ class CustomAppTheme {
 
   static final customTextTheme = TextTheme(
     bodyLarge: GoogleFonts.openSans(
-      fontSize: 16.0,
+      fontSize: 14.0,
       fontWeight: FontWeight.bold,
-      color: Color(0xFF0B13AF),
+      color: Color(0xFF000000),
       wordSpacing: -1.0,
     ),
     bodyMedium: GoogleFonts.openSans(
-      fontSize: 14.0,
+      fontSize: 12.0,
       fontWeight: FontWeight.bold,
-      color: Color(0xFF0B13AF),
+      color: Color(0xFF000000),
       wordSpacing: 0.0,
     ),
     bodySmall: GoogleFonts.openSans(
-      fontSize: 12.0,
+      fontSize: 10.0,
       fontWeight: FontWeight.normal,
-      color: Color(0xFF0B13AF),
+      color: Color(0xFF000000),
       wordSpacing: 0.0,
     ),
     displayLarge: GoogleFonts.openSans(
@@ -197,40 +197,34 @@ class CustomAppTheme {
     ),
     titleLarge: GoogleFonts.montserrat(
       fontWeight: FontWeight.bold,
-      fontSize: 14.0,
+      fontSize: 24.0,
       color: Color(0xFF000000),
     ),
     titleMedium: GoogleFonts.openSans(
       fontWeight: FontWeight.bold,
       fontSize: 20.0,
-      // color: Colors.white,
+      color: Color(0xFF000000),
     ),
     titleSmall: GoogleFonts.openSans(
       fontWeight: FontWeight.w100,
       fontSize: 16.0,
-      // color: Colors.white,
+      color: Color(0xFF000000),
       // //Color(0xFF176B87),
     ),
     labelLarge: GoogleFonts.openSans(
       fontWeight: FontWeight.bold,
-      fontSize: 24.0,
-      // color: Colors.white,
+      fontSize: 14.0,
+      color: Color(0xFF000000),
     ),
     labelMedium: GoogleFonts.openSans(
-      fontWeight: FontWeight.bold,
-      fontSize: 20.0,
-      // color: Colors.white,
+      fontWeight: FontWeight.normal,
+      fontSize: 12.0,
+      color: Color(0xFF000000),
     ),
     labelSmall: GoogleFonts.openSans(
-      fontWeight: FontWeight.bold,
-      fontSize: 14.0,
+      fontWeight: FontWeight.normal,
+      fontSize: 10.0,
       color: Colors.white,
-      /*
-       fontSize: 16.0,
-                    color: Colors.black,
-                    fontFamily: 'OpenSans',
-                    fontWeight: FontWeight.bold,
-      */
     ),
   );
 }

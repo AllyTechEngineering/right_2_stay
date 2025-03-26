@@ -113,4 +113,8 @@ class EmergencyContactsService {
       if (onError != null) onError("Failed to clear emergency contacts.");
     }
   }
+
+  Future<List<EmergencyContactsModel>> getAllContacts() async {
+    return await loadContacts();
+  }
 }
