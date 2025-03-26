@@ -37,7 +37,7 @@ class LiveSupportCard extends StatelessWidget {
                 Expanded(
                   child: RichText(
                     text: TextSpan(
-                      style: Theme.of(context).textTheme.displayMedium,
+                      style: Theme.of(context).textTheme.titleMedium,
                       children: [
                         WidgetSpan(
                           child: Padding(
@@ -50,8 +50,9 @@ class LiveSupportCard extends StatelessWidget {
                           ),
                         ),
                         TextSpan(
+                          //Get 24/7 Live Support
                           text: localizations.live_support_content_1,
-                          style: Theme.of(context).textTheme.displayMedium,
+                          style: Theme.of(context).textTheme.titleMedium,
                         ),
                       ],
                     ),
@@ -62,33 +63,46 @@ class LiveSupportCard extends StatelessWidget {
             SizedBox(height: 12), // Space between title and description
             // Description
             Text(
+              //Connect with legal experts at CIAM for emergency immigration support.
               localizations.live_support_content_2,
-              style: Theme.of(context).textTheme.displaySmall,
+              style: Theme.of(context).textTheme.bodySmall,
               softWrap: true, // Ensures text wraps properly
             ),
-            SizedBox(height: 16), // Space before button
+            SizedBox(height: 8), // Space before button
             // Full-Width Button
             SizedBox(
               width: double.infinity, // Full width
               //1-800-288-6763
-              child: ElevatedButton(
-                onPressed: () async {
-                  UrlLauncherHelper.tryLaunchAction(
-                    () => UrlLauncherHelper.launchPhone('+1-800-288-6763'),
-                    context,
-                    AppLocalizations.of(context)!.label_could_not_launch_phone,
-                  );
-                },
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: Colors.green, // Button color
-                  padding: EdgeInsets.symmetric(vertical: 14), // Padding
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(8.0), // Rounded corners
+              child: Padding(
+                padding: const EdgeInsets.all(8.0),
+                child: ElevatedButton(
+                  //Could not launch phone
+                  onPressed: () async {
+                    UrlLauncherHelper.tryLaunchAction(
+                      () => UrlLauncherHelper.launchPhone('+1-800-288-6763'),
+                      context,
+                      AppLocalizations.of(
+                        context,
+                      )!.label_could_not_launch_phone,
+                    );
+                  },
+                  style: ElevatedButton.styleFrom(
+                    textStyle: Theme.of(context).textTheme.labelSmall,
+                    backgroundColor: Color(0xFF147107), // Button color
+                    padding: EdgeInsets.symmetric(vertical: 14), // Padding
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(
+                        8.0,
+                      ), // Rounded corners
+                    ),
                   ),
-                ),
-                child: Text(
-                  localizations.live_support_content_3,
-                  style: Theme.of(context).textTheme.labelSmall,
+                  child: Text(
+                    //Call For Immediate Help
+                    localizations.live_support_content_3,
+                    style: Theme.of(
+                      context,
+                    ).textTheme.titleMedium?.copyWith(color: Colors.white),
+                  ),
                 ),
               ),
             ),

@@ -37,8 +37,8 @@ class CustomAppTheme {
     // AppBar Theme
     appBarTheme: AppBarTheme(
       // toolbarHeight: 100.0,
-      titleTextStyle: customTextTheme.titleLarge,
-      toolbarTextStyle: customTextTheme.titleMedium,
+      titleTextStyle: customTextTheme.displayLarge,
+      toolbarTextStyle: customTextTheme.displayMedium,
       actionsIconTheme: IconThemeData(
         size: Constants.kActionsIconThemeIconSize,
         // color: Colors.black,
@@ -162,69 +162,89 @@ class CustomAppTheme {
   );
 
   static final customTextTheme = TextTheme(
-    bodyLarge: GoogleFonts.openSans(
-      fontSize: 14.0,
+    //Headlines for large screens / splash pages
+    displayLarge: GoogleFonts.openSans(
       fontWeight: FontWeight.bold,
+      fontSize: 26.0,
       color: Color(0xFF000000),
-      wordSpacing: -1.0,
+      wordSpacing: 0.0,
     ),
-    bodyMedium: GoogleFonts.openSans(
-      fontSize: 12.0,
+    // Page titles or sections
+    displayMedium: GoogleFonts.openSans(
+      fontWeight: FontWeight.bold,
+      fontSize: 24.0,
+      color: Color(0xFF000000),
+      wordSpacing: 0.0,
+    ),
+    // Sub-sections or headings
+    displaySmall: GoogleFonts.openSans(
+      fontWeight: FontWeight.w100,
+      fontSize: 22.0,
+      color: Color(0xFF000000),
+      wordSpacing: 0.0,
+    ),
+    // App bar titles, large buttons
+    titleLarge: GoogleFonts.montserrat(
+      fontWeight: FontWeight.bold,
+      fontSize: 20.0,
+      color: Color(0xFF000000),
+      wordSpacing: 0.0,
+    ),
+    // Dialog titles, card titles
+    titleMedium: GoogleFonts.openSans(
+      fontWeight: FontWeight.bold,
+      fontSize: 18.0,
+      color: Color(0xFF000000),
+      wordSpacing: 0.0,
+    ),
+    // Subtitles, section headers
+    titleSmall: GoogleFonts.openSans(
+      fontWeight: FontWeight.bold,
+      fontSize: 16.0,
+      color: Color(0xFF000000),
+      wordSpacing: 0.0,
+    ),
+    //Paragraphs of readable body text
+    bodyLarge: GoogleFonts.openSans(
+      fontSize: 16.0,
       fontWeight: FontWeight.bold,
       color: Color(0xFF000000),
       wordSpacing: 0.0,
     ),
+    // Smaller body text
+    bodyMedium: GoogleFonts.openSans(
+      fontSize: 14.0,
+      fontWeight: FontWeight.bold,
+      color: Color(0xFF000000),
+      wordSpacing: 0.0,
+    ),
+    // Caption-style body text
     bodySmall: GoogleFonts.openSans(
-      fontSize: 10.0,
+      fontSize: 12.0,
       fontWeight: FontWeight.normal,
       color: Color(0xFF000000),
       wordSpacing: 0.0,
     ),
-    displayLarge: GoogleFonts.openSans(
-      fontWeight: FontWeight.bold,
-      fontSize: 16.0,
-      color: Colors.white,
-    ),
-    displayMedium: GoogleFonts.openSans(
-      fontWeight: FontWeight.bold,
-      fontSize: 16.0,
-      color: Colors.black,
-    ),
-    displaySmall: GoogleFonts.openSans(
-      fontWeight: FontWeight.w100,
-      fontSize: 12.0,
-      // color: Colors.black,
-    ),
-    titleLarge: GoogleFonts.montserrat(
-      fontWeight: FontWeight.bold,
-      fontSize: 24.0,
-      color: Color(0xFF000000),
-    ),
-    titleMedium: GoogleFonts.openSans(
-      fontWeight: FontWeight.bold,
-      fontSize: 20.0,
-      color: Color(0xFF000000),
-    ),
-    titleSmall: GoogleFonts.openSans(
-      fontWeight: FontWeight.w100,
-      fontSize: 16.0,
-      color: Color(0xFF000000),
-      // //Color(0xFF176B87),
-    ),
+    // Button text, labels
     labelLarge: GoogleFonts.openSans(
       fontWeight: FontWeight.bold,
       fontSize: 14.0,
       color: Color(0xFF000000),
+      wordSpacing: 0.0,
     ),
+    // Smaller labels, form hints
     labelMedium: GoogleFonts.openSans(
       fontWeight: FontWeight.normal,
       fontSize: 12.0,
       color: Color(0xFF000000),
+      wordSpacing: 0.0,
     ),
+    // Captions, very small labels
     labelSmall: GoogleFonts.openSans(
       fontWeight: FontWeight.normal,
-      fontSize: 10.0,
-      color: Colors.white,
+      fontSize: 11.0,
+      color: Color(0xFF000000),
+      wordSpacing: 0.0,
     ),
   );
 }

@@ -14,8 +14,6 @@ class ConsularOfficeCard extends StatelessWidget {
       child: Container(
         width: double.infinity,
         decoration: BoxDecoration(
-                            //0xFFE5F5E0
-                  //0xFF147107
           color: Color(0xFFF0FDF4), // Background color
           borderRadius: BorderRadius.circular(12.0), // Rounded corners
           border: Border.all(color: Color(0xFFEDF2F4)), // Light border
@@ -34,7 +32,7 @@ class ConsularOfficeCard extends StatelessWidget {
                   // Ensures text wraps inside Row
                   child: RichText(
                     text: TextSpan(
-                      style: Theme.of(context).textTheme.displayMedium,
+                      style: Theme.of(context).textTheme.titleMedium,
                       children: [
                         WidgetSpan(
                           child: Padding(
@@ -48,9 +46,10 @@ class ConsularOfficeCard extends StatelessWidget {
                         ),
                         TextSpan(
                           text:
+                          //Contact Your Consular Office - Why It's Important
                               localizations
                                   .mrts_home_screen_consular_1, 
-                                  style: Theme.of(context).textTheme.displayMedium?.copyWith(fontSize: 12.0),
+                                  style: Theme.of(context).textTheme.titleMedium,
                         ),
                       ],
                     ),
@@ -61,8 +60,9 @@ class ConsularOfficeCard extends StatelessWidget {
             SizedBox(height: 10), // Space between title and description
             // Description Text
             Text(
+              //If detained, you have the right to contact your consular office. They can provide legal support, notify your family, and advocate for fair treatment. Your consulate may help prevent deportation, ensure proper legal procedures, and connect you with an attorney.
               localizations.mrts_home_screen_consular_2,
-              style: Theme.of(context).textTheme.displaySmall,
+              style: Theme.of(context).textTheme.bodySmall,
               softWrap: true, // Ensures text wraps properly
             ),
             SizedBox(height: 10), // Space between text and button
@@ -96,10 +96,10 @@ class ConsularOfficeCard extends StatelessWidget {
                       Icon(Icons.location_on, color: Colors.white), // Left icon
                       Flexible(
                         child: Text(
+                          //Find My Nearest Consulate
                           localizations.mrts_home_screen_consular_3,
-                          style: Theme.of(context).textTheme.displayMedium?.copyWith(
+                          style: Theme.of(context).textTheme.titleSmall?.copyWith(
                             color: Colors.white,
-                            fontSize: 14.0,
                           ),
                           softWrap: true, // Ensures text wraps properly
                           maxLines: 3,

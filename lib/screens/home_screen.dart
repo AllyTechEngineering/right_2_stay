@@ -31,7 +31,7 @@ class _HomeScreenState extends State<HomeScreen> {
     final double screenHeight = MediaQuery.of(context).size.height;
     return Scaffold(
       appBar: AppBar(
-        toolbarHeight: MediaQuery.of(context).size.height * 0.10,
+        toolbarHeight: screenHeight * 0.10,
         title: Text(localizations.my_right_to_stay_title),
         actions: const [LanguageToggleButton()],
       ),
@@ -51,7 +51,7 @@ class _HomeScreenState extends State<HomeScreen> {
                   ),
                   child: Text(
                     localizations.menu_title,
-                    style: Theme.of(context).textTheme.bodyLarge,
+                    style: Theme.of(context).textTheme.displayLarge,
                   ),
                 ),
               ),
@@ -70,7 +70,7 @@ class _HomeScreenState extends State<HomeScreen> {
                       ),
                       title: Text(
                         drawerItem.title,
-                        style: Theme.of(context).textTheme.bodyLarge,
+                        style: Theme.of(context).textTheme.displaySmall,
                       ),
                       onTap: () {
                         Navigator.pushNamedAndRemoveUntil(
@@ -108,9 +108,10 @@ class _HomeScreenState extends State<HomeScreen> {
                       Icon(Icons.balance, size: 30.0, color: Colors.black),
                       SizedBox(width: 10.0),
                       Flexible(
+                        //Know your rights. Explore your options. One touch, instant protection.
                         child: Text(
                           localizations.kyr_home_screen_title,
-                          style: Theme.of(context).textTheme.bodyMedium,
+                          style: Theme.of(context).textTheme.titleMedium,
                           softWrap: true,
                           textAlign: TextAlign.center,
                         ),
@@ -126,8 +127,9 @@ class _HomeScreenState extends State<HomeScreen> {
                 // Adds space inside the container
                 decoration: BoxDecoration(color: Color(0xffF8FAFC)),
                 child: Text(
+                  //Stay Safe. Stay Informed. Get Help When You Need It.
                   localizations.mrts_home_screen_safe_title,
-                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                  style: Theme.of(context).textTheme.titleMedium?.copyWith(
                     color: Color(0xFF2C9A3B),
                     fontSize: 13.0,
                   ),
@@ -140,6 +142,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 padding: EdgeInsets.all(8.0), // Adds space inside the container
                 decoration: BoxDecoration(color: Color(0xffF8FAFC)),
                 child: Text(
+                  //MyRightToStay is a vital resource for immigrants, providing instant access to legal resources, emergency contacts, and local support—all 100% private and secure.
                   localizations.mrts_home_screen_title,
                   style: Theme.of(context).textTheme.bodySmall?.copyWith(
                     color: Color(0xFF000000),
@@ -194,11 +197,12 @@ class _HomeScreenState extends State<HomeScreen> {
                           Colors.transparent, // Remove ElevatedButton shadow
                     ),
                     child: Text(
+                      //DON'T\nDEPORT\nME
                       localizations.do_not_deport_me_title,
                       textAlign: TextAlign.center,
                       style: Theme.of(
                         context,
-                      ).textTheme.displayLarge?.copyWith(fontSize: 14.0),
+                      ).textTheme.displaySmall?.copyWith(fontSize: 14.0),
                     ),
                   ),
                 ],
@@ -211,10 +215,11 @@ class _HomeScreenState extends State<HomeScreen> {
                 child: Column(
                   children: [
                     Text(
+                      //You Are Already Started. No Signup, No Fees, No Information Tracking.
                       localizations.mrts_home_screen_content_1,
-                      style: Theme.of(
-                        context,
-                      ).textTheme.bodyLarge?.copyWith(color: Color(0xFF2C9A3B)),
+                      style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                        color: Color(0xFF2C9A3B),
+                      ),
                       softWrap: true, // Ensures text wraps properly
                       maxLines: 3,
                       overflow: TextOverflow.ellipsis,
@@ -229,11 +234,13 @@ class _HomeScreenState extends State<HomeScreen> {
                             ).textTheme.bodyMedium, // Default style
                         children: [
                           TextSpan(
+                            // You
                             text: localizations.mrts_home_screen_content_2,
                             style: Theme.of(context).textTheme.bodySmall
                                 ?.copyWith(color: Color(0xFF000000)),
                           ), // Normal text
                           TextSpan(
+                            //don't need to create an account
                             text:
                                 localizations
                                     .mrts_home_screen_content_3, // Bold part
@@ -245,6 +252,7 @@ class _HomeScreenState extends State<HomeScreen> {
                             ),
                           ),
                           TextSpan(
+                            //to start using MyRightToStay. Just choose where you want to go next:
                             text: localizations.mrts_home_screen_content_4,
                             style: Theme.of(context).textTheme.bodySmall
                                 ?.copyWith(color: Color(0xFF000000)),
@@ -307,11 +315,10 @@ class _HomeScreenState extends State<HomeScreen> {
                               SizedBox(width: 5),
                               Flexible(
                                 child: Text(
+                                  //How It Works - Stay Safe. Stay Informed. Stay in Control.
                                   localizations.mrts_home_screen_content_5,
-                                  style: Theme.of(context)
-                                      .textTheme
-                                      .displayMedium
-                                      ?.copyWith(fontSize: 14.0),
+                                  style:
+                                      Theme.of(context).textTheme.titleMedium,
                                   softWrap: true, // Ensures text wraps properly
                                   maxLines: 3,
                                   overflow: TextOverflow.ellipsis,
@@ -322,10 +329,9 @@ class _HomeScreenState extends State<HomeScreen> {
                           ),
                           SizedBox(height: 10.0),
                           Text(
+                            //MyRightToStay gives you instant access to emergency alerts, legal resources, and consular support—without tracking, fees, or sign-ups. Here's how you can use it to protect yourself.
                             localizations.mrts_home_screen_content_6,
-                            style: Theme.of(
-                              context,
-                            ).textTheme.displaySmall?.copyWith(fontSize: 12.0),
+                            style: Theme.of(context).textTheme.bodySmall,
                           ),
                         ],
                       ),

@@ -37,7 +37,7 @@ class PrivateSecureCard extends StatelessWidget {
                   child: RichText(
                     text: TextSpan(
                       // Title for card
-                      style: Theme.of(context).textTheme.bodyMedium,
+                      style: Theme.of(context).textTheme.titleMedium,
                       children: [
                         WidgetSpan(
                           child: Padding(
@@ -50,8 +50,9 @@ class PrivateSecureCard extends StatelessWidget {
                           ),
                         ),
                         TextSpan(
+                          //Stay 100% Private & Secure
                           text: localizations.private_secure_content_1,
-                          style: Theme.of(context).textTheme.bodyMedium,
+                          style: Theme.of(context).textTheme.titleMedium,
                         ),
                       ],
                     ),
@@ -62,8 +63,9 @@ class PrivateSecureCard extends StatelessWidget {
             SizedBox(height: 8), // Space between title and description
             // Description
             Text(
+              //\u2023 No personal info required—completely anonymous.\n\u2023 No tracking, no data collection—your safety comes first.\n\u2023 No government ties—MyRightToStay is completely independent.
               localizations.private_secure_content_2,
-              style: Theme.of(context).textTheme.bodyMedium,
+              style: Theme.of(context).textTheme.bodySmall,
               softWrap: true, // Ensures text wraps properly
             ),
             SizedBox(height: 8), // Space before the link
@@ -74,11 +76,9 @@ class PrivateSecureCard extends StatelessWidget {
                   await launchPrivacyWebsite(context);
                 },
                 child: Text(
+                  //How We Protect Your Privacy
                   localizations.private_secure_content_3,
-                  style: TextStyle(
-                    fontSize: 14,
-                    color: Colors.blue,
-                    fontWeight: FontWeight.bold,
+                  style: Theme.of(context).textTheme.titleSmall?.copyWith(
                     decoration: TextDecoration.underline,
                   ),
                 ),
@@ -92,12 +92,10 @@ class PrivateSecureCard extends StatelessWidget {
   }
 
   Future<void> launchPrivacyWebsite(BuildContext context) async {
-    final localizations = AppLocalizations.of(context)!;
-
     await UrlLauncherHelper.tryLaunchAction(
       () => UrlLauncherHelper.launchWebsite('https://allytechllc.com/privacy'),
       context,
-      localizations.label_could_not_launch_website,
+      AppLocalizations.of(context)!.label_could_not_launch_phone,
     );
   }
 }

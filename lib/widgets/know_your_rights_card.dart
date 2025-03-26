@@ -37,12 +37,14 @@ class KnowYourRightsCard extends StatelessWidget {
                 Expanded(
                   child: RichText(
                     text: TextSpan(
-                      style: Theme.of(context).textTheme.displayMedium,
+                      style: Theme.of(context).textTheme.titleMedium,
                       children: [
+                        //Know Your Rights
                         TextSpan(text: localizations.kyr_card_content_1),
+                        //- Even Without Internet
                         TextSpan(
                           text: localizations.kyr_card_content_1a,
-                          style: Theme.of(context).textTheme.displayMedium,
+                          style: Theme.of(context).textTheme.titleMedium,
                         ),
                       ],
                     ),
@@ -53,54 +55,75 @@ class KnowYourRightsCard extends StatelessWidget {
             SizedBox(height: 12), // Space between title and description
             // Description
             Text(
+              //Access clear legal information anytime so you know exactly what to do if questioned by authorities.
               localizations.kyr_card_content_2,
-              style: Theme.of(context).textTheme.displaySmall,
+              style: Theme.of(context).textTheme.bodySmall,
               softWrap: true, // Ensures text wraps properly
             ),
             SizedBox(height: 16), // Space before button
             // Full-Width Button
             SizedBox(
               width: double.infinity, // Full width
-              child: ElevatedButton.icon(
-                onPressed: () {
-                  showDialog<AlertDialog>(
-                    context: context,
-                    builder:
-                        (context) => AlertDialog(
-                          title:  Text(localizations.label_kyr_card),
-                          content: Image.asset(
-                            'assets/images/kyr_card.jpg',
-                            fit: BoxFit.contain,
+              child: Padding(
+                padding: const EdgeInsets.all(8.0),
+                child: ElevatedButton.icon(
+                  onPressed: () {
+                    showDialog<AlertDialog>(
+                      context: context,
+                      builder:
+                          (context) => AlertDialog(
+                            //Know Your Rights Card
+                            title: Text(
+                              localizations.label_kyr_card,
+                              style: Theme.of(context).textTheme.titleSmall,
+                            ),
+                            content: Image.asset(
+                              'assets/images/kyr_card.jpg',
+                              fit: BoxFit.contain,
+                            ),
+                            actions: [
+                              TextButton(
+                                onPressed: () => Navigator.pop(context),
+                                child: Text(
+                                  //Close
+                                  localizations.label_close_dialog,
+                                  style: Theme.of(context).textTheme.titleSmall,
+                                ),
+                              ),
+                              TextButton(
+                                onPressed: () => saveImageToGallery(context),
+                                child: Text(
+                                  //Save to Photo Gallery
+                                  localizations.label_save_gallery,
+                                  style: Theme.of(context).textTheme.titleSmall,
+                                ),
+                              ),
+                            ],
                           ),
-                          actions: [
-                            TextButton(
-                              onPressed: () => Navigator.pop(context),
-                              child:  Text(localizations.label_close_dialog),
-                            ),
-                            TextButton(
-                              onPressed: () => saveImageToGallery(context),
-                              child:  Text(localizations.label_save_gallery),
-                            ),
-                          ],
-                        ),
-                  );
-                },
-                icon: Icon(
-                  Icons.file_download,
-                  color: Colors.white,
-                ), // Left icon
-                label: Text(
-                  localizations.kyr_card_content_3,
-                  style: Theme.of(context).textTheme.labelSmall,
-                  softWrap: true,
-                  maxLines: 2,
-                  textAlign: TextAlign.center,
-                ),
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: Colors.purple, // Button color
-                  padding: EdgeInsets.symmetric(vertical: 7), // Padding
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(8.0), // Rounded corners
+                    );
+                  },
+                  icon: Icon(
+                    Icons.file_download,
+                    color: Colors.white,
+                  ), // Left icon
+                  label: Text(
+                    //Download a Printable Rights Card
+                    localizations.kyr_card_content_3,
+                    style: Theme.of(
+                      context,
+                    ).textTheme.titleSmall?.copyWith(color: Colors.white),
+                    softWrap: true,
+                    maxLines: 2,
+                    textAlign: TextAlign.center,
+                  ),
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: Colors.purple, // Button color
+                    padding: EdgeInsets.symmetric(vertical: 7), // Padding
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(
+                        8.0,
+                      ), // Rounded corners
+                    ),
                   ),
                 ),
               ),
@@ -125,21 +148,27 @@ class KnowYourRightsCard extends StatelessWidget {
       final result = await ImageGallerySaver.saveImage(
         bytes,
         quality: 100,
-        name: localizations.label_kyr_card,
+        name: localizations.label_kyr_card, //Know Your Rights Card
       );
 
       if (result is Map && result['isSuccess'] == true) {
         ScaffoldMessenger.of(context).showSnackBar(
-           SnackBar(content: Text(localizations.label_save_gallery)),
+          SnackBar(
+            content: Text(localizations.label_save_gallery),
+          ), //Save to Photo Gallery
         );
       } else {
-        ScaffoldMessenger.of(
-          context,
-        ).showSnackBar( SnackBar(content: Text(localizations.label_image_not_saved)));
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(localizations.label_image_not_saved),
+          ), //Failed to save image
+        );
       }
     } else {
       ScaffoldMessenger.of(context).showSnackBar(
-         SnackBar(content: Text(localizations.label_permission_denied)),
+        SnackBar(
+          content: Text(localizations.label_permission_denied),
+        ), //Permission denied to access gallery.
       );
     }
   }
