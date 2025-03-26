@@ -18,7 +18,7 @@ class GetStartedScreen extends StatelessWidget {
       icon: Icons.picture_as_pdf,
       title: 'View Your Rights Now',
       subtitle: 'Tap to access a printable Know Your Rights card.',
-      onTap: (context) => showDialog(
+      onTap: (context) => showDialog<AlertDialog>(
         context: context,
         builder: (_) => AlertDialog(
           title: const Text('Know Your Rights Card'),

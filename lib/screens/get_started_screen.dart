@@ -23,15 +23,15 @@ class _GetStartedScreenState extends State<GetStartedScreen> {
       GetStartedModel(
         color: Colors.blue,
         icon: Icons.person_add_alt_1,
-        title: localizations.add_emergency_add_contact,
-        subtitle: localizations.add_emergency_contact_section_title,
+        title: localizations.add_emergency_contacts_label,
+        subtitle: localizations.add_emergency_contacts_tap_to_add,
         onTap: (context) => Navigator.pushNamed(context, '/contacts'),
       ),
       GetStartedModel(
         color: Colors.green,
-        icon: Icons.picture_as_pdf,
-        title: localizations.kyr_card_content_1,
-        subtitle: localizations.kyr_card_content_2,
+        icon: Icons.download,
+        title: localizations.kyr_view_your_rights_label,
+        subtitle: localizations.kyr_tap_to_access,
         onTap:
             (context) => showDialog<AlertDialog>(
               context: context,
@@ -58,8 +58,8 @@ class _GetStartedScreenState extends State<GetStartedScreen> {
       GetStartedModel(
         color: Colors.purple,
         icon: Icons.location_on,
-        title: 'Find the Nearest Consulate',
-        subtitle: 'Tap to locate your nearest consular office.',
+        title: localizations.label_find_consulate,
+        subtitle: localizations.label_tap_find_consulate,
         onTap: (context) async {
           await launchConsularWebsite(context);
         },
@@ -67,17 +67,24 @@ class _GetStartedScreenState extends State<GetStartedScreen> {
       GetStartedModel(
         color: Colors.red,
         icon: Icons.phone,
-        title: 'Call for Immediate Legal Help',
-        subtitle: 'Tap to connect with a 24/7 legal support service.',
-        onTap: (context) => Navigator.pushNamed(context, '/liveSupport'),
+        title: localizations.label_call_immediate_legal_help,
+        subtitle: localizations.label_tap_find_consulate,
+        onTap: (context) async {
+          UrlLauncherHelper.tryLaunchAction(
+            () => UrlLauncherHelper.launchPhone('+1-800-288-6763'),
+            context,
+            AppLocalizations.of(context)!.label_could_not_launch_phone,
+          );
+        },
       ),
       GetStartedModel(
         color: Colors.blue.shade800,
         icon: Icons.privacy_tip,
-        title: 'Learn About Your Privacy',
-        subtitle:
-            'Tap to see how MyRightToStay protects your data & anonymity.',
-        onTap: (context) => Navigator.pushNamed(context, '/privacy'),
+        title: localizations.label_about_privacy,
+        subtitle: localizations.label_tap_about_privacy,
+        onTap: (context) async {
+          await launchPrivacyWebsite(context);
+        },
       ),
     ];
   }
@@ -91,7 +98,10 @@ class _GetStartedScreenState extends State<GetStartedScreen> {
     return Scaffold(
       appBar: AppBar(
         toolbarHeight: MediaQuery.of(context).size.height * 0.10,
-        title: Text('Get Started', style: TextStyle(color: Colors.black)),
+        title: Text(
+          localizations.call_to_action_content_1,
+          style: TextStyle(color: Colors.black),
+        ),
         actions: const [LanguageToggleButton()],
         leading: IconButton(
           icon: const Icon(Icons.arrow_back),
@@ -110,7 +120,7 @@ class _GetStartedScreenState extends State<GetStartedScreen> {
             child: Card(
               color: option.color,
               shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(12),
+                borderRadius: BorderRadius.circular(10),
               ),
               child: ListTile(
                 contentPadding: const EdgeInsets.symmetric(
@@ -169,7 +179,17 @@ class _GetStartedScreenState extends State<GetStartedScreen> {
         localizations.mrts_home_screen_consular_url,
       ),
       context,
-      localizations.label_could_not_launch_website,
+      AppLocalizations.of(context)!.label_could_not_launch_website,
+    );
+  }
+
+  Future<void> launchPrivacyWebsite(BuildContext context) async {
+   
+
+    await UrlLauncherHelper.tryLaunchAction(
+      () => UrlLauncherHelper.launchWebsite('https://allytechllc.com/privacy'),
+      context,
+      AppLocalizations.of(context)!.label_could_not_launch_website,
     );
   }
 

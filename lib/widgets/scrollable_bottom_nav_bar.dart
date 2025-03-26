@@ -90,6 +90,8 @@ class _ScrollableBottomNavBarState extends State<ScrollableBottomNavBar> {
         return localizations.find_jobs_title;
       case AppScreen.settings:
         return localizations.settings_title;
+      case AppScreen.getStarted:
+        return localizations.call_to_action_content_1;
     }
   }
 

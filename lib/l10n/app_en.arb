@@ -768,6 +768,10 @@
     "@kyr_card_content_3": {
         "description": "Button text for learn more"
     },
+    "kyr_tap_to_access": "Tap to access a printable Know Your Rights card.",
+    "@kyr_tap_to_access": {
+        "description": "Label for the download button"
+    },
     "live_support_content_1": "Get 24/7 Live Support",
     "@live_support_content_1": {
         "description": "Part 1 of content for the live support card"
@@ -802,6 +806,10 @@
     },
     "add_emergency_contacts_label": "Add Emergency Contacts",
     "@add_emergency_contacts_label": {
+        "description": "Label for the Add Emergency Contacts"
+    },
+    "add_emergency_contacts_tap_to_add": "Tap to add trusted contacts who will be notified in case of an emergency.",
+    "@add_emergency_contacts_tap_to_add": {
         "description": "Label for the Add Emergency Contacts"
     },
     "add_emergency_contacts_title": "Set Up Your Emergency Contacts",
@@ -1007,5 +1015,29 @@
     "label_delete": "Delete",
     "@label_delete": {
         "description": "Delete"
+    },
+    "label_find_consulate": "Find The Nearest Consulate",
+    "@label_find_consulate": {
+        "description": "Find The Nearest Consulate"
+    },
+    "label_tap_find_consulate": "Tap to locate your nearest consulate.",
+    "@label_tap_find_consulate": {
+        "description": "Tap to Find My Nearest Consulate"
+    },
+    "label_call_immediate_legal_help": "Call for Immediate Legal Help",
+    "@label_call_immediate_legal_help": {
+        "description": "Call for Immediate Legal Help"
+    },
+    "label_tap_call_immediate_legal_help": "Tap to connect with a 24/7 legal support service.",
+    "@label_tap_call_immediate_legal_help": {
+        "description": "Tap to Call For Immediate Help"
+    },
+    "label_about_privacy": "Learn About Your Privacy",
+    "@label_about_privacy": {
+        "description": "About Privacy"
+    },
+    "label_tap_about_privacy": "Tap to see how MyRightToStay protects your data & anonymity.",
+    "@label_tap_about_privacy": {
+        "description": "Tap to learn more about how we protect your privacy"
     }
 }

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import 'package:right_2_stay/utilities/url_launcher_helpers.dart';
 // import 'package:right_2_stay/utilities/url_launcher_helpers.dart';
 
 class PrivateSecureCard extends StatelessWidget {
@@ -8,7 +9,7 @@ class PrivateSecureCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final localizations = AppLocalizations.of(context)!;
-   final double screenWidth = MediaQuery.of(context).size.width;
+    final double screenWidth = MediaQuery.of(context).size.width;
     return Padding(
       padding: EdgeInsets.all(screenWidth * 0.005), // Outer padding
       child: Container(
@@ -69,10 +70,8 @@ class PrivateSecureCard extends StatelessWidget {
             // Tappable Text Link
             Center(
               child: GestureDetector(
-                onTap: () {
-                  Navigator.of(context).pushNamed(
-                    '/privacy-policy',
-                  ); // Navigate to privacy policy screen
+                onTap: () async {
+                  await launchPrivacyWebsite(context);
                 },
                 child: Text(
                   localizations.private_secure_content_3,
@@ -89,6 +88,16 @@ class PrivateSecureCard extends StatelessWidget {
           ],
         ),
       ),
+    );
+  }
+
+  Future<void> launchPrivacyWebsite(BuildContext context) async {
+    final localizations = AppLocalizations.of(context)!;
+
+    await UrlLauncherHelper.tryLaunchAction(
+      () => UrlLauncherHelper.launchWebsite('https://allytechllc.com/privacy'),
+      context,
+      localizations.label_could_not_launch_website,
     );
   }
 }

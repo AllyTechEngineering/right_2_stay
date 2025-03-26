@@ -72,11 +72,11 @@ class LiveSupportCard extends StatelessWidget {
               width: double.infinity, // Full width
               //1-800-288-6763
               child: ElevatedButton(
-                onPressed: () {
+                onPressed: () async {
                   UrlLauncherHelper.tryLaunchAction(
                     () => UrlLauncherHelper.launchPhone('+1-800-288-6763'),
                     context,
-                    'localizations.live_support_error',
+                    AppLocalizations.of(context)!.label_could_not_launch_phone,
                   );
                 },
                 style: ElevatedButton.styleFrom(

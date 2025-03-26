@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
-
 class UrlLauncherHelper {
   /// Executes an asynchronous launch action with error handling.
   static Future<void> tryLaunchAction(

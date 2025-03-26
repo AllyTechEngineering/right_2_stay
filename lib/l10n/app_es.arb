@@ -768,6 +768,10 @@
     "@kyr_card_content_3": {
         "description": "Button text for learn more"
     },
+    "kyr_tap_to_access": "Toca para acceder a una tarjeta imprimible de Conoce tus Derechos.",
+    "@kyr_tap_to_access": {
+        "description": "Etiqueta para el botón de descarga"
+    },
     "live_support_content_1": "Obtenga Soporte en Vivo 24/7",
     "@live_support_content_1": {
         "description": "Part 1 of content for the live support card"
@@ -802,6 +806,10 @@
     },
     "add_emergency_contacts_label": "Añadir contactos de emergencia",
     "@add_emergency_contacts_label": {
+        "description": "Etiqueta para añadir contactos de emergencia"
+    },
+    "add_emergency_contacts_tap_to_add": "Toca para añadir contactos de confianza que recibirán notificaciones en caso de emergencia.",
+    "@add_emergency_contacts_tap_to_add": {
         "description": "Etiqueta para añadir contactos de emergencia"
     },
     "add_emergency_contacts_title": "Configure Sus Contactos de Emergencia",
@@ -1007,5 +1015,29 @@
     "label_delete": "Eliminar",
     "@label_delete": {
         "description": "Eliminar"
+    },
+    "label_find_consulate": "Encuentre el consulado más cercano",
+    "@label_find_consulate": {
+        "description": "Encuentre el consulado más cercano"
+    },
+    "label_tap_find_consulate": "Toque para localizar el consulado más cercano.",
+    "@label_tap_find_consulate": {
+        "description": "Toque para encontrar mi consulado más cercano"
+    },
+    "label_call_immediate_legal_help": "Solicita ayuda legal inmediata",
+    "@label_call_immediate_legal_help": {
+        "description": "Solicita ayuda legal inmediata"
+    },
+    "label_tap_call_immediate_legal_help": "Toca para conectarte con un servicio de asistencia legal disponible las 24 horas, los 7 días de la semana.",
+    "@label_tap_call_immediate_legal_help": {
+        "description": "Toca para solicitar ayuda inmediata"
+    },
+    "label_about_privacy": "Infórmate sobre tu privacidad",
+    "@label_about_privacy": {
+        "description": "Acerca de la privacidad"
+    },
+    "label_tap_about_privacy": "Toca para ver cómo MyRightToStay protege tus datos y anonimato.",
+    "@label_tap_about_privacy": {
+        "description": "Toca Para saber más sobre cómo protegemos su privacidad"
     }
 }

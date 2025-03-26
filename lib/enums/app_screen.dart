@@ -8,4 +8,5 @@ enum AppScreen {
   services,
   jobs,
   settings,
+  getStarted,
 }

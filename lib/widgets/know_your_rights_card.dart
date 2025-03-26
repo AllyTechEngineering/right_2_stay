@@ -67,7 +67,7 @@ class KnowYourRightsCard extends StatelessWidget {
                     context: context,
                     builder:
                         (context) => AlertDialog(
-                          title:  Text('Know Your Rights Card'),
+                          title:  Text(localizations.label_kyr_card),
                           content: Image.asset(
                             'assets/images/kyr_card.jpg',
                             fit: BoxFit.contain,
@@ -79,7 +79,7 @@ class KnowYourRightsCard extends StatelessWidget {
                             ),
                             TextButton(
                               onPressed: () => saveImageToGallery(context),
-                              child:  Text('Save to Gallery'),
+                              child:  Text(localizations.label_save_gallery),
                             ),
                           ],
                         ),

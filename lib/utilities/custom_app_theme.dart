@@ -82,8 +82,8 @@ class CustomAppTheme {
       subtitleTextStyle: customTextTheme.bodySmall,
       // tileColor: Color(0xFF053B50),
       shape: RoundedRectangleBorder(
-        side: const BorderSide(width: 2),
-        borderRadius: BorderRadius.circular(20.0),
+        side: const BorderSide(width: 0.1),
+        borderRadius: BorderRadius.circular(10.0),
       ),
     ),
 
