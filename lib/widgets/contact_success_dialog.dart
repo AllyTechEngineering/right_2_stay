@@ -20,7 +20,7 @@ class _ContactSuccessDialogState extends State<ContactSuccessDialog> {
   Widget build(BuildContext context) {
     // ignore: unused_local_variable
     final localizations = AppLocalizations.of(context)!;
-    final double screenWidth = MediaQuery.of(context).size.width;
+    // final double screenWidth = MediaQuery.of(context).size.width;
     return AlertDialog(
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8.0)),
       contentPadding: const EdgeInsets.all(24.0),
@@ -54,7 +54,7 @@ class _ContactSuccessDialogState extends State<ContactSuccessDialog> {
               );
             },
             icon: const Icon(Icons.add),
-            label: const Text("Add Another Contact"),
+            label: Text(localizations.add_emergency_contact_add_another),
             style: ElevatedButton.styleFrom(
               padding: EdgeInsets.all(8.0),
               backgroundColor: Colors.green,
@@ -71,7 +71,7 @@ class _ContactSuccessDialogState extends State<ContactSuccessDialog> {
               );
             },
             icon: const Icon(Icons.contact_page),
-            label: const Text("Review My Contacts"),
+            label: Text(localizations.add_emergency_contact_review_contacts),
             style: ElevatedButton.styleFrom(
               backgroundColor: Colors.blue,
               foregroundColor: Colors.white,
@@ -88,7 +88,7 @@ class _ContactSuccessDialogState extends State<ContactSuccessDialog> {
               );
             },
             icon: const Icon(Icons.home),
-            label: const Text("Return to Home"),
+            label: Text(localizations.edit_emergency_contact_return_home),
             style: OutlinedButton.styleFrom(
               minimumSize: const Size(double.infinity, 48.0),
             ),

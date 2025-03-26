@@ -884,6 +884,26 @@
     "@add_emergency_contact_upload": {
         "description": "Label for the upload button"
     },
+    "add_emergency_contact_upload_desc": "✅ ¡Contacto añadido correctamente!",
+    "@add_emergency_contact_upload_desc": {
+        "description": "Etiqueta para el botón de carga"
+    },
+    "add_emergency_contact_msg": "Tu contacto de emergencia se ha guardado y recibirás una notificación inmediata al activar el botón \"No me deporten\".",
+    "@add_emergency_contact_msg": {
+        "description": "Mensaje para el botón de carga"
+    },
+    "add_emergency_contact_add_another": "Añadir otro contacto",
+    "@add_emergency_contact_add_another": {
+        "description": "Etiqueta del botón \"Añadir otro"
+    },
+    "add_emergency_contact_review_contacts": "Revisar mis contactos",
+    "@add_emergency_contact_review_contacts": {
+        "description": "Etiqueta del botón \"Revisar mis contactos"
+    },
+    "edit_emergency_contact_return_home": "Volver a la página principal",
+    "@edit_emergency_contact_return_home": {
+        "description": "Etiqueta del botón \"Volver a la página principal"
+    },
     "edit_emergency_contact_cancel": "Cancelar",
     "@edit_emergency_contact_cancel": {
         "description": "Title for the Cancel"

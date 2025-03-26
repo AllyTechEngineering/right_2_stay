@@ -884,6 +884,26 @@
     "@add_emergency_contact_upload": {
         "description": "Label for the upload button"
     },
+    "add_emergency_contact_upload_desc": "✅ Contact Added Successfully!",
+    "@add_emergency_contact_upload_desc": {
+        "description": "Label for the upload button"
+    },
+    "add_emergency_contact_msg": "Your emergency contact has been saved and will be notified immediately when you activate the \"Don't Deport Me\" button.",
+    "@add_emergency_contact_msg": {
+        "description": "Msg for the upload button"
+    },
+    "add_emergency_contact_add_another": "Add Another Contact",
+    "@add_emergency_contact_add_another": {
+        "description": "Label for the add another button"
+    },
+    "add_emergency_contact_review_contacts": "Review My Contacts",
+    "@add_emergency_contact_review_contacts": {
+        "description": "Label for the review my contacts button"
+    },
+    "edit_emergency_contact_return_home": "Return to Home",
+    "@edit_emergency_contact_return_home": {
+        "description": "Label for the return home button"
+    },
     "edit_emergency_contact_cancel": "Cancel",
     "@edit_emergency_contact_cancel": {
         "description": "Title for the Cancel"

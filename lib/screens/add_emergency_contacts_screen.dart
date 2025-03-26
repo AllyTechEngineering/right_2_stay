@@ -35,9 +35,10 @@ class _ContactsScreenState extends State<AddEmergencyContactsScreen> {
   Widget build(BuildContext context) {
     final localizations = AppLocalizations.of(context)!;
     final double screenWidth = MediaQuery.of(context).size.width;
+    final double screenHeight = MediaQuery.of(context).size.height;
     return Scaffold(
       appBar: AppBar(
-        toolbarHeight: MediaQuery.of(context).size.height * 0.10,
+        toolbarHeight: screenHeight * 0.10,
         title: Text(localizations.contacts_title),
         actions: const [LanguageToggleButton()],
         leading: IconButton(
@@ -49,7 +50,7 @@ class _ContactsScreenState extends State<AddEmergencyContactsScreen> {
       ),
       body: SingleChildScrollView(
         child: Padding(
-          padding: EdgeInsets.all(screenWidth * 0.02),
+          padding: EdgeInsets.all(8.0),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -66,16 +67,14 @@ class _ContactsScreenState extends State<AddEmergencyContactsScreen> {
                     size: 24,
                   ),
                   label: Text(
+                    //View Your Contacts
                     localizations.add_emergency_view_button_title,
-                    style: TextStyle(
-                      fontFamily: 'Open Sans',
-                      fontSize: 16.0,
-                      fontWeight: FontWeight.bold,
-                      color: Color(0xFFFFFFFF),
-                    ),
+                    style: Theme.of(
+                      context,
+                    ).textTheme.titleMedium?.copyWith(color: Colors.white),
                   ),
                   style: ElevatedButton.styleFrom(
-                     padding: EdgeInsets.all(8.0), 
+                    padding: EdgeInsets.all(8.0),
                     backgroundColor: Color(0xFF3B7DD8),
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(8.0),
@@ -89,48 +88,39 @@ class _ContactsScreenState extends State<AddEmergencyContactsScreen> {
               Container(
                 padding: EdgeInsets.all(16.0),
                 decoration: BoxDecoration(
-                  color: Colors.white,
+                  color: Color(0xFFF1F8F8),
                   borderRadius: BorderRadius.circular(8.0),
                   border: Border.all(color: Colors.blue.shade100),
                 ),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisAlignment: MainAxisAlignment.center,
                   children: [
                     Text(
+                      //Set Up Your Emergency Contacts
                       localizations.add_emergency_contacts_title,
-                      style: TextStyle(
-                        fontFamily: 'Open Sans',
-                        fontSize: 23.0,
-                        fontWeight: FontWeight.bold,
-                        color: Color.fromARGB(255, 12, 10, 140),
-                        wordSpacing: -1.5,
-                      ),
+                      style: Theme.of(context).textTheme.titleLarge,
                       textAlign: TextAlign.center,
                       softWrap: true,
+                      overflow: TextOverflow.ellipsis,
                     ),
                     SizedBox(height: 8),
                     Text(
                       localizations.add_emergency_contacts_subtitle_1,
-                      style: TextStyle(
-                        fontFamily: 'Open Sans',
-                        fontSize: 14.0,
-                        fontWeight: FontWeight.normal,
-                        color: Color(0xFF000000),
-                        wordSpacing: -1.5,
-                      ),
+                      style: Theme.of(context).textTheme.bodySmall,
                       textAlign: TextAlign.center,
+                      maxLines: 6,
+                      softWrap: true,
+                      overflow: TextOverflow.ellipsis,
                     ),
                     SizedBox(height: 12),
                     Text(
                       localizations.add_emergency_contacts_subtitle_2,
-                      style: TextStyle(
-                        fontFamily: 'Open Sans',
-                        fontSize: 12.0,
-                        fontWeight: FontWeight.normal,
-                        color: Color(0xFF000000),
-                        wordSpacing: -1.5,
-                      ),
+                      style: Theme.of(context).textTheme.bodySmall,
                       textAlign: TextAlign.left,
+                      maxLines: 10,
+                      softWrap: true,
+                      overflow: TextOverflow.ellipsis,
                     ),
                   ],
                 ),
@@ -142,12 +132,7 @@ class _ContactsScreenState extends State<AddEmergencyContactsScreen> {
               // Document Capture
               Text(
                 localizations.add_emergency_contact_upload_title,
-                style: TextStyle(
-                  fontFamily: 'Open Sans',
-                  fontSize: 20.0,
-                  fontWeight: FontWeight.bold,
-                  color: Color(0xFF000000),
-                ),
+                style: Theme.of(context).textTheme.titleSmall,
               ),
               SizedBox(height: 8),
 
@@ -156,7 +141,7 @@ class _ContactsScreenState extends State<AddEmergencyContactsScreen> {
                 onFileSelected: (file) {
                   setState(() {
                     _uploadedDocument = file;
-                    debugPrint("File path: ${_uploadedDocument!.path}");
+                    // debugPrint("File path: ${_uploadedDocument!.path}");
                   });
                 },
               ),
@@ -169,28 +154,27 @@ class _ContactsScreenState extends State<AddEmergencyContactsScreen> {
                     showDialog<ContactSuccessDialog>(
                       context: context,
                       builder:
-                          (context) => const ContactSuccessDialog(
-                            title: '✅ Contact Added Successfully!',
-                            message:
-                                'Your emergency contact has been saved and will be notified immediately when you activate the "Don\'t Deport Me" button.',
+                          (context) => ContactSuccessDialog(
+                            title:
+                                localizations.add_emergency_contact_upload_desc,
+                            message: localizations.add_emergency_contact_msg,
                           ),
                     );
                     _saveContact();
                   },
                   style: ElevatedButton.styleFrom(
                     backgroundColor: Colors.blue,
-                    padding: EdgeInsets.all(8.0), 
+                    padding: EdgeInsets.all(8.0),
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(8.0),
                     ),
                   ),
                   child: Text(
+                    //Add Contact
                     localizations.add_emergency_add_contact,
-                    style: TextStyle(
-                      fontSize: 16,
-                      fontWeight: FontWeight.bold,
-                      color: Colors.white,
-                    ),
+                    style: Theme.of(
+                      context,
+                    ).textTheme.titleMedium?.copyWith(color: Colors.white),
                   ),
                 ),
               ),
@@ -435,7 +419,9 @@ class _ContactsScreenState extends State<AddEmergencyContactsScreen> {
           borderRadius: BorderRadius.circular(8.0),
           borderSide: BorderSide(color: Colors.grey, width: 1.5),
         ),
-        labelText: 'Phone Number Country',
+        // Phone Number Country
+        labelText:
+            '${localizations.add_emergency_contact_phone} ${localizations.add_emergency_contact_consulate_country}',
         labelStyle: TextStyle(fontSize: 14, color: Colors.grey.shade700),
       ),
       value: _selectedCountry, // current value
@@ -486,7 +472,9 @@ class _ContactsScreenState extends State<AddEmergencyContactsScreen> {
     // Show success message
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
-        content: Text("Contact saved successfully!"),
+        content: Text(
+          AppLocalizations.of(context)!.add_emergency_contact_upload_desc,
+        ),
         backgroundColor: Colors.green,
       ),
     );
