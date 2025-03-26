@@ -104,7 +104,7 @@ class _ViewEmergencyContactsState extends State<ViewEmergencyContactsScreen> {
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(8.0),
                     ),
-                    padding: EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+                     padding: EdgeInsets.all(8.0), 
                   ),
                 ),
               ],

@@ -81,7 +81,7 @@ class ConsularOfficeCard extends StatelessWidget {
                 },
                 style: ElevatedButton.styleFrom(
                   backgroundColor: const Color(0xFF147107), // Button color
-                  padding: EdgeInsets.all(4.0), // Padding
+                   padding: EdgeInsets.all(8.0), // Padding
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(8.0), // Rounded corners
                   ),

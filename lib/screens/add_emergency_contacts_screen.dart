@@ -75,11 +75,11 @@ class _ContactsScreenState extends State<AddEmergencyContactsScreen> {
                     ),
                   ),
                   style: ElevatedButton.styleFrom(
+                     padding: EdgeInsets.all(8.0), 
                     backgroundColor: Color(0xFF3B7DD8),
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(8.0),
                     ),
-                    padding: EdgeInsets.symmetric(horizontal: 16, vertical: 12),
                   ),
                 ),
               ),
@@ -179,7 +179,7 @@ class _ContactsScreenState extends State<AddEmergencyContactsScreen> {
                   },
                   style: ElevatedButton.styleFrom(
                     backgroundColor: Colors.blue,
-                    padding: EdgeInsets.symmetric(vertical: 14),
+                    padding: EdgeInsets.all(8.0), 
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(8.0),
                     ),

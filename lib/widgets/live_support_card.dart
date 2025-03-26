@@ -89,7 +89,7 @@ class LiveSupportCard extends StatelessWidget {
                   style: ElevatedButton.styleFrom(
                     textStyle: Theme.of(context).textTheme.labelSmall,
                     backgroundColor: Color(0xFF147107), // Button color
-                    padding: EdgeInsets.symmetric(vertical: 14), // Padding
+                    padding: EdgeInsets.all(8.0), // Padding
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(
                         8.0,

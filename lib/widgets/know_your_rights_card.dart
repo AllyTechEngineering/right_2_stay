@@ -118,7 +118,7 @@ class KnowYourRightsCard extends StatelessWidget {
                   ),
                   style: ElevatedButton.styleFrom(
                     backgroundColor: Colors.purple, // Button color
-                    padding: EdgeInsets.symmetric(vertical: 7), // Padding
+                     padding: EdgeInsets.all(8.0),  // Padding
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(
                         8.0,

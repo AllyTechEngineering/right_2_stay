@@ -190,7 +190,7 @@ class _HomeScreenState extends State<HomeScreen> {
                     },
                     style: ElevatedButton.styleFrom(
                       shape: CircleBorder(),
-                      padding: EdgeInsets.all(20),
+                      padding: EdgeInsets.all(8.0), 
                       backgroundColor:
                           Colors.transparent, // Transparent to show gradient
                       shadowColor:

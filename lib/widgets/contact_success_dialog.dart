@@ -19,7 +19,7 @@ class _ContactSuccessDialogState extends State<ContactSuccessDialog> {
   @override
   Widget build(BuildContext context) {
     // ignore: unused_local_variable
-      final localizations = AppLocalizations.of(context)!;
+    final localizations = AppLocalizations.of(context)!;
     final double screenWidth = MediaQuery.of(context).size.width;
     return AlertDialog(
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8.0)),
@@ -56,9 +56,9 @@ class _ContactSuccessDialogState extends State<ContactSuccessDialog> {
             icon: const Icon(Icons.add),
             label: const Text("Add Another Contact"),
             style: ElevatedButton.styleFrom(
+              padding: EdgeInsets.all(8.0),
               backgroundColor: Colors.green,
               foregroundColor: Colors.white,
-              minimumSize: const Size(double.infinity, 48.0),
             ),
           ),
           const SizedBox(height: 12.0),

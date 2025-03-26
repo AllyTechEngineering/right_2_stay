@@ -149,7 +149,7 @@ class _EditEmergencyContactDialogState
             // maximumSize: Size(120, 50),
             // minimumSize: Size(120, 50),
             backgroundColor: Colors.blue,
-            padding: EdgeInsets.symmetric(vertical: 14),
+             padding: EdgeInsets.all(8.0), 
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(8.0),
             ),
@@ -199,7 +199,7 @@ class _EditEmergencyContactDialogState
             // maximumSize: Size(120, 50),
             // minimumSize: Size(120, 50),
             backgroundColor: Colors.blue,
-            padding: EdgeInsets.symmetric(vertical: 14),
+             padding: EdgeInsets.all(8.0), 
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(8.0),
             ),

@@ -69,7 +69,7 @@ class CallToActionButtons extends StatelessWidget {
                 textAlign: TextAlign.center,
               ),
               style: ElevatedButton.styleFrom(
-                padding: EdgeInsets.symmetric(vertical: 7), // Padding
+                padding: EdgeInsets.all(8.0), // Padding
                 side: BorderSide(color: Colors.blue.shade300), // Border color
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(8.0), // Rounded corners

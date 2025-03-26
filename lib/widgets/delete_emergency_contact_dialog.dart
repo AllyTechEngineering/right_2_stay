@@ -47,7 +47,7 @@ class DeleteEmergencyContactDialog extends StatelessWidget {
             child: ElevatedButton(
               style: ElevatedButton.styleFrom(
                 backgroundColor: Colors.red,
-                padding: const EdgeInsets.symmetric(vertical: 14),
+                 padding: EdgeInsets.all(8.0), 
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(8.0),
                 ),
