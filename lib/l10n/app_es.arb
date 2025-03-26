@@ -676,7 +676,7 @@
     "@kyr_home_screen_title": {
         "description": "Title for the Know Your Rights screen"
     },
-    "do_not_deport_me_title": "¡NO\nME DEPORTEN!",
+    "do_not_deport_me_title": "¡NO ME\nDEPORTEN!",
     "@do_not_deport_me_title": {
         "description": "Do Not Deport Me title"
     },

@@ -168,6 +168,7 @@ class CustomAppTheme {
       fontSize: 26.0,
       color: Color(0xFF000000),
       wordSpacing: 0.0,
+      height: 1.2,
     ),
     // Page titles or sections
     displayMedium: GoogleFonts.openSans(
@@ -175,6 +176,7 @@ class CustomAppTheme {
       fontSize: 24.0,
       color: Color(0xFF000000),
       wordSpacing: 0.0,
+      height: 1.2,
     ),
     // Sub-sections or headings
     displaySmall: GoogleFonts.openSans(
@@ -182,6 +184,7 @@ class CustomAppTheme {
       fontSize: 22.0,
       color: Color(0xFF000000),
       wordSpacing: 0.0,
+      height: 1.2,
     ),
     // App bar titles, large buttons
     titleLarge: GoogleFonts.montserrat(
@@ -189,6 +192,7 @@ class CustomAppTheme {
       fontSize: 20.0,
       color: Color(0xFF000000),
       wordSpacing: 0.0,
+      height: 1.2,
     ),
     // Dialog titles, card titles
     titleMedium: GoogleFonts.openSans(
@@ -196,6 +200,7 @@ class CustomAppTheme {
       fontSize: 18.0,
       color: Color(0xFF000000),
       wordSpacing: 0.0,
+      height: 1.2,
     ),
     // Subtitles, section headers
     titleSmall: GoogleFonts.openSans(
@@ -203,6 +208,7 @@ class CustomAppTheme {
       fontSize: 16.0,
       color: Color(0xFF000000),
       wordSpacing: 0.0,
+      height: 1.2,
     ),
     //Paragraphs of readable body text
     bodyLarge: GoogleFonts.openSans(
@@ -210,6 +216,7 @@ class CustomAppTheme {
       fontWeight: FontWeight.bold,
       color: Color(0xFF000000),
       wordSpacing: 0.0,
+      height: 1.2,
     ),
     // Smaller body text
     bodyMedium: GoogleFonts.openSans(
@@ -217,6 +224,7 @@ class CustomAppTheme {
       fontWeight: FontWeight.bold,
       color: Color(0xFF000000),
       wordSpacing: 0.0,
+      height: 1.2,
     ),
     // Caption-style body text
     bodySmall: GoogleFonts.openSans(
@@ -224,6 +232,7 @@ class CustomAppTheme {
       fontWeight: FontWeight.normal,
       color: Color(0xFF000000),
       wordSpacing: 0.0,
+      height: 1.2,
     ),
     // Button text, labels
     labelLarge: GoogleFonts.openSans(
@@ -231,6 +240,7 @@ class CustomAppTheme {
       fontSize: 14.0,
       color: Color(0xFF000000),
       wordSpacing: 0.0,
+      height: 1.2,
     ),
     // Smaller labels, form hints
     labelMedium: GoogleFonts.openSans(
@@ -238,6 +248,7 @@ class CustomAppTheme {
       fontSize: 12.0,
       color: Color(0xFF000000),
       wordSpacing: 0.0,
+      height: 1.2,
     ),
     // Captions, very small labels
     labelSmall: GoogleFonts.openSans(
@@ -245,6 +256,7 @@ class CustomAppTheme {
       fontSize: 11.0,
       color: Color(0xFF000000),
       wordSpacing: 0.0,
+      height: 1.2,
     ),
   );
 }

@@ -190,7 +190,7 @@ class _HomeScreenState extends State<HomeScreen> {
                     },
                     style: ElevatedButton.styleFrom(
                       shape: CircleBorder(),
-                      padding: EdgeInsets.all(8.0), 
+                      padding: EdgeInsets.all(8.0),
                       backgroundColor:
                           Colors.transparent, // Transparent to show gradient
                       shadowColor:
@@ -200,9 +200,12 @@ class _HomeScreenState extends State<HomeScreen> {
                       //DON'T\nDEPORT\nME
                       localizations.do_not_deport_me_title,
                       textAlign: TextAlign.center,
-                      style: Theme.of(
-                        context,
-                      ).textTheme.displaySmall?.copyWith(fontSize: 14.0),
+                      maxLines: 3,
+                      softWrap: true,
+                      style: Theme.of(context).textTheme.titleSmall?.copyWith(
+                        color: Colors.white,
+                        height: 1.2,
+                      ),
                     ),
                   ),
                 ],

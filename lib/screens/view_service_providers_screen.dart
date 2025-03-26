@@ -24,6 +24,7 @@ class _ViewServiceProvidersScreenState
     _providersFuture = DatabaseService.instance.searchProviders(
       typeFilter: widget.providerType,
     );
+    debugPrint('Provider type: ${widget.providerType}');
   }
 
   @override
