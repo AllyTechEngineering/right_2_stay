@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import 'package:right_2_stay/enums/bottom_nav_screen.dart';
 import 'package:right_2_stay/models/emergency_contacts_model.dart';
 import 'package:right_2_stay/screens/edit_emergency_contacts_screen.dart';
 import 'package:right_2_stay/utilities/custom_decorations.dart';
 import 'package:right_2_stay/utilities/emergency_contacts_services.dart';
+import 'package:right_2_stay/widgets/bottom_nav_bar_with_routing.dart';
 import 'package:right_2_stay/widgets/delete_emergency_contact_dialog.dart';
 // import 'package:right_2_stay/widgets/edit_emergency_contacts_dialog_widget.dart';
 import 'package:right_2_stay/widgets/language_toggle_button_widget.dart';
@@ -104,7 +106,7 @@ class _ViewEmergencyContactsState extends State<ViewEmergencyContactsScreen> {
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(8.0),
                     ),
-                     padding: EdgeInsets.all(8.0), 
+                    padding: EdgeInsets.all(8.0),
                   ),
                 ),
               ],
@@ -250,27 +252,8 @@ class _ViewEmergencyContactsState extends State<ViewEmergencyContactsScreen> {
           ],
         ),
       ),
-      bottomNavigationBar: ScrollableBottomNavBar(
-        currentScreen: currentScreen,
-        onItemSelected: (selectedScreen) {
-          setState(() {
-            currentScreen = selectedScreen;
-          });
-          final route =
-              {
-                AppScreen.home: '/home',
-                AppScreen.addContacts: '/contacts',
-                AppScreen.rights: '/rights',
-                AppScreen.legal: '/legal',
-                AppScreen.resources: '/resources',
-                AppScreen.services: '/services',
-                AppScreen.jobs: '/jobs',
-                AppScreen.settings: '/settings',
-              }[selectedScreen];
-          if (route != null) {
-            Navigator.pushNamed(context, route);
-          }
-        },
+      bottomNavigationBar: BottomNavBarWithRouting(
+        currentScreen: BottomNavScreen.home,
       ),
     );
   }

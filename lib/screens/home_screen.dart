@@ -1,14 +1,15 @@
 import 'package:flutter/material.dart';
+import 'package:right_2_stay/enums/bottom_nav_screen.dart';
 import 'package:right_2_stay/utilities/custom_decorations.dart';
 import 'package:right_2_stay/utilities/emergency_contact_dialog.dart';
 import 'package:right_2_stay/utilities/emergency_contacts_services.dart';
 import 'package:right_2_stay/widgets/call_to_action_buttons.dart';
 import 'package:right_2_stay/widgets/consular_office_card.dart';
+import 'package:right_2_stay/widgets/bottom_nav_bar_with_routing.dart';
 import 'package:right_2_stay/widgets/emergency_lifeline_card.dart';
 import 'package:right_2_stay/widgets/know_your_rights_card.dart';
 import 'package:right_2_stay/widgets/live_support_card.dart';
 import 'package:right_2_stay/widgets/private_secure_card.dart';
-import 'package:right_2_stay/widgets/scrollable_bottom_nav_bar.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:right_2_stay/widgets/drawer_items_widget.dart';
 import 'package:right_2_stay/widgets/language_toggle_button_widget.dart';
@@ -358,38 +359,7 @@ class _HomeScreenState extends State<HomeScreen> {
           ),
         ),
       ),
-      bottomNavigationBar: ScrollableBottomNavBar(
-        currentScreen: currentScreen,
-        onItemSelected: (selectedScreen) {
-          setState(() {
-            currentScreen = selectedScreen;
-          });
-          switch (selectedScreen) {
-            case AppScreen.resources:
-              Navigator.pushNamed(
-                context,
-                '/resources',
-                arguments:
-                    'legal', // You can change 'legal' dynamically as needed
-              );
-              break;
-            default:
-              final route =
-                  {
-                    AppScreen.home: '/home',
-                    AppScreen.addContacts: '/contacts',
-                    AppScreen.rights: '/rights',
-                    AppScreen.legal: '/legal',
-                    AppScreen.services: '/services',
-                    AppScreen.jobs: '/jobs',
-                    AppScreen.settings: '/settings',
-                  }[selectedScreen];
-              if (route != null) {
-                Navigator.pushNamed(context, route);
-              }
-          }
-        },
-      ),
+      bottomNavigationBar: BottomNavBarWithRouting(currentScreen: BottomNavScreen.home),
     );
   }
 

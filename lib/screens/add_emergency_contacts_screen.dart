@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import 'package:right_2_stay/enums/bottom_nav_screen.dart';
 import 'package:right_2_stay/models/emergency_contacts_model.dart';
 import 'package:right_2_stay/utilities/emergency_contacts_services.dart';
 import 'package:right_2_stay/widgets/contact_success_dialog.dart';
+import 'package:right_2_stay/widgets/bottom_nav_bar_with_routing.dart';
 import 'package:right_2_stay/widgets/language_toggle_button_widget.dart';
 import 'package:right_2_stay/widgets/phone_number_input_with_country.dart';
 import 'package:right_2_stay/widgets/scrollable_bottom_nav_bar.dart';
@@ -182,27 +184,8 @@ class _ContactsScreenState extends State<AddEmergencyContactsScreen> {
           ),
         ),
       ),
-      bottomNavigationBar: ScrollableBottomNavBar(
-        currentScreen: currentScreen,
-        onItemSelected: (selectedScreen) {
-          setState(() {
-            currentScreen = selectedScreen;
-          });
-          final route =
-              {
-                AppScreen.home: '/home',
-                AppScreen.addContacts: '/contacts',
-                AppScreen.rights: '/rights',
-                AppScreen.legal: '/legal',
-                AppScreen.resources: '/resources',
-                AppScreen.services: '/services',
-                AppScreen.jobs: '/jobs',
-                AppScreen.settings: '/settings',
-              }[selectedScreen];
-          if (route != null) {
-            Navigator.pushNamed(context, route);
-          }
-        },
+      bottomNavigationBar: BottomNavBarWithRouting(
+        currentScreen: BottomNavScreen.home,
       ),
     );
   } // // Contact Fields Form

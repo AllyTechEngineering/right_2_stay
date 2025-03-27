@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import 'package:right_2_stay/enums/bottom_nav_screen.dart';
+import 'package:right_2_stay/widgets/bottom_nav_bar_with_routing.dart';
 import 'package:right_2_stay/widgets/language_toggle_button_widget.dart';
 import 'package:right_2_stay/widgets/scrollable_bottom_nav_bar.dart';
 import 'package:right_2_stay/enums/app_screen.dart';
@@ -31,64 +33,44 @@ class _SrvProvMenuScreenState extends State<SrvProvMenuScreen> {
       ),
       body: ListView(
         padding: const EdgeInsets.all(12),
-        children: [
-          'legal',
-          'food',
-          'consulate',
-          'benefits',
-          'travel',
-          'housing',
-          'jobs',
-          'immigration',
-          'healthcare',
-          'education',
-          'transportation',
-        ].map((type) {
-          return Card(
-            elevation: 2,
-            margin: const EdgeInsets.symmetric(vertical: 6),
-            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
-            child: ListTile(
-              title: Text(
-                type[0].toUpperCase() + type.substring(1),
-                style: const TextStyle(
-                  fontSize: 16,
-                  fontWeight: FontWeight.w600,
+        children:
+            [
+              'legal',
+              'food',
+              'consulate',
+              'benefits',
+              'travel',
+              'housing',
+              'jobs',
+              'immigration',
+              'healthcare',
+              'education',
+              'transportation',
+            ].map((type) {
+              return Card(
+                elevation: 2,
+                margin: const EdgeInsets.symmetric(vertical: 6),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(8),
                 ),
-              ),
-              trailing: const Icon(Icons.arrow_forward_ios),
-              onTap: () {
-                Navigator.pushNamed(
-                  context,
-                  '/resources',
-                  arguments: type,
-                );
-              },
-            ),
-          );
-        }).toList(),
+                child: ListTile(
+                  title: Text(
+                    type[0].toUpperCase() + type.substring(1),
+                    style: const TextStyle(
+                      fontSize: 16,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                  trailing: const Icon(Icons.arrow_forward_ios),
+                  onTap: () {
+                    Navigator.pushNamed(context, '/resources', arguments: type);
+                  },
+                ),
+              );
+            }).toList(),
       ),
-      bottomNavigationBar: ScrollableBottomNavBar(
-        currentScreen: currentScreen,
-        onItemSelected: (selectedScreen) {
-          setState(() {
-            currentScreen = selectedScreen;
-          });
-          final route =
-              {
-                AppScreen.home: '/home',
-                AppScreen.addContacts: '/contacts',
-                AppScreen.rights: '/rights',
-                AppScreen.legal: '/legal',
-                AppScreen.resources: '/resources',
-                AppScreen.services: '/services',
-                AppScreen.jobs: '/jobs',
-                AppScreen.settings: '/settings',
-              }[selectedScreen];
-          if (route != null) {
-            Navigator.pushNamed(context, route);
-          }
-        },
+      bottomNavigationBar: BottomNavBarWithRouting(
+        currentScreen: BottomNavScreen.home,
       ),
     );
   }

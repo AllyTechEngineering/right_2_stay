@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
+import 'package:right_2_stay/enums/bottom_nav_screen.dart';
 import 'package:right_2_stay/models/card_detail_model.dart';
 import 'package:right_2_stay/models/data_display_model.dart';
 import 'package:right_2_stay/utilities/custom_decorations.dart';
 import 'package:right_2_stay/utilities/url_launcher_helpers.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import 'package:right_2_stay/widgets/bottom_nav_bar_with_routing.dart';
 import 'package:right_2_stay/widgets/language_toggle_button_widget.dart';
 import 'package:right_2_stay/widgets/scrollable_bottom_nav_bar.dart';
 import 'package:right_2_stay/widgets/url_view_widget.dart';
@@ -23,7 +25,7 @@ class _KnowYourRightsScreenState extends State<KnowYourRightsScreen> {
   Widget build(BuildContext context) {
     final localizations = AppLocalizations.of(context)!;
     final double screenWidth = MediaQuery.of(context).size.width;
-    
+
     final List<DataDisplayModel> rights = [
       DataDisplayModel(
         title: localizations.detained_ice_text,
@@ -91,27 +93,8 @@ class _KnowYourRightsScreenState extends State<KnowYourRightsScreen> {
           UrlViewWidget(rights: rights),
         ],
       ),
-      bottomNavigationBar: ScrollableBottomNavBar(
-        currentScreen: currentScreen,
-        onItemSelected: (selectedScreen) {
-          setState(() {
-            currentScreen = selectedScreen;
-          });
-          final route =
-              {
-                AppScreen.home: '/home',
-                AppScreen.addContacts: '/contacts',
-                AppScreen.rights: '/rights',
-                AppScreen.legal: '/legal',
-                AppScreen.resources: '/resources',
-                AppScreen.services: '/services',
-                AppScreen.jobs: '/jobs',
-                AppScreen.settings: '/settings',
-              }[selectedScreen];
-          if (route != null) {
-            Navigator.pushNamed(context, route);
-          }
-        },
+      bottomNavigationBar: BottomNavBarWithRouting(
+        currentScreen: BottomNavScreen.home,
       ),
     );
   }
@@ -133,7 +116,7 @@ class DetailListViewWidget extends StatelessWidget {
           child: Container(
             decoration: CustomDecorations.gradientContainer(isActive: true),
             child: ListTile(
-              leading: Icon(item.icon, size: 40,color: Colors.black,),
+              leading: Icon(item.icon, size: 40, color: Colors.black),
               title: Text(
                 item.title,
                 style: const TextStyle(
@@ -152,7 +135,7 @@ class DetailListViewWidget extends StatelessWidget {
                   fontWeight: FontWeight.bold,
                 ),
               ),
-              trailing: const Icon(Icons.chevron_right,color: Colors.black,),
+              trailing: const Icon(Icons.chevron_right, color: Colors.black),
               onTap: () async {
                 await UrlLauncherHelper.tryLaunchAction(
                   () => UrlLauncherHelper.launchWebsite(item.content),
