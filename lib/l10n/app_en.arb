@@ -698,7 +698,7 @@
     },
     "mrts_home_screen_content_3": "don't need to create an account ",
     "@mrts_home_screen_content_3": {
-        "description": "Part 2 of content for the My Right to Stay screen"  
+        "description": "Part 2 of content for the My Right to Stay screen"
     },
     "mrts_home_screen_content_4": "to start using MyRightToStay. Just choose where you want to go next:",
     "@mrts_home_screen_content_4": {
@@ -712,7 +712,7 @@
     "@mrts_home_screen_content_6": {
         "description": "Part 5 of content for the My Right to Stay screen"
     },
-    "mrts_home_screen_consular_1": "Contact Your Consular Office - Why It's Important",   
+    "mrts_home_screen_consular_1": "Contact Your Consular Office - Why It's Important",
     "@mrts_home_screen_consular_1": {
         "description": "Consular Office section title"
     },
@@ -732,7 +732,7 @@
     "@emergency_lifeline_content_1": {
         "description": "Part 1 of content for the emergency lifeline"
     },
-    "emergency_lifeline_content_2":"- Your Emergency Lifeline",
+    "emergency_lifeline_content_2": "- Your Emergency Lifeline",
     "@emergency_lifeline_content_2": {
         "description": "Part 2 of content for the emergency lifeline"
     },
@@ -948,7 +948,7 @@
     "@label_additional_info": {
         "description": "Additional Information"
     },
-   "label_could_not_launch_website": "Could not launch website",
+    "label_could_not_launch_website": "Could not launch website",
     "@label_could_not_launch_website": {
         "description": "Could not launch website"
     },
@@ -1070,49 +1070,87 @@
     },
     "drawer_home": "Home",
     "@drawer_home": {
-      "description": "Title for the home screen in the drawer menu.",
-      "type": "text"
+        "description": "Title for the home screen in the drawer menu.",
+        "type": "text"
     },
-  
     "drawer_add_contacts": "Add Contacts",
     "@drawer_add_contacts": {
-      "description": "Title for the add contacts screen in the drawer menu.",
-      "type": "text"
+        "description": "Title for the add contacts screen in the drawer menu.",
+        "type": "text"
     },
-  
     "drawer_view_contacts": "View Contacts",
     "@drawer_view_contacts": {
-      "description": "Title for the view contacts screen in the drawer menu.",
-      "type": "text"
+        "description": "Title for the view contacts screen in the drawer menu.",
+        "type": "text"
     },
-  
     "drawer_know_your_rights": "Know Your Rights",
     "@drawer_know_your_rights": {
-      "description": "Title for the know your rights screen in the drawer menu.",
-      "type": "text"
+        "description": "Title for the know your rights screen in the drawer menu.",
+        "type": "text"
     },
-  
     "drawer_legal_help": "Legal Help",
     "@drawer_legal_help": {
-      "description": "Title for the legal help screen in the drawer menu.",
-      "type": "text"
+        "description": "Title for the legal help screen in the drawer menu.",
+        "type": "text"
     },
-  
     "drawer_resources": "Resources",
     "@drawer_resources": {
-      "description": "Title for the resources screen in the drawer menu.",
-      "type": "text"
+        "description": "Title for the resources screen in the drawer menu.",
+        "type": "text"
     },
-  
     "drawer_jobs": "Jobs",
     "@drawer_jobs": {
-      "description": "Title for the jobs screen in the drawer menu.",
-      "type": "text"
+        "description": "Title for the jobs screen in the drawer menu.",
+        "type": "text"
     },
-  
     "drawer_settings": "Settings",
     "@drawer_settings": {
-      "description": "Title for the settings screen in the drawer menu.",
-      "type": "text"
+        "description": "Title for the settings screen in the drawer menu.",
+        "type": "text"
+    },
+    "drawer_food": "Food",
+    "@drawer_food": {
+        "description": "Drawer item label for food-related service providers.",
+        "type": "text"
+    },
+    "drawer_consulate": "Consulate",
+    "@drawer_consulate": {
+        "description": "Drawer item label for consulate-related service providers.",
+        "type": "text"
+    },
+    "drawer_benefits": "Benefits",
+    "@drawer_benefits": {
+        "description": "Drawer item label for government or community benefits.",
+        "type": "text"
+    },
+    "drawer_travel": "Travel",
+    "@drawer_travel": {
+        "description": "Drawer item label for travel assistance providers.",
+        "type": "text"
+    },
+    "drawer_housing": "Housing",
+    "@drawer_housing": {
+        "description": "Drawer item label for housing services and shelters.",
+        "type": "text"
+    },
+    "drawer_immigration": "Immigration",
+    "@drawer_immigration": {
+        "description": "Drawer item label for immigration support services.",
+        "type": "text"
+    },
+    "drawer_healthcare": "Healthcare",
+    "@drawer_healthcare": {
+        "description": "Drawer item label for medical and healthcare service providers.",
+        "type": "text"
+    },
+    "drawer_education": "Education",
+    "@drawer_education": {
+        "description": "Drawer item label for schools, tutoring, or other education-related resources.",
+        "type": "text"
+    },
+    "drawer_transportation": "Transportation",
+    "@drawer_transportation": {
+        "description": "Drawer item label for transportation help and services.",
+        "type": "text"
     }
 }

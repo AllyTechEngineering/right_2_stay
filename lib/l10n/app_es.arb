@@ -1107,5 +1107,50 @@
     "@drawer_settings": {
         "description": "Título para la pantalla de configuraciones en el menú lateral.",
         "type": "text"
+    },
+    "drawer_food": "Comida",
+    "@drawer_food": {
+        "description": "Etiqueta del menú lateral para servicios relacionados con alimentos.",
+        "type": "text"
+    },
+    "drawer_consulate": "Consulado",
+    "@drawer_consulate": {
+        "description": "Etiqueta del menú lateral para servicios consulares.",
+        "type": "text"
+    },
+    "drawer_benefits": "Beneficios",
+    "@drawer_benefits": {
+        "description": "Etiqueta del menú lateral para beneficios comunitarios o gubernamentales.",
+        "type": "text"
+    },
+    "drawer_travel": "Viajes",
+    "@drawer_travel": {
+        "description": "Etiqueta del menú lateral para servicios de asistencia con viajes.",
+        "type": "text"
+    },
+    "drawer_housing": "Vivienda",
+    "@drawer_housing": {
+        "description": "Etiqueta del menú lateral para refugios o servicios de vivienda.",
+        "type": "text"
+    },
+    "drawer_immigration": "Inmigración",
+    "@drawer_immigration": {
+        "description": "Etiqueta del menú lateral para servicios de inmigración.",
+        "type": "text"
+    },
+    "drawer_healthcare": "Atención médica",
+    "@drawer_healthcare": {
+        "description": "Etiqueta del menú lateral para servicios de salud y medicina.",
+        "type": "text"
+    },
+    "drawer_education": "Educación",
+    "@drawer_education": {
+        "description": "Etiqueta del menú lateral para recursos educativos.",
+        "type": "text"
+    },
+    "drawer_transportation": "Transporte",
+    "@drawer_transportation": {
+        "description": "Etiqueta del menú lateral para servicios de transporte.",
+        "type": "text"
     }
 }

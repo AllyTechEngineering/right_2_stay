@@ -65,7 +65,7 @@ class _LegalHelpScreenState extends State<LegalHelpScreen> {
     return Scaffold(
       appBar: AppBar(
         toolbarHeight: MediaQuery.of(context).size.height * 0.10,
-        title: Text(localizations.legal_help_title),
+        title: Text(localizations.drawer_know_your_rights),
         actions: const [LanguageToggleButton()],
         // leading: IconButton(
         //   icon: const Icon(Icons.arrow_back),
@@ -139,7 +139,7 @@ class _LegalHelpScreenState extends State<LegalHelpScreen> {
         ],
       ),
       bottomNavigationBar: BottomNavBarWithRouting(
-        currentScreen: BottomNavScreen.legal,
+        currentScreen: BottomNavScreen.resources,
       ),
     );
   }

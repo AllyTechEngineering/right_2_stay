@@ -60,54 +60,55 @@ class _ViewEmergencyContactsState extends State<ViewEmergencyContactsScreen> {
         child: Column(
           children: [
             // Header text and Add New Contact button
-            Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              crossAxisAlignment: CrossAxisAlignment.center,
-              children: [
-                Flexible(
-                  child: Text(
-                    localizations.view_emergency_contacts_subtitle,
-                    style: const TextStyle(
-                      fontSize: 16.0,
-                      color: Colors.black,
-                      fontFamily: 'OpenSans',
-                      fontWeight: FontWeight.bold,
+            Padding(
+              padding: const EdgeInsets.all(8.0),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                crossAxisAlignment: CrossAxisAlignment.center,
+                children: [
+                  Flexible(
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 8.0),
+                      child: Text(
+                        //Manage your trusted contacts who will be notified in emergencies.
+                        localizations.view_emergency_contacts_subtitle,
+                        style: Theme.of(context).textTheme.titleSmall,
+                        softWrap: true,
+                        textAlign: TextAlign.left,
+                        maxLines: 4,
+                      ),
                     ),
-                    softWrap: true,
-                    textAlign: TextAlign.left,
-                    maxLines: 4,
                   ),
-                ),
-                ElevatedButton.icon(
-                  icon: const Icon(
-                    Icons.arrow_back,
-                    color: Colors.white,
-                    size: 20,
-                  ),
-                  label: Text(
-                    localizations.view_emergency_contacts_add,
-                    style: const TextStyle(
-                      fontSize: 16.0,
-                      color: Colors.black,
-                      fontFamily: 'OpenSans',
-                      fontWeight: FontWeight.bold,
+                  ElevatedButton.icon(
+                    icon: const Icon(
+                      Icons.arrow_back,
+                      color: Colors.white,
+                      size: 20,
                     ),
-                    softWrap: true,
-                    maxLines: 2,
-                    textAlign: TextAlign.center,
-                  ),
-                  onPressed: () {
-                    Navigator.pushNamed(context, '/contacts');
-                  },
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: Color(0xFF3B7DD8),
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(8.0),
+                    label: Text(
+                      //Add New Contact
+                      localizations.view_emergency_contacts_add,
+                      style: Theme.of(
+                        context,
+                      ).textTheme.titleSmall?.copyWith(color: Colors.white),
+                      softWrap: true,
+                      maxLines: 3,
+                      textAlign: TextAlign.center,
                     ),
-                    padding: EdgeInsets.all(8.0),
+                    onPressed: () {
+                      Navigator.pushNamed(context, '/addContacts');
+                    },
+                    style: ElevatedButton.styleFrom(
+                      maximumSize: Size(screenWidth * 0.4, 75),
+                      backgroundColor: Color(0xFF3B7DD8),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(8.0),
+                      ),
+                      padding: EdgeInsets.all(8.0),
+                    ),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
             const SizedBox(height: 16),
 
@@ -122,24 +123,14 @@ class _ViewEmergencyContactsState extends State<ViewEmergencyContactsScreen> {
                     return Center(
                       child: Text(
                         '${localizations.view_emergency_contacts_error}: ${snapshot.error}',
-                        style: const TextStyle(
-                          fontFamily: 'Open Sans',
-                          fontSize: 16.0,
-                          fontWeight: FontWeight.bold,
-                          color: Colors.black,
-                        ),
+                        style: Theme.of(context).textTheme.labelLarge,
                       ),
                     );
                   } else if (!snapshot.hasData || snapshot.data!.isEmpty) {
                     return Center(
                       child: Text(
                         localizations.view_emergency_contacts_none_found,
-                        style: const TextStyle(
-                          fontFamily: 'Open Sans',
-                          fontSize: 16.0,
-                          fontWeight: FontWeight.bold,
-                          color: Colors.black,
-                        ),
+                        style: Theme.of(context).textTheme.labelLarge,
                       ),
                     );
                   } else {
@@ -155,83 +146,102 @@ class _ViewEmergencyContactsState extends State<ViewEmergencyContactsScreen> {
                             decoration: CustomDecorations.gradientContainer(
                               isActive: true,
                             ),
-                            child: ListTile(
-                              subtitle: Column(
+                            child: Padding(
+                              padding: const EdgeInsets.all(12.0),
+                              child: Row(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
-                                  buildContactText(
-                                    label:
-                                        '${localizations.add_emergency_contact_name}:',
-                                    value:
-                                        '${contact.firstName} ${contact.lastName}',
-                                  ),
-                                  buildContactText(
-                                    label:
-                                        '${localizations.add_emergency_contact_phone}:',
-                                    value: contact.mobilePhoneNumber,
-                                  ),
-                                  buildContactText(
-                                    label:
-                                        '${localizations.add_emergency_contact_email}:',
-                                    value: contact.emailAddress,
-                                  ),
-                                  buildContactText(
-                                    label:
-                                        '${localizations.add_emergency_contact_consulate_country}:',
-                                    value: contact.country,
-                                  ),
-                                  buildContactText(
-                                    label:
-                                        '${localizations.add_emergency_contact_message_title}:',
-                                    value: contact.emergencyMessage,
-                                  ),
-                                  buildContactText(
-                                    label:
-                                        localizations
-                                            .add_emergency_contact_consulate_title,
-                                    value: boolToYesNo(contact.isConsulate),
-                                  ),
-                                ],
-                              ),
-                              trailing: Row(
-                                mainAxisSize: MainAxisSize.min,
-                                children: [
-                                  IconButton(
-                                    icon: const Icon(
-                                      Icons.edit,
-                                      color: Colors.blue,
-                                    ),
-                                    onPressed: () {
-                                      Navigator.push(
-                                        context,
-                                        MaterialPageRoute<
-                                          EditEmergencyContactsScreen
-                                        >(
-                                          builder:
-                                              (context) =>
-                                                  EditEmergencyContactsScreen(
-                                                    contact: contact,
-                                                    onContactUpdated:
-                                                        _refreshContactList,
-                                                  ),
+                                  // Expanded text column
+                                  Expanded(
+                                    child: Column(
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.start,
+                                      children: [
+                                        buildContactText(
+                                          label:
+                                              '${localizations.add_emergency_contact_name}:',
+                                          value:
+                                              '${contact.firstName} ${contact.lastName}',
                                         ),
-                                      );
-                                    },
+                                        buildContactText(
+                                          label:
+                                              '${localizations.add_emergency_contact_phone}:',
+                                          value: contact.mobilePhoneNumber,
+                                        ),
+                                        buildContactText(
+                                          label:
+                                              '${localizations.add_emergency_contact_email}:',
+                                          value: contact.emailAddress,
+                                        ),
+                                        buildContactText(
+                                          label:
+                                              '${localizations.add_emergency_contact_consulate_country}:',
+                                          value: contact.country,
+                                        ),
+                                        buildContactText(
+                                          label:
+                                              '${localizations.add_emergency_contact_message_title}:',
+                                          value: contact.emergencyMessage,
+                                        ),
+                                        buildContactText(
+                                          label:
+                                              localizations
+                                                  .add_emergency_contact_consulate_title,
+                                          value: boolToYesNo(
+                                            contact.isConsulate,
+                                          ),
+                                        ),
+                                      ],
+                                    ),
                                   ),
-                                  IconButton(
-                                    icon: Icon(Icons.delete, color: Colors.red),
-                                    onPressed: () {
-                                      showDialog<DeleteEmergencyContactDialog>(
-                                        context: context,
-                                        builder:
-                                            (context) =>
-                                                DeleteEmergencyContactDialog(
-                                                  contact: contact,
-                                                  onDeleteSuccess:
-                                                      _refreshContactList,
-                                                ),
-                                      );
-                                    },
+
+                                  // Action buttons
+                                  Column(
+                                    mainAxisSize: MainAxisSize.min,
+                                    children: [
+                                      IconButton(
+                                        icon: const Icon(
+                                          Icons.edit,
+                                          color: Colors.blue,
+                                        ),
+                                        onPressed: () {
+                                          Navigator.push(
+                                            context,
+                                            MaterialPageRoute<
+                                              EditEmergencyContactsScreen
+                                            >(
+                                              builder:
+                                                  (context) =>
+                                                      EditEmergencyContactsScreen(
+                                                        contact: contact,
+                                                        onContactUpdated:
+                                                            _refreshContactList,
+                                                      ),
+                                            ),
+                                          );
+                                        },
+                                      ),
+                                      IconButton(
+                                        icon: const Icon(
+                                          Icons.delete,
+                                          color: Colors.red,
+                                        ),
+                                        onPressed: () {
+                                          showDialog<
+                                            DeleteEmergencyContactDialog
+                                          >(
+                                            context: context,
+                                            builder:
+                                                (context) =>
+                                                    DeleteEmergencyContactDialog(
+                                                      contact: contact,
+                                                      onDeleteSuccess:
+                                                          _refreshContactList,
+                                                    ),
+                                          );
+                                        },
+                                      ),
+                                    ],
                                   ),
                                 ],
                               ),
@@ -256,22 +266,11 @@ class _ViewEmergencyContactsState extends State<ViewEmergencyContactsScreen> {
         children: [
           TextSpan(
             text: '$label ',
-            style: TextStyle(
-              fontFamily: 'Open Sans',
-              fontSize: 16.0,
-              fontWeight: FontWeight.bold,
-              color: Colors.black,
-            ),
+            style: Theme.of(
+              context,
+            ).textTheme.labelMedium?.copyWith(fontWeight: FontWeight.bold),
           ),
-          TextSpan(
-            text: value,
-            style: TextStyle(
-              fontFamily: 'Open Sans',
-              fontSize: 16.0,
-              fontWeight: FontWeight.normal,
-              color: Colors.black87,
-            ),
-          ),
+          TextSpan(text: value, style: Theme.of(context).textTheme.labelSmall),
         ],
       ),
     );

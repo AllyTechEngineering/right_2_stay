@@ -108,6 +108,9 @@ class _ViewServiceProvidersScreenState
           );
         },
       ),
+      bottomNavigationBar: BottomNavBarWithRouting(
+        currentScreen: BottomNavScreen.legal,
+      ),
     );
   }
 }

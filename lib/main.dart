@@ -58,7 +58,7 @@ class _MyAppState extends State<MyApp> {
                     '/addContacts': (context) => AddEmergencyContactsScreen(),
                     '/viewContacts': (context) => ViewEmergencyContactsScreen(),
                     '/rights': (context) => const KnowYourRightsScreen(),
-                    '/legal': (context) => LegalHelpScreen(),
+                    '/resources': (context) => LegalHelpScreen(),
                     '/services': (context) => const SrvProvMenuScreen(),
                     '/jobs': (context) => FindJobsScreen(),
                     '/about': (context) => AboutUsScreen(),
@@ -72,7 +72,7 @@ class _MyAppState extends State<MyApp> {
                     '/getStarted': (context) => const GetStartedScreen(),
                   },
                   onGenerateRoute: (settings) {
-                    if (settings.name == '/resources') {
+                    if (settings.name == '/viewResources') {
                       final providerType = settings.arguments as String;
                       return MaterialPageRoute(
                         builder:

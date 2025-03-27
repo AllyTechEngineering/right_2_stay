@@ -3,12 +3,9 @@ import 'package:flutter/services.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:image_gallery_saver/image_gallery_saver.dart';
 import 'package:permission_handler/permission_handler.dart';
-import 'package:right_2_stay/enums/bottom_nav_screen.dart';
 import 'package:right_2_stay/utilities/url_launcher_helpers.dart';
-import 'package:right_2_stay/widgets/bottom_nav_bar_with_routing.dart';
 import 'package:right_2_stay/widgets/custom_drawer_widget.dart';
 import 'package:right_2_stay/widgets/language_toggle_button_widget.dart';
-import 'package:right_2_stay/widgets/scrollable_bottom_nav_bar.dart';
 import 'package:right_2_stay/enums/app_screen.dart';
 import 'package:right_2_stay/models/get_started_model.dart';
 
@@ -28,7 +25,7 @@ class _GetStartedScreenState extends State<GetStartedScreen> {
         icon: Icons.person_add_alt_1,
         title: localizations.add_emergency_contacts_label,
         subtitle: localizations.add_emergency_contacts_tap_to_add,
-        onTap: (context) => Navigator.pushNamed(context, '/contacts'),
+        onTap: (context) => Navigator.pushNamed(context, '/addContacts'),
       ),
       GetStartedModel(
         color: Colors.green,
@@ -101,10 +98,7 @@ class _GetStartedScreenState extends State<GetStartedScreen> {
     return Scaffold(
       appBar: AppBar(
         toolbarHeight: MediaQuery.of(context).size.height * 0.10,
-        title: Text(
-          localizations.call_to_action_content_1,
-          style: TextStyle(color: Colors.black),
-        ),
+        title: Text(localizations.call_to_action_content_1),
         actions: const [LanguageToggleButton()],
         // leading: IconButton(
         //   icon: const Icon(Icons.arrow_back),
@@ -115,34 +109,37 @@ class _GetStartedScreenState extends State<GetStartedScreen> {
       ),
       drawer: const CustomDrawerWidget(),
       body: ListView.builder(
-        padding: const EdgeInsets.all(16),
+        padding: const EdgeInsets.all(8),
         itemCount: options.length,
         itemBuilder: (context, index) {
           final option = options[index];
           return Padding(
-            padding: const EdgeInsets.symmetric(vertical: 8.0),
+            padding: const EdgeInsets.all(8.0),
             child: Card(
               color: option.color,
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(8),
               ),
               child: ListTile(
-                contentPadding: const EdgeInsets.symmetric(
-                  horizontal: 16,
-                  vertical: 20,
-                ),
+                contentPadding: const EdgeInsets.all(8.0),
                 leading: Icon(option.icon, color: Colors.white),
                 title: Text(
                   option.title,
-                  style: const TextStyle(
-                    color: Colors.white,
-                    fontWeight: FontWeight.bold,
-                    fontSize: 16,
-                  ),
+                  style: Theme.of(
+                    context,
+                  ).textTheme.titleSmall?.copyWith(color: Colors.white),
+                  softWrap: true,
+                  maxLines: 2,
+                  textAlign: TextAlign.center,
                 ),
                 subtitle: Text(
                   option.subtitle,
-                  style: const TextStyle(color: Colors.white70, fontSize: 14),
+                  style: Theme.of(
+                    context,
+                  ).textTheme.titleSmall?.copyWith(color: Colors.white),
+                  softWrap: true,
+                  maxLines: 2,
+                  textAlign: TextAlign.center,
                 ),
                 onTap: () => option.onTap(context),
               ),
@@ -150,9 +147,9 @@ class _GetStartedScreenState extends State<GetStartedScreen> {
           );
         },
       ),
-      bottomNavigationBar: BottomNavBarWithRouting(
-        currentScreen: BottomNavScreen.home,
-      ),
+      // bottomNavigationBar: BottomNavBarWithRouting(
+      //   currentScreen: BottomNavScreen.home,
+      // ),
     );
   }
 
@@ -179,7 +176,7 @@ class _GetStartedScreenState extends State<GetStartedScreen> {
   Future<void> saveImageToGallery(BuildContext context) async {
     final localizations = AppLocalizations.of(context)!;
     final status = await Permission.photos.request();
-   // debugPrint('Permission status: $status');
+    // debugPrint('Permission status: $status');
 
     if (status.isGranted) {
       final ByteData imageData = await rootBundle.load(

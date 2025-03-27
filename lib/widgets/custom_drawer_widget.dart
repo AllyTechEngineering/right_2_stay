@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:right_2_stay/models/drawer_item_model.dart';
+import 'package:right_2_stay/contants/service_provider_categories.dart';
 
 class CustomDrawerWidget extends StatelessWidget {
   const CustomDrawerWidget({super.key});
@@ -9,7 +10,8 @@ class CustomDrawerWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     final localizations = AppLocalizations.of(context)!;
 
-    final List<DrawerItemModel> drawerItems = [
+    // Manually defined items that do NOT use arguments
+    final List<DrawerItemModel> staticDrawerItems = [
       DrawerItemModel(
         icon: Icons.home,
         title: localizations.drawer_home,
@@ -26,46 +28,45 @@ class CustomDrawerWidget extends StatelessWidget {
         route: '/viewContacts',
       ),
       DrawerItemModel(
-        icon: Icons.gavel,
-        title: localizations.drawer_know_your_rights,
-        route: '/rights',
-      ),
-      DrawerItemModel(
-        icon: Icons.balance,
-        title: localizations.drawer_legal_help,
-        route: '/legal',
-      ),
-      DrawerItemModel(
-        icon: Icons.menu_book,
-        title: localizations.drawer_resources,
-        route: '/resources',
-      ),
-      DrawerItemModel(
-        icon: Icons.work,
-        title: localizations.drawer_jobs,
-        route: '/jobs',
-      ),
-      DrawerItemModel(
         icon: Icons.settings,
         title: localizations.drawer_settings,
         route: '/settings',
       ),
     ];
 
+    // Service provider category items built from constants list
+    final List<DrawerItemModel> categoryDrawerItems = kServiceProviderCategories.map((category) {
+      final localizedTitle = _getLocalizedTitle(localizations, category);
+      final icon = _getCategoryIcon(category);
+
+      return DrawerItemModel(
+        icon: icon,
+        title: localizedTitle,
+        route: '/viewResources',
+        argument: category,
+      );
+    }).toList();
+
+    final allDrawerItems = [...staticDrawerItems, ...categoryDrawerItems];
+
     return Drawer(
       child: SafeArea(
         child: ListView.builder(
-          itemCount: drawerItems.length,
+          itemCount: allDrawerItems.length,
           itemBuilder: (context, index) {
-            final item = drawerItems[index];
+            final item = allDrawerItems[index];
             return Card(
               margin: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
               child: ListTile(
                 leading: Icon(item.icon),
                 title: Text(item.title),
                 onTap: () {
-                  Navigator.pop(context); // close drawer
-                  Navigator.pushNamed(context, item.route);
+                  Navigator.pop(context);
+                  if (item.argument != null) {
+                    Navigator.pushNamed(context, item.route, arguments: item.argument);
+                  } else {
+                    Navigator.pushNamed(context, item.route);
+                  }
                 },
               ),
             );
@@ -73,5 +74,65 @@ class CustomDrawerWidget extends StatelessWidget {
         ),
       ),
     );
+  }
+
+  /// Maps category strings to localized titles
+  String _getLocalizedTitle(AppLocalizations localizations, String category) {
+    switch (category) {
+      case 'legal':
+        return localizations.drawer_legal_help;
+      case 'food':
+        return localizations.drawer_food;
+      case 'consulate':
+        return localizations.drawer_consulate;
+      case 'benefits':
+        return localizations.drawer_benefits;
+      case 'travel':
+        return localizations.drawer_travel;
+      case 'housing':
+        return localizations.drawer_housing;
+      case 'jobs':
+        return localizations.drawer_jobs;
+      case 'immigration':
+        return localizations.drawer_immigration;
+      case 'healthcare':
+        return localizations.drawer_healthcare;
+      case 'education':
+        return localizations.drawer_education;
+      case 'transportation':
+        return localizations.drawer_transportation;
+      default:
+        return category;
+    }
+  }
+
+  /// Maps category strings to icons
+  IconData _getCategoryIcon(String category) {
+    switch (category) {
+      case 'legal':
+        return Icons.gavel;
+      case 'food':
+        return Icons.restaurant;
+      case 'consulate':
+        return Icons.flag;
+      case 'benefits':
+        return Icons.balance;
+      case 'travel':
+        return Icons.flight_takeoff;
+      case 'housing':
+        return Icons.home_work;
+      case 'jobs':
+        return Icons.work;
+      case 'immigration':
+        return Icons.person_search;
+      case 'healthcare':
+        return Icons.health_and_safety;
+      case 'education':
+        return Icons.school;
+      case 'transportation':
+        return Icons.emoji_transportation;
+      default:
+        return Icons.help;
+    }
   }
 }
