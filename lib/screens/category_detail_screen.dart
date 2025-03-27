@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
-import 'package:right_2_stay/screens/service_provider_contact_screen.dart'
-    as UrlLauncherHelper;
+import 'package:right_2_stay/utilities/url_launcher_helpers.dart';
 
 class CategoryDetailScreen extends StatelessWidget {
   final String menu;

@@ -30,9 +30,9 @@ class _MyAppState extends State<MyApp> {
           return MultiBlocProvider(
             providers: [
               BlocProvider<LanguageCubit>(create: (_) => LanguageCubit()),
-              BlocProvider<NavigatorAppCubit>(
-                create: (_) => NavigatorAppCubit(),
-              ),
+              // BlocProvider<NavigatorAppCubit>(
+              //   create: (_) => NavigatorAppCubit(),
+              // ),
             ],
             child: BlocBuilder<LanguageCubit, LanguageState>(
               builder: (context, languageState) {
