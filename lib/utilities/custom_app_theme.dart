@@ -150,14 +150,48 @@ class CustomAppTheme {
       ),
     ),
     bottomNavigationBarTheme: BottomNavigationBarThemeData(
-      // backgroundColor: const Color(0xFF9AA6B2),
-      // selectedItemColor: Colors.black,
-      // unselectedItemColor: Colors.grey,
-      // selectedIconTheme: const IconThemeData(size: 30, color: Colors.black),
-      // unselectedIconTheme: const IconThemeData(size: 30, color: Colors.grey),
+      backgroundColor: const Color(0xFFFFFFFF),
+      selectedItemColor: Colors.black,
+      unselectedItemColor: Colors.grey,
+      selectedIconTheme: const IconThemeData(size: 30, color: Colors.black),
+      unselectedIconTheme: const IconThemeData(size: 30, color: Colors.grey),
       selectedLabelStyle: customTextTheme.labelSmall,
       unselectedLabelStyle: customTextTheme.labelSmall,
       type: BottomNavigationBarType.fixed,
+    ),
+    drawerTheme: const DrawerThemeData(
+      elevation: 8,
+      shadowColor: Colors.black,
+      backgroundColor: Color(0xFF9AA6B2),
+      surfaceTintColor: Colors.white,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.only(
+          topRight: Radius.circular(8.0),
+          bottomRight: Radius.circular(8.0),
+        ),
+      ),
+    ),
+    cardTheme: CardTheme(
+      elevation: 4,
+      shadowColor: Colors.black,
+      shape: RoundedRectangleBorder(
+        side: const BorderSide(width: 0.1),
+        borderRadius: BorderRadius.circular(8.0),
+      ),
+    ),
+    dialogTheme: DialogTheme(
+      elevation: 16,
+      shape: RoundedRectangleBorder(
+        side: const BorderSide(width: 0.1),
+        borderRadius: BorderRadius.circular(8.0),
+      ),
+    ),
+    snackBarTheme: const SnackBarThemeData(
+      behavior: SnackBarBehavior.floating,
+      shape: RoundedRectangleBorder(
+        side: BorderSide(width: 0.1),
+        borderRadius: BorderRadius.all(Radius.circular(8.0)),
+      ),
     ),
   );
 

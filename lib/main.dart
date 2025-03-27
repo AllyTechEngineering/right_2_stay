@@ -55,7 +55,7 @@ class _MyAppState extends State<MyApp> {
                   routes: {
                     '/': (context) => const HomeScreen(),
                     '/home': (context) => const HomeScreen(),
-                    '/contacts': (context) => AddEmergencyContactsScreen(),
+                    '/addContacts': (context) => AddEmergencyContactsScreen(),
                     '/viewContacts': (context) => ViewEmergencyContactsScreen(),
                     '/rights': (context) => const KnowYourRightsScreen(),
                     '/legal': (context) => LegalHelpScreen(),

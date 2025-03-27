@@ -916,6 +916,14 @@
     "@edit_emergency_contact_title": {
         "description": "Title for the Edit Contact"
     },
+    "edit_emergency_contact_success_title": "✅ ¡Contacto actualizado correctamente!",
+    "@edit_emergency_contact_success_title": {
+        "description": "Título del diálogo de edición exitosa"
+    },
+    "edit_emergency_contact_success_msg": "Tu contacto de emergencia se ha actualizado y se usará al activar el botón\"No me deporten\".",
+    "@edit_emergency_contact_success_msg": {
+        "description": "Mensaje del diálogo de edición exitosa"
+    },
     "view_emergency_contacts_title": "Mis Contactos de Emergencia",
     "@view_emergency_contacts_title": {
         "description": "Title for the View Emergency Contacts screen"
@@ -1059,5 +1067,45 @@
     "label_tap_about_privacy": "Toca para ver cómo MyRightToStay protege tus datos y anonimato.",
     "@label_tap_about_privacy": {
         "description": "Toca Para saber más sobre cómo protegemos su privacidad"
+    },
+    "drawer_home": "Inicio",
+    "@drawer_home": {
+        "description": "Título para la pantalla de inicio en el menú lateral.",
+        "type": "text"
+    },
+    "drawer_add_contacts": "Agregar Contactos",
+    "@drawer_add_contacts": {
+        "description": "Título para la pantalla de agregar contactos en el menú lateral.",
+        "type": "text"
+    },
+    "drawer_view_contacts": "Ver Contactos",
+    "@drawer_view_contacts": {
+        "description": "Título para la pantalla de ver contactos en el menú lateral.",
+        "type": "text"
+    },
+    "drawer_know_your_rights": "Conozca sus Derechos",
+    "@drawer_know_your_rights": {
+        "description": "Título para la pantalla de conocer sus derechos en el menú lateral.",
+        "type": "text"
+    },
+    "drawer_legal_help": "Asistencia Legal",
+    "@drawer_legal_help": {
+        "description": "Título para la pantalla de asistencia legal en el menú lateral.",
+        "type": "text"
+    },
+    "drawer_resources": "Recursos",
+    "@drawer_resources": {
+        "description": "Título para la pantalla de recursos en el menú lateral.",
+        "type": "text"
+    },
+    "drawer_jobs": "Trabajos",
+    "@drawer_jobs": {
+        "description": "Título para la pantalla de trabajos en el menú lateral.",
+        "type": "text"
+    },
+    "drawer_settings": "Configuraciones",
+    "@drawer_settings": {
+        "description": "Título para la pantalla de configuraciones en el menú lateral.",
+        "type": "text"
     }
 }

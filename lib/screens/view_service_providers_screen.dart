@@ -4,6 +4,7 @@ import 'package:right_2_stay/enums/bottom_nav_screen.dart';
 import 'package:right_2_stay/models/service_provider_contact_info.dart';
 import 'package:right_2_stay/utilities/database_service.dart';
 import 'package:right_2_stay/widgets/bottom_nav_bar_with_routing.dart';
+import 'package:right_2_stay/widgets/custom_drawer_widget.dart';
 import 'package:right_2_stay/widgets/language_toggle_button_widget.dart';
 import 'package:right_2_stay/widgets/scrollable_bottom_nav_bar.dart';
 import 'package:right_2_stay/enums/app_screen.dart';
@@ -26,7 +27,7 @@ class _ViewServiceProvidersScreenState
     _providersFuture = DatabaseService.instance.searchProviders(
       typeFilter: widget.providerType,
     );
-    debugPrint('Provider type: ${widget.providerType}');
+    //debugPrint('Provider type: ${widget.providerType}');
   }
 
   @override
@@ -40,13 +41,14 @@ class _ViewServiceProvidersScreenState
           '${widget.providerType[0].toUpperCase()}${widget.providerType.substring(1)} Providers',
         ),
         actions: const [LanguageToggleButton()],
-        leading: IconButton(
-          icon: const Icon(Icons.arrow_back),
-          onPressed: () {
-            Navigator.pushNamed(context, '/home');
-          },
-        ),
+        // leading: IconButton(
+        //   icon: const Icon(Icons.arrow_back),
+        //   onPressed: () {
+        //     Navigator.pushNamed(context, '/home');
+        //   },
+        // ),
       ),
+      drawer: const CustomDrawerWidget(),
       body: FutureBuilder<List<ServiceProviderContactInfo>>(
         future: _providersFuture,
         builder: (context, snapshot) {
@@ -105,9 +107,6 @@ class _ViewServiceProvidersScreenState
             },
           );
         },
-      ),
-      bottomNavigationBar: BottomNavBarWithRouting(
-        currentScreen: BottomNavScreen.home,
       ),
     );
   }

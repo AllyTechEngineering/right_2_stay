@@ -1,4 +1,3 @@
-import 'package:flutter/material.dart';
 import 'package:right_2_stay/models/emergency_contacts_model.dart';
 import 'package:right_2_stay/screens_utilities.dart';
 import 'package:right_2_stay/utilities/emergency_contacts_services.dart';
@@ -20,20 +19,12 @@ class DeleteEmergencyContactDialog extends StatelessWidget {
     return AlertDialog(
       title: Text(
         localizations.label_delete_contact,
-        style: TextStyle(
-          fontFamily: 'Open Sans',
-          fontWeight: FontWeight.bold,
-          fontSize: 20,
-        ),
+        style: Theme.of(context).textTheme.titleMedium,
         textAlign: TextAlign.center,
       ),
       content: Text(
         localizations.label_delete_contact_message,
-        style: TextStyle(
-          fontFamily: 'Open Sans',
-          fontSize: 14,
-          color: Colors.black54,
-        ),
+        style: Theme.of(context).textTheme.labelMedium,
         textAlign: TextAlign.center,
       ),
       actionsAlignment: MainAxisAlignment.center,
@@ -43,11 +34,11 @@ class DeleteEmergencyContactDialog extends StatelessWidget {
         SizedBox(
           width: double.infinity,
           child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 8.0),
+            padding: const EdgeInsets.all(8.0),
             child: ElevatedButton(
               style: ElevatedButton.styleFrom(
                 backgroundColor: Colors.red,
-                 padding: EdgeInsets.all(8.0), 
+                padding: EdgeInsets.all(8.0),
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(8.0),
                 ),
@@ -59,11 +50,9 @@ class DeleteEmergencyContactDialog extends StatelessWidget {
               },
               child: Text(
                 localizations.label_delete,
-                style: TextStyle(
-                  fontFamily: 'Open Sans',
-                  fontSize: 16,
-                  color: Colors.white,
-                ),
+                style: Theme.of(
+                  context,
+                ).textTheme.titleMedium?.copyWith(color: Colors.white),
               ),
             ),
           ),
@@ -73,10 +62,11 @@ class DeleteEmergencyContactDialog extends StatelessWidget {
         SizedBox(
           width: double.infinity,
           child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 8.0),
-            child: OutlinedButton(
-              style: OutlinedButton.styleFrom(
-                padding: const EdgeInsets.symmetric(vertical: 14),
+            padding: const EdgeInsets.all(8.0),
+            child: ElevatedButton(
+              style: ElevatedButton.styleFrom(
+                backgroundColor: Colors.grey,
+                padding: EdgeInsets.all(8.0),
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(8.0),
                 ),
@@ -86,11 +76,7 @@ class DeleteEmergencyContactDialog extends StatelessWidget {
               },
               child: Text(
                 localizations.label_cancel,
-                style: TextStyle(
-                  fontFamily: 'Open Sans',
-                  fontSize: 16,
-                  color: Colors.black87,
-                ),
+                style: Theme.of(context).textTheme.titleMedium,
               ),
             ),
           ),

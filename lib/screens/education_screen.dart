@@ -4,8 +4,8 @@ import 'package:right_2_stay/models/card_detail_model.dart';
 import 'package:right_2_stay/screens/card_detail_screen.dart';
 import 'package:right_2_stay/utilities/custom_decorations.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import 'package:right_2_stay/widgets/custom_drawer_widget.dart';
 import 'package:right_2_stay/widgets/language_toggle_button_widget.dart';
-import 'package:right_2_stay/widgets/scrollable_bottom_nav_bar.dart';
 import 'package:right_2_stay/enums/app_screen.dart';
 
 class EducationScreen extends StatefulWidget {
@@ -65,13 +65,14 @@ class _EducationScreenState extends State<EducationScreen> {
         toolbarHeight: MediaQuery.of(context).size.height * 0.10,
         title: Text(localizations.education_title),
         actions: const [LanguageToggleButton()],
-        leading: IconButton(
-          icon: const Icon(Icons.arrow_back),
-          onPressed: () {
-            Navigator.pushNamed(context, '/home');
-          },
-        ),
+        // leading: IconButton(
+        //   icon: const Icon(Icons.arrow_back),
+        //   onPressed: () {
+        //     Navigator.pushNamed(context, '/home');
+        //   },
+        // ),
       ),
+      drawer: const CustomDrawerWidget(),
       body: Stack(
         children: [
           // Background image fills the entire body.
@@ -134,28 +135,6 @@ class _EducationScreenState extends State<EducationScreen> {
             },
           ),
         ],
-      ),
-      bottomNavigationBar: ScrollableBottomNavBar(
-        currentScreen: currentScreen,
-        onItemSelected: (selectedScreen) {
-          setState(() {
-            currentScreen = selectedScreen;
-          });
-          final route =
-              {
-                AppScreen.home: '/home',
-                AppScreen.addContacts: '/contacts',
-                AppScreen.rights: '/rights',
-                AppScreen.legal: '/legal',
-                AppScreen.resources: '/resources',
-                AppScreen.services: '/services',
-                AppScreen.jobs: '/jobs',
-                AppScreen.settings: '/settings',
-              }[selectedScreen];
-          if (route != null) {
-            Navigator.pushNamed(context, route);
-          }
-        },
       ),
     );
   }

@@ -1,9 +1,12 @@
 import 'package:flutter/material.dart';
+import 'package:right_2_stay/enums/bottom_nav_screen.dart';
 import 'package:right_2_stay/models/category_model.dart';
 import 'package:right_2_stay/screens/category_detail_screen.dart';
 import 'package:right_2_stay/utilities/custom_decorations.dart';
 import 'package:right_2_stay/utilities/healthcare_cat_list.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import 'package:right_2_stay/widgets/bottom_nav_bar_with_routing.dart';
+import 'package:right_2_stay/widgets/custom_drawer_widget.dart';
 import 'package:right_2_stay/widgets/language_toggle_button_widget.dart';
 import 'package:right_2_stay/widgets/scrollable_bottom_nav_bar.dart';
 import 'package:right_2_stay/enums/app_screen.dart';
@@ -44,13 +47,14 @@ class _HealthCareScreenState extends State<HealthCareScreen> {
           ),
         ),
         actions: const [LanguageToggleButton()],
-        leading: IconButton(
-          icon: const Icon(Icons.arrow_back),
-          onPressed: () {
-            Navigator.pushNamed(context, '/home');
-          },
-        ),
+        // leading: IconButton(
+        //   icon: const Icon(Icons.arrow_back),
+        //   onPressed: () {
+        //     Navigator.pushNamed(context, '/home');
+        //   },
+        // ),
       ),
+      drawer: const CustomDrawerWidget(),
       body: Stack(
         children: [
           // Background image fills the entire body.
@@ -103,27 +107,8 @@ class _HealthCareScreenState extends State<HealthCareScreen> {
           ),
         ],
       ),
-      bottomNavigationBar: ScrollableBottomNavBar(
-        currentScreen: currentScreen,
-        onItemSelected: (selectedScreen) {
-          setState(() {
-            currentScreen = selectedScreen;
-          });
-          final route =
-              {
-                AppScreen.home: '/home',
-                AppScreen.addContacts: '/contacts',
-                AppScreen.rights: '/rights',
-                AppScreen.legal: '/legal',
-                AppScreen.resources: '/resources',
-                AppScreen.services: '/services',
-                AppScreen.jobs: '/jobs',
-                AppScreen.settings: '/settings',
-              }[selectedScreen];
-          if (route != null) {
-            Navigator.pushNamed(context, route);
-          }
-        },
+      bottomNavigationBar: BottomNavBarWithRouting(
+        currentScreen: BottomNavScreen.home,
       ),
     );
   }

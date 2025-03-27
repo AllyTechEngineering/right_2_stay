@@ -3,18 +3,11 @@
 import 'package:right_2_stay/models/emergency_contacts_model.dart';
 import 'package:right_2_stay/utilities/emergency_contacts_services.dart';
 import 'package:right_2_stay/widgets/contact_success_dialog.dart';
+import 'package:right_2_stay/widgets/custom_drawer_widget.dart';
 import 'package:right_2_stay/widgets/language_toggle_button_widget.dart';
 import 'package:right_2_stay/widgets/phone_number_input_with_country.dart';
-// import 'package:right_2_stay/widgets/scrollable_bottom_nav_bar.dart';
-// import 'package:right_2_stay/enums/app_screen.dart';
-// import 'package:right_2_stay/widgets/document_capture_widget.dart';
-// import 'dart:io';
-
-// import 'package:right_2_stay/models/emergency_contacts_model.dart';
 import 'package:right_2_stay/screens_utilities.dart';
-// import 'package:right_2_stay/utilities/emergency_contacts_services.dart';
-// import 'package:right_2_stay/widgets/contact_success_dialog.dart';
-// import 'package:right_2_stay/widgets/phone_number_input_with_country.dart';
+
 
 class EditEmergencyContactsScreen extends StatefulWidget {
   final EmergencyContactsModel contact;
@@ -102,6 +95,7 @@ class _EditEmergencyContactScreenState
         title: Text(localizations.edit_emergency_contact_title),
         actions: [LanguageToggleButton()],
       ),
+      drawer: CustomDrawerWidget(),
       body: Padding(
         padding: const EdgeInsets.all(8.0),
         child: SingleChildScrollView(
@@ -144,14 +138,9 @@ class _EditEmergencyContactScreenState
                   SizedBox(height: 12),
                   Flexible(
                     child: Text(
+                      //This is a consulate contact.
                       localizations.add_emergency_contact_consulate_title,
-                      style: const TextStyle(
-                        fontFamily: 'Open Sans',
-                        fontSize: 14.0,
-                        fontWeight: FontWeight.normal,
-                        color: Color(0xFF000000),
-                        wordSpacing: 0.0,
-                      ),
+                      style: Theme.of(context).textTheme.labelSmall,
                       softWrap: true,
                       maxLines: 2,
                       textAlign: TextAlign.start,
@@ -164,9 +153,6 @@ class _EditEmergencyContactScreenState
                   Navigator.pop(context);
                 },
                 style: ElevatedButton.styleFrom(
-                  // fixedSize: Size(120, 50),
-                  // maximumSize: Size(120, 50),
-                  // minimumSize: Size(120, 50),
                   backgroundColor: Colors.blue,
                   padding: EdgeInsets.all(8.0), 
                   shape: RoundedRectangleBorder(
@@ -180,15 +166,13 @@ class _EditEmergencyContactScreenState
                     SizedBox(width: 5),
                     Center(
                       child: Text(
+                        // Cancel
                         localizations.edit_emergency_contact_cancel,
-                        style: TextStyle(
-                          fontFamily: 'Open Sans',
-                          fontSize: 16.0,
-                          fontWeight: FontWeight.normal,
-                          color: Colors.black87,
+                        style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                          color: Colors.white,
                         ),
-                        // softWrap: true,
-                        // maxLines: 2,
+                        softWrap: true,
+                        maxLines: 2,
                         textAlign: TextAlign.center,
                       ),
                     ),
@@ -204,10 +188,10 @@ class _EditEmergencyContactScreenState
                   await showDialog<ContactSuccessDialog>(
                     context: context,
                     builder:
-                        (context) => const ContactSuccessDialog(
-                          title: '✅ Contact Updated Successfully!',
+                        (context) =>  ContactSuccessDialog(
+                          title: localizations.edit_emergency_contact_success_title,
                           message:
-                              'Your emergency contact has been updated and will be notified immediately...',
+                              localizations.edit_emergency_contact_success_msg,
                         ),
                   );
 
@@ -232,12 +216,10 @@ class _EditEmergencyContactScreenState
                     Icon(Icons.check, color: Colors.white),
                     SizedBox(width: 10),
                     Text(
+                      // Save Changes
                       localizations.edit_emergency_contact_add,
-                      style: TextStyle(
-                        fontFamily: 'Open Sans',
-                        fontSize: 18.0,
-                        fontWeight: FontWeight.normal,
-                        color: Colors.black87,
+                      style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                        color: Colors.white,
                       ),
                       softWrap: true,
                       maxLines: 2,
@@ -261,30 +243,24 @@ class _EditEmergencyContactScreenState
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 8.0),
       child: TextField(
-        style: TextStyle(
-          fontFamily: 'Open Sans',
-          fontSize: 14.0,
-          fontWeight: FontWeight.normal,
-          color: Color(0xFF000000),
-          wordSpacing: 0.0,
-        ),
+        style: Theme.of(context).textTheme.labelLarge,
         controller: controller,
         maxLines: maxLines,
         decoration: InputDecoration(
           border: OutlineInputBorder(
             borderRadius: BorderRadius.circular(8.0),
-            borderSide: BorderSide(color: Colors.blue, width: 2.0),
+            borderSide: BorderSide(color: Colors.blue, width: 1),
           ),
           focusedBorder: OutlineInputBorder(
             borderRadius: BorderRadius.circular(8.0),
-            borderSide: BorderSide(color: Colors.blueAccent, width: 2.5),
+            borderSide: BorderSide(color: Colors.blueAccent, width: 1),
           ),
           enabledBorder: OutlineInputBorder(
             borderRadius: BorderRadius.circular(8.0),
-            borderSide: BorderSide(color: Colors.grey, width: 1.5),
+            borderSide: BorderSide(color: Colors.grey, width: 1),
           ),
           labelText: label,
-          labelStyle: TextStyle(fontSize: 14, color: Colors.grey.shade700),
+          labelStyle: Theme.of(context).textTheme.labelLarge,
         ),
       ),
     );

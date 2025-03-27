@@ -11,6 +11,7 @@ class BottomNavBarWithRouting extends StatelessWidget {
     return BottomNavigationBar(
       currentIndex: _indexFromScreen(currentScreen),
       onTap: (index) {
+        debugPrint('Tapped on item $index');
         final selected = _screenFromIndex(index);
         if (selected == currentScreen) return;
 
@@ -19,7 +20,7 @@ class BottomNavBarWithRouting extends StatelessWidget {
             Navigator.pushNamed(context, '/home');
             break;
           case BottomNavScreen.addContacts:
-            Navigator.pushNamed(context, '/contacts');
+            Navigator.pushNamed(context, '/addContacts');
             break;
           case BottomNavScreen.rights:
             Navigator.pushNamed(context, '/rights');
@@ -28,7 +29,7 @@ class BottomNavBarWithRouting extends StatelessWidget {
             Navigator.pushNamed(context, '/legal');
             break;
           case BottomNavScreen.resources:
-            Navigator.pushNamed(context, '/resources');
+            Navigator.pushNamed(context, '/resources', arguments: 'legal');
             break;
         }
       },
@@ -37,7 +38,10 @@ class BottomNavBarWithRouting extends StatelessWidget {
         BottomNavigationBarItem(icon: Icon(Icons.contacts), label: 'Contacts'),
         BottomNavigationBarItem(icon: Icon(Icons.gavel), label: 'Your Rights'),
         BottomNavigationBarItem(icon: Icon(Icons.balance), label: 'Legal Help'),
-        BottomNavigationBarItem(icon: Icon(Icons.menu_book), label: 'Resources'),
+        BottomNavigationBarItem(
+          icon: Icon(Icons.menu_book),
+          label: 'Resources',
+        ),
       ],
       type: BottomNavigationBarType.fixed,
     );
@@ -55,9 +59,6 @@ class BottomNavBarWithRouting extends StatelessWidget {
         return 3;
       case BottomNavScreen.resources:
         return 4;
-      // ignore: unreachable_switch_default
-      default:
-        return 0;
     }
   }
 

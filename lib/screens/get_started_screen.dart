@@ -3,7 +3,10 @@ import 'package:flutter/services.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:image_gallery_saver/image_gallery_saver.dart';
 import 'package:permission_handler/permission_handler.dart';
+import 'package:right_2_stay/enums/bottom_nav_screen.dart';
 import 'package:right_2_stay/utilities/url_launcher_helpers.dart';
+import 'package:right_2_stay/widgets/bottom_nav_bar_with_routing.dart';
+import 'package:right_2_stay/widgets/custom_drawer_widget.dart';
 import 'package:right_2_stay/widgets/language_toggle_button_widget.dart';
 import 'package:right_2_stay/widgets/scrollable_bottom_nav_bar.dart';
 import 'package:right_2_stay/enums/app_screen.dart';
@@ -103,13 +106,14 @@ class _GetStartedScreenState extends State<GetStartedScreen> {
           style: TextStyle(color: Colors.black),
         ),
         actions: const [LanguageToggleButton()],
-        leading: IconButton(
-          icon: const Icon(Icons.arrow_back),
-          onPressed: () {
-            Navigator.pushNamed(context, '/home');
-          },
-        ),
+        // leading: IconButton(
+        //   icon: const Icon(Icons.arrow_back),
+        //   onPressed: () {
+        //     Navigator.pushNamed(context, '/home');
+        //   },
+        // ),
       ),
+      drawer: const CustomDrawerWidget(),
       body: ListView.builder(
         padding: const EdgeInsets.all(16),
         itemCount: options.length,
@@ -146,27 +150,8 @@ class _GetStartedScreenState extends State<GetStartedScreen> {
           );
         },
       ),
-      bottomNavigationBar: ScrollableBottomNavBar(
-        currentScreen: currentScreen,
-        onItemSelected: (selectedScreen) {
-          setState(() {
-            currentScreen = selectedScreen;
-          });
-          final route =
-              {
-                AppScreen.home: '/home',
-                AppScreen.addContacts: '/contacts',
-                AppScreen.rights: '/rights',
-                AppScreen.legal: '/legal',
-                AppScreen.resources: '/resources',
-                AppScreen.services: '/services',
-                AppScreen.jobs: '/jobs',
-                AppScreen.settings: '/settings',
-              }[selectedScreen];
-          if (route != null) {
-            Navigator.pushNamed(context, route);
-          }
-        },
+      bottomNavigationBar: BottomNavBarWithRouting(
+        currentScreen: BottomNavScreen.home,
       ),
     );
   }
@@ -184,8 +169,6 @@ class _GetStartedScreenState extends State<GetStartedScreen> {
   }
 
   Future<void> launchPrivacyWebsite(BuildContext context) async {
-   
-
     await UrlLauncherHelper.tryLaunchAction(
       () => UrlLauncherHelper.launchWebsite('https://allytechllc.com/privacy'),
       context,
@@ -196,7 +179,7 @@ class _GetStartedScreenState extends State<GetStartedScreen> {
   Future<void> saveImageToGallery(BuildContext context) async {
     final localizations = AppLocalizations.of(context)!;
     final status = await Permission.photos.request();
-    debugPrint('Permission status: $status');
+   // debugPrint('Permission status: $status');
 
     if (status.isGranted) {
       final ByteData imageData = await rootBundle.load(

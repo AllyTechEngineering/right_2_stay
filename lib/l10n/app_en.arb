@@ -916,6 +916,14 @@
     "@edit_emergency_contact_title": {
         "description": "Title for the Edit Contact"
     },
+    "edit_emergency_contact_success_title": "✅ Contact Updated Successfully!",
+    "@edit_emergency_contact_success_title": {
+        "description": "Title for the edit success dialog"
+    },
+    "edit_emergency_contact_success_msg": "Your emergency contact has been updated and will be used when you activate the \"Don't Deport Me\" button.",
+    "@edit_emergency_contact_success_msg": {
+        "description": "Msg for the edit success dialog"
+    },
     "view_emergency_contacts_title": "My Emergency Contacts",
     "@view_emergency_contacts_title": {
         "description": "Title for the View Emergency Contacts screen"
@@ -1059,5 +1067,52 @@
     "label_tap_about_privacy": "Tap to see how MyRightToStay protects your data & anonymity.",
     "@label_tap_about_privacy": {
         "description": "Tap to learn more about how we protect your privacy"
+    },
+    "drawer_home": "Home",
+    "@drawer_home": {
+      "description": "Title for the home screen in the drawer menu.",
+      "type": "text"
+    },
+  
+    "drawer_add_contacts": "Add Contacts",
+    "@drawer_add_contacts": {
+      "description": "Title for the add contacts screen in the drawer menu.",
+      "type": "text"
+    },
+  
+    "drawer_view_contacts": "View Contacts",
+    "@drawer_view_contacts": {
+      "description": "Title for the view contacts screen in the drawer menu.",
+      "type": "text"
+    },
+  
+    "drawer_know_your_rights": "Know Your Rights",
+    "@drawer_know_your_rights": {
+      "description": "Title for the know your rights screen in the drawer menu.",
+      "type": "text"
+    },
+  
+    "drawer_legal_help": "Legal Help",
+    "@drawer_legal_help": {
+      "description": "Title for the legal help screen in the drawer menu.",
+      "type": "text"
+    },
+  
+    "drawer_resources": "Resources",
+    "@drawer_resources": {
+      "description": "Title for the resources screen in the drawer menu.",
+      "type": "text"
+    },
+  
+    "drawer_jobs": "Jobs",
+    "@drawer_jobs": {
+      "description": "Title for the jobs screen in the drawer menu.",
+      "type": "text"
+    },
+  
+    "drawer_settings": "Settings",
+    "@drawer_settings": {
+      "description": "Title for the settings screen in the drawer menu.",
+      "type": "text"
     }
 }

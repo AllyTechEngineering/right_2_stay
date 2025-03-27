@@ -1,15 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
-import 'package:right_2_stay/enums/bottom_nav_screen.dart';
 import 'package:right_2_stay/models/emergency_contacts_model.dart';
 import 'package:right_2_stay/screens/edit_emergency_contacts_screen.dart';
 import 'package:right_2_stay/utilities/custom_decorations.dart';
 import 'package:right_2_stay/utilities/emergency_contacts_services.dart';
-import 'package:right_2_stay/widgets/bottom_nav_bar_with_routing.dart';
+import 'package:right_2_stay/widgets/custom_drawer_widget.dart';
 import 'package:right_2_stay/widgets/delete_emergency_contact_dialog.dart';
-// import 'package:right_2_stay/widgets/edit_emergency_contacts_dialog_widget.dart';
 import 'package:right_2_stay/widgets/language_toggle_button_widget.dart';
-import 'package:right_2_stay/widgets/scrollable_bottom_nav_bar.dart';
 import 'package:right_2_stay/enums/app_screen.dart';
 
 class ViewEmergencyContactsScreen extends StatefulWidget {
@@ -50,13 +47,14 @@ class _ViewEmergencyContactsState extends State<ViewEmergencyContactsScreen> {
           maxLines: 2,
         ),
         actions: const [LanguageToggleButton()],
-        leading: IconButton(
-          icon: const Icon(Icons.arrow_back),
-          onPressed: () {
-            Navigator.pushNamed(context, '/home');
-          },
-        ),
+        // leading: IconButton(
+        //   icon: const Icon(Icons.arrow_back),
+        //   onPressed: () {
+        //     Navigator.pushNamed(context, '/home');
+        //   },
+        // ),
       ),
+      drawer: const CustomDrawerWidget(),
       body: Padding(
         padding: const EdgeInsets.all(16.0),
         child: Column(
@@ -221,10 +219,7 @@ class _ViewEmergencyContactsState extends State<ViewEmergencyContactsScreen> {
                                     },
                                   ),
                                   IconButton(
-                                    icon: const Icon(
-                                      Icons.delete,
-                                      color: Colors.red,
-                                    ),
+                                    icon: Icon(Icons.delete, color: Colors.red),
                                     onPressed: () {
                                       showDialog<DeleteEmergencyContactDialog>(
                                         context: context,
@@ -252,9 +247,6 @@ class _ViewEmergencyContactsState extends State<ViewEmergencyContactsScreen> {
           ],
         ),
       ),
-      bottomNavigationBar: BottomNavBarWithRouting(
-        currentScreen: BottomNavScreen.home,
-      ),
     );
   }
 
@@ -264,7 +256,7 @@ class _ViewEmergencyContactsState extends State<ViewEmergencyContactsScreen> {
         children: [
           TextSpan(
             text: '$label ',
-            style: const TextStyle(
+            style: TextStyle(
               fontFamily: 'Open Sans',
               fontSize: 16.0,
               fontWeight: FontWeight.bold,
@@ -273,7 +265,7 @@ class _ViewEmergencyContactsState extends State<ViewEmergencyContactsScreen> {
           ),
           TextSpan(
             text: value,
-            style: const TextStyle(
+            style: TextStyle(
               fontFamily: 'Open Sans',
               fontSize: 16.0,
               fontWeight: FontWeight.normal,

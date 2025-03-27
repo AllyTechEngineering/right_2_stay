@@ -6,6 +6,7 @@ import 'package:right_2_stay/utilities/emergency_contacts_services.dart';
 import 'package:right_2_stay/widgets/call_to_action_buttons.dart';
 import 'package:right_2_stay/widgets/consular_office_card.dart';
 import 'package:right_2_stay/widgets/bottom_nav_bar_with_routing.dart';
+import 'package:right_2_stay/widgets/custom_drawer_widget.dart';
 import 'package:right_2_stay/widgets/emergency_lifeline_card.dart';
 import 'package:right_2_stay/widgets/know_your_rights_card.dart';
 import 'package:right_2_stay/widgets/live_support_card.dart';
@@ -36,59 +37,7 @@ class _HomeScreenState extends State<HomeScreen> {
         title: Text(localizations.my_right_to_stay_title),
         actions: const [LanguageToggleButton()],
       ),
-      drawer: Drawer(
-        child: Container(
-          decoration: BoxDecoration(color: Color(0xffF8FAFC)),
-          child: ListView(
-            children: [
-              // Header for the drawer.
-              SizedBox(
-                width: double.infinity,
-                height: 100.0,
-                child: DrawerHeader(
-                  margin: const EdgeInsets.all(8.0),
-                  decoration: CustomDecorations.gradientContainer(
-                    isActive: true,
-                  ),
-                  child: Text(
-                    localizations.menu_title,
-                    style: Theme.of(context).textTheme.displayLarge,
-                  ),
-                ),
-              ),
-              // Build the drawer items by spreading the list.
-              ...getDrawerItems(context).map((drawerItem) {
-                return Padding(
-                  padding: const EdgeInsets.all(8.0),
-                  child: Container(
-                    decoration: CustomDecorations.gradientContainer(
-                      isActive: true,
-                    ),
-                    child: ListTile(
-                      leading: Icon(
-                        drawerItem.icon,
-                        color: Color.fromARGB(255, 25, 62, 99),
-                      ),
-                      title: Text(
-                        drawerItem.title,
-                        style: Theme.of(context).textTheme.displaySmall,
-                      ),
-                      onTap: () {
-                        Navigator.pushNamedAndRemoveUntil(
-                          context,
-                          drawerItem.route,
-                          (route) => route.isFirst,
-                        );
-                      },
-                      enabled: true,
-                    ),
-                  ),
-                );
-              }),
-            ],
-          ),
-        ),
-      ),
+      drawer: const CustomDrawerWidget(),
       body: SingleChildScrollView(
         child: Padding(
           padding: EdgeInsets.all(screenWidth * 0.02),
@@ -359,7 +308,9 @@ class _HomeScreenState extends State<HomeScreen> {
           ),
         ),
       ),
-      bottomNavigationBar: BottomNavBarWithRouting(currentScreen: BottomNavScreen.home),
+      bottomNavigationBar: BottomNavBarWithRouting(
+        currentScreen: BottomNavScreen.home,
+      ),
     );
   }
 

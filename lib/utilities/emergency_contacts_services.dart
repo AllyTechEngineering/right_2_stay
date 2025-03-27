@@ -79,7 +79,7 @@ class EmergencyContactsService {
       );
       if (index != -1) {
         contacts[index] = updatedContact;
-        debugPrint("Added contact: ${contacts.toString()}");
+       // debugPrint("Added contact: ${contacts.toString()}");
         await saveContacts(contacts, onError: onError);
       }
     } catch (e) {

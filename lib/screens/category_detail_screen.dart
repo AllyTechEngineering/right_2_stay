@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:right_2_stay/utilities/url_launcher_helpers.dart';
+import 'package:right_2_stay/widgets/custom_drawer_widget.dart';
 
 class CategoryDetailScreen extends StatelessWidget {
   final String menu;
@@ -36,6 +37,7 @@ class CategoryDetailScreen extends StatelessWidget {
         ),
         // The AppBar automatically includes a back button when there's a Navigator.
       ),
+      drawer: const CustomDrawerWidget(),
       body: Padding(
         padding: const EdgeInsets.all(16.0),
         child: SingleChildScrollView(
@@ -74,7 +76,7 @@ class CategoryDetailScreen extends StatelessWidget {
               ),
               ElevatedButton(
                 onPressed: () async {
-                  debugPrint('URL: $urlString');
+                 // debugPrint('URL: $urlString');
                   await UrlLauncherHelper.tryLaunchAction(
                     () => UrlLauncherHelper.launchWebsite(urlString),
                     context,

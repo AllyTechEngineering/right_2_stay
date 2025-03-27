@@ -28,23 +28,23 @@ class DatabaseService {
 
     // Check if the database file already exists.
     if (File(path).existsSync()) {
-      debugPrint('Database already exists.');
+      //debugPrint('Database already exists.');
       // Open the database temporarily to get its version.
       final Database tempDb = await openDatabase(path);
       final int currentVersion = await tempDb.getVersion();
-      debugPrint('Current version: $currentVersion');
+      //debugPrint('Current version: $currentVersion');
       await tempDb.close();
 
       // kPreviousVersion is updated in the Constants class.
       if (currentVersion < Constants.kNewVersion) {
-        debugPrint('Database needs to be recreated.');
+        //debugPrint('Database needs to be recreated.');
         await File(path).delete();
       }
     }
 
     // If the file does not exist (or was just deleted), copy the pre-populated database from assets.
     if (File(path).existsSync()) {
-      debugPrint('Copying database from assets.');
+      //debugPrint('Copying database from assets.');
       final ByteData data = await rootBundle.load(
         'assets/databases/service_provider_contact_info.db',
       );

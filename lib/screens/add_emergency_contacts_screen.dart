@@ -5,9 +5,9 @@ import 'package:right_2_stay/models/emergency_contacts_model.dart';
 import 'package:right_2_stay/utilities/emergency_contacts_services.dart';
 import 'package:right_2_stay/widgets/contact_success_dialog.dart';
 import 'package:right_2_stay/widgets/bottom_nav_bar_with_routing.dart';
+import 'package:right_2_stay/widgets/custom_drawer_widget.dart';
 import 'package:right_2_stay/widgets/language_toggle_button_widget.dart';
 import 'package:right_2_stay/widgets/phone_number_input_with_country.dart';
-import 'package:right_2_stay/widgets/scrollable_bottom_nav_bar.dart';
 import 'package:right_2_stay/enums/app_screen.dart';
 import 'package:right_2_stay/widgets/document_capture_widget.dart';
 import 'dart:io';
@@ -32,6 +32,7 @@ class _ContactsScreenState extends State<AddEmergencyContactsScreen> {
 
   String? _selectedCountry;
   bool _isChecked = false;
+  // ignore: unused_field
   File? _uploadedDocument;
   @override
   Widget build(BuildContext context) {
@@ -43,13 +44,14 @@ class _ContactsScreenState extends State<AddEmergencyContactsScreen> {
         toolbarHeight: screenHeight * 0.10,
         title: Text(localizations.contacts_title),
         actions: const [LanguageToggleButton()],
-        leading: IconButton(
-          icon: const Icon(Icons.arrow_back),
-          onPressed: () {
-            Navigator.pushNamed(context, '/home');
-          },
-        ),
+        // leading: IconButton(
+        //   icon: const Icon(Icons.arrow_back),
+        //   onPressed: () {
+        //     Navigator.pushNamed(context, '/home');
+        //   },
+        // ),
       ),
+      drawer: const CustomDrawerWidget(),
       body: SingleChildScrollView(
         child: Padding(
           padding: EdgeInsets.all(8.0),
@@ -185,7 +187,7 @@ class _ContactsScreenState extends State<AddEmergencyContactsScreen> {
         ),
       ),
       bottomNavigationBar: BottomNavBarWithRouting(
-        currentScreen: BottomNavScreen.home,
+        currentScreen: BottomNavScreen.addContacts,
       ),
     );
   } // // Contact Fields Form

@@ -137,7 +137,7 @@ class KnowYourRightsCard extends StatelessWidget {
   Future<void> saveImageToGallery(BuildContext context) async {
     final localizations = AppLocalizations.of(context)!;
     final status = await Permission.photos.request();
-    debugPrint('Permission status: $status');
+   // debugPrint('Permission status: $status');
 
     if (status.isGranted) {
       final ByteData imageData = await rootBundle.load(

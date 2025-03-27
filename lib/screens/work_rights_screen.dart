@@ -6,6 +6,7 @@ import 'package:right_2_stay/utilities/custom_decorations.dart';
 import 'package:right_2_stay/utilities/work_right_cat_list.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:right_2_stay/widgets/bottom_nav_bar_with_routing.dart';
+import 'package:right_2_stay/widgets/custom_drawer_widget.dart';
 import 'package:right_2_stay/widgets/language_toggle_button_widget.dart';
 import 'package:right_2_stay/widgets/scrollable_bottom_nav_bar.dart';
 import 'package:right_2_stay/enums/app_screen.dart';
@@ -29,13 +30,14 @@ class _WorkRightsScreenState extends State<WorkRightsScreen> {
         toolbarHeight: MediaQuery.of(context).size.height * 0.10,
         title: Text(localizations.work_rights_title),
         actions: const [LanguageToggleButton()],
-        leading: IconButton(
-          icon: const Icon(Icons.arrow_back),
-          onPressed: () {
-            Navigator.pushNamed(context, '/home');
-          },
-        ),
+        // leading: IconButton(
+        //   icon: const Icon(Icons.arrow_back),
+        //   onPressed: () {
+        //     Navigator.pushNamed(context, '/home');
+        //   },
+        // ),
       ),
+      drawer: const CustomDrawerWidget(),
       body: Stack(
         children: [
           // Background image fills the entire body.
@@ -91,9 +93,6 @@ class _WorkRightsScreenState extends State<WorkRightsScreen> {
             },
           ),
         ],
-      ),
-      bottomNavigationBar: BottomNavBarWithRouting(
-        currentScreen: BottomNavScreen.home,
       ),
     );
   }
