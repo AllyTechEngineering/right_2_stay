@@ -59,7 +59,7 @@ class CustomDrawerWidget extends StatelessWidget {
               margin: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
               child: ListTile(
                 leading: Icon(item.icon),
-                title: Text(item.title),
+                title: Text(item.title, style: Theme.of(context).textTheme.titleMedium,),
                 onTap: () {
                   Navigator.pop(context);
                   if (item.argument != null) {

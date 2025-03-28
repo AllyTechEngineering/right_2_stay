@@ -26,7 +26,7 @@ class BottomNavBarWithRouting extends StatelessWidget {
             Navigator.pushNamed(context, '/rights');
             break;
           case BottomNavScreen.legal:
-            Navigator.pushNamed(context, '/legal', arguments: 'legal');
+            Navigator.pushNamed(context, '/viewResources', arguments: 'legal');
             break;
           case BottomNavScreen.resources:
             Navigator.pushNamed(context, '/resources');
