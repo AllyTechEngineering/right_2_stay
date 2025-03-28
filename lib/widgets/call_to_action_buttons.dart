@@ -19,17 +19,12 @@ class CallToActionButtons extends StatelessWidget {
             width: double.infinity, // Full width
             child: ElevatedButton(
               onPressed: () {
-                Navigator.of(
-                  context,
-                ).pushNamed('/getStarted'); // Navigate to Get Started
+                Navigator.of(context).pushReplacementNamed(
+                  '/getStarted',
+                ); // Navigate to Get Started
               },
               style: ElevatedButton.styleFrom(
-                backgroundColor: Color.fromARGB(
-                  255,
-                  29,
-                  122,
-                  199,
-                ), // Button color
+                backgroundColor: Color(0xFF1D7AC7), // Button color
                 padding: EdgeInsets.all(8.0), // Padding
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(8.0), // Rounded corners
@@ -52,13 +47,13 @@ class CallToActionButtons extends StatelessWidget {
             child: ElevatedButton.icon(
               onPressed: () {
                 Share.share(
-                  'Check out the MyRightToStay app. It helps you stay safe and informed. Download it here: https://apps.apple.com/us/app/sailboat-racing-signals/id6474488492', // Replace with real link
-                  subject: 'Stay safe with the MyRightToStay app',
+                  localizations.share_app_msg, // Replace with real link
+                  subject: localizations.share_app_title,
                 );
               },
               icon: Icon(
                 Icons.share,
-                color: const Color.fromARGB(255, 6, 89, 156),
+                color: const Color(0xFF06599C),
               ), // Left icon
               label: Text(
                 //Help Someone Stay Safe - Share this App

@@ -8,7 +8,6 @@ import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:right_2_stay/widgets/bottom_nav_bar_with_routing.dart';
 import 'package:right_2_stay/widgets/custom_drawer_widget.dart';
 import 'package:right_2_stay/widgets/language_toggle_button_widget.dart';
-import 'package:right_2_stay/widgets/scrollable_bottom_nav_bar.dart';
 import 'package:right_2_stay/enums/app_screen.dart';
 
 class LocalDealsScreen extends StatefulWidget {

@@ -9,6 +9,8 @@ class ConsularOfficeCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final localizations = AppLocalizations.of(context)!;
     final double screenWidth = MediaQuery.of(context).size.width;
+    double iconSize = screenWidth * 0.055;
+    iconSize = iconSize.clamp(18.0, 26.0);
     return Padding(
       padding: EdgeInsets.all(screenWidth * 0.005), // Outer padding
       child: Container(
@@ -18,7 +20,7 @@ class ConsularOfficeCard extends StatelessWidget {
           borderRadius: BorderRadius.circular(8.0), // Rounded corners
           border: Border.all(color: Color(0xFFEDF2F4)), // Light border
         ),
-        padding: EdgeInsets.all(12.0), // Inner padding
+        padding: EdgeInsets.all(8.0), // Inner padding
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -26,7 +28,11 @@ class ConsularOfficeCard extends StatelessWidget {
             Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Icon(Icons.apartment, size: 30, color: Color(0xFF147107)), // Left Icon
+                Icon(
+                  Icons.apartment,
+                  size: iconSize * 1.5,
+                  color: Color(0xFF147107),
+                ), // Left Icon
                 SizedBox(width: 10), // Spacing
                 Expanded(
                   // Ensures text wraps inside Row
@@ -40,16 +46,15 @@ class ConsularOfficeCard extends StatelessWidget {
                             child: Icon(
                               Icons.push_pin,
                               color: Colors.red,
-                              size: 18,
+                              size: iconSize,
                             ),
                           ),
                         ),
                         TextSpan(
                           text:
-                          //Contact Your Consular Office - Why It's Important
-                              localizations
-                                  .mrts_home_screen_consular_1, 
-                                  style: Theme.of(context).textTheme.titleMedium,
+                              //Contact Your Consular Office - Why It's Important
+                              localizations.mrts_home_screen_consular_1,
+                          style: Theme.of(context).textTheme.titleMedium,
                         ),
                       ],
                     ),
@@ -81,7 +86,7 @@ class ConsularOfficeCard extends StatelessWidget {
                 },
                 style: ElevatedButton.styleFrom(
                   backgroundColor: const Color(0xFF147107), // Button color
-                   padding: EdgeInsets.all(8.0), // Padding
+                  padding: EdgeInsets.all(8.0), // Padding
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(8.0), // Rounded corners
                   ),
@@ -93,14 +98,18 @@ class ConsularOfficeCard extends StatelessWidget {
                         MainAxisAlignment
                             .spaceBetween, // Spreads elements evenly
                     children: [
-                      Icon(Icons.location_on, color: Colors.white), // Left icon
-                      Flexible(
+                      Icon(
+                        Icons.location_on,
+                        color: Colors.white,
+                        size: iconSize,
+                      ), // Left icon
+                      Expanded(
                         child: Text(
                           //Find My Nearest Consulate
                           localizations.mrts_home_screen_consular_3,
-                          style: Theme.of(context).textTheme.titleSmall?.copyWith(
-                            color: Colors.white,
-                          ),
+                          style: Theme.of(
+                            context,
+                          ).textTheme.titleSmall?.copyWith(color: Colors.white),
                           softWrap: true, // Ensures text wraps properly
                           maxLines: 3,
                           overflow: TextOverflow.ellipsis,
@@ -110,7 +119,8 @@ class ConsularOfficeCard extends StatelessWidget {
                       Icon(
                         Icons.open_in_new,
                         color: Colors.white,
-                      ), // Right icon
+                        size: iconSize,
+                      ),
                     ],
                   ),
                 ),

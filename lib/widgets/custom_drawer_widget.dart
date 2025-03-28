@@ -62,10 +62,14 @@ class CustomDrawerWidget extends StatelessWidget {
                 title: Text(item.title, style: Theme.of(context).textTheme.titleMedium,),
                 onTap: () {
                   Navigator.pop(context);
+
+                  final currentRoute = ModalRoute.of(context)?.settings.name;
+                  if (currentRoute == item.route) return;
+
                   if (item.argument != null) {
-                    Navigator.pushNamed(context, item.route, arguments: item.argument);
+                    Navigator.pushReplacementNamed(context, item.route, arguments: item.argument);
                   } else {
-                    Navigator.pushNamed(context, item.route);
+                    Navigator.pushReplacementNamed(context, item.route);
                   }
                 },
               ),

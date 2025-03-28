@@ -25,7 +25,7 @@ class _GetStartedScreenState extends State<GetStartedScreen> {
         icon: Icons.person_add_alt_1,
         title: localizations.add_emergency_contacts_label,
         subtitle: localizations.add_emergency_contacts_tap_to_add,
-        onTap: (context) => Navigator.pushNamed(context, '/addContacts'),
+        onTap: (context) => Navigator.pushReplacementNamed(context, '/addContacts'),
       ),
       GetStartedModel(
         color: Colors.green,

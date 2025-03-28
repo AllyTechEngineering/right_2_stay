@@ -96,7 +96,7 @@ class _ViewEmergencyContactsState extends State<ViewEmergencyContactsScreen> {
                       textAlign: TextAlign.center,
                     ),
                     onPressed: () {
-                      Navigator.pushNamed(context, '/addContacts');
+                      Navigator.pushReplacementNamed(context, '/addContacts');
                     },
                     style: ElevatedButton.styleFrom(
                       maximumSize: Size(screenWidth * 0.4, 75),

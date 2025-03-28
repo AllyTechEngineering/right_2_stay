@@ -37,8 +37,8 @@ class CustomAppTheme {
     // AppBar Theme
     appBarTheme: AppBarTheme(
       // toolbarHeight: 100.0,
-      titleTextStyle: customTextTheme.displayLarge,
-      toolbarTextStyle: customTextTheme.displayMedium,
+      titleTextStyle: customTextTheme.displaySmall,
+      toolbarTextStyle: customTextTheme.titleLarge,
       actionsIconTheme: IconThemeData(
         size: Constants.kActionsIconThemeIconSize,
         // color: Colors.black,
@@ -214,7 +214,7 @@ class CustomAppTheme {
     ),
     // Sub-sections or headings
     displaySmall: GoogleFonts.openSans(
-      fontWeight: FontWeight.w100,
+      fontWeight: FontWeight.bold,
       fontSize: 22.0,
       color: Color(0xFF000000),
       wordSpacing: 0.0,

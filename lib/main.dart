@@ -51,6 +51,18 @@ class _MyAppState extends State<MyApp> {
                     GlobalWidgetsLocalizations.delegate,
                     GlobalCupertinoLocalizations.delegate,
                   ],
+                  builder: (context, child) {
+                    final mediaQuery = MediaQuery.of(context);
+                    return MediaQuery(
+                      data: mediaQuery.copyWith(
+                        textScaler: mediaQuery.textScaler.clamp( 
+                          minScaleFactor: 1.0,
+                          maxScaleFactor: 1.2,
+                        ),
+                      ),
+                      child: child!,
+                    );
+                  },
                   initialRoute: '/',
                   routes: {
                     '/': (context) => const HomeScreen(),

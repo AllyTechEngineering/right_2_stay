@@ -63,7 +63,7 @@ class _ContactsScreenState extends State<AddEmergencyContactsScreen> {
                 alignment: Alignment.centerRight,
                 child: ElevatedButton.icon(
                   onPressed: () {
-                    Navigator.of(context).pushNamed('/viewContacts');
+                    Navigator.of(context).pushReplacementNamed('/viewContacts');
                   },
                   icon: Icon(
                     Icons.visibility_outlined,

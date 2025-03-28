@@ -17,19 +17,19 @@ class BottomNavBarWithRouting extends StatelessWidget {
 
         switch (selected) {
           case BottomNavScreen.home:
-            Navigator.pushNamed(context, '/home');
+            Navigator.pushReplacementNamed(context, '/home');
             break;
           case BottomNavScreen.addContacts:
-            Navigator.pushNamed(context, '/addContacts');
+            Navigator.pushReplacementNamed(context, '/addContacts');
             break;
           case BottomNavScreen.rights:
-            Navigator.pushNamed(context, '/rights');
+            Navigator.pushReplacementNamed(context, '/rights');
             break;
           case BottomNavScreen.legal:
-            Navigator.pushNamed(context, '/viewResources', arguments: 'legal');
+            Navigator.pushReplacementNamed(context, '/viewResources', arguments: 'legal');
             break;
           case BottomNavScreen.resources:
-            Navigator.pushNamed(context, '/resources');
+            Navigator.pushReplacementNamed(context, '/resources');
             break;
         }
       },

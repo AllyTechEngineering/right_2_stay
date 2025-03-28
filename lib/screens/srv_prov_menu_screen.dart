@@ -65,7 +65,7 @@ class _SrvProvMenuScreenState extends State<SrvProvMenuScreen> {
                   ),
                   trailing: const Icon(Icons.arrow_forward_ios),
                   onTap: () {
-                    Navigator.pushNamed(context, '/resources', arguments: type);
+                    Navigator.pushReplacementNamed(context, '/resources', arguments: type);
                   },
                 ),
               );
