@@ -187,6 +187,7 @@ class CustomAppTheme {
       ),
     ),
     snackBarTheme: const SnackBarThemeData(
+      backgroundColor: Color(0xFF0D4A87),
       behavior: SnackBarBehavior.floating,
       shape: RoundedRectangleBorder(
         side: BorderSide(width: 0.1),

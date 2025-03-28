@@ -9,6 +9,8 @@ class EmergencyLifeline extends StatelessWidget {
     final localizations = AppLocalizations.of(context)!;
     final double screenWidth = MediaQuery.of(context).size.width;
     final double screenHeight = MediaQuery.of(context).size.height;
+    final sizeBoxHeight = screenHeight * 0.01;
+    final sizedBoxWidth = screenWidth * 0.01;
     double iconSize = screenWidth * 0.055;
     iconSize = iconSize.clamp(18.0, 26.0);
     return Padding(
@@ -18,26 +20,26 @@ class EmergencyLifeline extends StatelessWidget {
         decoration: BoxDecoration(
           color: Colors.white, // Background color
           borderRadius: BorderRadius.circular(8.0), // Rounded corners
-          border: Border.all(color: Colors.grey.shade300), // Light border
+          border: Border.all(color: const Color(0xFFDAD5D5)), // Light border
         ),
         padding: EdgeInsets.all(8.0), // Inner padding
         child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
+          crossAxisAlignment: CrossAxisAlignment.center,
           children: [
             // Title Row with Icon and Text
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 8.0),
               child: Row(
-                // crossAxisAlignment: CrossAxisAlignment.center,
-                mainAxisAlignment: MainAxisAlignment.start,
+                crossAxisAlignment: CrossAxisAlignment.center,
+                mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                 children: [
                   Icon(
                     Icons.campaign,
                     size: iconSize * 1.5,
                     color: Colors.grey.shade700,
-                  ), // Left Icon
-                  SizedBox(width: screenWidth*0.02), // Space between icon and text
-                  Expanded(
+                  ),
+                  SizedBox(width: sizedBoxWidth), // Space between icon and text
+                  Flexible(
                     child: Text(
                       '${localizations.emergency_lifeline_content_1} ${localizations.emergency_lifeline_content_2}',
                       style: Theme.of(context).textTheme.titleMedium,
@@ -51,7 +53,9 @@ class EmergencyLifeline extends StatelessWidget {
                 ],
               ),
             ),
-            SizedBox(height: screenHeight * 0.01), // Space between title and description
+            SizedBox(
+              height: sizeBoxHeight,
+            ), // Space between title and description
             // Description
             Text(
               //One tap alerts your emergency contacts and consular office that you are in danger or being detained. Your location is included for immediate response.
@@ -61,7 +65,9 @@ class EmergencyLifeline extends StatelessWidget {
               maxLines: 4,
               overflow: TextOverflow.ellipsis, // Ensures text wraps properly
             ),
-             SizedBox(height: screenHeight * 0.01), // Space before progress indicator
+            SizedBox(
+              height: screenHeight * 0.01,
+            ), // Space before progress indicator
             // Progress Indicator with Label
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceEvenly,
@@ -74,7 +80,9 @@ class EmergencyLifeline extends StatelessWidget {
                     minHeight: 8.0,
                   ),
                 ),
-                 SizedBox(width: screenHeight * 0.01), // Space between progress bar and text
+                SizedBox(
+                  width: sizeBoxHeight,
+                ), // Space between progress bar and text
                 Text(
                   //Set Up
                   "${localizations.emergency_lifeline_content_4} 30%", // 30% completion
@@ -82,7 +90,7 @@ class EmergencyLifeline extends StatelessWidget {
                 ),
               ],
             ),
-             SizedBox(height: screenHeight * 0.01), // Space before button
+            SizedBox(height: sizeBoxHeight), // Space before button
             // Full-Width Button
             SizedBox(
               width: double.infinity, // Full width

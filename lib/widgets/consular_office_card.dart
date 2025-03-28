@@ -9,6 +9,9 @@ class ConsularOfficeCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final localizations = AppLocalizations.of(context)!;
     final double screenWidth = MediaQuery.of(context).size.width;
+    final double screenHeight = MediaQuery.of(context).size.height;
+    final sizeBoxHeight = screenHeight * 0.01;
+    final sizedBoxWidth = screenWidth * 0.01;
     double iconSize = screenWidth * 0.055;
     iconSize = iconSize.clamp(18.0, 26.0);
     return Padding(
@@ -18,51 +21,39 @@ class ConsularOfficeCard extends StatelessWidget {
         decoration: BoxDecoration(
           color: Color(0xFFF0FDF4), // Background color
           borderRadius: BorderRadius.circular(8.0), // Rounded corners
-          border: Border.all(color: Color(0xFFEDF2F4)), // Light border
+          border: Border.all(color: Color(0xFF64C6ED)), // Light border
         ),
         padding: EdgeInsets.all(8.0), // Inner padding
         child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
+          crossAxisAlignment: CrossAxisAlignment.center,
           children: [
             // Top Row with Icon and Title
             Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
               children: [
                 Icon(
                   Icons.apartment,
                   size: iconSize * 1.5,
                   color: Color(0xFF147107),
-                ), // Left Icon
-                SizedBox(width: 10), // Spacing
-                Expanded(
+                ),
+                Icon(Icons.push_pin, color: Colors.red, size: iconSize),
+                SizedBox(width: sizedBoxWidth), // Space between icon and text
+                Flexible(
                   // Ensures text wraps inside Row
-                  child: RichText(
-                    text: TextSpan(
-                      style: Theme.of(context).textTheme.titleMedium,
-                      children: [
-                        WidgetSpan(
-                          child: Padding(
-                            padding: EdgeInsets.only(right: 5),
-                            child: Icon(
-                              Icons.push_pin,
-                              color: Colors.red,
-                              size: iconSize,
-                            ),
-                          ),
-                        ),
-                        TextSpan(
-                          text:
-                              //Contact Your Consular Office - Why It's Important
-                              localizations.mrts_home_screen_consular_1,
-                          style: Theme.of(context).textTheme.titleMedium,
-                        ),
-                      ],
-                    ),
+                  child: Text(
+                    localizations.mrts_home_screen_consular_1,
+                    style: Theme.of(context).textTheme.titleMedium,
+                    textAlign: TextAlign.start,
+                    maxLines: 3,
+                    softWrap: true,
+                    overflow: TextOverflow.ellipsis,
                   ),
                 ),
               ],
             ),
-            SizedBox(height: 10), // Space between title and description
+            SizedBox(
+              height: sizeBoxHeight,
+            ), // Space between title and description
             // Description Text
             Text(
               //If detained, you have the right to contact your consular office. They can provide legal support, notify your family, and advocate for fair treatment. Your consulate may help prevent deportation, ensure proper legal procedures, and connect you with an attorney.
@@ -70,7 +61,7 @@ class ConsularOfficeCard extends StatelessWidget {
               style: Theme.of(context).textTheme.bodySmall,
               softWrap: true, // Ensures text wraps properly
             ),
-            SizedBox(height: 10), // Space between text and button
+            SizedBox(height: sizeBoxHeight), // Space between text and button
             // Full-Width Button
             SizedBox(
               width: double.infinity, // Makes the button full width
@@ -85,44 +76,40 @@ class ConsularOfficeCard extends StatelessWidget {
                   ); // Navigate to EmergenciesScreen
                 },
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: const Color(0xFF147107), // Button color
-                  padding: EdgeInsets.all(8.0), // Padding
+                  padding: const EdgeInsets.all(8.0),
+                  backgroundColor: const Color(0xFF147107),
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(8.0), // Rounded corners
                   ),
                 ),
-                child: Padding(
-                  padding: const EdgeInsets.all(8.0),
-                  child: Row(
-                    mainAxisAlignment:
-                        MainAxisAlignment
-                            .spaceBetween, // Spreads elements evenly
-                    children: [
-                      Icon(
-                        Icons.location_on,
-                        color: Colors.white,
-                        size: iconSize,
-                      ), // Left icon
-                      Expanded(
-                        child: Text(
-                          //Find My Nearest Consulate
-                          localizations.mrts_home_screen_consular_3,
-                          style: Theme.of(
-                            context,
-                          ).textTheme.titleSmall?.copyWith(color: Colors.white),
-                          softWrap: true, // Ensures text wraps properly
-                          maxLines: 3,
-                          overflow: TextOverflow.ellipsis,
-                          textAlign: TextAlign.center,
-                        ),
+                child: Row(
+                  mainAxisAlignment:
+                      MainAxisAlignment.spaceEvenly, // Spreads elements evenly
+                  children: [
+                    Icon(
+                      Icons.location_on,
+                      color: Colors.white,
+                      size: iconSize,
+                    ), // Left icon
+                    Flexible(
+                      child: Text(
+                        //Find My Nearest Consulate
+                        localizations.mrts_home_screen_consular_3,
+                        style: Theme.of(
+                          context,
+                        ).textTheme.titleSmall?.copyWith(color: Colors.white),
+                        softWrap: true, // Ensures text wraps properly
+                        maxLines: 3,
+                        overflow: TextOverflow.ellipsis,
+                        textAlign: TextAlign.center,
                       ),
-                      Icon(
-                        Icons.open_in_new,
-                        color: Colors.white,
-                        size: iconSize,
-                      ),
-                    ],
-                  ),
+                    ),
+                    Icon(
+                      Icons.open_in_new,
+                      color: Colors.white,
+                      size: iconSize,
+                    ),
+                  ],
                 ),
               ),
             ),

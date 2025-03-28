@@ -752,11 +752,11 @@
     "@kyr_view_your_rights_label": {
         "description": "Etiqueta para el botón Consulta tus derechos"
     },
-    "kyr_card_content_1": "Conozca Sus Derechos ",
+    "kyr_card_content_1": "Conozca Sus Derechos",
     "@kyr_card_content_1": {
         "description": "Part 1 of content for the Know Your Rights card"
     },
-    "kyr_card_content_1a": " - Incluso Sin Internet",
+    "kyr_card_content_1a": "- Incluso Sin Internet",
     "@kyr_card_content_1a": {
         "description": "Part 1 of content for the Know Your Rights card"
     },

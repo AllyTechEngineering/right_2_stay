@@ -10,6 +10,11 @@ class PrivateSecureCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final localizations = AppLocalizations.of(context)!;
     final double screenWidth = MediaQuery.of(context).size.width;
+    final double screenHeight = MediaQuery.of(context).size.height;
+    final sizeBoxHeight = screenHeight * 0.01;
+    final sizedBoxWidth = screenWidth * 0.01;
+    double iconSize = screenWidth * 0.055;
+    iconSize = iconSize.clamp(18.0, 26.0);
     return Padding(
       padding: EdgeInsets.all(screenWidth * 0.005), // Outer padding
       child: Container(
@@ -21,55 +26,41 @@ class PrivateSecureCard extends StatelessWidget {
         ),
         padding: EdgeInsets.all(8.0), // Inner padding
         child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
+          crossAxisAlignment: CrossAxisAlignment.center,
           children: [
             // Title Row with Icon and Text
             Row(
               crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
               children: [
                 Icon(
                   Icons.lock_outline,
-                  size: 32,
+                  size: iconSize * 1.5,
                   color: Colors.blue,
-                ), // Left Icon (Lock)
-                SizedBox(width: 8), // Space between icon and text
-                Expanded(
-                  child: RichText(
-                    text: TextSpan(
-                      // Title for card
-                      style: Theme.of(context).textTheme.titleMedium,
-                      children: [
-                        WidgetSpan(
-                          child: Padding(
-                            padding: EdgeInsets.only(right: 5),
-                            child: Icon(
-                              Icons.lock,
-                              size: 18,
-                              color: Colors.black87,
-                            ), // Small lock emoji
-                          ),
-                        ),
-                        TextSpan(
-                          //Stay 100% Private & Secure
-                          text: localizations.private_secure_content_1,
-                          style: Theme.of(context).textTheme.titleMedium,
-                        ),
-                      ],
-                    ),
+                ),
+                Icon(Icons.lock, size: iconSize, color: Colors.black87),
+                Flexible(
+                  child: Text(
+                    localizations.private_secure_content_1,
+                    style: Theme.of(context).textTheme.titleMedium,
+                    softWrap: true, // Ensures text wraps properly
+                    maxLines: 3, // Limit to 2 lines
+                    overflow: TextOverflow.ellipsis, // Ellipsis for overflow
+                    textAlign: TextAlign.center,
                   ),
                 ),
               ],
             ),
-            SizedBox(height: 8), // Space between title and description
-            // Description
+            SizedBox(
+              height: sizeBoxHeight,
+            ), // Space between title and description
             Text(
               //\u2023 No personal info required—completely anonymous.\n\u2023 No tracking, no data collection—your safety comes first.\n\u2023 No government ties—MyRightToStay is completely independent.
               localizations.private_secure_content_2,
               style: Theme.of(context).textTheme.bodySmall,
               softWrap: true, // Ensures text wraps properly
             ),
-            SizedBox(height: 8), // Space before the link
-            // Tappable Text Link
+            SizedBox(height: sizeBoxHeight), // Space before button
             Center(
               child: GestureDetector(
                 onTap: () async {
