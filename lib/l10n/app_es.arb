@@ -1220,5 +1220,17 @@
     "service_providers_website": "Sitio web",
     "@service_providers_website": {
         "description": "Etiqueta del campo sitio web"
+    },
+    "service_enter_zip_code": "Ingresa tu código postal para encontrar proveedores de servicios cerca de ti.",
+    "@service_enter_zip_code": {
+        "description": "Etiqueta para el campo de código postal"
+    },
+    "service_search": "Buscar",
+    "@service_search": {
+        "description": "Etiqueta para el botón de búsqueda"
+    },
+    "service_invalid_zip_code": "Código postal no válido",
+    "@service_invalid_zip_code": {
+        "description": "Etiqueta para el error de código postal no válido"
     }
 }

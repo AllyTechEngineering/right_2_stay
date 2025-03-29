@@ -11,7 +11,7 @@ class BottomNavBarWithRouting extends StatelessWidget {
     return BottomNavigationBar(
       currentIndex: _indexFromScreen(currentScreen),
       onTap: (index) {
-        debugPrint('Tapped on item $index');
+        //debugPrint('Tapped on item $index');
         final selected = _screenFromIndex(index);
         if (selected == currentScreen) return;
 

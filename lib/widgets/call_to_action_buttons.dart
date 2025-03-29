@@ -29,7 +29,7 @@ class CallToActionButtons extends StatelessWidget {
                 ); // Navigate to Get Started
               },
               style: ElevatedButton.styleFrom(
-                backgroundColor: Color(0xFF1D7AC7), // Button color
+                backgroundColor: Color(0xFF1976D2), // Button color
                 padding: EdgeInsets.all(8.0), // Padding
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(8.0), // Rounded corners

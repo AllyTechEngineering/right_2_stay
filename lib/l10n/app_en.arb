@@ -1220,5 +1220,17 @@
     "service_providers_website": "Website",
     "@service_providers_website": {
         "description": "Label for the website field"
+    },
+    "service_enter_zip_code": "Enter your zip code to find service providers near you.",
+    "@service_enter_zip_code": {
+        "description": "Label for the enter zip code field"
+    },
+    "service_search": "Search",
+    "@service_search": {
+        "description": "Label for the search button"
+    },
+    "service_invalid_zip_code": "Invalid Zip Code",
+    "@service_invalid_zip_code": {
+        "description": "Label for the invalid zip code error"
     }
 }

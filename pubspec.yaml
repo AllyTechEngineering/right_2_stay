@@ -75,6 +75,7 @@ dev_dependencies:
 flutter:
   assets:
     - assets/databases/service_provider_contact_info.db
+    - assets/databases/service_provider_zip.db
     - assets/images/statue_liberty.png
     - assets/images/flag.png
     - assets/images/nature.png

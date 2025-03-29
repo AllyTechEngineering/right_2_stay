@@ -62,16 +62,43 @@ class CustomAppTheme {
     Poppins (titles) + Lato (body)
     Raleway (titles) + Nunito (body)
     */
-    // Input Decoration Theme
+    // Input Decoration Theme for Text Fields
     inputDecorationTheme: const InputDecorationTheme(
       border: OutlineInputBorder(
-        borderRadius: BorderRadius.all(Radius.circular(12.0)),
+        borderRadius: BorderRadius.all(Radius.circular(8.0)),
         borderSide: BorderSide(color: Colors.white, width: 2.0),
       ),
       filled: true,
-
-      labelStyle: TextStyle(color: Colors.white),
-      hintStyle: TextStyle(fontStyle: FontStyle.italic),
+      labelStyle: TextStyle(
+        color: Color(0xFF000000),
+        fontFamily: 'OpenSans',
+        fontSize: 16.0,
+        fontWeight: FontWeight.normal,
+      ),
+      floatingLabelStyle: TextStyle(
+        color: Color(0xFF000000),
+        fontFamily: 'OpenSans',
+        fontSize: 14.0,
+        fontWeight: FontWeight.normal,
+      ),
+      hintStyle: TextStyle(
+        color: Color(0xFF000000),
+        fontFamily: 'OpenSans',
+        fontSize: 14.0,
+        fontWeight: FontWeight.normal,
+      ),
+      helperStyle: TextStyle(
+        color: Color(0xFF000000),
+        fontFamily: 'OpenSans',
+        fontSize: 14.0,
+        fontWeight: FontWeight.normal,
+      ),
+      errorStyle: TextStyle(
+        color: Color(0xFF000000),
+        fontFamily: 'OpenSans',
+        fontSize: 14.0,
+        fontWeight: FontWeight.normal,
+      ),
     ),
 
     // ListTile Theme
@@ -150,11 +177,17 @@ class CustomAppTheme {
       ),
     ),
     bottomNavigationBarTheme: BottomNavigationBarThemeData(
-      backgroundColor: const Color(0xFFFFFFFF),
-      selectedItemColor: Colors.black,
-      unselectedItemColor: Colors.grey,
-      selectedIconTheme: const IconThemeData(size: 30, color: Colors.black),
-      unselectedIconTheme: const IconThemeData(size: 30, color: Colors.grey),
+      backgroundColor: const Color(0xFFF8FAFC),
+      selectedItemColor: Color(0xFF1976D2),
+      unselectedItemColor: Color(0xFF79B3ED),
+      selectedIconTheme: const IconThemeData(
+        size: 30,
+        color: Color(0xFF1976D2),
+      ),
+      unselectedIconTheme: const IconThemeData(
+        size: 30,
+        color: Color(0xFF79B3ED),
+      ),
       selectedLabelStyle: customTextTheme.labelSmall,
       unselectedLabelStyle: customTextTheme.labelSmall,
       type: BottomNavigationBarType.fixed,
@@ -162,7 +195,7 @@ class CustomAppTheme {
     drawerTheme: const DrawerThemeData(
       elevation: 8,
       shadowColor: Colors.black,
-      backgroundColor: Color(0xFF9AA6B2),
+      backgroundColor: Color(0xFFFFF8F0),
       surfaceTintColor: Colors.white,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.only(
@@ -187,7 +220,7 @@ class CustomAppTheme {
       ),
     ),
     snackBarTheme: const SnackBarThemeData(
-      backgroundColor: Color(0xFF0D4A87),
+      backgroundColor: Color(0xFF1976D2),
       behavior: SnackBarBehavior.floating,
       shape: RoundedRectangleBorder(
         side: BorderSide(width: 0.1),
@@ -230,7 +263,7 @@ class CustomAppTheme {
       height: 1.2,
     ),
     // Dialog titles, card titles
-    titleMedium: GoogleFonts.openSans(
+    titleMedium: GoogleFonts.montserrat(
       fontWeight: FontWeight.bold,
       fontSize: 18.0,
       color: Color(0xFF000000),
@@ -246,7 +279,7 @@ class CustomAppTheme {
       height: 1.2,
     ),
     //Paragraphs of readable body text
-    bodyLarge: GoogleFonts.openSans(
+    bodyLarge: GoogleFonts.lato(
       fontSize: 16.0,
       fontWeight: FontWeight.bold,
       color: Color(0xFF000000),
@@ -254,7 +287,7 @@ class CustomAppTheme {
       height: 1.2,
     ),
     // Smaller body text
-    bodyMedium: GoogleFonts.openSans(
+    bodyMedium: GoogleFonts.lato(
       fontSize: 14.0,
       fontWeight: FontWeight.bold,
       color: Color(0xFF000000),
@@ -262,7 +295,7 @@ class CustomAppTheme {
       height: 1.2,
     ),
     // Caption-style body text
-    bodySmall: GoogleFonts.openSans(
+    bodySmall: GoogleFonts.lato(
       fontSize: 12.0,
       fontWeight: FontWeight.normal,
       color: Color(0xFF000000),
@@ -270,7 +303,7 @@ class CustomAppTheme {
       height: 1.2,
     ),
     // Button text, labels
-    labelLarge: GoogleFonts.openSans(
+    labelLarge: GoogleFonts.lato(
       fontWeight: FontWeight.bold,
       fontSize: 14.0,
       color: Color(0xFF000000),
@@ -278,7 +311,7 @@ class CustomAppTheme {
       height: 1.2,
     ),
     // Smaller labels, form hints
-    labelMedium: GoogleFonts.openSans(
+    labelMedium: GoogleFonts.lato(
       fontWeight: FontWeight.normal,
       fontSize: 12.0,
       color: Color(0xFF000000),
@@ -286,7 +319,7 @@ class CustomAppTheme {
       height: 1.2,
     ),
     // Captions, very small labels
-    labelSmall: GoogleFonts.openSans(
+    labelSmall: GoogleFonts.lato(
       fontWeight: FontWeight.normal,
       fontSize: 11.0,
       color: Color(0xFF000000),

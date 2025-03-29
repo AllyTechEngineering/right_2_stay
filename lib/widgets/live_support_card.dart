@@ -12,7 +12,8 @@ class LiveSupportCard extends StatelessWidget {
     final double screenHeight = MediaQuery.of(context).size.height;
     double iconSize = screenWidth * 0.055;
     iconSize = iconSize.clamp(18.0, 26.0);
-     final sizeBoxHeight = screenHeight * 0.01;
+    final sizeBoxHeight = screenHeight * 0.01;
+    final sizedBoxWidth = screenWidth * 0.01;
     return Padding(
       padding: EdgeInsets.all(screenWidth * 0.005), // Outer padding
       child: Container(
@@ -26,38 +27,44 @@ class LiveSupportCard extends StatelessWidget {
         ),
         padding: EdgeInsets.all(8.0), // Inner padding
         child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
+          crossAxisAlignment: CrossAxisAlignment.center,
           children: [
             // Title Row with Icon and Text
             Row(
-              crossAxisAlignment: CrossAxisAlignment.center,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisAlignment: MainAxisAlignment.start,
               children: [
                 Icon(
                   Icons.headset_mic,
                   size: iconSize * 1.5,
                   color: Colors.green,
                 ), // Left Icon (Headset)
-                SizedBox(width: 8),
                 Icon(Icons.call, size: iconSize, color: Colors.black87),
-                 SizedBox(width: 8),
-                Text(localizations.live_support_content_1,style: Theme.of(context).textTheme.titleMedium,
-                  softWrap: true, // Ensures text wraps properly
-                  maxLines: 2, // Limit to 2 lines
-                  overflow: TextOverflow.ellipsis, // Ellipsis for overflow
-                  textAlign: TextAlign.center,
+                SizedBox(width:sizedBoxWidth), // Space between icons
+                Flexible(
+                  child: Text(
+                    localizations.live_support_content_1,
+                    style: Theme.of(context).textTheme.titleMedium,
+                    softWrap: true, // Ensures text wraps properly
+                    maxLines: 3, // Limit to 2 lines
+                    overflow: TextOverflow.ellipsis, // Ellipsis for overflow
+                    textAlign: TextAlign.start,
+                  ),
                 ),
               ],
             ),
-            SizedBox(height: sizeBoxHeight), // Space between title and description
+            SizedBox(
+              height: sizeBoxHeight,
+            ), // Space between title and description
             // Description
             Text(
               //Connect with legal experts at CIAM for emergency immigration support.
               localizations.live_support_content_2,
               style: Theme.of(context).textTheme.bodySmall,
               softWrap: true, // Ensures text wraps properly
-                  maxLines: 3, // Limit to 2 lines
-                  overflow: TextOverflow.ellipsis, // Ellipsis for overflow
-                  textAlign: TextAlign.center, // Ensures text wraps properly
+              maxLines: 3, // Limit to 2 lines
+              overflow: TextOverflow.ellipsis, // Ellipsis for overflow
+              textAlign: TextAlign.center, // Ensures text wraps properly
             ),
             SizedBox(height: sizeBoxHeight), // Space before button
             // Full-Width Button

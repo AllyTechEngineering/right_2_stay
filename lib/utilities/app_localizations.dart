@@ -1,13 +1,13 @@
-import 'package:flutter/foundation.dart';
+//import 'package:flutter/foundation.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 // import 'package:right_2_stay/screens_utilities.dart';
 
 class LocalizationUtils {
   static String getLocalizedCategoryLabel(String type, AppLocalizations localizations) {
-    debugPrint('getLocalizedCategoryLabel called with type: $type');
+    //debugPrint('getLocalizedCategoryLabel called with type: $type');
     switch (type.toLowerCase()) {
       case 'legal':
-        debugPrint(localizations.service_type_legal);
+        //debugPrint(localizations.service_type_legal);
         return localizations.service_type_legal;
       case 'food':
         return localizations.service_type_food;

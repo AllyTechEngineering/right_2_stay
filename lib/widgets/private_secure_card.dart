@@ -31,7 +31,7 @@ class PrivateSecureCard extends StatelessWidget {
             // Title Row with Icon and Text
             Row(
               crossAxisAlignment: CrossAxisAlignment.start,
-              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+              mainAxisAlignment: MainAxisAlignment.start,
               children: [
                 Icon(
                   Icons.lock_outline,
@@ -39,6 +39,7 @@ class PrivateSecureCard extends StatelessWidget {
                   color: Colors.blue,
                 ),
                 Icon(Icons.lock, size: iconSize, color: Colors.black87),
+                SizedBox(width: sizedBoxWidth), // Space between icons
                 Flexible(
                   child: Text(
                     localizations.private_secure_content_1,
@@ -46,7 +47,7 @@ class PrivateSecureCard extends StatelessWidget {
                     softWrap: true, // Ensures text wraps properly
                     maxLines: 3, // Limit to 2 lines
                     overflow: TextOverflow.ellipsis, // Ellipsis for overflow
-                    textAlign: TextAlign.center,
+                    textAlign: TextAlign.start,
                   ),
                 ),
               ],
