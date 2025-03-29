@@ -320,9 +320,9 @@
     "@service_type_consulate": {
         "description": "Etiqueta para el servicio de tipo consulado"
     },
-    "service_type_benefits": "Proveedores de servicios",
+    "service_type_benefits": "Beneficios",
     "@service_type_benefits": {
-        "description": "Título para la pantalla de Proveedores de servicios"
+        "description": "Título para la pantalla de Beneficios"
     },
     "service_type_travel": "Viajes",
     "@service_type_travel": {
@@ -1232,5 +1232,13 @@
     "service_invalid_zip_code": "Código postal no válido",
     "@service_invalid_zip_code": {
         "description": "Etiqueta para el error de código postal no válido"
+    },
+    "service_providers": "Proveedores de Servicios",
+    "@service_providers": {
+        "description": "Etiqueta para la pantalla de proveedores de servicios"
+    },
+    "service_providers_away": "de distancia",
+    "@service_providers_away": {
+        "description": "Texto que indica qué tan lejos está el proveedor"
     }
 }

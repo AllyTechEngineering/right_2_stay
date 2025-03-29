@@ -67,23 +67,10 @@ class _FindJobsScreenState extends State<FindJobsScreen> {
         toolbarHeight: MediaQuery.of(context).size.height * 0.10,
         title: Text(localizations.find_jobs_title),
         actions: const [LanguageToggleButton()],
-        // leading: IconButton(
-        //   icon: const Icon(Icons.arrow_back, color: Colors.black),
-        //   onPressed: () {
-        //     Navigator.pushNamed(context, '/home');
-        //   },
-        // ),
       ),
       drawer: const CustomDrawerWidget(),
       body: Stack(
         children: [
-          // Background image fills the entire body.
-          // Positioned.fill(
-          //   child: Image.asset(
-          //     'assets/images/statue_liberty.png',
-          //     fit: BoxFit.cover,
-          //   ),
-          // ),
           ListView.builder(
             itemCount: rights.length,
             itemBuilder: (context, index) {

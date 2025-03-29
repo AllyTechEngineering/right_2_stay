@@ -1,10 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
-import 'package:right_2_stay/enums/bottom_nav_screen.dart';
 import 'package:right_2_stay/models/service_provider_contact_info.dart';
 import 'package:right_2_stay/utilities/database_service.dart';
 import 'package:right_2_stay/utilities/url_launcher_helpers.dart';
-import 'package:right_2_stay/widgets/bottom_nav_bar_with_routing.dart';
+import 'package:right_2_stay/widgets/custom_bottom_nav_bar.dart';
 import 'package:right_2_stay/widgets/custom_drawer_widget.dart';
 import 'package:right_2_stay/widgets/language_toggle_button_widget.dart';
 import 'package:right_2_stay/enums/app_screen.dart';
@@ -59,223 +58,273 @@ class _ViewServiceProvidersScreenState
       appBar: AppBar(
         toolbarHeight: screenHeight * 0.10,
         title: Text(
-          LocalizationUtils.getLocalizedCategoryLabel(
-            widget.providerType,
-            localizations,
-          ),
+          '${LocalizationUtils.getLocalizedCategoryLabel(widget.providerType, localizations)} ${localizations.service_providers}',
+          style: Theme.of(context).textTheme.titleLarge,
+          textAlign: TextAlign.center,
+          maxLines: 3,
+          softWrap: true,
+          overflow: TextOverflow.ellipsis,
         ),
         actions: const [LanguageToggleButton()],
       ),
       drawer: const CustomDrawerWidget(),
-
-      body: Column(
-        children: [
-            Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-            child: Row(
-              children: [
-              Expanded(
-                flex: 3,
-                child: TextField(
-                controller: _zipController,
-                keyboardType: TextInputType.number,
-                maxLength: 5,
-                decoration: InputDecoration(
-                  labelText: localizations.service_enter_zip_code,
-                  hintText: 'e.g. 90210',
-                  border: const OutlineInputBorder(),
-                  errorText: _zipErrorText,
-                  counterText: '',
-                  contentPadding: const EdgeInsets.symmetric(
-                  horizontal: 12,
-                  vertical: 10,
-                  ),
-                ),
-                ),
+      body: SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.all(8.0),
+          child: Column(
+            children: [
+              // SizedBox(height: sizeBoxHeight),
+              Text(
+                localizations.service_enter_zip_code,
+                style: Theme.of(
+                  context,
+                ).textTheme.titleMedium?.copyWith(color: Color(0xFF000000)),
+                textAlign: TextAlign.center,
+                maxLines: 3,
+                softWrap: true,
+                overflow: TextOverflow.ellipsis,
               ),
-              const SizedBox(width: 8),
-              Expanded(
-                flex: 1,
-                child: ElevatedButton(
-                onPressed: () {
-                  final zip = _zipController.text.trim();
-
-                  // ZIP validation
-                  if (zip.isEmpty ||
-                    zip.length != 5 ||
-                    int.tryParse(zip) == null) {
-                  setState(() {
-                    _zipErrorText = localizations.service_invalid_zip_code;
-                  });
-                  return;
-                  }
-
-                  setState(() {
-                  _zipErrorText = null;
-                  _providersFuture = _loadProviders(zip: zip);
-                  });
-                },
-                child: Text(localizations.service_search),
+              Padding(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 16,
+                  vertical: 12,
                 ),
-              ),
-              ],
-            ),
-          ),
-          Expanded(
-            child: FutureBuilder<List<ServiceProviderContactInfo>>(
-              future: _providersFuture,
-              builder: (context, snapshot) {
-                if (snapshot.connectionState == ConnectionState.waiting) {
-                  return const Center(child: CircularProgressIndicator());
-                } else if (snapshot.hasError) {
-                  return Center(
-                    child: Text(
-                      localizations.service_providers_loading_error,
-                      style: Theme.of(context).textTheme.labelLarge?.copyWith(
-                        color: Color(0xFF000000),
-                      ),
-                      textAlign: TextAlign.start,
-                      maxLines: 3,
-                      softWrap: true,
-                      overflow: TextOverflow.ellipsis,
-                    ),
-                  );
-                } else if (!snapshot.hasData || snapshot.data!.isEmpty) {
-                  return Center(
-                    child: Text(
-                      localizations.service_providers_no_results,
-                      style: Theme.of(context).textTheme.labelLarge?.copyWith(
-                        color: const Color(0xFF000000),
-                      ),
-                    ),
-                  );
-                }
-                final providers = snapshot.data!;
-                return ListView.builder(
-                  itemCount: providers.length,
-                  itemBuilder: (context, index) {
-                    final provider = providers[index];
-                    return Card(
-                      margin: const EdgeInsets.symmetric(
-                        horizontal: 12,
-                        vertical: 6,
-                      ),
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(8),
-                      ),
-                      elevation: 3,
-                      child: ListTile(
-                        title: Text(
-                          LocalizationUtils.getLocalizedCategoryLabel(
-                            provider.typeOfBusiness,
-                            localizations,
+                child: Row(
+                  children: [
+                    Expanded(
+                      flex: 3,
+                      child: TextField(
+                        controller: _zipController,
+                        keyboardType: TextInputType.number,
+                        maxLength: 5,
+                        decoration: InputDecoration(
+                          labelText: localizations.service_providers_zip,
+                          hintText: 'e.g. 90210',
+                          border: const OutlineInputBorder(),
+                          errorText: _zipErrorText,
+                          counterText: '',
+                          contentPadding: const EdgeInsets.symmetric(
+                            horizontal: 12,
+                            vertical: 10,
                           ),
-                          style: Theme.of(context).textTheme.labelLarge,
                         ),
-                        subtitle: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            SizedBox(height: 6),
-                            _buildLabelText(
-                              localizations.service_providers_company_name,
-                              provider.companyName,
-                              context,
-                            ),
-                            _buildLabelText(
-                              localizations.service_providers_contact_name,
-                              provider.contactName,
-                              context,
-                            ),
-                            _buildLabelText(
-                              localizations.service_providers_address,
-                              provider.streetAddress,
-                              context,
-                            ),
-                            _buildLabelText(
-                              localizations.service_providers_city,
-                              provider.city,
-                              context,
-                            ),
-                            _buildLabelText(
-                              localizations.service_providers_state,
-                              provider.state,
-                              context,
-                            ),
-                            _buildLabelText(
-                              localizations.service_providers_zip,
-                              provider.zipCode,
-                              context,
-                            ),
-
-                            // Mobile Phone - tappable
-                            GestureDetector(
-                              onTap:
-                                  () => UrlLauncherHelper.launchPhone(
-                                    provider.mobilePhoneNumber,
-                                  ),
-                              child: _buildLabelText(
-                                localizations.service_providers_mobile_phone,
-                                provider.mobilePhoneNumber,
-                                context,
-                              ),
-                            ),
-
-                            // Office Phone - tappable
-                            GestureDetector(
-                              onTap:
-                                  () => UrlLauncherHelper.launchPhone(
-                                    provider.officePhoneNumber,
-                                  ),
-                              child: _buildLabelText(
-                                localizations.service_providers_office_phone,
-                                provider.officePhoneNumber,
-                                context,
-                              ),
-                            ),
-
-                            // Email - tappable
-                            GestureDetector(
-                              onTap:
-                                  () => UrlLauncherHelper.launchEmail(
-                                    provider.emailAddress,
-                                  ),
-                              child: _buildLabelText(
-                                localizations.service_providers_email,
-                                provider.emailAddress,
-                                context,
-                              ),
-                            ),
-
-                            // Website - tappable
-                            GestureDetector(
-                              onTap:
-                                  () => UrlLauncherHelper.launchWebsite(
-                                    provider.websiteUrl,
-                                  ),
-                              child: _buildLabelText(
-                                localizations.service_providers_website,
-                                provider.websiteUrl,
-                                context,
-                              ),
-                            ),
-                          ],
-                        ),
-                        contentPadding: const EdgeInsets.symmetric(
-                          horizontal: 16,
-                          vertical: 12,
-                        ),
-                        isThreeLine: true,
                       ),
+                    ),
+                    const SizedBox(width: 8),
+                    Expanded(
+                      flex: 2,
+                      child: ElevatedButton(
+                        onPressed: () {
+                          final zip = _zipController.text.trim();
+                          // ZIP validation
+                          if (zip.isEmpty ||
+                              zip.length != 5 ||
+                              int.tryParse(zip) == null) {
+                            setState(() {
+                              _zipErrorText =
+                                  localizations.service_invalid_zip_code;
+                            });
+                            return;
+                          }
+                          setState(() {
+                            _zipErrorText = null;
+                            _providersFuture = _loadProviders(zip: zip);
+                          });
+                        },
+                        style: ElevatedButton.styleFrom(
+                          backgroundColor: Color(0xFF148F33), // Button color
+                          padding: EdgeInsets.all(8.0), // Padding
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(
+                              8.0,
+                            ), // Rounded corners
+                          ),
+                        ),
+                        child: Text(
+                          localizations.service_search,
+                          style: Theme.of(context).textTheme.titleMedium
+                              ?.copyWith(color: Colors.white),
+                          textAlign: TextAlign.center,
+                          maxLines: 3,
+                          softWrap: true,
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              Expanded(
+                child: FutureBuilder<List<ServiceProviderContactInfo>>(
+                  future: _providersFuture,
+                  builder: (context, snapshot) {
+                    if (snapshot.connectionState == ConnectionState.waiting) {
+                      return const Center(child: CircularProgressIndicator());
+                    } else if (snapshot.hasError) {
+                      return Center(
+                        child: Text(
+                          localizations.service_providers_loading_error,
+                          style: Theme.of(context).textTheme.labelLarge
+                              ?.copyWith(color: Color(0xFF000000)),
+                          textAlign: TextAlign.start,
+                          maxLines: 3,
+                          softWrap: true,
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                      );
+                    } else if (!snapshot.hasData || snapshot.data!.isEmpty) {
+                      return Center(
+                        child: Text(
+                          localizations.service_providers_no_results,
+                          style: Theme.of(context).textTheme.labelLarge
+                              ?.copyWith(color: const Color(0xFF000000)),
+                        ),
+                      );
+                    }
+                    final providers = snapshot.data!;
+                    return ListView.builder(
+                      itemCount: providers.length,
+                      itemBuilder: (context, index) {
+                        final provider = providers[index];
+                        return Card(
+                          margin: const EdgeInsets.symmetric(
+                            horizontal: 12,
+                            vertical: 6,
+                          ),
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(8),
+                          ),
+                          elevation: 3,
+                          child: ListTile(
+                            title: Text(
+                              '${LocalizationUtils.getLocalizedCategoryLabel(widget.providerType, localizations)} ${localizations.service_providers}',
+                              style: Theme.of(context).textTheme.titleLarge,
+                              textAlign: TextAlign.center,
+                              maxLines: 3,
+                              softWrap: true,
+                              overflow: TextOverflow.ellipsis,
+                            ),
+                            subtitle: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                if (provider.distance != null) ...[
+                                  Padding(
+                                    padding: const EdgeInsets.only(bottom: 6.0),
+                                    child: Text(
+                                      '${provider.distance} mi ${localizations.service_providers_away}',
+                                      style: Theme.of(
+                                        context,
+                                      ).textTheme.labelSmall?.copyWith(
+                                        fontStyle: FontStyle.italic,
+                                        color: Colors.grey[700],
+                                      ),
+                                    ),
+                                  ),
+                                ],
+                                _buildLabelText(
+                                  localizations.service_providers_company_name,
+                                  provider.companyName,
+                                  context,
+                                ),
+                                _buildLabelText(
+                                  localizations.service_providers_contact_name,
+                                  provider.contactName,
+                                  context,
+                                ),
+                                _buildLabelText(
+                                  localizations.service_providers_address,
+                                  provider.streetAddress,
+                                  context,
+                                ),
+                                _buildLabelText(
+                                  localizations.service_providers_city,
+                                  provider.city,
+                                  context,
+                                ),
+                                _buildLabelText(
+                                  localizations.service_providers_state,
+                                  provider.state,
+                                  context,
+                                ),
+                                _buildLabelText(
+                                  localizations.service_providers_zip,
+                                  provider.zipCode,
+                                  context,
+                                ),
+
+                                // Mobile Phone - tappable
+                                GestureDetector(
+                                  onTap:
+                                      () => UrlLauncherHelper.launchPhone(
+                                        provider.mobilePhoneNumber,
+                                      ),
+                                  child: _buildLabelText(
+                                    localizations
+                                        .service_providers_mobile_phone,
+                                    provider.mobilePhoneNumber,
+                                    context,
+                                  ),
+                                ),
+
+                                // Office Phone - tappable
+                                GestureDetector(
+                                  onTap:
+                                      () => UrlLauncherHelper.launchPhone(
+                                        provider.officePhoneNumber,
+                                      ),
+                                  child: _buildLabelText(
+                                    localizations
+                                        .service_providers_office_phone,
+                                    provider.officePhoneNumber,
+                                    context,
+                                  ),
+                                ),
+
+                                // Email - tappable
+                                GestureDetector(
+                                  onTap:
+                                      () => UrlLauncherHelper.launchEmail(
+                                        provider.emailAddress,
+                                      ),
+                                  child: _buildLabelText(
+                                    localizations.service_providers_email,
+                                    provider.emailAddress,
+                                    context,
+                                  ),
+                                ),
+
+                                // Website - tappable
+                                GestureDetector(
+                                  onTap:
+                                      () => UrlLauncherHelper.launchWebsite(
+                                        provider.websiteUrl,
+                                      ),
+                                  child: _buildLabelText(
+                                    localizations.service_providers_website,
+                                    provider.websiteUrl,
+                                    context,
+                                  ),
+                                ),
+                              ],
+                            ),
+                            contentPadding: const EdgeInsets.symmetric(
+                              horizontal: 16,
+                              vertical: 12,
+                            ),
+                            isThreeLine: true,
+                          ),
+                        );
+                      },
                     );
                   },
-                );
-              },
-            ),
+                ),
+              ),
+            ],
           ),
-        ],
+        ),
       ),
-      bottomNavigationBar: BottomNavBarWithRouting(
-        currentScreen: BottomNavScreen.legal,
+      bottomNavigationBar: const CustomBottomNavBar(
+        currentScreen: AppScreen.legal,
       ),
     );
   }

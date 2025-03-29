@@ -101,7 +101,7 @@ class DatabaseService {
         result.map((json) => ServiceProviderContactInfo.fromMap(json)).toList();
 
     // Sort providers alphabetically by city.
-    providers.sort((a, b) => a.city.compareTo(b.city));
+    providers.sort((a, b) => a.state.compareTo(b.state));
     return providers;
   }
 
@@ -182,13 +182,14 @@ class DatabaseService {
       );
       // debugPrint('ZIP data: $zipData');
       if (zipData.isNotEmpty) {
-        // debugPrint('ZIP data found: $zipData');
         final lat = zipData.first['latitude'] as double;
         final lon = zipData.first['longitude'] as double;
-        final distance = _calculateDistance(enteredLat, enteredLon, lat, lon);
-        // debugPrint('Distance: $distance km');
-        withDistance.add({'provider': provider, 'distance': distance});
-        // debugPrint('Provider: $provider, Distance: $distance km');
+        final distanceInMiles =
+            (_calculateDistance(enteredLat, enteredLon, lat, lon) * 0.621371);
+        provider.distance = distanceInMiles.toStringAsFixed(
+          1,
+        ); // ✔️ store as string
+        withDistance.add({'provider': provider, 'distance': distanceInMiles});
       }
     }
 

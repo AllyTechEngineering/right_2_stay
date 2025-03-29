@@ -2,6 +2,7 @@
 
 import 'package:right_2_stay/screens/add_emergency_contacts_screen.dart';
 import 'package:right_2_stay/screens/get_started_screen.dart';
+import 'package:right_2_stay/screens/local_deals_screen.dart';
 import 'package:right_2_stay/screens/srv_prov_menu_screen.dart';
 import 'package:right_2_stay/screens/view_emergency_contacts_screen.dart';
 import 'package:flutter_libphonenumber/flutter_libphonenumber.dart';
@@ -73,7 +74,7 @@ class _MyAppState extends State<MyApp> {
                     '/resources': (context) => LegalHelpScreen(),
                     '/services': (context) => const SrvProvMenuScreen(),
                     '/jobs': (context) => FindJobsScreen(),
-                    '/about': (context) => AboutUsScreen(),
+                    '/localFoodDeals': (context) => LocalDealsScreen(),
                     '/settings': (context) => const SettingsScreen(),
                     '/community': (context) => CommunitySupportScreen(),
                     '/education': (context) => EducationScreen(),

@@ -13,8 +13,9 @@ class ServiceProviderContactInfo {
   final String mobilePhoneNumber;
   final String officePhoneNumber;
   final String emailAddress;
+  String? distance;
 
-  const ServiceProviderContactInfo({
+  ServiceProviderContactInfo({
     this.id,
     required this.typeOfBusiness,
     required this.companyName,
@@ -27,6 +28,7 @@ class ServiceProviderContactInfo {
     required this.mobilePhoneNumber,
     required this.officePhoneNumber,
     required this.emailAddress,
+    this.distance,
   });
 
   ServiceProviderContactInfo copyWith({
@@ -42,6 +44,7 @@ class ServiceProviderContactInfo {
     String? mobilePhoneNumber,
     String? officePhoneNumber,
     String? emailAddress,
+    String? distance,
   }) {
     return ServiceProviderContactInfo(
       id: id ?? this.id,
@@ -56,6 +59,7 @@ class ServiceProviderContactInfo {
       mobilePhoneNumber: mobilePhoneNumber ?? this.mobilePhoneNumber,
       officePhoneNumber: officePhoneNumber ?? this.officePhoneNumber,
       emailAddress: emailAddress ?? this.emailAddress,
+      distance: distance ?? this.distance,
     );
   }
 
@@ -72,6 +76,7 @@ class ServiceProviderContactInfo {
       'mobilePhoneNumber': mobilePhoneNumber,
       'officePhoneNumber': officePhoneNumber,
       'emailAddress': emailAddress,
+      'distance': distance,
     };
     if (id != null) {
       map['id'] = id;
@@ -96,11 +101,7 @@ class ServiceProviderContactInfo {
       mobilePhoneNumber: map['mobilePhoneNumber'] as String? ?? '',
       officePhoneNumber: map['officePhoneNumber'] as String? ?? '',
       emailAddress: map['emailAddress'] as String? ?? '',
+      distance: map['distance'] as String?,
     );
-  }
-
-  @override
-  String toString() {
-    return 'ServiceProviderContactInfo(id: $id, companyName: $companyName)';
   }
 }

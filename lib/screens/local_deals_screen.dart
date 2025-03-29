@@ -1,14 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:lorem_ipsum/lorem_ipsum.dart';
-import 'package:right_2_stay/enums/bottom_nav_screen.dart';
 import 'package:right_2_stay/models/card_detail_model.dart';
+import 'package:right_2_stay/models/local_deals_model.dart';
 import 'package:right_2_stay/screens/card_detail_screen.dart';
 import 'package:right_2_stay/utilities/custom_decorations.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
-import 'package:right_2_stay/widgets/bottom_nav_bar_with_routing.dart';
 import 'package:right_2_stay/widgets/custom_drawer_widget.dart';
 import 'package:right_2_stay/widgets/language_toggle_button_widget.dart';
 import 'package:right_2_stay/enums/app_screen.dart';
+import 'package:right_2_stay/widgets/local_deals_detail.dart';
 
 class LocalDealsScreen extends StatefulWidget {
   const LocalDealsScreen({super.key});
@@ -24,36 +24,96 @@ class LocalDealsScreen extends StatefulWidget {
 
 class _LocalDealsScreenState extends State<LocalDealsScreen> {
   AppScreen currentScreen = AppScreen.resources;
-  final List<CardDetailModel> rights = [
-    CardDetailModel(
-      title: 'You Have Rights',
-      subtitle: 'No Matter Your Status You Have Rights',
-      icon: Icons.gavel,
-      content: LocalDealsScreen.youHaveRights,
+  final List<LocalDealsModel> rights = [
+    LocalDealsModel(
+      title: 'Deal One',
+      description: 'TBD',
+      price: 'TBD',
+      image: 'TBD',
+      icon: Icons.local_grocery_store,
+      expirationDate: 'TBD',
+      location: 'TBD',
+      urlString: 'TBD',
     ),
-    CardDetailModel(
-      title: 'What To Do If',
-      subtitle: 'Immigration Police at Your Door',
-      icon: Icons.home,
-      content: LocalDealsScreen.whatToDoIfOne,
+    LocalDealsModel(
+      title: 'Deal Two',
+      description: 'TBD',
+      price: 'TBD',
+      image: 'TBD',
+      icon: Icons.local_grocery_store,
+      expirationDate: 'TBD',
+      location: 'TBD',
+      urlString: 'TBD',
     ),
-    CardDetailModel(
-      title: 'What To Do If',
-      subtitle: 'Stopped By Immigration or\nPolice While Driving',
-      icon: Icons.directions_car,
-      content: LocalDealsScreen.whatToDoIfTwo,
+    LocalDealsModel(
+      title: 'Deal Three',
+      description: 'TBD',
+      price: 'TBD',
+      image: 'TBD',
+      icon: Icons.local_grocery_store,
+      expirationDate: 'TBD',
+      location: 'TBD',
+      urlString: 'TBD',
     ),
-    CardDetailModel(
-      title: 'What To Do If',
-      subtitle: 'Stopped By Immigration or\nPolice While Outdoors',
-      icon: Icons.park_outlined,
-      content: LocalDealsScreen.whatToDoThree,
+    LocalDealsModel(
+      title: 'Deal Four',
+      description: 'TBD',
+      price: 'TBD',
+      image: 'TBD',
+      icon: Icons.local_grocery_store,
+      expirationDate: 'TBD',
+      location: 'TBD',
+      urlString: 'TBD',
     ),
-    CardDetailModel(
-      title: 'What To Do If',
-      subtitle: 'Immigration or Police Come\nto Your Workplace',
-      icon: Icons.handyman_rounded,
-      content: LocalDealsScreen.whatToDoFour,
+    LocalDealsModel(
+      title: 'Deal Five',
+      description: 'TBD',
+      price: 'TBD',
+      image: 'TBD',
+      icon: Icons.local_grocery_store,
+      expirationDate: 'TBD',
+      location: 'TBD',
+      urlString: 'TBD',
+    ),
+    LocalDealsModel(
+      title: 'Deal Six',
+      description: 'TBD',
+      price: 'TBD',
+      image: 'TBD',
+      icon: Icons.local_grocery_store,
+      expirationDate: 'TBD',
+      location: 'TBD',
+      urlString: 'TBD',
+    ),
+    LocalDealsModel(
+      title: 'Deal Seven',
+      description: 'TBD',
+      price: 'TBD',
+      image: 'TBD',
+      icon: Icons.local_grocery_store,
+      expirationDate: 'TBD',
+      location: 'TBD',
+      urlString: 'TBD',
+    ),
+    LocalDealsModel(
+      title: 'Deal Eight',
+      description: 'TBD',
+      price: 'TBD',
+      image: 'TBD',
+      icon: Icons.local_grocery_store,
+      expirationDate: 'TBD',
+      location: 'TBD',
+      urlString: 'TBD',
+    ),
+    LocalDealsModel(
+      title: 'Deal Nine',
+      description: 'TBD',
+      price: 'TBD',
+      image: 'TBD',
+      icon: Icons.local_grocery_store,
+      expirationDate: 'TBD',
+      location: 'TBD',
+      urlString: 'TBD',
     ),
   ];
 
@@ -66,75 +126,63 @@ class _LocalDealsScreenState extends State<LocalDealsScreen> {
         toolbarHeight: MediaQuery.of(context).size.height * 0.10,
         title: Text(localizations.local_deals_title),
         actions: const [LanguageToggleButton()],
-        // leading: IconButton(
-        //   icon: const Icon(Icons.arrow_back),
-        //   onPressed: () {
-        //     Navigator.pushNamed(context, '/home');
-        //   },
-        // ),
       ),
       drawer: const CustomDrawerWidget(),
-      body: Stack(
-        children: [
-          // Background image fills the entire body.
-          // Positioned.fill(
-          //   child: Image.asset(
-          //     'assets/images/statue_liberty.png',
-          //     fit: BoxFit.cover,
-          //   ),
-          // ),
-          ListView.builder(
-            itemCount: rights.length,
-            itemBuilder: (context, index) {
-              final item = rights[index];
-              return Card(
-                margin: const EdgeInsets.all(8.0),
-                child: Container(
-                  decoration: CustomDecorations.gradientContainer(
-                    isActive: true,
-                  ),
-                  child: ListTile(
-                    leading: Icon(item.icon, size: 40),
-                    title: Text(
-                      item.title,
-                      style: const TextStyle(
-                        fontSize: 16.0,
-                        color: Colors.black,
-                        fontFamily: 'OpenSans',
-                        fontWeight: FontWeight.bold,
-                      ),
-                    ),
-                    subtitle: Text(
-                      item.subtitle,
-                      style: const TextStyle(
-                        fontSize: 16.0,
-                        color: Colors.black,
-                        fontFamily: 'OpenSans',
-                        fontWeight: FontWeight.bold,
-                      ),
-                    ),
-                    trailing: const Icon(Icons.chevron_right),
-                    onTap: () {
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute<CardDetailScreen>(
-                          builder:
-                              (context) => CardDetailScreen(
-                                title: item.title,
-                                subtitle: item.subtitle,
-                                content: item.content,
-                              ),
-                        ),
-                      );
-                    },
-                  ),
-                ),
-              );
-            },
+      body: Padding(
+        padding: const EdgeInsets.all(8.0),
+        child: GridView.builder(
+          itemCount: rights.length,
+          gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+            crossAxisCount: 3,
+            crossAxisSpacing: 8,
+            mainAxisSpacing: 8,
+            childAspectRatio: 0.75,
           ),
-        ],
+          itemBuilder: (context, index) {
+            final deal = rights[index];
+            return GestureDetector(
+              onTap: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute<LocalDealsDetail>(
+                    builder:
+                        (_) => LocalDealsDetail(
+                          title: deal.title,
+                          description: deal.description,
+                          price: deal.price,
+                          image: deal.image,
+                          icon: deal.icon,
+                          expirationDate: deal.expirationDate,
+                          location: deal.location,
+                          urlString: deal.urlString,
+                        ),
+                  ),
+                );
+              },
+              child: Column(
+                children: [
+                  ClipRRect(
+                    borderRadius: BorderRadius.circular(8),
+                    child: SizedBox(
+                      width: double.infinity,
+                      height: 130, // fixed height
+                      child: Image.asset(deal.image, fit: BoxFit.cover),
+                    ),
+                  ),
+                  const SizedBox(height: 4),
+                  Text(
+                    deal.title,
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                    textAlign: TextAlign.center,
+                    style: Theme.of(context).textTheme.labelMedium,
+                  ),
+                ],
+              ),
+            );
+          },
+        ),
       ),
-
     );
   }
 }

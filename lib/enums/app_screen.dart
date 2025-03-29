@@ -1,12 +1,68 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+
 enum AppScreen {
   home,
   addContacts,
-  viewContacts,
   rights,
   legal,
   resources,
-  services,
   jobs,
   settings,
-  getStarted,
+  viewContacts,
+  services,
+}
+
+extension AppScreenExtension on AppScreen {
+  String get route {
+    switch (this) {
+      case AppScreen.home:
+        return '/home';
+      case AppScreen.addContacts:
+        return '/addContacts';
+      case AppScreen.rights:
+        return '/rights';
+      case AppScreen.legal:
+        return '/legal';
+      // case AppScreen.resources:
+      //   return '/resources';
+      default:
+        return '/';
+    }
+  }
+
+  IconData get icon {
+    switch (this) {
+      case AppScreen.home:
+        return Icons.home;
+      case AppScreen.addContacts:
+        return Icons.group_add;
+      case AppScreen.rights:
+        return Icons.shield;
+      case AppScreen.legal:
+        return Icons.gavel;
+      case AppScreen.resources:
+        return Icons.local_library;
+      default:
+        return Icons.circle;
+    }
+  }
+
+  String label(BuildContext context) {
+    final localizations = AppLocalizations.of(context)!;
+    switch (this) {
+      case AppScreen.home:
+        return localizations.drawer_home;
+      case AppScreen.addContacts:
+        return localizations.drawer_add_contacts;
+      case AppScreen.rights:
+        return localizations.drawer_know_your_rights;
+      case AppScreen.legal:
+        return localizations.drawer_legal_help;
+      case AppScreen.resources:
+        return localizations.drawer_resources;
+      default:
+        return '';
+    }
+  }
 }

@@ -6,6 +6,7 @@ import 'package:right_2_stay/utilities/custom_decorations.dart';
 import 'package:right_2_stay/utilities/url_launcher_helpers.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:right_2_stay/widgets/bottom_nav_bar_with_routing.dart';
+import 'package:right_2_stay/widgets/custom_bottom_nav_bar.dart';
 import 'package:right_2_stay/widgets/custom_drawer_widget.dart';
 import 'package:right_2_stay/widgets/language_toggle_button_widget.dart';
 import 'package:right_2_stay/widgets/url_view_widget.dart';
@@ -94,8 +95,8 @@ class _KnowYourRightsScreenState extends State<KnowYourRightsScreen> {
           UrlViewWidget(rights: rights),
         ],
       ),
-      bottomNavigationBar: BottomNavBarWithRouting(
-        currentScreen: BottomNavScreen.rights,
+      bottomNavigationBar: const CustomBottomNavBar(
+        currentScreen: AppScreen.rights,
       ),
     );
   }

@@ -32,20 +32,26 @@ class CustomDrawerWidget extends StatelessWidget {
         title: localizations.drawer_settings,
         route: '/settings',
       ),
+      DrawerItemModel(
+        icon: Icons.local_grocery_store,
+        title: localizations.drawer_food,
+        route: '/localFoodDeals',
+      ),
     ];
 
     // Service provider category items built from constants list
-    final List<DrawerItemModel> categoryDrawerItems = kServiceProviderCategories.map((category) {
-      final localizedTitle = _getLocalizedTitle(localizations, category);
-      final icon = _getCategoryIcon(category);
+    final List<DrawerItemModel> categoryDrawerItems =
+        kServiceProviderCategories.map((category) {
+          final localizedTitle = _getLocalizedTitle(localizations, category);
+          final icon = _getCategoryIcon(category);
 
-      return DrawerItemModel(
-        icon: icon,
-        title: localizedTitle,
-        route: '/viewResources',
-        argument: category,
-      );
-    }).toList();
+          return DrawerItemModel(
+            icon: icon,
+            title: localizedTitle,
+            route: '/viewResources',
+            argument: category,
+          );
+        }).toList();
 
     final allDrawerItems = [...staticDrawerItems, ...categoryDrawerItems];
 
@@ -59,7 +65,10 @@ class CustomDrawerWidget extends StatelessWidget {
               margin: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
               child: ListTile(
                 leading: Icon(item.icon),
-                title: Text(item.title, style: Theme.of(context).textTheme.titleMedium,),
+                title: Text(
+                  item.title,
+                  style: Theme.of(context).textTheme.titleMedium,
+                ),
                 onTap: () {
                   Navigator.pop(context);
 
@@ -67,7 +76,11 @@ class CustomDrawerWidget extends StatelessWidget {
                   if (currentRoute == item.route) return;
 
                   if (item.argument != null) {
-                    Navigator.pushReplacementNamed(context, item.route, arguments: item.argument);
+                    Navigator.pushReplacementNamed(
+                      context,
+                      item.route,
+                      arguments: item.argument,
+                    );
                   } else {
                     Navigator.pushReplacementNamed(context, item.route);
                   }

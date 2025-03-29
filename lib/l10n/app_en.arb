@@ -1232,5 +1232,13 @@
     "service_invalid_zip_code": "Invalid Zip Code",
     "@service_invalid_zip_code": {
         "description": "Label for the invalid zip code error"
+    },
+    "service_providers": "Service Providers",
+    "@service_providers": {
+        "description": "Label for the service providers screen"
+    },
+    "service_providers_away": "away",
+    "@service_providers_away": {
+        "description": "Text to show distance from user to provider"
     }
 }

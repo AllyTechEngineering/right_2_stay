@@ -5,6 +5,7 @@ import 'package:right_2_stay/models/emergency_contacts_model.dart';
 import 'package:right_2_stay/utilities/emergency_contacts_services.dart';
 import 'package:right_2_stay/widgets/contact_success_dialog.dart';
 import 'package:right_2_stay/widgets/bottom_nav_bar_with_routing.dart';
+import 'package:right_2_stay/widgets/custom_bottom_nav_bar.dart';
 import 'package:right_2_stay/widgets/custom_drawer_widget.dart';
 import 'package:right_2_stay/widgets/language_toggle_button_widget.dart';
 import 'package:right_2_stay/widgets/phone_number_input_with_country.dart';
@@ -186,8 +187,8 @@ class _ContactsScreenState extends State<AddEmergencyContactsScreen> {
           ),
         ),
       ),
-      bottomNavigationBar: BottomNavBarWithRouting(
-        currentScreen: BottomNavScreen.addContacts,
+      bottomNavigationBar: const CustomBottomNavBar(
+        currentScreen: AppScreen.addContacts,
       ),
     );
   } // // Contact Fields Form

@@ -7,6 +7,7 @@ import 'package:right_2_stay/utilities/emergency_contacts_services.dart';
 import 'package:right_2_stay/widgets/call_to_action_buttons.dart';
 import 'package:right_2_stay/widgets/consular_office_card.dart';
 import 'package:right_2_stay/widgets/bottom_nav_bar_with_routing.dart';
+import 'package:right_2_stay/widgets/custom_bottom_nav_bar.dart';
 import 'package:right_2_stay/widgets/custom_drawer_widget.dart';
 import 'package:right_2_stay/widgets/emergency_lifeline_card.dart';
 import 'package:right_2_stay/widgets/know_your_rights_card.dart';
@@ -337,8 +338,8 @@ class _HomeScreenState extends State<HomeScreen> {
           ),
         ),
       ),
-      bottomNavigationBar: BottomNavBarWithRouting(
-        currentScreen: BottomNavScreen.home,
+      bottomNavigationBar: const CustomBottomNavBar(
+        currentScreen: AppScreen.home,
       ),
     );
   }
