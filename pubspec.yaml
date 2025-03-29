@@ -80,6 +80,17 @@ flutter:
     - assets/images/flag.png
     - assets/images/nature.png
     - assets/images/kyr_card.jpg
+    - assets/images/burrito.png
+    - assets/images/fruit_salad.png
+    - assets/images/hamburger.png
+    - assets/images/hotdog.png
+    - assets/images/pizza.png
+    - assets/images/ramen.png
+    - assets/images/shushi.png
+    - assets/images/smoothies.png
+    - assets/images/taco.png
+
+
   # The following line ensures that the Material Icons font is
   # included with your application, so that you can use the icons in
   # the material Icons class.

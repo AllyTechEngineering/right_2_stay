@@ -23,7 +23,7 @@ class CustomBottomNavBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     const selectedColor = Color(0xFF475FBE); // green
-    const unselectedColor = Color(0xFFBBC5EB);
+    const unselectedColor = Color(0xFF8697D4);
     final double screenWidth = MediaQuery.of(context).size.width;
     // final double screenHeight = MediaQuery.of(context).size.height;
     // final sizeBoxHeight = screenHeight * 0.01;

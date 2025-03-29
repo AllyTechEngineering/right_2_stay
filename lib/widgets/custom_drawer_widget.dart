@@ -34,7 +34,7 @@ class CustomDrawerWidget extends StatelessWidget {
       ),
       DrawerItemModel(
         icon: Icons.local_grocery_store,
-        title: localizations.drawer_food,
+        title: localizations.drawer_local_deals,
         route: '/localFoodDeals',
       ),
     ];

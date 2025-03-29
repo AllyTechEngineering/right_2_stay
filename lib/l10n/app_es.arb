@@ -1165,6 +1165,11 @@
         "description": "Etiqueta del menú lateral para servicios de transporte.",
         "type": "text"
     },
+    "drawer_local_deals": "Ofertas locales",
+    "@drawer_local_deals": {
+        "description": "Etiqueta del artículo del cajón para ofertas locales.",
+        "type": "text"
+    },
     "share_app_msg": "Descubre la app MyRightToStay. Te ayuda a mantenerte seguro e informado. Descárgala aquí: https://apps.apple.com/us/app/sailboat-racing-signals/id6474488492",
     "@share_app_msg": {
         "description": "Mensaje para compartir el enlace de la app"

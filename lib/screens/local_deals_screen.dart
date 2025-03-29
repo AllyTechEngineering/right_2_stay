@@ -5,6 +5,7 @@ import 'package:right_2_stay/models/local_deals_model.dart';
 import 'package:right_2_stay/screens/card_detail_screen.dart';
 import 'package:right_2_stay/utilities/custom_decorations.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import 'package:right_2_stay/widgets/custom_bottom_nav_bar.dart';
 import 'package:right_2_stay/widgets/custom_drawer_widget.dart';
 import 'package:right_2_stay/widgets/language_toggle_button_widget.dart';
 import 'package:right_2_stay/enums/app_screen.dart';
@@ -26,94 +27,94 @@ class _LocalDealsScreenState extends State<LocalDealsScreen> {
   AppScreen currentScreen = AppScreen.resources;
   final List<LocalDealsModel> rights = [
     LocalDealsModel(
-      title: 'Deal One',
-      description: 'TBD',
-      price: 'TBD',
-      image: 'TBD',
-      icon: Icons.local_grocery_store,
-      expirationDate: 'TBD',
-      location: 'TBD',
-      urlString: 'TBD',
+      title: 'Burrito Deal',
+      description: 'Buy one burrito, get one free',
+      price: '\$5.99',
+      image: 'assets/images/burrito.png',
+      icon: Icons.restaurant,
+      expirationDate: '5-30-25',
+      location: 'Los Angeles, CA',
+      urlString: 'https://www.clipp.com/restaurants-and-food',
     ),
     LocalDealsModel(
-      title: 'Deal Two',
-      description: 'TBD',
-      price: 'TBD',
-      image: 'TBD',
-      icon: Icons.local_grocery_store,
-      expirationDate: 'TBD',
-      location: 'TBD',
-      urlString: 'TBD',
+      title: 'Fruit Salad Deal',
+      description: 'Buy one fruit salad, get one free',
+      price: '\$3.99',
+      image: 'assets/images/fruit_salad.png',
+      icon: Icons.restaurant,
+      expirationDate: '5-30-25',
+      location: 'Los Angeles, CA',
+      urlString: 'https://www.clipp.com/restaurants-and-food',
     ),
     LocalDealsModel(
-      title: 'Deal Three',
-      description: 'TBD',
-      price: 'TBD',
-      image: 'TBD',
-      icon: Icons.local_grocery_store,
-      expirationDate: 'TBD',
-      location: 'TBD',
-      urlString: 'TBD',
+      title: 'Hamburger Deal',
+      description: 'Jumbo burger with fries',
+      price: '\$7.99',
+      image: 'assets/images/hamburger.png',
+      icon: Icons.restaurant,
+      expirationDate: '5-30-25',
+      location: 'Houston, TX',
+      urlString: 'https://www.clipp.com/restaurants-and-food',
     ),
     LocalDealsModel(
-      title: 'Deal Four',
-      description: 'TBD',
-      price: 'TBD',
-      image: 'TBD',
-      icon: Icons.local_grocery_store,
-      expirationDate: 'TBD',
-      location: 'TBD',
-      urlString: 'TBD',
+      title: 'Hot Dog Deal',
+      description: 'Juicy hot dog with fries',
+      price: '\$4.99',
+      image: 'assets/images/hotdog.png',
+      icon: Icons.restaurant,
+      expirationDate: '5-30-25',
+      location: 'San Francisco, CA',
+      urlString: 'https://www.clipp.com/restaurants-and-food',
     ),
     LocalDealsModel(
-      title: 'Deal Five',
-      description: 'TBD',
-      price: 'TBD',
-      image: 'TBD',
-      icon: Icons.local_grocery_store,
-      expirationDate: 'TBD',
-      location: 'TBD',
-      urlString: 'TBD',
+      title: 'Medium Pizza Deal',
+      description: 'Pepperoni pizza with 2 toppings',
+      price: '\$9.99',
+      image: 'assets/images/pizza.png',
+      icon: Icons.restaurant,
+      expirationDate: '5-30-25',
+      location: 'New York, NY',
+      urlString: 'https://www.clipp.com/restaurants-and-food',
     ),
     LocalDealsModel(
-      title: 'Deal Six',
-      description: 'TBD',
-      price: 'TBD',
-      image: 'TBD',
-      icon: Icons.local_grocery_store,
-      expirationDate: 'TBD',
-      location: 'TBD',
-      urlString: 'TBD',
+      title: 'Ramen Deal',
+      description: 'Delicious ramen with 2 toppings',
+      price: '\$8.99',
+      image: 'assets/images/ramen.png',
+      icon: Icons.restaurant,
+      expirationDate: '6-30-25',
+      location: 'Seattle, WA',
+      urlString: 'https://www.clipp.com/restaurants-and-food',
     ),
     LocalDealsModel(
-      title: 'Deal Seven',
-      description: 'TBD',
-      price: 'TBD',
-      image: 'TBD',
-      icon: Icons.local_grocery_store,
-      expirationDate: 'TBD',
-      location: 'TBD',
-      urlString: 'TBD',
+      title: 'Sushi Deal',
+      description: 'Sushi platter with 2 rolls',
+      price: '\$12.99',
+      image: 'assets/images/shushi.png',
+      icon: Icons.restaurant,
+      expirationDate: '7-30-25',
+      location: 'Miami, FL',
+      urlString: 'https://www.clipp.com/restaurants-and-food',
     ),
     LocalDealsModel(
-      title: 'Deal Eight',
-      description: 'TBD',
-      price: 'TBD',
-      image: 'TBD',
-      icon: Icons.local_grocery_store,
-      expirationDate: 'TBD',
-      location: 'TBD',
-      urlString: 'TBD',
+      title: 'Mango Smoothie Deal',
+      description: 'Refreshing mango smoothie',
+      price: '\$3.99',
+      image: 'assets/images/smoothies.png',
+      icon: Icons.restaurant,
+      expirationDate: '8-30-25',
+      location: 'Chicago, IL',
+      urlString: 'https://www.clipp.com/restaurants-and-food',
     ),
     LocalDealsModel(
-      title: 'Deal Nine',
-      description: 'TBD',
-      price: 'TBD',
-      image: 'TBD',
-      icon: Icons.local_grocery_store,
-      expirationDate: 'TBD',
-      location: 'TBD',
-      urlString: 'TBD',
+      title: 'Taco Deal',
+      description: 'Taco platter with 3 tacos',
+      price: '\$6.99',
+      image: 'assets/images/taco.png',
+      icon: Icons.restaurant,
+      expirationDate: '9-30-25',
+      location: 'Austin, TX',
+      urlString: 'https://www.clipp.com/restaurants-and-food',
     ),
   ];
 
@@ -121,67 +122,80 @@ class _LocalDealsScreenState extends State<LocalDealsScreen> {
   Widget build(BuildContext context) {
     final localizations = AppLocalizations.of(context)!;
     final double screenWidth = MediaQuery.of(context).size.width;
+    final double screenHeight = MediaQuery.of(context).size.height;
+    final sizeBoxHeight = screenHeight * 0.01;
     return Scaffold(
       appBar: AppBar(
         toolbarHeight: MediaQuery.of(context).size.height * 0.10,
-        title: Text(localizations.local_deals_title),
+        title: Text(localizations.drawer_local_deals),
         actions: const [LanguageToggleButton()],
       ),
       drawer: const CustomDrawerWidget(),
-      body: Padding(
-        padding: const EdgeInsets.all(8.0),
-        child: GridView.builder(
-          itemCount: rights.length,
-          gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-            crossAxisCount: 3,
-            crossAxisSpacing: 8,
-            mainAxisSpacing: 8,
-            childAspectRatio: 0.75,
-          ),
-          itemBuilder: (context, index) {
-            final deal = rights[index];
-            return GestureDetector(
-              onTap: () {
-                Navigator.push(
-                  context,
-                  MaterialPageRoute<LocalDealsDetail>(
-                    builder:
-                        (_) => LocalDealsDetail(
-                          title: deal.title,
-                          description: deal.description,
-                          price: deal.price,
-                          image: deal.image,
-                          icon: deal.icon,
-                          expirationDate: deal.expirationDate,
-                          location: deal.location,
-                          urlString: deal.urlString,
-                        ),
+      body: SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.all(8.0),
+          child: GridView.builder(
+            itemCount: rights.length,
+            gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+              crossAxisCount: 3,
+              crossAxisSpacing: 8,
+              mainAxisSpacing: 8,
+              childAspectRatio: 0.75,
+            ),
+            itemBuilder: (context, index) {
+              final deal = rights[index];
+              return ElevatedButton(
+                style: ElevatedButton.styleFrom(
+                  elevation: 4,
+                  backgroundColor: Colors.white,
+                  padding: const EdgeInsets.all(8),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(12),
                   ),
-                );
-              },
-              child: Column(
-                children: [
-                  ClipRRect(
-                    borderRadius: BorderRadius.circular(8),
-                    child: SizedBox(
-                      width: double.infinity,
-                      height: 130, // fixed height
-                      child: Image.asset(deal.image, fit: BoxFit.cover),
+                ),
+                onPressed: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute<LocalDealsDetail>(
+                      builder:
+                          (_) => LocalDealsDetail(
+                            title: deal.title,
+                            description: deal.description,
+                            price: deal.price,
+                            image: deal.image,
+                            icon: deal.icon,
+                            expirationDate: deal.expirationDate,
+                            location: deal.location,
+                            urlString: deal.urlString,
+                          ),
                     ),
-                  ),
-                  const SizedBox(height: 4),
-                  Text(
-                    deal.title,
-                    maxLines: 2,
-                    overflow: TextOverflow.ellipsis,
-                    textAlign: TextAlign.center,
-                    style: Theme.of(context).textTheme.labelMedium,
-                  ),
-                ],
-              ),
-            );
-          },
+                  );
+                },
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    SizedBox(
+                      width: screenWidth * 0.2, // fixed width
+                      height: screenHeight * 0.1,
+                      child: Image.asset(deal.image, fit: BoxFit.contain),
+                    ),
+                    SizedBox(height: sizeBoxHeight),
+                    Text(
+                      deal.title,
+                      textAlign: TextAlign.center,
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                      style: Theme.of(context).textTheme.labelMedium,
+                    ),
+                  ],
+                ),
+              );
+            },
+          ),
         ),
+      ),
+      bottomNavigationBar: const CustomBottomNavBar(
+        currentScreen: AppScreen.settings,
       ),
     );
   }
