@@ -10,6 +10,11 @@ class CallToActionButtons extends StatelessWidget {
   Widget build(BuildContext context) {
     final localizations = AppLocalizations.of(context)!;
     final double screenWidth = MediaQuery.of(context).size.width;
+    final double screenHeight = MediaQuery.of(context).size.height;
+    final sizeBoxHeight = screenHeight * 0.01;
+    // final sizedBoxWidth = screenWidth * 0.01;
+    double iconSize = screenWidth * 0.055;
+    iconSize = iconSize.clamp(18.0, 26.0);
     return Padding(
       padding: EdgeInsets.all(screenWidth * 0.005), // Outer padding
       child: Column(
@@ -33,13 +38,17 @@ class CallToActionButtons extends StatelessWidget {
               child: Text(
                 //Get Started Now
                 localizations.call_to_action_content_1,
-                style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                  color: Colors.white, // Text color
-                ),
+                style: Theme.of(
+                  context,
+                ).textTheme.titleMedium?.copyWith(color: Colors.white),
+                textAlign: TextAlign.center,
+                maxLines: 3,
+                softWrap: true,
+                overflow: TextOverflow.ellipsis,
               ),
             ),
           ),
-          SizedBox(height: 8), // Space between buttons
+          SizedBox(height: sizeBoxHeight), // Space between buttons
           // Secondary "Share This App" Button (Outlined)
           SizedBox(
             width: double.infinity, // Full width
@@ -54,6 +63,7 @@ class CallToActionButtons extends StatelessWidget {
               icon: Icon(
                 Icons.share,
                 color: const Color(0xFF06599C),
+                size: iconSize,
               ), // Left icon
               label: Text(
                 //Help Someone Stay Safe - Share this App
@@ -62,6 +72,9 @@ class CallToActionButtons extends StatelessWidget {
                   color: Color(0xFF1D7AC7), // Text color
                 ),
                 textAlign: TextAlign.center,
+                maxLines: 3,
+                softWrap: true,
+                overflow: TextOverflow.ellipsis,
               ),
               style: ElevatedButton.styleFrom(
                 padding: EdgeInsets.all(8.0), // Padding

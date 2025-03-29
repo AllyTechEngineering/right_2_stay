@@ -308,7 +308,7 @@
     "@no_providers_found": {
         "description": "Mensaje mostrado cuando no hay proveedores que coincidan con los filtros"
     },
-    "service_type_legal": "Legal",
+    "service_type_legal": "Asistencia Legal",
     "@service_type_legal": {
         "description": "Etiqueta para el servicio de tipo legal"
     },
@@ -339,6 +339,18 @@
     "service_type_immigration": "Inmigración",
     "@service_type_immigration": {
         "description": "Etiqueta para servicios de inmigración"
+    },
+    "service_type_healthcare": "Salud",
+    "@service_type_healthcare": {
+        "description": "Etiqueta para el tipo de servicio: servicios de salud"
+    },
+    "service_type_education": "Educación",
+    "@service_type_education": {
+        "description": "Etiqueta para el tipo de servicio: servicios de educación"
+    },
+    "service_type_transportation": "Transporte",
+    "@service_type_transportation": {
+        "description": "Etiqueta para el tipo de servicio: servicios de transporte"
     },
     "label_type_of_business": "Tipo de Negocio",
     "@label_type_of_business": {
@@ -1160,5 +1172,53 @@
     "share_app_title": "Mantente seguro con la app MyRightToStay",
     "@share_app_title": {
         "description": "Título para compartir la app"
+    },
+    "service_providers_loading_error": "Error al cargar proveedores de servicios",
+    "@service_providers_loading_error": {
+        "description": "Mensaje de error al cargar proveedores de servicios"
+    },
+    "service_providers_no_results": "No se encontraron proveedores de servicios",
+    "@service_providers_no_results": {
+        "description": "Mensaje de que no se encontraron proveedores de servicios"
+    },
+    "service_providers_company_name": "Nombre de la empresa:",
+    "@service_providers_company_name": {
+        "description": "Etiqueta para el campo del nombre de la empresa"
+    },
+    "service_providers_contact_name": "Nombre del contacto:",
+    "@service_providers_contact_name": {
+        "description": "Etiqueta para el campo del nombre de la empresa"
+    },
+    "service_providers_address": "Dirección:",
+    "@service_providers_address": {
+        "description": "Etiqueta para el campo de dirección"
+    },
+    "service_providers_city": "Ciudad:",
+    "@service_providers_city": {
+        "description": "Etiqueta para el campo de ciudad"
+    },
+    "service_providers_state": "Provincia:",
+    "@service_providers_state": {
+        "description": "Etiqueta para el campo de provincia"
+    },
+    "service_providers_zip": "Código postal:",
+    "@service_providers_zip": {
+        "description": "Etiqueta del campo zip"
+    },
+    "service_providers_mobile_phone": "Teléfono móvil:",
+    "@service_providers_mobile_phone": {
+        "description": "Etiqueta del campo teléfono móvil"
+    },
+    "service_providers_office_phone": "Teléfono de la oficina:",
+    "@service_providers_office_phone": {
+        "description": "Etiqueta del campo teléfono móvil"
+    },
+    "service_providers_email": "Correo electrónico",
+    "@service_providers_email": {
+        "description": "Etiqueta del campo correo electrónico"
+    },
+    "service_providers_website": "Sitio web",
+    "@service_providers_website": {
+        "description": "Etiqueta del campo sitio web"
     }
 }

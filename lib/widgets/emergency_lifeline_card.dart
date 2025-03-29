@@ -47,7 +47,7 @@ class EmergencyLifeline extends StatelessWidget {
                       maxLines: 3,
                       softWrap: true,
                       overflow:
-                          TextOverflow.ellipsis, // Ensures text wraps properly
+                          TextOverflow.ellipsis, 
                     ),
                   ),
                 ],

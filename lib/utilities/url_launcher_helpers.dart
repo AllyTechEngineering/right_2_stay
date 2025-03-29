@@ -30,6 +30,7 @@ class UrlLauncherHelper {
 
   /// Launches the default email client with a mailto link.
   static Future<void> launchEmail(String email) async {
+    debugPrint('Launching email: $email');
     final Uri emailUri = Uri(
       scheme: 'mailto',
       path: email,
@@ -43,6 +44,7 @@ class UrlLauncherHelper {
 
   /// Launches the phone dialer with the given phone number.
   static Future<void> launchPhone(String phoneNumber) async {
+    debugPrint('Launching phone: $phoneNumber');
     final Uri telUri = Uri(
       scheme: 'tel',
       path: phoneNumber,
