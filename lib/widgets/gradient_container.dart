@@ -13,7 +13,7 @@ class AdaptiveGradientContainer extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final localizations = AppLocalizations.of(context)!;
+    //final localizations = AppLocalizations.of(context)!;
     final double screenWidth = MediaQuery.of(context).size.width;
     // Get the screen width using MediaQuery
     // Use 90% of the screen width for the container

@@ -1,12 +1,10 @@
 import 'package:auto_size_text/auto_size_text.dart';
 import 'package:flutter/material.dart';
-import 'package:right_2_stay/enums/bottom_nav_screen.dart';
 import 'package:right_2_stay/utilities/custom_decorations.dart';
 import 'package:right_2_stay/utilities/emergency_contact_dialog.dart';
 import 'package:right_2_stay/utilities/emergency_contacts_services.dart';
 import 'package:right_2_stay/widgets/call_to_action_buttons.dart';
 import 'package:right_2_stay/widgets/consular_office_card.dart';
-import 'package:right_2_stay/widgets/bottom_nav_bar_with_routing.dart';
 import 'package:right_2_stay/widgets/custom_bottom_nav_bar.dart';
 import 'package:right_2_stay/widgets/custom_drawer_widget.dart';
 import 'package:right_2_stay/widgets/emergency_lifeline_card.dart';
@@ -49,289 +47,16 @@ class _HomeScreenState extends State<HomeScreen> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.center,
               children: [
-                Container(
-                  width: screenWidth * .98,
-                  // height: screenHeight * 0.10,
-                  decoration: CustomDecorations.gradientContainer(
-                    isActive: true,
-                  ),
-                  child: Padding(
-                    padding: const EdgeInsets.all(4.0),
-                    child: Row(
-                      crossAxisAlignment: CrossAxisAlignment.center,
-                      mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                      children: [
-                        SizedBox(width: 10.0),
-                        Icon(
-                          Icons.balance,
-                          size: iconSize * 1.5,
-                          color: Colors.black,
-                        ),
-                        SizedBox(width: 10.0),
-                        Expanded(
-                          //Know your rights. Explore your options. One touch, instant protection.
-                          child: Text(
-                            localizations.kyr_home_screen_title,
-                            style: Theme.of(context).textTheme.titleMedium,
-                            softWrap: true,
-                            textAlign: TextAlign.center,
-                            maxLines: 3,
-                            overflow: TextOverflow.ellipsis,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                ),
+                KyrWidget(screenWidth: screenWidth, iconSize: iconSize, localizations: localizations),
                 SizedBox(height: 10.0),
-                Container(
-                  width: screenWidth * .98,
-                  padding: EdgeInsets.all(4.0),
-                  // Adds space inside the container
-                  decoration: BoxDecoration(color: Color(0xffF8FAFC)),
-                  child: Text(
-                    //Stay Safe. Stay Informed. Get Help When You Need It.
-                    localizations.mrts_home_screen_safe_title,
-                    style: Theme.of(
-                      context,
-                    ).textTheme.bodyMedium?.copyWith(color: Color(0xFF2C9A3B)),
-                    textAlign: TextAlign.center,
-                  ),
-                ),
+                StaySafeWidget(screenWidth: screenWidth, localizations: localizations),
                 // SizedBox(height: 10.0),
-                Container(
-                  width: screenWidth * .95,
-                  padding: EdgeInsets.all(
-                    8.0,
-                  ), // Adds space inside the container
-                  decoration: BoxDecoration(color: Color(0xffF8FAFC)),
-                  child: AutoSizeText(
-                    //MyRightToStay is a vital resource for immigrants, providing instant access to legal resources, emergency contacts, and local support—all 100% private and secure.
-                    localizations.mrts_home_screen_title,
-                    style: Theme.of(
-                      context,
-                    ).textTheme.bodySmall?.copyWith(color: Color(0xFF000000)),
-                    textAlign: TextAlign.center,
-                    maxLines: 3,
-                    minFontSize: 10,
-                    stepGranularity: 1,
-                    overflow: TextOverflow.ellipsis,
-                  ),
-                ),
-                Stack(
-                  alignment: Alignment.center,
-                  children: [
-                    Material(
-                      shape: CircleBorder(), // Keeps it circular
-                      elevation: 8.0, // Controls the shadow effect
-                      shadowColor: Colors.black, // Shadow color
-                      child: Container(
-                        width: buttonSize,
-                        height: buttonSize,
-                        decoration: BoxDecoration(
-                          shape: BoxShape.circle,
-                          gradient: RadialGradient(
-                            colors: [
-                              const Color.fromARGB(255, 234, 144, 144),
-                              const Color.fromARGB(255, 176, 3, 3),
-                            ], // Adjust gradient colors
-                            center: Alignment.center,
-                            radius: 0.4, // Adjust spread of gradient
-                          ),
-                        ),
-                      ),
-                    ),
-                    ElevatedButton(
-                      onPressed: () async {
-                        final service = EmergencyContactsService();
-                        final contacts = await service.getAllContacts();
-
-                        if (context.mounted) {
-                          showDialog<EmergencyContactDialog>(
-                            context: context,
-                            builder:
-                                (context) =>
-                                    EmergencyContactDialog(contacts: contacts),
-                          );
-                        }
-                      },
-                      style: ElevatedButton.styleFrom(
-                        shape: CircleBorder(),
-                        padding: EdgeInsets.all(8.0),
-                        backgroundColor:
-                            Colors.transparent, // Transparent to show gradient
-                        shadowColor:
-                            Colors.transparent, // Remove ElevatedButton shadow
-                      ),
-                      child: AutoSizeText(
-                        //DON'T\nDEPORT\nME
-                        localizations.do_not_deport_me_title,
-                        style: Theme.of(context).textTheme.titleSmall?.copyWith(
-                          color: Colors.white,
-                          height: 1.2,
-                        ),
-                        textAlign: TextAlign.center,
-                        maxLines: 3,
-                        minFontSize: 10,
-                        stepGranularity: 1,
-                        overflow: TextOverflow.ellipsis,
-                      ),
-                    ),
-                  ],
-                ),
+                MrtsWidget(screenWidth: screenWidth, localizations: localizations),
+                DndmRoundButtonWidget(buttonSize: buttonSize, localizations: localizations),
                 SizedBox(height: 10.0),
-                Container(
-                  width: double.infinity,
-                  padding: EdgeInsets.symmetric(
-                    vertical: 16.0,
-                    horizontal: 20.0,
-                  ),
-                  decoration: CustomDecorations.gradientContainer(
-                    isActive: true,
-                  ),
-                  child: Column(
-                    children: [
-                      Text(
-                        //You Are Already Started. No Signup, No Fees, No Information Tracking.
-                        localizations.mrts_home_screen_content_1,
-                        style: Theme.of(context).textTheme.titleMedium
-                            ?.copyWith(color: Color(0xFF2C9A3B)),
-                        softWrap: true, // Ensures text wraps properly
-                        maxLines: 3,
-                        overflow: TextOverflow.ellipsis,
-                        textAlign: TextAlign.left,
-                      ),
-                      SizedBox(height: 10.0),
-                      Text.rich(
-                        TextSpan(
-                          style:
-                              Theme.of(
-                                context,
-                              ).textTheme.bodyMedium, // Default style
-                          children: [
-                            TextSpan(
-                              // You
-                              text: localizations.mrts_home_screen_content_2,
-                              style: Theme.of(context).textTheme.bodySmall
-                                  ?.copyWith(color: Color(0xFF000000)),
-                            ), // Normal text
-                            TextSpan(
-                              //don't need to create an account
-                              text:
-                                  localizations
-                                      .mrts_home_screen_content_3, // Bold part
-                              style: Theme.of(
-                                context,
-                              ).textTheme.bodySmall?.copyWith(
-                                color: Color(0xFF058507),
-                                fontWeight: FontWeight.bold,
-                              ),
-                            ),
-                            TextSpan(
-                              //to start using MyRightToStay. Just choose where you want to go next:
-                              text: localizations.mrts_home_screen_content_4,
-                              style: Theme.of(context).textTheme.bodySmall
-                                  ?.copyWith(color: Color(0xFF000000)),
-                            ), // Normal text
-                          ],
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
+                YouAreAlreadyWidget(localizations: localizations),
                 SizedBox(height: 10.0),
-
-                /// Main Elevated Container
-                Container(
-                  width: double.infinity, // Full width
-                  padding: EdgeInsets.all(4.0), // Adaptive padding
-                  decoration: BoxDecoration(
-                    gradient: LinearGradient(
-                      colors: [
-                        Color(0xFFEAF6EC),
-                        Colors.white,
-                        Color(0xFFEAF6EC),
-                      ],
-                      stops: [0.0, 0.5, 1.0],
-                      begin: Alignment.centerLeft,
-                      end: Alignment.centerRight,
-                    ),
-                    borderRadius: BorderRadius.circular(8),
-                    boxShadow: [
-                      BoxShadow(
-                        color: Colors.black.withAlpha(
-                          90,
-                        ), // Replaces withOpacity
-                        offset: const Offset(4, 4),
-                        blurRadius: 3,
-                      ),
-                    ],
-                  ), // BoxDecoration
-                  child: Column(
-                    children: [
-                      Container(
-                        width:
-                            double.infinity, // Makes the container responsive
-                        margin: EdgeInsets.symmetric(
-                          vertical: screenWidth * 0.02,
-                        ), // Responsive spacing
-                        padding: EdgeInsets.symmetric(
-                          horizontal:
-                              screenWidth *
-                              0.03, // Responsive left-right padding
-                          vertical:
-                              screenWidth *
-                              0.02, // Responsive top-bottom padding
-                        ), // EdgeInsets
-                        child: Column(
-                          children: [
-                            Row(
-                              mainAxisAlignment: MainAxisAlignment.start,
-                              children: [
-                                Icon(
-                                  Icons.shield_outlined,
-                                  size: iconSize * 1.5,
-                                  color: Colors.blue,
-                                ),
-                                SizedBox(width: 5),
-                                Flexible(
-                                  child: Text(
-                                    //How It Works - Stay Safe. Stay Informed. Stay in Control.
-                                    localizations.mrts_home_screen_content_5,
-                                    style:
-                                        Theme.of(context).textTheme.titleMedium,
-                                    softWrap:
-                                        true, // Ensures text wraps properly
-                                    maxLines: 3,
-                                    overflow: TextOverflow.ellipsis,
-                                    textAlign: TextAlign.left,
-                                  ),
-                                ),
-                              ],
-                            ),
-                            SizedBox(height: 10.0),
-                            Text(
-                              //MyRightToStay gives you instant access to emergency alerts, legal resources, and consular support—without tracking, fees, or sign-ups. Here's how you can use it to protect yourself.
-                              localizations.mrts_home_screen_content_6,
-                              style: Theme.of(context).textTheme.bodySmall,
-                            ),
-                          ],
-                        ),
-                      ),
-                      EmergencyLifeline(),
-                      SizedBox(height: 10.0),
-                      ConsularOfficeCard(),
-                      SizedBox(height: 10.0),
-                      KnowYourRightsCard(),
-                      SizedBox(height: 10.0),
-                      LiveSupportCard(),
-                      SizedBox(height: 10.0),
-                      PrivateSecureCard(),
-                      SizedBox(height: 10.0),
-                      CallToActionButtons(),
-                    ], // Column children
-                  ), // Column
-                ),
+                MainContainerWidget(screenWidth: screenWidth, iconSize: iconSize, localizations: localizations),
                 // Main Elevated Container
               ],
             ),
@@ -343,31 +68,418 @@ class _HomeScreenState extends State<HomeScreen> {
       ),
     );
   }
+}
 
-  Container customContainerDualText(
-    BuildContext context,
-    AppLocalizations localizations,
-  ) {
+class MainContainerWidget extends StatelessWidget {
+  const MainContainerWidget({
+    super.key,
+    required this.screenWidth,
+    required this.iconSize,
+    required this.localizations,
+  });
+
+  final double screenWidth;
+  final double iconSize;
+  final AppLocalizations localizations;
+
+  @override
+  Widget build(BuildContext context) {
     return Container(
-      width: MediaQuery.of(context).size.width * .95,
-      padding: EdgeInsets.symmetric(vertical: 16.0, horizontal: 20.0),
-      decoration: CustomDecorations.gradientContainer(isActive: true),
+      width: double.infinity,
+      padding: EdgeInsets.all(4.0),
+      decoration: BoxDecoration(
+        gradient: LinearGradient(
+          colors: [
+            Color(0xFFEAF6EC),
+            Colors.white,
+            Color(0xFFEAF6EC),
+          ],
+          stops: [0.0, 0.5, 1.0],
+          begin: Alignment.centerLeft,
+          end: Alignment.centerRight,
+        ),
+        borderRadius: BorderRadius.circular(8),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withAlpha(
+              90,
+            ), // Replaces withOpacity
+            offset: const Offset(4, 4),
+            blurRadius: 3,
+          ),
+        ],
+      ), // BoxDecoration
       child: Column(
         children: [
-          Text(
-            //color: const Color(0xFF340AA8),
-            localizations.mrts_home_screen_content_5,
-            style: Theme.of(context).textTheme.titleMedium?.copyWith(
-              color: Color(0xFF340AA8),
-              fontWeight: FontWeight.normal,
-            ),
+          HowItWorksWidget(screenWidth: screenWidth, iconSize: iconSize, localizations: localizations),
+          EmergencyLifeline(),
+          SizedBox(height: 10.0),
+          ConsularOfficeCard(),
+          SizedBox(height: 10.0),
+          KnowYourRightsCard(),
+          SizedBox(height: 10.0),
+          LiveSupportCard(),
+          SizedBox(height: 10.0),
+          PrivateSecureCard(),
+          SizedBox(height: 10.0),
+          CallToActionButtons(),
+        ], // Column children
+      ), // Column
+    );
+  }
+}
+
+class DndmRoundButtonWidget extends StatelessWidget {
+  const DndmRoundButtonWidget({
+    super.key,
+    required this.buttonSize,
+    required this.localizations,
+  });
+
+  final double buttonSize;
+  final AppLocalizations localizations;
+
+  @override
+  Widget build(BuildContext context) {
+    return Stack(
+      alignment: Alignment.center,
+      children: [
+        DndmWidget(buttonSize: buttonSize),
+        DndmButtonWidget(localizations: localizations),
+      ],
+    );
+  }
+}
+
+class HowItWorksWidget extends StatelessWidget {
+  const HowItWorksWidget({
+    super.key,
+    required this.screenWidth,
+    required this.iconSize,
+    required this.localizations,
+  });
+
+  final double screenWidth;
+  final double iconSize;
+  final AppLocalizations localizations;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width:
+          double.infinity, 
+      margin: EdgeInsets.symmetric(
+        vertical: screenWidth * 0.02,
+      ), 
+      padding: EdgeInsets.symmetric(
+        horizontal:
+            screenWidth *
+            0.03, 
+        vertical:
+            screenWidth *
+            0.02, 
+      ),
+      child: Column(
+        children: [
+          Row(
+            mainAxisAlignment: MainAxisAlignment.start,
+            children: [
+              Icon(
+                Icons.shield_outlined,
+                size: iconSize * 1.5,
+                color: Colors.blue,
+              ),
+              SizedBox(width: 5),
+              Flexible(
+                child: Text(
+                  //How It Works - Stay Safe. Stay Informed. Stay in Control.
+                  localizations.mrts_home_screen_content_5,
+                  style:
+                      Theme.of(context).textTheme.titleMedium,
+                  softWrap:
+                      true, // Ensures text wraps properly
+                  maxLines: 3,
+                  overflow: TextOverflow.ellipsis,
+                  textAlign: TextAlign.left,
+                ),
+              ),
+            ],
           ),
           SizedBox(height: 10.0),
           Text(
+            //MyRightToStay gives you instant access to emergency alerts, legal resources, and consular support—without tracking, fees, or sign-ups. Here's how you can use it to protect yourself.
             localizations.mrts_home_screen_content_6,
-            style: Theme.of(context).textTheme.labelMedium,
+            style: Theme.of(context).textTheme.bodySmall,
           ),
         ],
+      ),
+    );
+  }
+}
+
+class YouAreAlreadyWidget extends StatelessWidget {
+  const YouAreAlreadyWidget({
+    super.key,
+    required this.localizations,
+  });
+
+  final AppLocalizations localizations;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: double.infinity,
+      padding: EdgeInsets.symmetric(
+        vertical: 16.0,
+        horizontal: 20.0,
+      ),
+      decoration: CustomDecorations.gradientContainer(
+        isActive: true,
+      ),
+      child: Column(
+        children: [
+          Text(
+            //You Are Already Started. No Signup, No Fees, No Information Tracking.
+            localizations.mrts_home_screen_content_1,
+            style: Theme.of(context).textTheme.titleMedium
+                ?.copyWith(color: Color(0xFF2C9A3B)),
+            softWrap: true, // Ensures text wraps properly
+            maxLines: 3,
+            overflow: TextOverflow.ellipsis,
+            textAlign: TextAlign.left,
+          ),
+          SizedBox(height: 10.0),
+          Text.rich(
+            TextSpan(
+              style:
+                  Theme.of(
+                    context,
+                  ).textTheme.bodyMedium, // Default style
+              children: [
+                TextSpan(
+                  // You
+                  text: localizations.mrts_home_screen_content_2,
+                  style: Theme.of(context).textTheme.bodySmall
+                      ?.copyWith(color: Color(0xFF000000)),
+                ), // Normal text
+                TextSpan(
+                  //don't need to create an account
+                  text:
+                      localizations
+                          .mrts_home_screen_content_3, // Bold part
+                  style: Theme.of(
+                    context,
+                  ).textTheme.bodySmall?.copyWith(
+                    color: Color(0xFF058507),
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+                TextSpan(
+                  //to start using MyRightToStay. Just choose where you want to go next:
+                  text: localizations.mrts_home_screen_content_4,
+                  style: Theme.of(context).textTheme.bodySmall
+                      ?.copyWith(color: Color(0xFF000000)),
+                ), // Normal text
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class DndmButtonWidget extends StatelessWidget {
+  const DndmButtonWidget({
+    super.key,
+    required this.localizations,
+  });
+
+  final AppLocalizations localizations;
+
+  @override
+  Widget build(BuildContext context) {
+    return ElevatedButton(
+      onPressed: () async {
+        final service = EmergencyContactsService();
+        final contacts = await service.getAllContacts();
+    
+        if (context.mounted) {
+          showDialog<EmergencyContactDialog>(
+            context: context,
+            builder:
+                (context) =>
+                    EmergencyContactDialog(contacts: contacts),
+          );
+        }
+      },
+      style: ElevatedButton.styleFrom(
+        shape: CircleBorder(),
+        padding: EdgeInsets.all(8.0),
+        backgroundColor:
+            Colors.transparent, // Transparent to show gradient
+        shadowColor:
+            Colors.transparent, // Remove ElevatedButton shadow
+      ),
+      child: AutoSizeText(
+        //DON'T\nDEPORT\nME
+        localizations.do_not_deport_me_title,
+        style: Theme.of(context).textTheme.titleSmall?.copyWith(
+          color: Colors.white,
+          height: 1.2,
+        ),
+        textAlign: TextAlign.center,
+        maxLines: 3,
+        minFontSize: 10,
+        stepGranularity: 1,
+        overflow: TextOverflow.ellipsis,
+      ),
+    );
+  }
+}
+
+class DndmWidget extends StatelessWidget {
+  const DndmWidget({
+    super.key,
+    required this.buttonSize,
+  });
+
+  final double buttonSize;
+
+  @override
+  Widget build(BuildContext context) {
+    return Material(
+      shape: CircleBorder(), // Keeps it circular
+      elevation: 8.0, // Controls the shadow effect
+      shadowColor: Colors.black, // Shadow color
+      child: Container(
+        width: buttonSize,
+        height: buttonSize,
+        decoration: BoxDecoration(
+          shape: BoxShape.circle,
+          gradient: RadialGradient(
+            colors: [
+              const Color.fromARGB(255, 234, 144, 144),
+              const Color.fromARGB(255, 176, 3, 3),
+            ], // Adjust gradient colors
+            center: Alignment.center,
+            radius: 0.4, // Adjust spread of gradient
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class MrtsWidget extends StatelessWidget {
+  const MrtsWidget({
+    super.key,
+    required this.screenWidth,
+    required this.localizations,
+  });
+
+  final double screenWidth;
+  final AppLocalizations localizations;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: screenWidth * .95,
+      padding: EdgeInsets.all(
+        8.0,
+      ), // Adds space inside the container
+      decoration: BoxDecoration(color: Color(0xffF8FAFC)),
+      child: AutoSizeText(
+        //MyRightToStay is a vital resource for immigrants, providing instant access to legal resources, emergency contacts, and local support—all 100% private and secure.
+        localizations.mrts_home_screen_title,
+        style: Theme.of(
+          context,
+        ).textTheme.bodySmall?.copyWith(color: Color(0xFF000000)),
+        textAlign: TextAlign.center,
+        maxLines: 3,
+        minFontSize: 10,
+        stepGranularity: 1,
+        overflow: TextOverflow.ellipsis,
+      ),
+    );
+  }
+}
+
+class StaySafeWidget extends StatelessWidget {
+  const StaySafeWidget({
+    super.key,
+    required this.screenWidth,
+    required this.localizations,
+  });
+
+  final double screenWidth;
+  final AppLocalizations localizations;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: screenWidth * .98,
+      padding: EdgeInsets.all(4.0),
+      // Adds space inside the container
+      decoration: BoxDecoration(color: Color(0xffF8FAFC)),
+      child: Text(
+        //Stay Safe. Stay Informed. Get Help When You Need It.
+        localizations.mrts_home_screen_safe_title,
+        style: Theme.of(
+          context,
+        ).textTheme.bodyMedium?.copyWith(color: Color(0xFF2C9A3B)),
+        textAlign: TextAlign.center,
+      ),
+    );
+  }
+}
+
+class KyrWidget extends StatelessWidget {
+  const KyrWidget({
+    super.key,
+    required this.screenWidth,
+    required this.iconSize,
+    required this.localizations,
+  });
+
+  final double screenWidth;
+  final double iconSize;
+  final AppLocalizations localizations;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: screenWidth * .98,
+      // height: screenHeight * 0.10,
+      decoration: CustomDecorations.gradientContainer(
+        isActive: true,
+      ),
+      child: Padding(
+        padding: const EdgeInsets.all(4.0),
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.center,
+          mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+          children: [
+            SizedBox(width: 10.0),
+            Icon(
+              Icons.balance,
+              size: iconSize * 1.5,
+              color: Colors.black,
+            ),
+            SizedBox(width: 10.0),
+            Expanded(
+              //Know your rights. Explore your options. One touch, instant protection.
+              child: Text(
+                localizations.kyr_home_screen_title,
+                style: Theme.of(context).textTheme.titleMedium,
+                softWrap: true,
+                textAlign: TextAlign.center,
+                maxLines: 3,
+                overflow: TextOverflow.ellipsis,
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }

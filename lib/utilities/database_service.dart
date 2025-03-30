@@ -1,6 +1,5 @@
 import 'package:flutter/foundation.dart';
 import 'dart:math';
-
 import 'package:right_2_stay/models/service_provider_contact_info.dart';
 import 'package:right_2_stay/utilities/constants.dart';
 import 'package:sqflite/sqflite.dart';
@@ -19,7 +18,7 @@ class DatabaseService {
   Future<Database> get database async {
     if (_database != null) return _database!;
     _database = await _initDB('service_provider_zip.db');
-    // debugPrint('Database initialized.');
+    debugPrint('Database initialized.');
     // Check if the database is open.
     if (_database == null) {
       debugPrint('Database is null.');
@@ -33,24 +32,21 @@ class DatabaseService {
     final documentsDirectory = await getApplicationDocumentsDirectory();
     final path = join(documentsDirectory.path, fileName);
 
-    // Check if the database file already exists.
     if (File(path).existsSync()) {
-      // debugPrint('Database already exists.');
-      // Open the database temporarily to get its version.
+      debugPrint('Database already exists.');
       final Database tempDb = await openDatabase(path);
       final int currentVersion = await tempDb.getVersion();
       debugPrint('Current database version: $currentVersion');
       await tempDb.close();
 
-      // kPreviousVersion is updated in the Constants class.
       if (currentVersion < Constants.kNewVersion) {
         debugPrint('Database needs to be recreated.');
         await File(path).delete();
       }
     }
 
-    // If the file does not exist (or was just deleted), copy the pre-populated database from assets.
-    if (File(path).existsSync()) {
+    // ✅ NEW: if the file was deleted (or didn't exist originally), copy it from assets
+    if (!File(path).existsSync()) {
       debugPrint('Copying database from assets.');
       final ByteData data = await rootBundle.load(
         'assets/databases/service_provider_contact_info.db',

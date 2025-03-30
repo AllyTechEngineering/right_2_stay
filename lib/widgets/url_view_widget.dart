@@ -1,4 +1,3 @@
-import 'package:flutter/material.dart';
 import 'package:right_2_stay/models/data_display_model.dart';
 import 'package:right_2_stay/screens_utilities.dart';
 import 'package:right_2_stay/utilities/custom_decorations.dart';

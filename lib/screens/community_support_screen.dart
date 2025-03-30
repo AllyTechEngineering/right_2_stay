@@ -1,14 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:lorem_ipsum/lorem_ipsum.dart';
-import 'package:right_2_stay/enums/bottom_nav_screen.dart';
 import 'package:right_2_stay/models/card_detail_model.dart';
 import 'package:right_2_stay/screens/card_detail_screen.dart';
 import 'package:right_2_stay/utilities/custom_decorations.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
-import 'package:right_2_stay/widgets/bottom_nav_bar_with_routing.dart';
 import 'package:right_2_stay/widgets/custom_drawer_widget.dart';
 import 'package:right_2_stay/widgets/language_toggle_button_widget.dart';
-import 'package:right_2_stay/widgets/scrollable_bottom_nav_bar.dart';
 import 'package:right_2_stay/enums/app_screen.dart';
 
 class CommunitySupportScreen extends StatefulWidget {
@@ -63,7 +60,7 @@ class _CommunitySupportScreenState extends State<CommunitySupportScreen> {
   @override
   Widget build(BuildContext context) {
     final localizations = AppLocalizations.of(context)!;
-    final double screenWidth = MediaQuery.of(context).size.width;
+    //final double screenWidth = MediaQuery.of(context).size.width;
     return Scaffold(
       appBar: AppBar(
         toolbarHeight: MediaQuery.of(context).size.height * 0.10,

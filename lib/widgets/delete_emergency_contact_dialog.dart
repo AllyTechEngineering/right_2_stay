@@ -15,7 +15,7 @@ class DeleteEmergencyContactDialog extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final localizations = AppLocalizations.of(context)!;
-    final double screenWidth = MediaQuery.of(context).size.width;
+   // final double screenWidth = MediaQuery.of(context).size.width;
     return AlertDialog(
       title: Text(
         localizations.label_delete_contact,

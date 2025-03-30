@@ -1,6 +1,5 @@
 // Cubits and their states
 export 'bloc/language_cubit/language_cubit.dart';
-export 'bloc/navigator_cubit/navigator_app_cubit.dart';
 export 'screens/home_screen.dart';
 export 'screens/know_your_rights_screen.dart';
 export 'screens/resources_screen.dart';

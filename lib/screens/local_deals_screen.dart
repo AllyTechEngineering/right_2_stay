@@ -1,9 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:lorem_ipsum/lorem_ipsum.dart';
-import 'package:right_2_stay/models/card_detail_model.dart';
 import 'package:right_2_stay/models/local_deals_model.dart';
-import 'package:right_2_stay/screens/card_detail_screen.dart';
-import 'package:right_2_stay/utilities/custom_decorations.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:right_2_stay/widgets/custom_bottom_nav_bar.dart';
 import 'package:right_2_stay/widgets/custom_drawer_widget.dart';
@@ -121,7 +118,7 @@ class _LocalDealsScreenState extends State<LocalDealsScreen> {
   @override
   Widget build(BuildContext context) {
     final localizations = AppLocalizations.of(context)!;
-    final double screenWidth = MediaQuery.of(context).size.width;
+   // final double screenWidth = MediaQuery.of(context).size.width;
     final double screenHeight = MediaQuery.of(context).size.height;
     final sizeBoxHeight = screenHeight * 0.01;
     return Scaffold(
@@ -174,10 +171,14 @@ class _LocalDealsScreenState extends State<LocalDealsScreen> {
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    SizedBox(
-                      width: screenWidth * 0.2, // fixed width
-                      height: screenHeight * 0.1,
-                      child: Image.asset(deal.image, fit: BoxFit.contain),
+                    Flexible(
+                      child: Image.asset(
+                        deal.image,
+                        fit: BoxFit.contain,
+                        errorBuilder:
+                            (context, error, stackTrace) =>
+                                Icon(Icons.broken_image, size: 40),
+                      ),
                     ),
                     SizedBox(height: sizeBoxHeight),
                     Text(
@@ -186,6 +187,7 @@ class _LocalDealsScreenState extends State<LocalDealsScreen> {
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
                       style: Theme.of(context).textTheme.labelMedium,
+                      semanticsLabel: 'Deal title: ${deal.title}',
                     ),
                   ],
                 ),

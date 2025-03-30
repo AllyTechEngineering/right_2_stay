@@ -1245,5 +1245,15 @@
     "service_providers_away": "away",
     "@service_providers_away": {
         "description": "Text to show distance from user to provider"
+    },
+    "about_us_description": "We create educational apps to empower learning and growth. Our goal is to make knowledge accessible, intuitive, and engaging for diverse communities. With a focus on real-world impact, we build tools that support lifelong learning and positive change.",
+    "@about_us_description": {
+        "description": "A short paragraph describing the mission and purpose of the company, shown in the About Us section.",
+        "type": "text"
+    },
+    "privacy_policy_prompt": "Tap to view our privacy policy",
+    "@privacy_policy_prompt": {
+        "description": "Instructional text shown in settings screen. Tells the user they can tap to open the privacy policy in a web browser.",
+        "type": "text"
     }
 }

@@ -69,7 +69,7 @@ class _DocumentCaptureStateWidget extends State<DocumentCaptureWidget> {
   @override
   Widget build(BuildContext context) {
    final localizations = AppLocalizations.of(context)!;
-    final double screenWidth = MediaQuery.of(context).size.width;
+    //final double screenWidth = MediaQuery.of(context).size.width;
     return GestureDetector(
       onTap: _captureImage,
       child: Container(

@@ -11,8 +11,8 @@ class DetailListViewWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final localizations = AppLocalizations.of(context)!;
-    final double screenWidth = MediaQuery.of(context).size.width;
+    //final localizations = AppLocalizations.of(context)!;
+    //final double screenWidth = MediaQuery.of(context).size.width;
     return ListView.builder(
       itemCount: rights.length,
       itemBuilder: (context, index) {
