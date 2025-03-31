@@ -1255,5 +1255,10 @@
     "@privacy_policy_prompt": {
         "description": "Instructional text shown in settings screen. Tells the user they can tap to open the privacy policy in a web browser.",
         "type": "text"
+    },
+    "error_generic": "Something went wrong. Please try again.",
+    "@error_generic": {
+        "description": "Base error message shown before displaying exception details in a SnackBar.",
+        "type": "text"
     }
 }

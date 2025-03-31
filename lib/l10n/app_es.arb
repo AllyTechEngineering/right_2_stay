@@ -1255,5 +1255,10 @@
     "@privacy_policy_prompt": {
         "description": "Texto instructivo que se muestra en la pantalla de configuración. Informa al usuario que puede tocar para abrir la política de privacidad en el navegador.",
         "type": "text"
+    },
+    "error_generic": "Ocurrió un error. Por favor, inténtalo de nuevo.",
+    "@error_generic": {
+        "description": "Mensaje de error base que se muestra antes de los detalles de la excepción en un SnackBar.",
+        "type": "text"
     }
 }

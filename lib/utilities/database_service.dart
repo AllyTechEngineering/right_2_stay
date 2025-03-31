@@ -1,7 +1,9 @@
 import 'package:flutter/foundation.dart';
+import 'package:right_2_stay/app.dart';
 import 'dart:math';
 import 'package:right_2_stay/models/service_provider_contact_info.dart';
 import 'package:right_2_stay/utilities/constants.dart';
+import 'package:right_2_stay/utilities/custom_error.dart';
 import 'package:sqflite/sqflite.dart';
 import 'package:path/path.dart';
 import 'package:path_provider/path_provider.dart';
@@ -16,187 +18,179 @@ class DatabaseService {
   DatabaseService._init();
 
   Future<Database> get database async {
-    if (_database != null) return _database!;
-    _database = await _initDB('service_provider_zip.db');
-    debugPrint('Database initialized.');
-    // Check if the database is open.
-    if (_database == null) {
-      debugPrint('Database is null.');
-      throw Exception('Database not initialized.');
+    try {
+      if (_database != null) return _database!;
+      _database = await _initDB('service_provider_zip.db');
+      debugPrint('Database initialized.');
+      // Check if the database is open.
+      if (_database == null) {
+        debugPrint('Database is null.');
+        throw Exception('Database not initialized.');
+      }
+      return _database!;
+    } catch (e) {
+      debugPrint('Error getting database: $e');
+      return Future.error('Error getting database: $e');
+    } finally {
+      debugPrint('Database instance retrieved.');
     }
-    return _database!;
   }
 
   Future<Database> _initDB(String fileName) async {
-    // Get the device's documents directory.
-    final documentsDirectory = await getApplicationDocumentsDirectory();
-    final path = join(documentsDirectory.path, fileName);
-
-    if (File(path).existsSync()) {
-      debugPrint('Database already exists.');
-      final Database tempDb = await openDatabase(path);
-      final int currentVersion = await tempDb.getVersion();
-      debugPrint('Current database version: $currentVersion');
-      await tempDb.close();
-
-      if (currentVersion < Constants.kNewVersion) {
-        debugPrint('Database needs to be recreated.');
-        await File(path).delete();
+    try {
+      final documentsDirectory = await getApplicationDocumentsDirectory();
+      final path = join(documentsDirectory.path, fileName);
+      if (File(path).existsSync()) {
+        debugPrint('Database already exists.');
+        final Database tempDb = await openDatabase(path);
+        final int currentVersion = await tempDb.getVersion();
+        debugPrint('Current database version: $currentVersion');
+        await tempDb.close();
+        if (currentVersion < Constants.kNewVersion) {
+          debugPrint('Database needs to be recreated.');
+          await File(path).delete();
+        }
       }
+      // ✅ NEW: if the file was deleted (or didn't exist originally), copy it from assets
+      if (!File(path).existsSync()) {
+        debugPrint('Copying database from assets.');
+        final ByteData data = await rootBundle.load(
+          'assets/databases/service_provider_contact_info.db',
+        );
+        final List<int> bytes = data.buffer.asUint8List(
+          data.offsetInBytes,
+          data.lengthInBytes,
+        );
+        await File(path).writeAsBytes(bytes, flush: true);
+      }
+      // Finally, open the database with the new version number.
+      // kNewVersion is updated in the Constants class.
+      // If you do not update the version number, the database will not be recreated in the devices.
+      return await openDatabase(path, version: Constants.kNewVersion);
+    } catch (e) {
+      debugPrint('Error initializing database: $e');
+      return Future.error('Error initializing database: $e');
     }
-
-    // ✅ NEW: if the file was deleted (or didn't exist originally), copy it from assets
-    if (!File(path).existsSync()) {
-      debugPrint('Copying database from assets.');
-      final ByteData data = await rootBundle.load(
-        'assets/databases/service_provider_contact_info.db',
-      );
-      final List<int> bytes = data.buffer.asUint8List(
-        data.offsetInBytes,
-        data.lengthInBytes,
-      );
-      await File(path).writeAsBytes(bytes, flush: true);
-    }
-
-    // Finally, open the database with the new version number.
-    // kNewVersion is updated in the Constants class.
-    // If you do not update the version number, the database will not be recreated in the devices.
-    return await openDatabase(path, version: Constants.kNewVersion);
   }
 
   Future<List<ServiceProviderContactInfo>> searchProviders({
+    required BuildContext context,
     String query = '',
     String? typeFilter,
     String? stateFilter,
   }) async {
-    final db = await instance.database;
-    String whereClause = '';
-    final List<dynamic> whereArgs = [];
-
-    // We're not using a free-text query in this new version, so only use type and state.
-    if (typeFilter != null && typeFilter.isNotEmpty) {
-      whereClause += 'LOWER(typeOfBusiness) = ?';
-      whereArgs.add(typeFilter.toLowerCase());
-    }
-
-    if (stateFilter != null && stateFilter.isNotEmpty) {
-      if (whereClause.isNotEmpty) {
-        whereClause += ' AND ';
+    try {
+      final db = await instance.database;
+      String whereClause = '';
+      final List<dynamic> whereArgs = [];
+      if (typeFilter != null && typeFilter.isNotEmpty) {
+        whereClause += 'LOWER(typeOfBusiness) = ?';
+        whereArgs.add(typeFilter.toLowerCase());
       }
-      whereClause += 'LOWER(state) = ?';
-      whereArgs.add(stateFilter.toLowerCase());
+      if (stateFilter != null && stateFilter.isNotEmpty) {
+        if (whereClause.isNotEmpty) {
+          whereClause += ' AND ';
+        }
+        whereClause += 'LOWER(state) = ?';
+        whereArgs.add(stateFilter.toLowerCase());
+      }
+      final result = await db.query(
+        'service_provider_contact_info',
+        where: whereClause.isEmpty ? null : whereClause,
+        whereArgs: whereClause.isEmpty ? null : whereArgs,
+      );
+      final providers =
+          result
+              .map((json) => ServiceProviderContactInfo.fromMap(json))
+              .toList();
+      // Sort providers alphabetically by city.
+      providers.sort((a, b) => a.state.compareTo(b.state));
+      return providers;
+    } catch (e) {
+      CustomError.show(context, e);
+      return [];
     }
-
-    final result = await db.query(
-      'service_provider_contact_info',
-      where: whereClause.isEmpty ? null : whereClause,
-      whereArgs: whereClause.isEmpty ? null : whereArgs,
-    );
-
-    final providers =
-        result.map((json) => ServiceProviderContactInfo.fromMap(json)).toList();
-
-    // Sort providers alphabetically by city.
-    providers.sort((a, b) => a.state.compareTo(b.state));
-    return providers;
   }
 
   Future<void> close() async {
-    final db = await instance.database;
-    db.close();
-  }
-
-  Future<List<ServiceProviderContactInfo>> getAllServiceProviders() async {
-    final db = await database;
-
-    final result = await db.query('service_provider_contact_info');
-
-    return result
-        .map((json) => ServiceProviderContactInfo.fromMap(json))
-        .toList();
+    try {
+      final db = await instance.database;
+      db.close();
+    } catch (e) {
+      debugPrint('Error closing database: $e');
+    } finally {
+      _database = null; // Reset the database instance
+      debugPrint('Database closed and instance reset.');
+    }
   }
 
   Future<List<ServiceProviderContactInfo>> searchProvidersByZip({
+    required BuildContext context,
     required String typeFilter,
     required String zipCode,
   }) async {
-    // debugPrint('Searching for providers in ZIP: $zipCode');
-    // debugPrint('Type filter: $typeFilter');
-    final db = await instance.database;
-
-    // Step 1: Get lat/lon for the entered ZIP
+    final localizations = AppLocalizations.of(context)!;
     try {
-      // debugPrint('Querying ZIP coordinates...');
+      final db = await instance.database;
+
       enteredZip = await db.query(
         'zip_code_database',
         where: 'zip = ?',
         whereArgs: [zipCode],
         limit: 1,
       );
-    } on Exception catch (e) {
-      debugPrint('Error querying ZIP coordinates: $e');
-    }
-    debugPrint('ZIP coordinates: $enteredZip');
-    try {
+      // Checks if the entered zip code is valid
       if (enteredZip.isEmpty) {
-        // debugPrint('ZIP code not found.');
-      } else {
-        // debugPrint('ZIP code found: $enteredZip');
+        CustomError.show(context, localizations.service_invalid_zip_code);
+        return [];
       }
-    } on Exception catch (e) {
-      debugPrint('Error processing ZIP code: $e');
-    }
 
-    if (enteredZip.isEmpty) {
-      debugPrint('Invalid ZIP code or ZIP not found.');
-    }
+      final enteredLat = enteredZip.first['latitude'] as double;
+      final enteredLon = enteredZip.first['longitude'] as double;
 
-    final enteredLat = enteredZip.first['latitude'] as double;
-    final enteredLon = enteredZip.first['longitude'] as double;
-
-    // Step 2: Filter service providers by type
-    final result = await db.query(
-      'service_provider_contact_info',
-      where: 'LOWER(typeOfBusiness) = ?',
-      whereArgs: [typeFilter.toLowerCase()],
-    );
-
-    final providers =
-        result.map((json) => ServiceProviderContactInfo.fromMap(json)).toList();
-
-    final withDistance = <Map<String, dynamic>>[];
-
-    // Step 3: Get distance for each provider
-    for (final provider in providers) {
-      // debugPrint('Provider: $provider, ZIP: ${provider.zipCode}');
-      final zip = provider.zipCode;
-      final zipData = await db.query(
-        'zip_code_database',
-        where: 'zip = ?',
-        whereArgs: [zip],
-        limit: 1,
+      // Step 2: Filter service providers by type
+      final result = await db.query(
+        'service_provider_contact_info',
+        where: 'LOWER(typeOfBusiness) = ?',
+        whereArgs: [typeFilter.toLowerCase()],
       );
-      // debugPrint('ZIP data: $zipData');
-      if (zipData.isNotEmpty) {
-        final lat = zipData.first['latitude'] as double;
-        final lon = zipData.first['longitude'] as double;
-        final distanceInMiles =
-            (_calculateDistance(enteredLat, enteredLon, lat, lon) * 0.621371);
-        provider.distance = distanceInMiles.toStringAsFixed(
-          1,
-        ); // ✔️ store as string
-        withDistance.add({'provider': provider, 'distance': distanceInMiles});
-      }
-    }
+      final providers =
+          result
+              .map((json) => ServiceProviderContactInfo.fromMap(json))
+              .toList();
+      final withDistance = <Map<String, dynamic>>[];
 
-    // Step 4: Sort by distance
-    withDistance.sort(
-      (a, b) => (a['distance'] as double).compareTo(b['distance'] as double),
-    );
-    // debugPrint('Sorted providers by distance: $withDistance');
-    return withDistance
-        .map((e) => e['provider'] as ServiceProviderContactInfo)
-        .toList();
+      // Step 3: Get distance for each provider
+      for (final provider in providers) {
+        final zip = provider.zipCode;
+        final zipData = await db.query(
+          'zip_code_database',
+          where: 'zip = ?',
+          whereArgs: [zip],
+          limit: 1,
+        );
+        if (zipData.isNotEmpty) {
+          final lat = zipData.first['latitude'] as double;
+          final lon = zipData.first['longitude'] as double;
+          final distanceInMiles =
+              (_calculateDistance(enteredLat, enteredLon, lat, lon) * 0.621371);
+          provider.distance = distanceInMiles.toStringAsFixed(
+            1,
+          ); // ✔️ store as string
+          withDistance.add({'provider': provider, 'distance': distanceInMiles});
+        }
+      }
+      // Step 4: Sort by distance
+      withDistance.sort(
+        (a, b) => (a['distance'] as double).compareTo(b['distance'] as double),
+      );
+      return withDistance
+          .map((e) => e['provider'] as ServiceProviderContactInfo)
+          .toList();
+    } catch (e) {
+      CustomError.show(context, e);
+      return [];
+    }
   }
 
   double _calculateDistance(

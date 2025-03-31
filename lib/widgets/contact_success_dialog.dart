@@ -46,7 +46,7 @@ class _ContactSuccessDialogState extends State<ContactSuccessDialog> {
             onPressed: () {
               Navigator.pushNamedAndRemoveUntil(
                 context,
-                '/contacts',
+                '/addContacts',
                 (route) => route.isFirst,
               );
             },

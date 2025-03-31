@@ -115,7 +115,6 @@ class _EditEmergencyContactScreenState
                 onCountryChanged:
                     (value) => setState(() => _selectedCountry = value),
               ),
-              // _buildTextField("Phone", _phoneController),
               _buildTextField(
                 localizations.add_emergency_contact_email,
                 _emailController,
@@ -201,9 +200,6 @@ class _EditEmergencyContactScreenState
                   }
                 },
                 style: ElevatedButton.styleFrom(
-                  // fixedSize: Size(140, 50),
-                  // maximumSize: Size(120, 50),
-                  // minimumSize: Size(120, 50),
                   backgroundColor: Colors.blue,
                    padding: EdgeInsets.all(8.0), 
                   shape: RoundedRectangleBorder(

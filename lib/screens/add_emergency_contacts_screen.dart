@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:right_2_stay/models/emergency_contacts_model.dart';
+import 'package:right_2_stay/utilities/custom_error.dart';
 import 'package:right_2_stay/utilities/emergency_contacts_services.dart';
 import 'package:right_2_stay/widgets/contact_success_dialog.dart';
 import 'package:right_2_stay/widgets/custom_bottom_nav_bar.dart';
@@ -43,12 +44,6 @@ class _ContactsScreenState extends State<AddEmergencyContactsScreen> {
         toolbarHeight: screenHeight * 0.10,
         title: Text(localizations.contacts_title),
         actions: const [LanguageToggleButton()],
-        // leading: IconButton(
-        //   icon: const Icon(Icons.arrow_back),
-        //   onPressed: () {
-        //     Navigator.pushNamed(context, '/home');
-        //   },
-        // ),
       ),
       drawer: const CustomDrawerWidget(),
       body: SingleChildScrollView(
@@ -440,15 +435,20 @@ class _ContactsScreenState extends State<AddEmergencyContactsScreen> {
     );
 
     // Save to SharedPreferences
-    await service.addContact(
-      newContact,
-      onError: (message) {
-        if (!mounted) return; // Prevents context usage if widget is disposed
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(message), backgroundColor: Colors.red),
-        );
-      },
-    );
+    try {
+      await service.addContact(
+        newContact,
+        onError: (message) {
+          if (!mounted) return; // Prevents context usage if widget is disposed
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(content: Text(message), backgroundColor: Colors.red),
+          );
+        },
+      );
+    } on Exception catch (error) {
+      if (!mounted) return;
+      CustomError.show(context, error);
+    }
 
     // Check if widget is still mounted before using context
     if (!mounted) return;

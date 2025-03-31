@@ -29,9 +29,11 @@ class _ViewServiceProvidersScreenState
       return await DatabaseService.instance.searchProvidersByZip(
         typeFilter: widget.providerType,
         zipCode: zip,
+        context: context
       );
     } else {
       return await DatabaseService.instance.searchProviders(
+        context: context,
         typeFilter: widget.providerType,
       );
     }
@@ -41,6 +43,7 @@ class _ViewServiceProvidersScreenState
   void initState() {
     super.initState();
     _providersFuture = DatabaseService.instance.searchProviders(
+      context: context,
       typeFilter: widget.providerType,
     );
   }

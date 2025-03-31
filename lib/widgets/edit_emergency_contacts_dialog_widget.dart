@@ -1,267 +1,264 @@
-import 'package:right_2_stay/models/emergency_contacts_model.dart';
-import 'package:right_2_stay/screens_utilities.dart';
-import 'package:right_2_stay/utilities/emergency_contacts_services.dart';
-import 'package:right_2_stay/widgets/contact_success_dialog.dart';
-import 'package:right_2_stay/widgets/phone_number_input_with_country.dart';
+// import 'package:right_2_stay/models/emergency_contacts_model.dart';
+// import 'package:right_2_stay/screens_utilities.dart';
+// import 'package:right_2_stay/utilities/emergency_contacts_services.dart';
+// import 'package:right_2_stay/widgets/contact_success_dialog.dart';
+// import 'package:right_2_stay/widgets/phone_number_input_with_country.dart';
 
-class EditEmergencyContactDialog extends StatefulWidget {
-  final EmergencyContactsModel contact;
-  final VoidCallback onContactUpdated; // Callback to refresh list
+// class EditEmergencyContactDialog extends StatefulWidget {
+//   final EmergencyContactsModel contact;
+//   final VoidCallback onContactUpdated; // Callback to refresh list
 
-  const EditEmergencyContactDialog({
-    super.key,
-    required this.contact,
-    required this.onContactUpdated,
-  });
+//   const EditEmergencyContactDialog({
+//     super.key,
+//     required this.contact,
+//     required this.onContactUpdated,
+//   });
 
-  @override
-  State<EditEmergencyContactDialog> createState() =>
-      _EditEmergencyContactDialogState();
-}
+//   @override
+//   State<EditEmergencyContactDialog> createState() =>
+//       _EditEmergencyContactDialogState();
+// }
 
-class _EditEmergencyContactDialogState
-    extends State<EditEmergencyContactDialog> {
-  late TextEditingController _firstNameController;
-  late TextEditingController _lastNameController;
-  late TextEditingController _phoneController;
-  late TextEditingController _emailController;
-  late TextEditingController _messageController;
-  bool isConsulateContact = false;
-  String? _selectedCountry;
+// class _EditEmergencyContactDialogState
+//     extends State<EditEmergencyContactDialog> {
+//   late TextEditingController _firstNameController;
+//   late TextEditingController _lastNameController;
+//   late TextEditingController _phoneController;
+//   late TextEditingController _emailController;
+//   late TextEditingController _messageController;
+//   bool isConsulateContact = false;
+//   String? _selectedCountry;
 
-  @override
-  void initState() {
-    super.initState();
-    _firstNameController = TextEditingController(
-      text: widget.contact.firstName,
-    );
-    _lastNameController = TextEditingController(text: widget.contact.lastName);
-    _phoneController = TextEditingController(
-      text: widget.contact.mobilePhoneNumber,
-    );
-    _emailController = TextEditingController(text: widget.contact.emailAddress);
-    _messageController = TextEditingController(
-      text: widget.contact.emergencyMessage,
-    );
-    isConsulateContact = widget.contact.isConsulate;
-    _selectedCountry = widget.contact.country;
-  }
+//   @override
+//   void initState() {
+//     super.initState();
+//     _firstNameController = TextEditingController(
+//       text: widget.contact.firstName,
+//     );
+//     _lastNameController = TextEditingController(text: widget.contact.lastName);
+//     _phoneController = TextEditingController(
+//       text: widget.contact.mobilePhoneNumber,
+//     );
+//     _emailController = TextEditingController(text: widget.contact.emailAddress);
+//     _messageController = TextEditingController(
+//       text: widget.contact.emergencyMessage,
+//     );
+//     isConsulateContact = widget.contact.isConsulate;
+//     _selectedCountry = widget.contact.country;
+//   }
 
-  @override
-  void dispose() {
-    _firstNameController.dispose();
-    _lastNameController.dispose();
-    _phoneController.dispose();
-    _emailController.dispose();
-    _messageController.dispose();
-    super.dispose();
-  }
+//   @override
+//   void dispose() {
+//     _firstNameController.dispose();
+//     _lastNameController.dispose();
+//     _phoneController.dispose();
+//     _emailController.dispose();
+//     _messageController.dispose();
+//     super.dispose();
+//   }
 
-  Future<void> _saveChanges() async {
-    final updatedContact = EmergencyContactsModel(
-      uuid: widget.contact.uuid, // Use existing UUID
-      firstName: _firstNameController.text.trim(),
-      lastName: _lastNameController.text.trim(),
-      mobilePhoneNumber: _phoneController.text.trim(),
-      emailAddress: _emailController.text.trim(),
-      isConsulate: isConsulateContact,
-      country: _selectedCountry ?? '',
-      emergencyMessage: _messageController.text.trim(),
-    );
+//   Future<void> _saveChanges() async {
+//     final updatedContact = EmergencyContactsModel(
+//       uuid: widget.contact.uuid, // Use existing UUID
+//       firstName: _firstNameController.text.trim(),
+//       lastName: _lastNameController.text.trim(),
+//       mobilePhoneNumber: _phoneController.text.trim(),
+//       emailAddress: _emailController.text.trim(),
+//       isConsulate: isConsulateContact,
+//       country: _selectedCountry ?? '',
+//       emergencyMessage: _messageController.text.trim(),
+//     );
 
-    await EmergencyContactsService().updateContact(updatedContact);
-    widget.onContactUpdated();
-    if (!mounted) return; // Guard against calling setState after dispose
-    Navigator.pop(context); // Close the dialog
-  }
+//     await EmergencyContactsService().updateContact(updatedContact);
+//     widget.onContactUpdated();
+//     if (!mounted) return; // Guard against calling setState after dispose
+//     Navigator.pop(context); // Close the dialog
+//   }
 
-  @override
-  Widget build(BuildContext context) {
-    final localizations = AppLocalizations.of(context)!;
-    //final double screenWidth = MediaQuery.of(context).size.width;
-    return AlertDialog(
-      title: Text(localizations.edit_emergency_contact_title),
-      content: SingleChildScrollView(
-        child: Column(
-          children: [
-            _buildTextField(
-              localizations.add_emergency_contact_first_name,
-              _firstNameController,
-            ),
-            _buildTextField(
-              localizations.add_emergency_contact_last_name,
-              _lastNameController,
-            ),
-            PhoneNumberInputWithCountry(
-              phoneController: _phoneController,
-              selectedCountry: _selectedCountry,
-              onCountryChanged:
-                  (value) => setState(() => _selectedCountry = value),
-            ),
-            // _buildTextField("Phone", _phoneController),
-            _buildTextField(
-              localizations.add_emergency_contact_email,
-              _emailController,
-            ),
-            _buildTextField(
-              localizations.add_emergency_contact_message_title,
-              _messageController,
-              maxLines: 3,
-            ),
-            Row(
-              children: [
-                Checkbox(
-                  value: isConsulateContact,
-                  onChanged: (value) {
-                    setState(() {
-                      isConsulateContact = value ?? false;
-                    });
-                  },
-                ),
-                SizedBox(height: 12),
-                Flexible(
-                  child: Text(
-                    localizations.add_emergency_contact_consulate_title,
-                    style: const TextStyle(
-                      fontFamily: 'Open Sans',
-                      fontSize: 14.0,
-                      fontWeight: FontWeight.normal,
-                      color: Color(0xFF000000),
-                      wordSpacing: 0.0,
-                    ),
-                    softWrap: true,
-                    maxLines: 2,
-                    textAlign: TextAlign.start,
-                  ),
-                ),
-              ],
-            ),
-          ],
-        ),
-      ),
-      actions: [
-        ElevatedButton(
-          onPressed: () {
-            Navigator.pop(context);
-          },
-          style: ElevatedButton.styleFrom(
-            // fixedSize: Size(120, 50),
-            // maximumSize: Size(120, 50),
-            // minimumSize: Size(120, 50),
-            backgroundColor: Colors.blue,
-             padding: EdgeInsets.all(8.0), 
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(8.0),
-            ),
-          ),
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Icon(Icons.cancel, color: Colors.white),
-              SizedBox(width: 5),
-              Center(
-                child: Text(
-                  localizations.edit_emergency_contact_cancel,
-                  style: TextStyle(
-                    fontFamily: 'Open Sans',
-                    fontSize: 16.0,
-                    fontWeight: FontWeight.normal,
-                    color: Colors.black87,
-                  ),
-                  // softWrap: true,
-                  // maxLines: 2,
-                  textAlign: TextAlign.center,
-                ),
-              ),
-            ],
-          ),
-        ),
-        SizedBox(height: 10),
-        ElevatedButton(
-          onPressed: () async {
-            _saveChanges();
-            Navigator.pop(context);
+//   @override
+//   Widget build(BuildContext context) {
+//     final localizations = AppLocalizations.of(context)!;
+//     //final double screenWidth = MediaQuery.of(context).size.width;
+//     return AlertDialog(
+//       title: Text(localizations.edit_emergency_contact_title),
+//       content: SingleChildScrollView(
+//         child: Column(
+//           children: [
+//             _buildTextField(
+//               localizations.add_emergency_contact_first_name,
+//               _firstNameController,
+//             ),
+//             _buildTextField(
+//               localizations.add_emergency_contact_last_name,
+//               _lastNameController,
+//             ),
+//             PhoneNumberInputWithCountry(
+//               phoneController: _phoneController,
+//               selectedCountry: _selectedCountry,
+//               onCountryChanged:
+//                   (value) => setState(() => _selectedCountry = value),
+//             ),
+//             // _buildTextField("Phone", _phoneController),
+//             _buildTextField(
+//               localizations.add_emergency_contact_email,
+//               _emailController,
+//             ),
+//             _buildTextField(
+//               localizations.add_emergency_contact_message_title,
+//               _messageController,
+//               maxLines: 3,
+//             ),
+//             Row(
+//               children: [
+//                 Checkbox(
+//                   value: isConsulateContact,
+//                   onChanged: (value) {
+//                     setState(() {
+//                       isConsulateContact = value ?? false;
+//                     });
+//                   },
+//                 ),
+//                 SizedBox(height: 12),
+//                 Flexible(
+//                   child: Text(
+//                     localizations.add_emergency_contact_consulate_title,
+//                     style: const TextStyle(
+//                       fontFamily: 'Open Sans',
+//                       fontSize: 14.0,
+//                       fontWeight: FontWeight.normal,
+//                       color: Color(0xFF000000),
+//                       wordSpacing: 0.0,
+//                     ),
+//                     softWrap: true,
+//                     maxLines: 2,
+//                     textAlign: TextAlign.start,
+//                   ),
+//                 ),
+//               ],
+//             ),
+//           ],
+//         ),
+//       ),
+//       actions: [
+//         ElevatedButton(
+//           onPressed: () {
+//             Navigator.pop(context);
+//           },
+//           style: ElevatedButton.styleFrom(
+//             // fixedSize: Size(120, 50),
+//             // maximumSize: Size(120, 50),
+//             // minimumSize: Size(120, 50),
+//             backgroundColor: Colors.blue,
+//              padding: EdgeInsets.all(8.0), 
+//             shape: RoundedRectangleBorder(
+//               borderRadius: BorderRadius.circular(8.0),
+//             ),
+//           ),
+//           child: Row(
+//             mainAxisAlignment: MainAxisAlignment.center,
+//             children: [
+//               Icon(Icons.cancel, color: Colors.white),
+//               SizedBox(width: 5),
+//               Center(
+//                 child: Text(
+//                   localizations.edit_emergency_contact_cancel,
+//                   style: TextStyle(
+//                     fontFamily: 'Open Sans',
+//                     fontSize: 16.0,
+//                     fontWeight: FontWeight.normal,
+//                     color: Colors.black87,
+//                   ),
+//                   // softWrap: true,
+//                   // maxLines: 2,
+//                   textAlign: TextAlign.center,
+//                 ),
+//               ),
+//             ],
+//           ),
+//         ),
+//         SizedBox(height: 10),
+//         ElevatedButton(
+//           onPressed: () async {
+//             _saveChanges();
+//             Navigator.pop(context);
 
-            if (mounted) {
-              showDialog<ContactSuccessDialog>(
-                context: context,
-                builder:
-                    (context) => const ContactSuccessDialog(
-                      title: '✅ Contact Updated Successfully!',
-                      message:
-                          'Your emergency contact has been updated and will be notified immediately when you activate the "Don\'t Deport Me" button.',
-                    ),
-              );
-            }
-          },
-          style: ElevatedButton.styleFrom(
-            // fixedSize: Size(140, 50),
-            // maximumSize: Size(120, 50),
-            // minimumSize: Size(120, 50),
-            backgroundColor: Colors.blue,
-             padding: EdgeInsets.all(8.0), 
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(8.0),
-            ),
-          ),
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Icon(Icons.check, color: Colors.white),
-              SizedBox(width: 10),
-              Text(
-                localizations.edit_emergency_contact_add,
-                style: TextStyle(
-                  fontFamily: 'Open Sans',
-                  fontSize: 18.0,
-                  fontWeight: FontWeight.normal,
-                  color: Colors.black87,
-                ),
-                softWrap: true,
-                maxLines: 2,
-                textAlign: TextAlign.center,
-              ),
-            ],
-          ),
-        ),
-      ],
-    );
-  }
+//             if (mounted) {
+//               showDialog<ContactSuccessDialog>(
+//                 context: context,
+//                 builder:
+//                     (context) => const ContactSuccessDialog(
+//                       title: '✅ Contact Updated Successfully!',
+//                       message:
+//                           'Your emergency contact has been updated and will be notified immediately when you activate the "Don\'t Deport Me" button.',
+//                     ),
+//               );
+//             }
+//           },
+//           style: ElevatedButton.styleFrom(
+//             backgroundColor: Colors.blue,
+//              padding: EdgeInsets.all(8.0), 
+//             shape: RoundedRectangleBorder(
+//               borderRadius: BorderRadius.circular(8.0),
+//             ),
+//           ),
+//           child: Row(
+//             mainAxisAlignment: MainAxisAlignment.center,
+//             children: [
+//               Icon(Icons.check, color: Colors.white),
+//               SizedBox(width: 10),
+//               Text(
+//                 localizations.edit_emergency_contact_add,
+//                 style: TextStyle(
+//                   fontFamily: 'Open Sans',
+//                   fontSize: 18.0,
+//                   fontWeight: FontWeight.normal,
+//                   color: Colors.black87,
+//                 ),
+//                 softWrap: true,
+//                 maxLines: 2,
+//                 textAlign: TextAlign.center,
+//               ),
+//             ],
+//           ),
+//         ),
+//       ],
+//     );
+//   }
 
-  Widget _buildTextField(
-    String label,
-    TextEditingController controller, {
-    int maxLines = 1,
-  }) {
-    return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 8.0),
-      child: TextField(
-        style: TextStyle(
-          fontFamily: 'Open Sans',
-          fontSize: 14.0,
-          fontWeight: FontWeight.normal,
-          color: Color(0xFF000000),
-          wordSpacing: 0.0,
-        ),
-        controller: controller,
-        maxLines: maxLines,
-        decoration: InputDecoration(
-          border: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(8.0),
-            borderSide: BorderSide(color: Colors.blue, width: 2.0),
-          ),
-          focusedBorder: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(8.0),
-            borderSide: BorderSide(color: Colors.blueAccent, width: 2.5),
-          ),
-          enabledBorder: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(8.0),
-            borderSide: BorderSide(color: Colors.grey, width: 1.5),
-          ),
-          labelText: label,
-          labelStyle: TextStyle(fontSize: 14, color: Colors.grey.shade700),
-        ),
-      ),
-    );
-  }
-}
+//   Widget _buildTextField(
+//     String label,
+//     TextEditingController controller, {
+//     int maxLines = 1,
+//   }) {
+//     return Padding(
+//       padding: const EdgeInsets.symmetric(vertical: 8.0),
+//       child: TextField(
+//         style: TextStyle(
+//           fontFamily: 'Open Sans',
+//           fontSize: 14.0,
+//           fontWeight: FontWeight.normal,
+//           color: Color(0xFF000000),
+//           wordSpacing: 0.0,
+//         ),
+//         controller: controller,
+//         maxLines: maxLines,
+//         decoration: InputDecoration(
+//           border: OutlineInputBorder(
+//             borderRadius: BorderRadius.circular(8.0),
+//             borderSide: BorderSide(color: Colors.blue, width: 2.0),
+//           ),
+//           focusedBorder: OutlineInputBorder(
+//             borderRadius: BorderRadius.circular(8.0),
+//             borderSide: BorderSide(color: Colors.blueAccent, width: 2.5),
+//           ),
+//           enabledBorder: OutlineInputBorder(
+//             borderRadius: BorderRadius.circular(8.0),
+//             borderSide: BorderSide(color: Colors.grey, width: 1.5),
+//           ),
+//           labelText: label,
+//           labelStyle: TextStyle(fontSize: 14, color: Colors.grey.shade700),
+//         ),
+//       ),
+//     );
+//   }
+// }
