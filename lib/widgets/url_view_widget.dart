@@ -33,21 +33,6 @@ class UrlViewWidget extends StatelessWidget {
                 size: iconSize * 1.5,
                 color: Colors.black,
               ),
-              /*
-                            Flexible(
-                child: Text(
-                  //How It Works - Stay Safe. Stay Informed. Stay in Control.
-                  localizations.mrts_home_screen_content_5,
-                  style:
-                      Theme.of(context).textTheme.titleMedium,
-                  softWrap:
-                      true, // Ensures text wraps properly
-                  maxLines: 3,
-                  overflow: TextOverflow.ellipsis,
-                  textAlign: TextAlign.left,
-                ),
-              ),
-              */
               title: Text(
                 item.title,
                 style: Theme.of(context).textTheme.titleMedium,

@@ -1279,7 +1279,7 @@
     "@label_app_name": {
         "description": "Label for the app name.",
         "type": "text"
-    },  
+    },
     "label_app_version_number": "Version:",
     "@label_app_version_number": {
         "description": "Label for the app version number.",
@@ -1309,5 +1309,93 @@
     "@healthcare_find_clinic": {
         "description": "Label for the find clinic button",
         "type": "text"
+    },
+    "country_usa": "United States",
+    "@country_usa": {
+        "description": "Country name: United States, for consulate contact info dropdown"
+    },
+    "country_argentina": "Argentina",
+    "@country_argentina": {
+        "description": "Country name: Argentina, for consulate contact info dropdown"
+    },
+    "country_bolivia": "Bolivia",
+    "@country_bolivia": {
+        "description": "Country name: Bolivia, for consulate contact info dropdown"
+    },
+    "country_chile": "Chile",
+    "@country_chile": {
+        "description": "Country name: Chile, for consulate contact info dropdown"
+    },
+    "country_colombia": "Colombia",
+    "@country_colombia": {
+        "description": "Country name: Colombia, for consulate contact info dropdown"
+    },
+    "country_costa_rica": "Costa Rica",
+    "@country_costa_rica": {
+        "description": "Country name: Costa Rica, for consulate contact info dropdown"
+    },
+    "country_cuba": "Cuba",
+    "@country_cuba": {
+        "description": "Country name: Cuba, for consulate contact info dropdown"
+    },
+    "country_dominican_republic": "Dominican Republic",
+    "@country_dominican_republic": {
+        "description": "Country name: Dominican Republic, for consulate contact info dropdown"
+    },
+    "country_ecuador": "Ecuador",
+    "@country_ecuador": {
+        "description": "Country name: Ecuador, for consulate contact info dropdown"
+    },
+    "country_el_salvador": "El Salvador",
+    "@country_el_salvador": {
+        "description": "Country name: El Salvador, for consulate contact info dropdown"
+    },
+    "country_equatorial_guinea": "Equatorial Guinea",
+    "@country_equatorial_guinea": {
+        "description": "Country name: Equatorial Guinea, for consulate contact info dropdown"
+    },
+    "country_guatemala": "Guatemala",
+    "@country_guatemala": {
+        "description": "Country name: Guatemala, for consulate contact info dropdown"
+    },
+    "country_honduras": "Honduras",
+    "@country_honduras": {
+        "description": "Country name: Honduras, for consulate contact info dropdown"
+    },
+    "country_mexico": "Mexico",
+    "@country_mexico": {
+        "description": "Country name: Mexico, for consulate contact info dropdown"
+    },
+    "country_nicaragua": "Nicaragua",
+    "@country_nicaragua": {
+        "description": "Country name: Nicaragua, for consulate contact info dropdown"
+    },
+    "country_panama": "Panama",
+    "@country_panama": {
+        "description": "Country name: Panama, for consulate contact info dropdown"
+    },
+    "country_paraguay": "Paraguay",
+    "@country_paraguay": {
+        "description": "Country name: Paraguay, for consulate contact info dropdown"
+    },
+    "country_peru": "Peru",
+    "@country_peru": {
+        "description": "Country name: Peru, for consulate contact info dropdown"
+    },
+    "country_puerto_rico": "Puerto Rico",
+    "@country_puerto_rico": {
+        "description": "Country name: Puerto Rico, for consulate contact info dropdown"
+    },
+    "country_spain": "Spain",
+    "@country_spain": {
+        "description": "Country name: Spain, for consulate contact info dropdown"
+    },
+    "country_uruguay": "Uruguay",
+    "@country_uruguay": {
+        "description": "Country name: Uruguay, for consulate contact info dropdown"
+    },
+    "country_venezuela": "Venezuela",
+    "@country_venezuela": {
+        "description": "Country name: Venezuela, for consulate contact info dropdown"
     }
 }

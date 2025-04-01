@@ -1309,5 +1309,93 @@
     "@healthcare_find_clinic": {
         "description": "Etiqueta del botón para encontrar una clínica",
         "type": "text"
+    },
+    "country_usa": "Estados Unidos",
+    "@country_usa": {
+        "description": "Nombre del país: Estados Unidos, para la lista desplegable de contacto consular"
+    },
+    "country_argentina": "Argentina",
+    "@country_argentina": {
+        "description": "Nombre del país: Argentina, para la lista desplegable de contacto consular"
+    },
+    "country_bolivia": "Bolivia",
+    "@country_bolivia": {
+        "description": "Nombre del país: Bolivia, para la lista desplegable de contacto consular"
+    },
+    "country_chile": "Chile",
+    "@country_chile": {
+        "description": "Nombre del país: Chile, para la lista desplegable de contacto consular"
+    },
+    "country_colombia": "Colombia",
+    "@country_colombia": {
+        "description": "Nombre del país: Colombia, para la lista desplegable de contacto consular"
+    },
+    "country_costa_rica": "Costa Rica",
+    "@country_costa_rica": {
+        "description": "Nombre del país: Costa Rica, para la lista desplegable de contacto consular"
+    },
+    "country_cuba": "Cuba",
+    "@country_cuba": {
+        "description": "Nombre del país: Cuba, para la lista desplegable de contacto consular"
+    },
+    "country_dominican_republic": "República Dominicana",
+    "@country_dominican_republic": {
+        "description": "Nombre del país: República Dominicana, para la lista desplegable de contacto consular"
+    },
+    "country_ecuador": "Ecuador",
+    "@country_ecuador": {
+        "description": "Nombre del país: Ecuador, para la lista desplegable de contacto consular"
+    },
+    "country_el_salvador": "El Salvador",
+    "@country_el_salvador": {
+        "description": "Nombre del país: El Salvador, para la lista desplegable de contacto consular"
+    },
+    "country_equatorial_guinea": "Guinea Ecuatorial",
+    "@country_equatorial_guinea": {
+        "description": "Nombre del país: Guinea Ecuatorial, para la lista desplegable de contacto consular"
+    },
+    "country_guatemala": "Guatemala",
+    "@country_guatemala": {
+        "description": "Nombre del país: Guatemala, para la lista desplegable de contacto consular"
+    },
+    "country_honduras": "Honduras",
+    "@country_honduras": {
+        "description": "Nombre del país: Honduras, para la lista desplegable de contacto consular"
+    },
+    "country_mexico": "México",
+    "@country_mexico": {
+        "description": "Nombre del país: México, para la lista desplegable de contacto consular"
+    },
+    "country_nicaragua": "Nicaragua",
+    "@country_nicaragua": {
+        "description": "Nombre del país: Nicaragua, para la lista desplegable de contacto consular"
+    },
+    "country_panama": "Panamá",
+    "@country_panama": {
+        "description": "Nombre del país: Panamá, para la lista desplegable de contacto consular"
+    },
+    "country_paraguay": "Paraguay",
+    "@country_paraguay": {
+        "description": "Nombre del país: Paraguay, para la lista desplegable de contacto consular"
+    },
+    "country_peru": "Perú",
+    "@country_peru": {
+        "description": "Nombre del país: Perú, para la lista desplegable de contacto consular"
+    },
+    "country_puerto_rico": "Puerto Rico",
+    "@country_puerto_rico": {
+        "description": "Nombre del país: Puerto Rico, para la lista desplegable de contacto consular"
+    },
+    "country_spain": "España",
+    "@country_spain": {
+        "description": "Nombre del país: España, para la lista desplegable de contacto consular"
+    },
+    "country_uruguay": "Uruguay",
+    "@country_uruguay": {
+        "description": "Nombre del país: Uruguay, para la lista desplegable de contacto consular"
+    },
+    "country_venezuela": "Venezuela",
+    "@country_venezuela": {
+        "description": "Nombre del país: Venezuela, para la lista desplegable de contacto consular"
     }
 }

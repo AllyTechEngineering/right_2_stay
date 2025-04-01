@@ -4,7 +4,6 @@ import 'package:right_2_stay/models/category_model.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class HealthcareCatList {
-  /// Returns a localized list of CategoryModel instances based on the current BuildContext.
   static List<CategoryModel> getCategory(BuildContext context) {
     final localizations = AppLocalizations.of(context)!;
     return [

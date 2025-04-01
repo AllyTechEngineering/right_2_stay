@@ -28,14 +28,19 @@ class CustomDrawerWidget extends StatelessWidget {
         route: '/viewContacts',
       ),
       DrawerItemModel(
-        icon: Icons.settings,
-        title: localizations.drawer_settings,
-        route: '/settings',
-      ),
-      DrawerItemModel(
         icon: Icons.favorite_outline,
         title: localizations.healthcare_title,
         route: '/healthcare',
+      ),
+      DrawerItemModel(
+        icon: Icons.language,
+        title: localizations.drawer_consulate,
+        route: '/consulate',
+      ),
+      DrawerItemModel(
+        icon: Icons.settings,
+        title: localizations.drawer_settings,
+        route: '/settings',
       ),
     ];
 

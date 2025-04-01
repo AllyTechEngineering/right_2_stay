@@ -4,11 +4,13 @@ class DrawerItemModel {
   final String title;
   final String route;
   final String? argument;
+  final String? urlString;
 
   const DrawerItemModel({
     required this.icon,
     required this.title,
     required this.route,
     this.argument,
+    this.urlString,
   });
 }
