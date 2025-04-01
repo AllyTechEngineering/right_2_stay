@@ -3,7 +3,6 @@ import 'package:right_2_stay/models/category_model.dart';
 import 'package:right_2_stay/utilities/custom_decorations.dart';
 import 'package:right_2_stay/utilities/custom_error.dart';
 import 'package:right_2_stay/widgets/consulate_cat_list.dart';
-import 'package:right_2_stay/widgets/healthcare_cat_list.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:right_2_stay/widgets/custom_alert_dialog.dart';
 import 'package:right_2_stay/widgets/custom_bottom_nav_bar.dart';
@@ -34,7 +33,13 @@ class _ConsulateScreenState extends State<ConsulateScreen> {
     return Scaffold(
       appBar: AppBar(
         toolbarHeight: screenHeight * 0.10,
-        title: Text(localizations.drawer_consulate),
+        title: Text(
+          localizations.drawer_consulate,
+          softWrap: true,
+          textAlign: TextAlign.center,
+          maxLines: null,
+          overflow: TextOverflow.visible,
+        ),
         actions: const [LanguageToggleButton()],
       ),
       drawer: const CustomDrawerWidget(),
@@ -48,7 +53,9 @@ class _ConsulateScreenState extends State<ConsulateScreen> {
               return Card(
                 margin: const EdgeInsets.all(8.0),
                 child: Container(
-                  decoration: CustomDecorations.gradientContainer(isActive: true),
+                  decoration: CustomDecorations.gradientContainer(
+                    isActive: true,
+                  ),
                   child: ListTile(
                     leading: Icon(item.icon, size: iconSize * 1.5),
                     title: Text(
@@ -63,7 +70,9 @@ class _ConsulateScreenState extends State<ConsulateScreen> {
                     onTap: () async {
                       if (item.urlString != null) {
                         try {
-                          await UrlLauncherHelper.launchWebsite(item.urlString!);
+                          await UrlLauncherHelper.launchWebsite(
+                            item.urlString!,
+                          );
                         } catch (e) {
                           CustomError.show(
                             context,
@@ -95,4 +104,3 @@ class _ConsulateScreenState extends State<ConsulateScreen> {
     );
   }
 }
-

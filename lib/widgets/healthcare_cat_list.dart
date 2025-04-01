@@ -20,6 +20,12 @@ class HealthcareCatList {
         urlString: 'https://nafcclinics.org/find-clinic/',
       ),
       CategoryModel(
+        title: localizations.healthcare_find_clinic,
+        icon: Icons.local_hospital_outlined,
+        content: localizations.disclaimer_content,
+        urlString: 'https://www.freeclinics.com/',
+      ),
+      CategoryModel(
         title: localizations.disclaimer_title,
         icon: Icons.info_outline,
         content: localizations.disclaimer_content,

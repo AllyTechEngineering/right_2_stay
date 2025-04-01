@@ -1397,5 +1397,57 @@
     "country_venezuela": "Venezuela",
     "@country_venezuela": {
         "description": "Nombre del país: Venezuela, para la lista desplegable de contacto consular"
+    },
+    "community_service_url_one": "https://www.mlkch.org/es/community-resources",
+    "@community_service_url_one": {
+        "description": "Community service URL 1"
+    },
+    "community_service_url_two": "https://www-es.cahealthwellness.com/members/medicaid/calaim-resources/community-supports.html",
+    "@community_service_url_two": {
+        "description": "Community service URL 2"
+    },
+    "community_service_url_three": "https://www.chpw.org/es/member-center/health-management/community-programs/",
+    "@community_service_url_three": {
+        "description": "Community service URL 3"
+    },
+    "community_service_url_four": "https://www.ccswoh.org/mental-health-services/",
+    "@community_service_url_four": {
+        "description": "Community service URL 4"
+    },
+    "community_service_url_five": "https://spanishamerican.org/programs#",
+    "@community_service_url_five": {
+        "description": "Community service URL 5"
+    },
+    "community_service_url_six": "https://es.fsacares.org/lhp-family-support-services/",
+    "@community_service_url_six": {
+        "description": "Community service URL 6"
+    },
+    "community_social_services": "Community and Social Services",
+    "@community_social_services": {
+        "description": "Label for the community and social services screen"
+    },
+    "community_social_services": "Servicios Comunitarios y Sociales",
+    "@community_social_services": {
+        "description": "Etiqueta para la pantalla de servicios comunitarios y sociales"
+    },
+    "community_social_california": "Servicios Comunitarios y Sociales - California",
+    "@community_social_california": {
+        "description": "Etiqueta para los servicios comunitarios y sociales de California"
+    },
+    "community_social_washington": "Servicios Comunitarios y Sociales - Washington",
+    "@community_social_washington": {
+        "description": "Etiqueta para los servicios comunitarios y sociales de Washington"
+    },
+    "community_social_ohio": "Servicios Comunitarios y Sociales - Ohio",
+    "@community_social_ohio": {
+        "description": "Etiqueta para los servicios comunitarios y sociales de Ohio"
+    },
+    "community_social_spanish_community": "Servicios Comunitarios y Sociales - Comunidad Hispana",
+    "@community_social_spanish_community": {
+        "description": "Etiqueta para la comunidad y los servicios sociales españoles"
+    },
+    "community_social_family_support": "Servicios Sociales y Comunitarios - Apoyo Familiar",
+    "@community_social_family_support": {
+        "description": "Etiqueta para la comunidad y los servicios sociales de Apoyo Familiar"
     }
 }

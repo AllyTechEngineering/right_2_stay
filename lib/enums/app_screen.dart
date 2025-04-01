@@ -12,7 +12,8 @@ enum AppScreen {
   viewContacts,
   services,
   healthcare,
-  consulate
+  consulate,
+  community,
 }
 
 extension AppScreenExtension on AppScreen {
@@ -28,8 +29,10 @@ extension AppScreenExtension on AppScreen {
         return '/legal';
       case AppScreen.healthcare:
         return '/healthcare';
-        case AppScreen.consulate:
+      case AppScreen.consulate:
         return '/consulate';
+      case AppScreen.community:
+        return '/community';
       default:
         return '/';
     }
@@ -49,6 +52,8 @@ extension AppScreenExtension on AppScreen {
         return Icons.favorite_border_outlined;
       case AppScreen.consulate:
         return Icons.public;
+      case AppScreen.community:
+        return Icons.people;
       default:
         return Icons.circle;
     }
@@ -69,6 +74,8 @@ extension AppScreenExtension on AppScreen {
         return localizations.healthcare_title;
       case AppScreen.consulate:
         return localizations.drawer_consulate;
+      case AppScreen.community:
+        return localizations.community_support_title;
       default:
         return '';
     }

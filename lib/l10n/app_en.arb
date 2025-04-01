@@ -1397,5 +1397,53 @@
     "country_venezuela": "Venezuela",
     "@country_venezuela": {
         "description": "Country name: Venezuela, for consulate contact info dropdown"
+    },
+    "community_service_url_one": "https://www.mlkch.org/community-resources",
+    "@community_service_url_one": {
+        "description": "Community service URL 1"
+    },
+    "community_service_url_two": "https://www.cahealthwellness.com/members/medicaid/calaim-resources/community-supports.html",
+    "@community_service_url_two": {
+        "description": "Community service URL 2"
+    },
+    "community_service_url_three": "https://www.chpw.org/member-center/health-management/community-programs/",
+    "@community_service_url_three": {
+        "description": "Community service URL 3"
+    },
+    "community_service_url_four": "https://www.ccswoh.org/mental-health-services/",
+    "@community_service_url_four": {
+        "description": "Community service URL 4"
+    },
+    "community_service_url_five": "https://spanishamerican.org/programs#",
+    "@community_service_url_five": {
+        "description": "Community service URL 5"
+    },
+    "community_service_url_six": "https://fsacares.org/lhp-family-support-services/",
+    "@community_service_url_six": {
+        "description": "Community service URL 6"
+    },
+    "community_social_services": "Community and Social Services",
+    "@community_social_services": {
+        "description": "Label for the community and social services screen"
+    },
+    "community_social_california": "Community and Social Services - California",
+    "@community_social_california": {
+        "description": "Label for the California community and social services"
+    },
+    "community_social_washington": "Community and Social Services - Washington",
+    "@community_social_washington": {
+        "description": "Label for the Washington community and social services"
+    },
+    "community_social_ohio": "Community and Social Services - Ohio",
+    "@community_social_ohio": {
+        "description": "Label for the Ohio community and social services"
+    },
+    "community_social_spanish_community": "Community and Social Services - Spanish Community",
+    "@community_social_spanish_community": {
+        "description": "Label for the Spanish community and social services"
+    },
+    "community_social_family_support": "Community and Social Services - Family Support",
+    "@community_social_family_support": {
+        "description": "Label for the Family Support community and social services"
     }
 }

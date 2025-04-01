@@ -45,15 +45,10 @@ class _ViewEmergencyContactsState extends State<ViewEmergencyContactsScreen> {
           localizations.view_emergency_contacts_title,
           softWrap: true,
           textAlign: TextAlign.center,
-          maxLines: 2,
+          maxLines: null,
+          overflow: TextOverflow.visible,
         ),
         actions: const [LanguageToggleButton()],
-        // leading: IconButton(
-        //   icon: const Icon(Icons.arrow_back),
-        //   onPressed: () {
-        //     Navigator.pushNamed(context, '/home');
-        //   },
-        // ),
       ),
       drawer: const CustomDrawerWidget(),
       body: Padding(

@@ -9,148 +9,143 @@ class ConsulateCatList {
     return [
       CategoryModel(
         title: localizations.country_argentina,
-        icon: Icons.favorite_outline,
-        content: localizations.disclaimer_content,
-        urlString: 'https://findahealthcenter.hrsa.gov/',
+        icon: Icons.flag_outlined,
+        content: '',
+        urlString:
+            'https://travel.state.gov/content/travel/en/consularnotification/ConsularNotificationandAccess/Argentina.html',
       ),
       CategoryModel(
         title: localizations.country_bolivia,
-        icon: Icons.local_hospital_outlined,
-        content: localizations.disclaimer_content,
-        urlString: 'https://nafcclinics.org/find-clinic/',
+        icon: Icons.flag_outlined,
+        content: '',
+        urlString:
+            'https://travel.state.gov/content/travel/en/consularnotification/ConsularNotificationandAccess/BoliviaPlurinationalStateof.html',
       ),
       CategoryModel(
         title: localizations.country_chile,
-        icon: Icons.info_outline,
-        content: localizations.disclaimer_content,
-        urlString: null,
+        icon: Icons.flag_outlined,
+        content: '',
+        urlString:
+            'https://travel.state.gov/content/travel/en/consularnotification/ConsularNotificationandAccess/Chile.html',
       ),
       CategoryModel(
         title: localizations.country_colombia,
-        icon: Icons.health_and_safety,
-        content: localizations.kyr_healthcare_one_content,
-        urlString: localizations.healthcare_rights_url,
+        icon: Icons.flag_outlined,
+        content: '',
+        urlString:
+            'https://travel.state.gov/content/travel/en/consularnotification/ConsularNotificationandAccess/Colombia.html',
       ),
       CategoryModel(
         title: localizations.country_costa_rica,
-        icon: Icons.verified,
-        content: localizations.kyr_healthcare_two_content,
-        urlString: localizations.healthcare_rights_url,
+        icon: Icons.flag_outlined,
+        content: '',
+        urlString:
+            'https://travel.state.gov/content/travel/en/consularnotification/ConsularNotificationandAccess/CostaRica.html',
       ),
       CategoryModel(
         title: localizations.country_cuba,
-        icon: Icons.badge,
-        content: localizations.kyr_healthcare_three_content,
-        urlString: localizations.healthcare_rights_url,
+        icon: Icons.flag_outlined,
+        content: '',
+        urlString:
+            'https://travel.state.gov/content/travel/en/consularnotification/ConsularNotificationandAccess/Cuba.html',
       ),
       CategoryModel(
         title: localizations.country_dominican_republic,
-        icon: Icons.family_restroom,
-        content: localizations.kyr_healthcare_four_content,
-        urlString: localizations.healthcare_rights_url,
+        icon: Icons.flag_outlined,
+        content: '',
+        urlString:
+            'https://travel.state.gov/content/travel/en/consularnotification/ConsularNotificationandAccess/DominicanRepublic.html',
       ),
       CategoryModel(
         title: localizations.country_ecuador,
-        icon: Icons.fingerprint,
-        content: localizations.kyr_healthcare_five_content,
-        urlString: localizations.healthcare_rights_url,
-      ),
-      CategoryModel(
-        title: localizations.country_ecuador,
-        icon: Icons.translate,
-        content: localizations.kyr_healthcare_six_content,
-        urlString: localizations.healthcare_rights_url,
+        icon: Icons.flag_outlined,
+        content: '',
+        urlString:
+            'https://travel.state.gov/content/travel/en/consularnotification/ConsularNotificationandAccess/Ecuador.html',
       ),
       CategoryModel(
         title: localizations.country_el_salvador,
-        subtitle: localizations.kyr_healthcare_seven_title,
-        icon: Icons.local_hospital,
-        content: localizations.kyr_healthcare_seven_content,
-        urlString: localizations.healthcare_rights_url,
+        icon: Icons.flag_outlined,
+        content: '',
+        urlString:
+            'https://travel.state.gov/content/travel/en/consularnotification/ConsularNotificationandAccess/ElSalvador.html',
       ),
       CategoryModel(
         title: localizations.country_equatorial_guinea,
-        subtitle: localizations.kyr_healthcare_seven_title,
-        icon: Icons.local_hospital,
-        content: localizations.kyr_healthcare_seven_content,
-        urlString: localizations.healthcare_rights_url,
+        icon: Icons.flag_outlined,
+        content: '',
+        urlString:
+            'https://travel.state.gov/content/travel/en/consularnotification/ConsularNotificationandAccess/EquatorialGuinea.html',
       ),
       CategoryModel(
         title: localizations.country_guatemala,
-        subtitle: localizations.kyr_healthcare_seven_title,
-        icon: Icons.local_hospital,
-        content: localizations.kyr_healthcare_seven_content,
-        urlString: localizations.healthcare_rights_url,
+        icon: Icons.flag_outlined,
+        content: '',
+        urlString:
+            'https://travel.state.gov/content/travel/en/consularnotification/ConsularNotificationandAccess/Guatemala.html',
       ),
       CategoryModel(
         title: localizations.country_honduras,
-        subtitle: localizations.kyr_healthcare_seven_title,
-        icon: Icons.local_hospital,
-        content: localizations.kyr_healthcare_seven_content,
-        urlString: localizations.healthcare_rights_url,
+        icon: Icons.flag_outlined,
+        content: '',
+        urlString:
+            'https://travel.state.gov/content/travel/en/consularnotification/ConsularNotificationandAccess/Honduras.html',
       ),
       CategoryModel(
         title: localizations.country_mexico,
-        subtitle: localizations.kyr_healthcare_seven_title,
-        icon: Icons.local_hospital,
-        content: localizations.kyr_healthcare_seven_content,
-        urlString: localizations.healthcare_rights_url,
+        icon: Icons.flag_outlined,
+        content: '',
+        urlString:
+            'https://travel.state.gov/content/travel/en/consularnotification/ConsularNotificationandAccess/Mexico.html',
       ),
       CategoryModel(
         title: localizations.country_nicaragua,
-        subtitle: localizations.kyr_healthcare_seven_title,
-        icon: Icons.local_hospital,
-        content: localizations.kyr_healthcare_seven_content,
-        urlString: localizations.healthcare_rights_url,
+        icon: Icons.flag_outlined,
+        content: '',
+        urlString:
+            'https://travel.state.gov/content/travel/en/consularnotification/ConsularNotificationandAccess/Nicaragua.html',
       ),
       CategoryModel(
         title: localizations.country_panama,
-        subtitle: localizations.kyr_healthcare_seven_title,
-        icon: Icons.local_hospital,
-        content: localizations.kyr_healthcare_seven_content,
-        urlString: localizations.healthcare_rights_url,
+        icon: Icons.flag_outlined,
+        content: '',
+        urlString:
+            'https://travel.state.gov/content/travel/en/consularnotification/ConsularNotificationandAccess/Panama.html',
       ),
       CategoryModel(
         title: localizations.country_paraguay,
-        subtitle: localizations.kyr_healthcare_seven_title,
-        icon: Icons.local_hospital,
-        content: localizations.kyr_healthcare_seven_content,
-        urlString: localizations.healthcare_rights_url,
+        icon: Icons.flag_outlined,
+        content: '',
+        urlString:
+            'https://travel.state.gov/content/travel/en/consularnotification/ConsularNotificationandAccess/Paraguay.html',
       ),
       CategoryModel(
         title: localizations.country_peru,
-        subtitle: localizations.kyr_healthcare_seven_title,
-        icon: Icons.local_hospital,
-        content: localizations.kyr_healthcare_seven_content,
-        urlString: localizations.healthcare_rights_url,
-      ),
-      CategoryModel(
-        title: localizations.country_puerto_rico,
-        subtitle: localizations.kyr_healthcare_seven_title,
-        icon: Icons.local_hospital,
-        content: localizations.kyr_healthcare_seven_content,
-        urlString: localizations.healthcare_rights_url,
+        icon: Icons.flag_outlined,
+        content: '',
+        urlString:
+            'https://travel.state.gov/content/travel/en/consularnotification/ConsularNotificationandAccess/Peru.html',
       ),
       CategoryModel(
         title: localizations.country_spain,
-        subtitle: localizations.kyr_healthcare_seven_title,
-        icon: Icons.local_hospital,
-        content: localizations.kyr_healthcare_seven_content,
-        urlString: localizations.healthcare_rights_url,
+        icon: Icons.flag_outlined,
+        content: '',
+        urlString:
+            'https://travel.state.gov/content/travel/en/consularnotification/ConsularNotificationandAccess/Spain.html',
       ),
       CategoryModel(
         title: localizations.country_uruguay,
-        subtitle: localizations.kyr_healthcare_seven_title,
-        icon: Icons.local_hospital,
-        content: localizations.kyr_healthcare_seven_content,
-        urlString: localizations.healthcare_rights_url,
+        icon: Icons.flag_outlined,
+        content: '',
+        urlString:
+            'https://travel.state.gov/content/travel/en/consularnotification/ConsularNotificationandAccess/Uruguay.html',
       ),
       CategoryModel(
         title: localizations.country_venezuela,
-        subtitle: localizations.kyr_healthcare_seven_title,
         icon: Icons.flag_outlined,
-        content: localizations.kyr_healthcare_seven_content,
-        urlString: localizations.healthcare_rights_url,
+        content: '',
+        urlString:
+            'https://travel.state.gov/content/travel/en/consularnotification/ConsularNotificationandAccess/VenezuelaBolivarianRepublicof.html',
       ),
     ];
   }

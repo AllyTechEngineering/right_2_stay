@@ -33,7 +33,13 @@ class _HealthCareScreenState extends State<HealthCareScreen> {
     return Scaffold(
       appBar: AppBar(
         toolbarHeight: screenHeight * 0.10,
-        title: Text(localizations.healthcare_title),
+        title: Text(
+          localizations.healthcare_title,
+          softWrap: true,
+          textAlign: TextAlign.center,
+          maxLines: null,
+          overflow: TextOverflow.visible,
+        ),
         actions: const [LanguageToggleButton()],
       ),
       drawer: const CustomDrawerWidget(),
@@ -47,7 +53,9 @@ class _HealthCareScreenState extends State<HealthCareScreen> {
               return Card(
                 margin: const EdgeInsets.all(8.0),
                 child: Container(
-                  decoration: CustomDecorations.gradientContainer(isActive: true),
+                  decoration: CustomDecorations.gradientContainer(
+                    isActive: true,
+                  ),
                   child: ListTile(
                     leading: Icon(item.icon, size: iconSize * 1.5),
                     title: Text(
@@ -62,7 +70,9 @@ class _HealthCareScreenState extends State<HealthCareScreen> {
                     onTap: () async {
                       if (item.urlString != null) {
                         try {
-                          await UrlLauncherHelper.launchWebsite(item.urlString!);
+                          await UrlLauncherHelper.launchWebsite(
+                            item.urlString!,
+                          );
                         } catch (e) {
                           CustomError.show(
                             context,
@@ -94,4 +104,3 @@ class _HealthCareScreenState extends State<HealthCareScreen> {
     );
   }
 }
-

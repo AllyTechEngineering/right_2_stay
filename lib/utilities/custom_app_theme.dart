@@ -205,10 +205,10 @@ class CustomAppTheme {
       ),
     ),
     cardTheme: CardTheme(
-      elevation: 4,
-      shadowColor: Colors.black,
+      // elevation: 4,
+      // shadowColor: Colors.black,
       shape: RoundedRectangleBorder(
-        side: const BorderSide(width: 0.1),
+        // side: const BorderSide(width: 0.1),
         borderRadius: BorderRadius.circular(8.0),
       ),
     ),
