@@ -23,46 +23,64 @@ class _KnowYourRightsScreenState extends State<KnowYourRightsScreen> {
   @override
   Widget build(BuildContext context) {
     final localizations = AppLocalizations.of(context)!;
-    //final double screenWidth = MediaQuery.of(context).size.width;
+    final double screenWidth = MediaQuery.of(context).size.width;
+    final double screenHeight = MediaQuery.of(context).size.height;
+    // final double buttonSize = screenWidth * 0.30;
+    double iconSize = screenWidth * 0.055;
+    iconSize = iconSize.clamp(18.0, 26.0);
 
     final List<DataDisplayModel> rights = [
       DataDisplayModel(
+        title: localizations.disclaimer_title,
+        icon: Icons.info_outline,
+        content: localizations.disclaimer_content,
+        urlString: null,
+      ),
+      DataDisplayModel(
         title: localizations.detained_ice_text,
+        content: '',
         urlString: localizations.detained_url_text,
         icon: Icons.gavel,
       ),
       DataDisplayModel(
         title: localizations.mass_deportation_text,
+        content: '',
         urlString: localizations.mass_deportation_url_text,
         icon: Icons.warning,
       ),
       DataDisplayModel(
         title: localizations.ice_encounter_text,
+        content: '',
         icon: Icons.policy,
         urlString: localizations.ice_encounter_url_text,
       ),
       DataDisplayModel(
         title: localizations.immigration_scams_text,
+        content: '',
         icon: Icons.report,
         urlString: localizations.immigration_scams_url_text,
       ),
       DataDisplayModel(
         title: localizations.plan_deportation_text,
+        content: '',
         icon: Icons.event_note,
         urlString: localizations.plan_deportation_url_text,
       ),
       DataDisplayModel(
         title: localizations.parole_in_place_text,
+        content: '',
         icon: Icons.gavel_rounded,
         urlString: localizations.parole_in_place_url_text,
       ),
       DataDisplayModel(
         title: localizations.daca_faq_text,
+        content: '',
         icon: Icons.question_answer,
         urlString: localizations.daca_faq_url_text,
       ),
       DataDisplayModel(
         title: localizations.asylum_tps_text,
+        content: '',
         urlString: localizations.asylum_tps_url_text,
         icon: Icons.shield,
       ),
@@ -70,28 +88,16 @@ class _KnowYourRightsScreenState extends State<KnowYourRightsScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        toolbarHeight: MediaQuery.of(context).size.height * 0.10,
-        title: Text(localizations.your_rights_title),
+        toolbarHeight: screenHeight * 0.10,
+        title: Text(localizations.drawer_know_your_rights),
         actions: const [LanguageToggleButton()],
-        // leading: IconButton(
-        //   icon: const Icon(Icons.arrow_back),
-        //   onPressed: () {
-        //     Navigator.pushNamed(context, '/home');
-        //   },
-        // ),
       ),
       drawer: const CustomDrawerWidget(),
-      body: Stack(
-        children: [
-          // Background image fills the entire body.
-          // Positioned.fill(
-          //   child: Image.asset(
-          //     'assets/images/statue_liberty.png',
-          //     fit: BoxFit.cover,
-          //   ),
-          // ),
-          UrlViewWidget(rights: rights),
-        ],
+      body: SafeArea(
+        child: Padding(
+          padding: EdgeInsets.all(screenWidth * 0.02),
+          child: UrlViewWidget(rights: rights),
+        ),
       ),
       bottomNavigationBar: const CustomBottomNavBar(
         currentScreen: AppScreen.rights,
@@ -107,35 +113,42 @@ class DetailListViewWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final double screenWidth = MediaQuery.of(context).size.width;
+    // final double screenHeight = MediaQuery.of(context).size.height;
+    // final double buttonSize = screenWidth * 0.30;
+    double iconSize = screenWidth * 0.055;
+    iconSize = iconSize.clamp(18.0, 26.0);
     return ListView.builder(
       itemCount: rights.length,
       itemBuilder: (context, index) {
         final item = rights[index];
         return Card(
-          margin: const EdgeInsets.all(8.0),
+          margin: EdgeInsets.all(screenWidth * 0.02),
           child: Container(
             decoration: CustomDecorations.gradientContainer(isActive: true),
             child: ListTile(
-              leading: Icon(item.icon, size: 40, color: Colors.black),
+              leading: Icon(item.icon, size: iconSize, color: Colors.black),
               title: Text(
                 item.title,
-                style: const TextStyle(
-                  fontSize: 16.0,
-                  color: Colors.black,
-                  fontFamily: 'OpenSans',
-                  fontWeight: FontWeight.bold,
-                ),
+                style: Theme.of(context).textTheme.titleMedium,
+                softWrap: true,
+                maxLines: null,
+                overflow: TextOverflow.visible,
+                textAlign: TextAlign.left,
               ),
               subtitle: Text(
                 item.subtitle,
-                style: const TextStyle(
-                  fontSize: 16.0,
-                  color: Colors.black,
-                  fontFamily: 'OpenSans',
-                  fontWeight: FontWeight.bold,
-                ),
+                style: Theme.of(context).textTheme.titleMedium,
+                softWrap: true,
+                maxLines: null,
+                overflow: TextOverflow.visible,
+                textAlign: TextAlign.left,
               ),
-              trailing: const Icon(Icons.chevron_right, color: Colors.black),
+              trailing: Icon(
+                Icons.chevron_right,
+                size: iconSize * 1.5,
+                color: Colors.black,
+              ),
               onTap: () async {
                 await UrlLauncherHelper.tryLaunchAction(
                   () => UrlLauncherHelper.launchWebsite(item.content),

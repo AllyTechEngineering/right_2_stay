@@ -82,7 +82,7 @@ class _MyAppState extends State<MyApp> {
                     '/education': (context) => EducationScreen(),
                     '/emergencies': (context) => EmergenciesScreen(),
                     '/financial': (context) => FinancialHelpScreen(),
-                    '/health': (context) => HealthCareScreen(),
+                    '/healthcare': (context) => HealthCareScreen(),
                     '/ice': (context) => IceRaidsScreen(),
                     '/getStarted': (context) => const GetStartedScreen(),
                   },

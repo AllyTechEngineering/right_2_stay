@@ -33,9 +33,9 @@ class CustomDrawerWidget extends StatelessWidget {
         route: '/settings',
       ),
       DrawerItemModel(
-        icon: Icons.local_grocery_store,
-        title: localizations.drawer_local_deals,
-        route: '/localFoodDeals',
+        icon: Icons.favorite_outline,
+        title: localizations.healthcare_title,
+        route: '/healthcare',
       ),
     ];
 
@@ -98,8 +98,6 @@ class CustomDrawerWidget extends StatelessWidget {
     switch (category) {
       case 'legal':
         return localizations.drawer_legal_help;
-      case 'food':
-        return localizations.drawer_food;
       case 'consulate':
         return localizations.drawer_consulate;
       case 'benefits':
@@ -112,8 +110,6 @@ class CustomDrawerWidget extends StatelessWidget {
         return localizations.drawer_jobs;
       case 'immigration':
         return localizations.drawer_immigration;
-      case 'healthcare':
-        return localizations.drawer_healthcare;
       case 'education':
         return localizations.drawer_education;
       case 'transportation':

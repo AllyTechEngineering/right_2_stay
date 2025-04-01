@@ -4,15 +4,15 @@ import 'package:right_2_stay/utilities/url_launcher_helpers.dart';
 import 'package:right_2_stay/widgets/custom_drawer_widget.dart';
 
 class CategoryDetailScreen extends StatelessWidget {
-  final String menu;
   final String title;
+  final String subtitle;
   final String content;
   final String urlString;
 
   const CategoryDetailScreen({
     super.key,
-    required this.menu,
     required this.title,
+    required this.subtitle,
     required this.content,
     required this.urlString,
   });
@@ -28,7 +28,7 @@ class CategoryDetailScreen extends StatelessWidget {
         title: SizedBox(
           width: screenWidth * 1.0,
           child: Text(
-            menu,
+            title,
             textAlign: TextAlign.left,
             maxLines: 3,
             overflow: TextOverflow.ellipsis,
@@ -48,7 +48,7 @@ class CategoryDetailScreen extends StatelessWidget {
                 padding: const EdgeInsets.all(8.0),
                 child: Text(
                   textAlign: TextAlign.left,
-                  title,
+                  subtitle,
                   style: const TextStyle(
                     fontSize: 18.0,
                     color: Colors.black,

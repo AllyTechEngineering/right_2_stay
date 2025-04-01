@@ -169,7 +169,7 @@ class KnowYourRightsCard extends StatelessWidget {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text(
-              localizations.label_save_gallery,
+              localizations.label_saved_gallery,
               style: Theme.of(
                 context,
               ).textTheme.titleSmall?.copyWith(color: Colors.white),

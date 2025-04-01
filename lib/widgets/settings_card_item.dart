@@ -4,14 +4,16 @@ import 'package:right_2_stay/utilities/custom_decorations.dart';
 class SettingsCardItem extends StatelessWidget {
   final IconData icon;
   final String title;
-  final String subtitle;
+  final String? subtitle;
+  final Widget? subtitleWidget;
   final VoidCallback? onTap;
 
   const SettingsCardItem({
     super.key,
     required this.icon,
     required this.title,
-    required this.subtitle,
+    this.subtitle,
+    this.subtitleWidget,
     this.onTap,
   });
 
@@ -43,16 +45,20 @@ class SettingsCardItem extends StatelessWidget {
                       ),
                     ),
                     const SizedBox(height: 4),
-                    Text(
-                      subtitle,
-                      style: Theme.of(
-                        context,
-                      ).textTheme.bodyMedium?.copyWith(color: Colors.black),
-                      maxLines: null,
-                      overflow: TextOverflow.visible,
-                      textAlign: TextAlign.start,
-                      softWrap: true,
-                    ),
+                    subtitleWidget ??
+                        (subtitle != null
+                            ? Text(
+                                subtitle!,
+                                style: Theme.of(context)
+                                    .textTheme
+                                    .bodyMedium
+                                    ?.copyWith(color: Colors.black),
+                                maxLines: null,
+                                overflow: TextOverflow.visible,
+                                textAlign: TextAlign.start,
+                                softWrap: true,
+                              )
+                            : const SizedBox.shrink()),
                   ],
                 ),
               ),

@@ -1036,6 +1036,10 @@
     "@label_save_gallery": {
         "description": "Save to Photo Gallery"
     },
+    "label_saved_gallery": "Saved to Photo Gallery",
+    "@label_saved_gallery": {
+        "description": "Saved to Photo Gallery"
+    },
     "label_close_dialog": "Close",
     "@label_close_dialog": {
         "description": "Close"
@@ -1259,6 +1263,51 @@
     "error_generic": "Something went wrong. Please try again.",
     "@error_generic": {
         "description": "Base error message shown before displaying exception details in a SnackBar.",
+        "type": "text"
+    },
+    "label_app_version": "App Version",
+    "@label_app_version": {
+        "description": "Label for the app version in the settings screen.",
+        "type": "text"
+    },
+    "label_app_loading": "Loading...",
+    "@label_app_loading": {
+        "description": "Label for the loading screen.",
+        "type": "text"
+    },
+    "label_app_name": "Name:",
+    "@label_app_name": {
+        "description": "Label for the app name.",
+        "type": "text"
+    },  
+    "label_app_version_number": "Version:",
+    "@label_app_version_number": {
+        "description": "Label for the app version number.",
+        "type": "text"
+    },
+    "lable_app_build_number": "Build Number:",
+    "@lable_app_build_number": {
+        "description": "Label for the app build number.",
+        "type": "text"
+    },
+    "healthcare_rights_url": "https://www.nilc.org/resources/health-insurance-and-care-rights/",
+    "@healthcare_rights_url": {
+        "description": "Healthcare rights URL",
+        "type": "text"
+    },
+    "healthcare_url_not_found": "URL is not available.",
+    "@healthcare_url_not_found": {
+        "description": "Healthcare URL not found",
+        "type": "text"
+    },
+    "healthcare_find_nearest": "Find a Healthcare Provider",
+    "@healthcare_find_nearest": {
+        "description": "Label for the find nearest healthcare provider button",
+        "type": "text"
+    },
+    "healthcare_find_clinic": "Find a Free or Charitable Clinic",
+    "@healthcare_find_clinic": {
+        "description": "Label for the find clinic button",
         "type": "text"
     }
 }

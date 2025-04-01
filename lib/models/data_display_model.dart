@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 /// DataDisplayModel class is a model class.
-/// 
+///
 /// It has three properties: title, icon, and urlString.
 /// title is the title of the data to be displayed.
 /// icon is the icon to be displayed with the title.
@@ -9,11 +9,13 @@ import 'package:flutter/material.dart';
 class DataDisplayModel {
   final String title;
   final IconData icon;
-  final String urlString;
+  final String content;
+  final String? urlString;
 
   const DataDisplayModel({
     required this.title,
     required this.icon,
-    required this.urlString,
+    required this.content,
+    this.urlString,
   });
 }

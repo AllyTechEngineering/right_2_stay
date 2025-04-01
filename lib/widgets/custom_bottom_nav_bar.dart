@@ -30,7 +30,7 @@ class CustomBottomNavBar extends StatelessWidget {
     // final sizedBoxWidth = screenWidth * 0.01;
     return SafeArea(
       child: Container(
-       padding: EdgeInsets.all(screenWidth * 0.01), 
+        padding: EdgeInsets.all(screenWidth * 0.01),
         decoration: BoxDecoration(
           border: const Border(top: BorderSide(color: Colors.black12)),
           color: Colors.white,
@@ -51,7 +51,8 @@ class CustomBottomNavBar extends StatelessWidget {
                         screen == AppScreen.home ||
                         screen == AppScreen.addContacts ||
                         screen == AppScreen.rights ||
-                        screen == AppScreen.legal,
+                        screen == AppScreen.legal ||
+                        screen == AppScreen.healthcare,
                   )
                   .map((screen) {
                     final isSelected = screen == currentScreen;
@@ -78,7 +79,9 @@ class CustomBottomNavBar extends StatelessWidget {
                                         ? FontWeight.bold
                                         : FontWeight.normal,
                                 color:
-                                    isSelected ? selectedColor : unselectedColor,
+                                    isSelected
+                                        ? selectedColor
+                                        : unselectedColor,
                               ),
                               softWrap: true,
                               textAlign: TextAlign.center,

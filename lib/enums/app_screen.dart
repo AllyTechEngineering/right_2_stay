@@ -11,6 +11,7 @@ enum AppScreen {
   settings,
   viewContacts,
   services,
+  healthcare,
 }
 
 extension AppScreenExtension on AppScreen {
@@ -24,8 +25,8 @@ extension AppScreenExtension on AppScreen {
         return '/rights';
       case AppScreen.legal:
         return '/legal';
-      // case AppScreen.resources:
-      //   return '/resources';
+      case AppScreen.healthcare:
+        return '/healthcare';
       default:
         return '/';
     }
@@ -38,11 +39,11 @@ extension AppScreenExtension on AppScreen {
       case AppScreen.addContacts:
         return Icons.group_add;
       case AppScreen.rights:
-        return Icons.shield;
+        return Icons.shield_outlined;
       case AppScreen.legal:
-        return Icons.gavel;
-      case AppScreen.resources:
-        return Icons.local_library;
+        return Icons.balance;
+      case AppScreen.healthcare:
+        return Icons.favorite_border_outlined;
       default:
         return Icons.circle;
     }
@@ -59,8 +60,8 @@ extension AppScreenExtension on AppScreen {
         return localizations.drawer_know_your_rights;
       case AppScreen.legal:
         return localizations.drawer_legal_help;
-      case AppScreen.resources:
-        return localizations.drawer_resources;
+      case AppScreen.healthcare:
+        return localizations.healthcare_title;
       default:
         return '';
     }

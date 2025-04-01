@@ -1,17 +1,17 @@
 import 'package:flutter/material.dart';
 
 class CategoryModel {
-  final String menu;
   final String title;
+  final String? subtitle;
   final IconData icon;
   final String content;
-  final String urlString;
+  final String? urlString;
 
   const CategoryModel({
-    required this.menu,
     required this.title,
+    this.subtitle,
     required this.icon,
     required this.content,
-    required this.urlString,
+    this.urlString,
   });
 }

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import 'package:right_2_stay/utilities/constants.dart';
 import 'package:right_2_stay/widgets/custom_drawer_widget.dart';
 import 'package:right_2_stay/widgets/language_toggle_button_widget.dart';
 import 'package:right_2_stay/enums/app_screen.dart';
@@ -16,26 +17,6 @@ class SettingsScreen extends StatefulWidget {
 
 class _SettingsScreenState extends State<SettingsScreen> {
   AppScreen currentScreen = AppScreen.settings;
-  String _appVersion = '';
-
-  @override
-  void initState() {
-    super.initState();
-    _loadAppVersion();
-  }
-  /*
-      _appName = ;
-      _buildNumber = packageInfo.buildNumber;
-      _packageName = packageInfo.packageName;
-  */
-
-  Future<void> _loadAppVersion() async {
-    final packageInfo = await PackageInfo.fromPlatform();
-    setState(() {
-      _appVersion =
-          '''Name: ${packageInfo.appName}\nVersion: ${packageInfo.version}\nBuild Number: ${packageInfo.buildNumber}''';
-    });
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -54,8 +35,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
           SettingsCardItem(
             icon: Icons.info_outline,
             title: localizations.about_us_title,
-            subtitle:
-                localizations.about_us_description,
+            subtitle: localizations.about_us_description,
           ),
           SettingsCardItem(
             icon: Icons.privacy_tip,
@@ -68,11 +48,28 @@ class _SettingsScreenState extends State<SettingsScreen> {
               }
             },
           ),
-          //_appVersion.isNotEmpty ? _appVersion : 'Loading...',
           SettingsCardItem(
             icon: Icons.settings_applications,
-            title: 'App Version',
-            subtitle: _appVersion.isNotEmpty ? _appVersion : 'Loading...',
+            title: localizations.label_app_version,
+            subtitleWidget: FutureBuilder<PackageInfo>(
+              future: PackageInfo.fromPlatform(),
+              builder: (context, snapshot) {
+                if (!snapshot.hasData) {
+                  return Text(localizations.label_app_loading);
+                }
+                final info = snapshot.data!;
+                return Text(
+                  '${localizations.label_app_name} ${info.appName}\n'
+                  '${localizations.label_app_version_number} ${info.version}\n'
+                  '${localizations.lable_app_build_number} ${info.buildNumber}',
+                );
+              },
+            ),
+          ),
+          SettingsCardItem(
+            icon: Icons.data_object_sharp,
+            title: 'Current Database',
+            subtitle: 'Version 1.0.${Constants.kNewVersion}',
           ),
         ],
       ),

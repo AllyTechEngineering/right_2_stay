@@ -1020,6 +1020,10 @@
     "@label_imaged_saved": {
         "description": "Imagen guardada"
     },
+    "label_saved_gallery": "Guardado en la Galería de Fotos",
+    "@label_saved_gallery": {
+        "description": "Guardado en la galería de fotos"
+    },
     "label_image_not_saved": "Error al guardar la imagen",
     "@label_image_not_saved": {
         "description": "Imagen no guardada"
@@ -1259,6 +1263,51 @@
     "error_generic": "Ocurrió un error. Por favor, inténtalo de nuevo.",
     "@error_generic": {
         "description": "Mensaje de error base que se muestra antes de los detalles de la excepción en un SnackBar.",
+        "type": "text"
+    },
+    "label_app_version": "Versión de la aplicación",
+    "@label_app_version": {
+        "description": "Etiqueta de la versión de la aplicación en la pantalla de configuración.",
+        "type": "text"
+    },
+    "label_app_loading": "Cargando...",
+    "@label_app_loading": {
+        "description": "Etiqueta de la pantalla de carga.",
+        "type": "text"
+    },
+    "label_app_name": "Nombre:",
+    "@label_app_name": {
+        "description": "Etiqueta del nombre de la aplicación.",
+        "type": "text"
+    },
+    "label_app_version_number": "Versión:",
+    "@label_app_version_number": {
+        "description": "Etiqueta del número de versión de la aplicación.",
+        "type": "text"
+    },
+    "lable_app_build_number": "Número de compilación:",
+    "@lable_app_build_number": {
+        "description": "Etiqueta del número de compilación de la aplicación.",
+        "type": "text"
+    },
+    "healthcare_rights_url": "https://www.nilc.org/resources/derechos-seguro-y-cuidado-de-salud/",
+    "@healthcare_rights_url": {
+        "description": "URL de los derechos de atención médica",
+        "type": "text"
+    },
+    "healthcare_url_not_found": "La URL no está disponible.",
+    "@healthcare_url_not_found": {
+        "description": "No se encontró la URL de atención médica",
+        "type": "text"
+    },
+    "healthcare_find_nearest": "Buscar un profesional de la salud",
+    "@healthcare_find_nearest": {
+        "description": "Etiqueta del botón para encontrar el profesional de la salud más cercano",
+        "type": "text"
+    },
+    "healthcare_find_clinic": "Buscar una clínica gratuita o benéfica",
+    "@healthcare_find_clinic": {
+        "description": "Etiqueta del botón para encontrar una clínica",
         "type": "text"
     }
 }
