@@ -26,7 +26,13 @@ class _SettingsScreenState extends State<SettingsScreen> {
       backgroundColor: Color(0xffF8FAFC),
       appBar: AppBar(
         toolbarHeight: MediaQuery.of(context).size.height * 0.10,
-        title: Text(AppLocalizations.of(context)!.settings_title),
+        title: Text(
+          localizations.settings_title,
+          softWrap: true,
+          textAlign: TextAlign.center,
+          maxLines: null,
+          overflow: TextOverflow.visible,
+        ),
         actions: const [LanguageToggleButton()],
       ),
       drawer: const CustomDrawerWidget(),

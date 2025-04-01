@@ -63,7 +63,13 @@ class _EducationScreenState extends State<EducationScreen> {
     return Scaffold(
       appBar: AppBar(
         toolbarHeight: MediaQuery.of(context).size.height * 0.10,
-        title: Text(localizations.education_title),
+        title: Text(
+          localizations.education_title,
+          softWrap: true,
+          textAlign: TextAlign.center,
+          maxLines: null,
+          overflow: TextOverflow.visible,
+        ),
         actions: const [LanguageToggleButton()],
         // leading: IconButton(
         //   icon: const Icon(Icons.arrow_back),

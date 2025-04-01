@@ -42,7 +42,13 @@ class _ContactsScreenState extends State<AddEmergencyContactsScreen> {
     return Scaffold(
       appBar: AppBar(
         toolbarHeight: screenHeight * 0.10,
-        title: Text(localizations.contacts_title),
+        title: Text(
+          localizations.contacts_title,
+          softWrap: true,
+          textAlign: TextAlign.center,
+          maxLines: null,
+          overflow: TextOverflow.visible,
+        ),
         actions: const [LanguageToggleButton()],
       ),
       drawer: const CustomDrawerWidget(),

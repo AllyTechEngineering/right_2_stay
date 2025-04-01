@@ -1449,5 +1449,41 @@
     "community_social_family_support": "Servicios Sociales y Comunitarios - Apoyo Familiar",
     "@community_social_family_support": {
         "description": "Etiqueta para la comunidad y los servicios sociales de Apoyo Familiar"
+    },
+    "view_service_providers_search": "Buscar abogados",
+    "@view_service_providers_search": {
+        "description": "Etiqueta del botón de búsqueda"
+    },
+    "view_service_provider_legal_title": "Obtenga ayuda legal ahora - Opciones gratuitas y de pago disponibles",
+    "@view_service_provider_legal_title": {
+        "description": "Etiqueta para la pantalla de servicios legales"
+    },
+    "view_service_provider_legal_subtitle": "Encuentre abogados de inmigración de confianza, conéctese con servicios legales gratuitos o reciba asistencia legal de emergencia ahora mismo.",
+    "@view_service_provider_legal_subtitle": {
+        "description": "Subtítulo para la pantalla de servicios legales"
+    },
+    "view_service_provider_legal_services": "Servicios Legales",
+    "@view_service_provider_legal_services": {
+        "description": "Etiqueta para la tarjeta de servicios legales"
+    },
+    "view_service_provider_ask_lawyer": "Consulte con un abogado de guardia",
+    "@view_service_provider_ask_lawyer": {
+        "description": "Etiqueta para el botón \"Consulte con un abogado"
+    },
+    "view_service_provider_ask_lawyer_subtitle": "Obtenga asesoría legal inmediata de abogados de inmigración disponibles ahora. Consultas asequibles para abordar sus preguntas e inquietudes específicas.",
+    "@view_service_provider_ask_lawyer_subtitle": {
+        "description": "Subtítulo para el botón \"Consulte con un abogado"
+    },
+    "view_service_provider_immediate_legal_help_title": "Obtenga ayuda legal inmediata",
+    "@view_service_provider_immediate_legal_help_title": {
+        "description": "Etiqueta para el título \"Obtener ayuda legal inmediata"
+    },
+    "view_service_provider_immediate_legal_help_subtitle": "Acceda a abogados de inmigración dedicados las 24 horas, los 7 días de la semana, desde $29.95 al mes. Solicite su consulta hoy mismo y proteja sus derechos.",
+    "@view_service_provider_immediate_legal_help_subtitle": {
+        "description": "Etiqueta para el subtítulo \"Obtener ayuda legal inmediata"
+    },
+    "view_service_provider_immediate_legal_help_button": "Empiece ahora",
+    "@view_service_provider_immediate_legal_help_button": {
+        "description": "Etiqueta para el botón \"Obtener ayuda legal inmediata"
     }
 }

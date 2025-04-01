@@ -36,7 +36,13 @@ class _HomeScreenState extends State<HomeScreen> {
     return Scaffold(
       appBar: AppBar(
         toolbarHeight: screenHeight * 0.10,
-        title: Text(localizations.my_right_to_stay_title),
+        title: Text(
+          localizations.my_right_to_stay_title,
+          softWrap: true,
+          textAlign: TextAlign.center,
+          maxLines: null,
+          overflow: TextOverflow.visible,
+        ),
         actions: const [LanguageToggleButton()],
       ),
       drawer: const CustomDrawerWidget(),
@@ -47,16 +53,33 @@ class _HomeScreenState extends State<HomeScreen> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.center,
               children: [
-                KyrWidget(screenWidth: screenWidth, iconSize: iconSize, localizations: localizations),
+                KyrWidget(
+                  screenWidth: screenWidth,
+                  iconSize: iconSize,
+                  localizations: localizations,
+                ),
                 SizedBox(height: 10.0),
-                StaySafeWidget(screenWidth: screenWidth, localizations: localizations),
+                StaySafeWidget(
+                  screenWidth: screenWidth,
+                  localizations: localizations,
+                ),
                 // SizedBox(height: 10.0),
-                MrtsWidget(screenWidth: screenWidth, localizations: localizations),
-                DndmRoundButtonWidget(buttonSize: buttonSize, localizations: localizations),
+                MrtsWidget(
+                  screenWidth: screenWidth,
+                  localizations: localizations,
+                ),
+                DndmRoundButtonWidget(
+                  buttonSize: buttonSize,
+                  localizations: localizations,
+                ),
                 SizedBox(height: 10.0),
                 YouAreAlreadyWidget(localizations: localizations),
                 SizedBox(height: 10.0),
-                MainContainerWidget(screenWidth: screenWidth, iconSize: iconSize, localizations: localizations),
+                MainContainerWidget(
+                  screenWidth: screenWidth,
+                  iconSize: iconSize,
+                  localizations: localizations,
+                ),
                 // Main Elevated Container
               ],
             ),
@@ -89,11 +112,7 @@ class MainContainerWidget extends StatelessWidget {
       padding: EdgeInsets.all(4.0),
       decoration: BoxDecoration(
         gradient: LinearGradient(
-          colors: [
-            Color(0xFFEAF6EC),
-            Colors.white,
-            Color(0xFFEAF6EC),
-          ],
+          colors: [Color(0xFFEAF6EC), Colors.white, Color(0xFFEAF6EC)],
           stops: [0.0, 0.5, 1.0],
           begin: Alignment.centerLeft,
           end: Alignment.centerRight,
@@ -101,9 +120,7 @@ class MainContainerWidget extends StatelessWidget {
         borderRadius: BorderRadius.circular(8),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withAlpha(
-              90,
-            ), // Replaces withOpacity
+            color: Colors.black.withAlpha(90), // Replaces withOpacity
             offset: const Offset(4, 4),
             blurRadius: 3,
           ),
@@ -111,7 +128,11 @@ class MainContainerWidget extends StatelessWidget {
       ), // BoxDecoration
       child: Column(
         children: [
-          HowItWorksWidget(screenWidth: screenWidth, iconSize: iconSize, localizations: localizations),
+          HowItWorksWidget(
+            screenWidth: screenWidth,
+            iconSize: iconSize,
+            localizations: localizations,
+          ),
           EmergencyLifeline(),
           SizedBox(height: 10.0),
           ConsularOfficeCard(),
@@ -166,18 +187,11 @@ class HowItWorksWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      width:
-          double.infinity, 
-      margin: EdgeInsets.symmetric(
-        vertical: screenWidth * 0.02,
-      ), 
+      width: double.infinity,
+      margin: EdgeInsets.symmetric(vertical: screenWidth * 0.02),
       padding: EdgeInsets.symmetric(
-        horizontal:
-            screenWidth *
-            0.03, 
-        vertical:
-            screenWidth *
-            0.02, 
+        horizontal: screenWidth * 0.03,
+        vertical: screenWidth * 0.02,
       ),
       child: Column(
         children: [
@@ -194,10 +208,8 @@ class HowItWorksWidget extends StatelessWidget {
                 child: Text(
                   //How It Works - Stay Safe. Stay Informed. Stay in Control.
                   localizations.mrts_home_screen_content_5,
-                  style:
-                      Theme.of(context).textTheme.titleMedium,
-                  softWrap:
-                      true, // Ensures text wraps properly
+                  style: Theme.of(context).textTheme.titleMedium,
+                  softWrap: true, // Ensures text wraps properly
                   maxLines: 3,
                   overflow: TextOverflow.ellipsis,
                   textAlign: TextAlign.left,
@@ -218,10 +230,7 @@ class HowItWorksWidget extends StatelessWidget {
 }
 
 class YouAreAlreadyWidget extends StatelessWidget {
-  const YouAreAlreadyWidget({
-    super.key,
-    required this.localizations,
-  });
+  const YouAreAlreadyWidget({super.key, required this.localizations});
 
   final AppLocalizations localizations;
 
@@ -229,20 +238,16 @@ class YouAreAlreadyWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       width: double.infinity,
-      padding: EdgeInsets.symmetric(
-        vertical: 16.0,
-        horizontal: 20.0,
-      ),
-      decoration: CustomDecorations.gradientContainer(
-        isActive: true,
-      ),
+      padding: EdgeInsets.symmetric(vertical: 16.0, horizontal: 20.0),
+      decoration: CustomDecorations.gradientContainer(isActive: true),
       child: Column(
         children: [
           Text(
             //You Are Already Started. No Signup, No Fees, No Information Tracking.
             localizations.mrts_home_screen_content_1,
-            style: Theme.of(context).textTheme.titleMedium
-                ?.copyWith(color: Color(0xFF2C9A3B)),
+            style: Theme.of(
+              context,
+            ).textTheme.titleMedium?.copyWith(color: Color(0xFF2C9A3B)),
             softWrap: true, // Ensures text wraps properly
             maxLines: 3,
             overflow: TextOverflow.ellipsis,
@@ -251,25 +256,19 @@ class YouAreAlreadyWidget extends StatelessWidget {
           SizedBox(height: 10.0),
           Text.rich(
             TextSpan(
-              style:
-                  Theme.of(
-                    context,
-                  ).textTheme.bodyMedium, // Default style
+              style: Theme.of(context).textTheme.bodyMedium, // Default style
               children: [
                 TextSpan(
                   // You
                   text: localizations.mrts_home_screen_content_2,
-                  style: Theme.of(context).textTheme.bodySmall
-                      ?.copyWith(color: Color(0xFF000000)),
+                  style: Theme.of(
+                    context,
+                  ).textTheme.bodySmall?.copyWith(color: Color(0xFF000000)),
                 ), // Normal text
                 TextSpan(
                   //don't need to create an account
-                  text:
-                      localizations
-                          .mrts_home_screen_content_3, // Bold part
-                  style: Theme.of(
-                    context,
-                  ).textTheme.bodySmall?.copyWith(
+                  text: localizations.mrts_home_screen_content_3, // Bold part
+                  style: Theme.of(context).textTheme.bodySmall?.copyWith(
                     color: Color(0xFF058507),
                     fontWeight: FontWeight.bold,
                   ),
@@ -277,8 +276,9 @@ class YouAreAlreadyWidget extends StatelessWidget {
                 TextSpan(
                   //to start using MyRightToStay. Just choose where you want to go next:
                   text: localizations.mrts_home_screen_content_4,
-                  style: Theme.of(context).textTheme.bodySmall
-                      ?.copyWith(color: Color(0xFF000000)),
+                  style: Theme.of(
+                    context,
+                  ).textTheme.bodySmall?.copyWith(color: Color(0xFF000000)),
                 ), // Normal text
               ],
             ),
@@ -290,10 +290,7 @@ class YouAreAlreadyWidget extends StatelessWidget {
 }
 
 class DndmButtonWidget extends StatelessWidget {
-  const DndmButtonWidget({
-    super.key,
-    required this.localizations,
-  });
+  const DndmButtonWidget({super.key, required this.localizations});
 
   final AppLocalizations localizations;
 
@@ -303,31 +300,26 @@ class DndmButtonWidget extends StatelessWidget {
       onPressed: () async {
         final service = EmergencyContactsService();
         final contacts = await service.getAllContacts();
-    
+
         if (context.mounted) {
           showDialog<EmergencyContactDialog>(
             context: context,
-            builder:
-                (context) =>
-                    EmergencyContactDialog(contacts: contacts),
+            builder: (context) => EmergencyContactDialog(contacts: contacts),
           );
         }
       },
       style: ElevatedButton.styleFrom(
         shape: CircleBorder(),
         padding: EdgeInsets.all(8.0),
-        backgroundColor:
-            Colors.transparent, // Transparent to show gradient
-        shadowColor:
-            Colors.transparent, // Remove ElevatedButton shadow
+        backgroundColor: Colors.transparent, // Transparent to show gradient
+        shadowColor: Colors.transparent, // Remove ElevatedButton shadow
       ),
       child: AutoSizeText(
         //DON'T\nDEPORT\nME
         localizations.do_not_deport_me_title,
-        style: Theme.of(context).textTheme.titleSmall?.copyWith(
-          color: Colors.white,
-          height: 1.2,
-        ),
+        style: Theme.of(
+          context,
+        ).textTheme.titleSmall?.copyWith(color: Colors.white, height: 1.2),
         textAlign: TextAlign.center,
         maxLines: 3,
         minFontSize: 10,
@@ -339,10 +331,7 @@ class DndmButtonWidget extends StatelessWidget {
 }
 
 class DndmWidget extends StatelessWidget {
-  const DndmWidget({
-    super.key,
-    required this.buttonSize,
-  });
+  const DndmWidget({super.key, required this.buttonSize});
 
   final double buttonSize;
 
@@ -385,9 +374,7 @@ class MrtsWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       width: screenWidth * .95,
-      padding: EdgeInsets.all(
-        8.0,
-      ), // Adds space inside the container
+      padding: EdgeInsets.all(8.0), // Adds space inside the container
       decoration: BoxDecoration(color: Color(0xffF8FAFC)),
       child: AutoSizeText(
         //MyRightToStay is a vital resource for immigrants, providing instant access to legal resources, emergency contacts, and local support—all 100% private and secure.
@@ -451,9 +438,7 @@ class KyrWidget extends StatelessWidget {
     return Container(
       width: screenWidth * .98,
       // height: screenHeight * 0.10,
-      decoration: CustomDecorations.gradientContainer(
-        isActive: true,
-      ),
+      decoration: CustomDecorations.gradientContainer(isActive: true),
       child: Padding(
         padding: const EdgeInsets.all(4.0),
         child: Row(
@@ -461,11 +446,7 @@ class KyrWidget extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.spaceEvenly,
           children: [
             SizedBox(width: 10.0),
-            Icon(
-              Icons.balance,
-              size: iconSize * 1.5,
-              color: Colors.black,
-            ),
+            Icon(Icons.balance, size: iconSize * 1.5, color: Colors.black),
             SizedBox(width: 10.0),
             Expanded(
               //Know your rights. Explore your options. One touch, instant protection.

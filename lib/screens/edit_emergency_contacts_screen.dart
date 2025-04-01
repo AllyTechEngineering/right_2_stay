@@ -8,7 +8,6 @@ import 'package:right_2_stay/widgets/language_toggle_button_widget.dart';
 import 'package:right_2_stay/widgets/phone_number_input_with_country.dart';
 import 'package:right_2_stay/screens_utilities.dart';
 
-
 class EditEmergencyContactsScreen extends StatefulWidget {
   final EmergencyContactsModel contact;
   final VoidCallback onContactUpdated; // Callback to refresh list
@@ -92,7 +91,13 @@ class _EditEmergencyContactScreenState
     return Scaffold(
       appBar: AppBar(
         toolbarHeight: MediaQuery.of(context).size.height * 0.10,
-        title: Text(localizations.edit_emergency_contact_title),
+        title: Text(
+          localizations.edit_emergency_contact_title,
+          softWrap: true,
+          textAlign: TextAlign.center,
+          maxLines: null,
+          overflow: TextOverflow.visible,
+        ),
         actions: [LanguageToggleButton()],
       ),
       drawer: CustomDrawerWidget(),
@@ -153,7 +158,7 @@ class _EditEmergencyContactScreenState
                 },
                 style: ElevatedButton.styleFrom(
                   backgroundColor: Colors.blue,
-                  padding: EdgeInsets.all(8.0), 
+                  padding: EdgeInsets.all(8.0),
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(8.0),
                   ),
@@ -167,9 +172,9 @@ class _EditEmergencyContactScreenState
                       child: Text(
                         // Cancel
                         localizations.edit_emergency_contact_cancel,
-                        style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                          color: Colors.white,
-                        ),
+                        style: Theme.of(
+                          context,
+                        ).textTheme.titleMedium?.copyWith(color: Colors.white),
                         softWrap: true,
                         maxLines: 2,
                         textAlign: TextAlign.center,
@@ -187,8 +192,10 @@ class _EditEmergencyContactScreenState
                   await showDialog<ContactSuccessDialog>(
                     context: context,
                     builder:
-                        (context) =>  ContactSuccessDialog(
-                          title: localizations.edit_emergency_contact_success_title,
+                        (context) => ContactSuccessDialog(
+                          title:
+                              localizations
+                                  .edit_emergency_contact_success_title,
                           message:
                               localizations.edit_emergency_contact_success_msg,
                         ),
@@ -201,7 +208,7 @@ class _EditEmergencyContactScreenState
                 },
                 style: ElevatedButton.styleFrom(
                   backgroundColor: Colors.blue,
-                   padding: EdgeInsets.all(8.0), 
+                  padding: EdgeInsets.all(8.0),
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(8.0),
                   ),
@@ -214,9 +221,9 @@ class _EditEmergencyContactScreenState
                     Text(
                       // Save Changes
                       localizations.edit_emergency_contact_add,
-                      style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                        color: Colors.white,
-                      ),
+                      style: Theme.of(
+                        context,
+                      ).textTheme.titleMedium?.copyWith(color: Colors.white),
                       softWrap: true,
                       maxLines: 2,
                       textAlign: TextAlign.center,

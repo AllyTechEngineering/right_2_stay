@@ -63,25 +63,18 @@ class _IceRaidsScreenState extends State<IceRaidsScreen> {
     return Scaffold(
       appBar: AppBar(
         toolbarHeight: MediaQuery.of(context).size.height * 0.10,
-        title: Text(localizations.ice_raids_title),
+        title: Text(
+          localizations.ice_raids_title,
+          softWrap: true,
+          textAlign: TextAlign.center,
+          maxLines: null,
+          overflow: TextOverflow.visible,
+        ),
         actions: const [LanguageToggleButton()],
-        // leading: IconButton(
-        //   icon: const Icon(Icons.arrow_back),
-        //   onPressed: () {
-        //     Navigator.pushNamed(context, '/home');
-        //   },
-        // ),
       ),
       drawer: const CustomDrawerWidget(),
       body: Stack(
         children: [
-          // Background image fills the entire body.
-          // Positioned.fill(
-          //   child: Image.asset(
-          //     'assets/images/statue_liberty.png',
-          //     fit: BoxFit.cover,
-          //   ),
-          // ),
           ListView.builder(
             itemCount: rights.length,
             itemBuilder: (context, index) {

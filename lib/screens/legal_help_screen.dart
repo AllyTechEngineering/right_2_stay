@@ -63,7 +63,13 @@ class _LegalHelpScreenState extends State<LegalHelpScreen> {
     return Scaffold(
       appBar: AppBar(
         toolbarHeight: MediaQuery.of(context).size.height * 0.10,
-        title: Text(localizations.drawer_know_your_rights),
+        title: Text(
+          localizations.drawer_know_your_rights,
+          softWrap: true,
+          textAlign: TextAlign.center,
+          maxLines: null,
+          overflow: TextOverflow.visible,
+        ),
         actions: const [LanguageToggleButton()],
       ),
       drawer: const CustomDrawerWidget(),

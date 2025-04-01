@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:right_2_stay/models/drawer_item_model.dart';
-import 'package:right_2_stay/contants/service_provider_categories.dart';
+// import 'package:right_2_stay/contants/service_provider_categories.dart';
 import 'package:right_2_stay/utilities/custom_decorations.dart';
 
 class CustomDrawerWidget extends StatelessWidget {
@@ -17,6 +17,12 @@ class CustomDrawerWidget extends StatelessWidget {
         icon: Icons.home,
         title: localizations.drawer_home,
         route: '/home',
+      ),
+      DrawerItemModel(
+        icon: Icons.balance,
+        title: localizations.drawer_legal_help,
+        route: '/viewResources',
+        argument: 'legal',
       ),
       DrawerItemModel(
         icon: Icons.contacts,
@@ -51,27 +57,27 @@ class CustomDrawerWidget extends StatelessWidget {
     ];
 
     // Service provider category items built from constants list
-    final List<DrawerItemModel> categoryDrawerItems =
-        kServiceProviderCategories.map((category) {
-          final localizedTitle = _getLocalizedTitle(localizations, category);
-          final icon = _getCategoryIcon(category);
+    // final List<DrawerItemModel> categoryDrawerItems =
+    //     kServiceProviderCategories.map((category) {
+    //       final localizedTitle = _getLocalizedTitle(localizations, category);
+    //       final icon = _getCategoryIcon(category);
 
-          return DrawerItemModel(
-            icon: icon,
-            title: localizedTitle,
-            route: '/viewResources',
-            argument: category,
-          );
-        }).toList();
+    //       return DrawerItemModel(
+    //         icon: icon,
+    //         title: localizedTitle,
+    //         route: '/viewResources',
+    //         argument: category,
+    //       );
+    //     }).toList();
 
-    final allDrawerItems = [...staticDrawerItems, ...categoryDrawerItems];
+    // final allDrawerItems = [...staticDrawerItems, ...categoryDrawerItems];
 
     return Drawer(
       child: SafeArea(
         child: ListView.builder(
-          itemCount: allDrawerItems.length,
+          itemCount: staticDrawerItems.length,
           itemBuilder: (context, index) {
-            final item = allDrawerItems[index];
+            final item = staticDrawerItems[index];
             return Card(
               margin: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
               child: Container(
@@ -108,58 +114,58 @@ class CustomDrawerWidget extends StatelessWidget {
   }
 
   /// Maps category strings to localized titles
-  String _getLocalizedTitle(AppLocalizations localizations, String category) {
-    switch (category) {
-      case 'legal':
-        return localizations.drawer_legal_help;
-      case 'consulate':
-        return localizations.drawer_consulate;
-      case 'benefits':
-        return localizations.drawer_benefits;
-      case 'travel':
-        return localizations.drawer_travel;
-      case 'housing':
-        return localizations.drawer_housing;
-      case 'jobs':
-        return localizations.drawer_jobs;
-      case 'immigration':
-        return localizations.drawer_immigration;
-      case 'education':
-        return localizations.drawer_education;
-      case 'transportation':
-        return localizations.drawer_transportation;
-      default:
-        return category;
-    }
-  }
+  // String _getLocalizedTitle(AppLocalizations localizations, String category) {
+  //   switch (category) {
+  //     case 'legal':
+  //       return localizations.drawer_legal_help;
+  //     case 'consulate':
+  //       return localizations.drawer_consulate;
+  //     case 'benefits':
+  //       return localizations.drawer_benefits;
+  //     case 'travel':
+  //       return localizations.drawer_travel;
+  //     case 'housing':
+  //       return localizations.drawer_housing;
+  //     case 'jobs':
+  //       return localizations.drawer_jobs;
+  //     case 'immigration':
+  //       return localizations.drawer_immigration;
+  //     case 'education':
+  //       return localizations.drawer_education;
+  //     case 'transportation':
+  //       return localizations.drawer_transportation;
+  //     default:
+  //       return category;
+  //   }
+  // }
 
   /// Maps category strings to icons
-  IconData _getCategoryIcon(String category) {
-    switch (category) {
-      case 'legal':
-        return Icons.gavel;
-      case 'food':
-        return Icons.restaurant;
-      case 'consulate':
-        return Icons.flag;
-      case 'benefits':
-        return Icons.balance;
-      case 'travel':
-        return Icons.flight_takeoff;
-      case 'housing':
-        return Icons.home_work;
-      case 'jobs':
-        return Icons.work;
-      case 'immigration':
-        return Icons.person_search;
-      case 'healthcare':
-        return Icons.health_and_safety;
-      case 'education':
-        return Icons.school;
-      case 'transportation':
-        return Icons.emoji_transportation;
-      default:
-        return Icons.help;
-    }
-  }
+  // IconData _getCategoryIcon(String category) {
+  //   switch (category) {
+  //     case 'legal':
+  //       return Icons.gavel;
+  //     case 'food':
+  //       return Icons.restaurant;
+  //     case 'consulate':
+  //       return Icons.flag;
+  //     case 'benefits':
+  //       return Icons.balance;
+  //     case 'travel':
+  //       return Icons.flight_takeoff;
+  //     case 'housing':
+  //       return Icons.home_work;
+  //     case 'jobs':
+  //       return Icons.work;
+  //     case 'immigration':
+  //       return Icons.person_search;
+  //     case 'healthcare':
+  //       return Icons.health_and_safety;
+  //     case 'education':
+  //       return Icons.school;
+  //     case 'transportation':
+  //       return Icons.emoji_transportation;
+  //     default:
+  //       return Icons.help;
+  //   }
+  // }
 }

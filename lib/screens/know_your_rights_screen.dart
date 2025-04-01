@@ -89,7 +89,13 @@ class _KnowYourRightsScreenState extends State<KnowYourRightsScreen> {
     return Scaffold(
       appBar: AppBar(
         toolbarHeight: screenHeight * 0.10,
-        title: Text(localizations.drawer_know_your_rights),
+        title: Text(
+          localizations.drawer_know_your_rights,
+          softWrap: true,
+          textAlign: TextAlign.center,
+          maxLines: null,
+          overflow: TextOverflow.visible,
+        ),
         actions: const [LanguageToggleButton()],
       ),
       drawer: const CustomDrawerWidget(),

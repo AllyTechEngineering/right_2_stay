@@ -1445,5 +1445,42 @@
     "community_social_family_support": "Community and Social Services - Family Support",
     "@community_social_family_support": {
         "description": "Label for the Family Support community and social services"
+    },
+    "view_service_providers_search": "Search for Attorneys",
+    "@view_service_providers_search": {
+        "description": "Label for the search button"
+    },
+    "view_service_provider_legal_title": "Get Legal Help Now - Free & Paid Options Available",
+    "@view_service_provider_legal_title": {
+        "description": "Label for the legal services screen"
+    },
+    "view_service_provider_legal_subtitle": "Find trusted immigration attorneys, connect with free legal services, or get emergency legal support right now.",
+    "@view_service_provider_legal_subtitle": {
+        "description": "Subtitle for the legal services screen"
+    },
+    "view_service_provider_legal_services": "Legal Services",
+    "@view_service_provider_legal_services": {
+        "description": "Label for the legal services card"
+    },
+    "view_service_provider_ask_lawyer": "Ask a Lawyer On Call",
+    "@view_service_provider_ask_lawyer": {
+        "description": "Label for the Ask a Lawyer button"
+    },
+    "view_service_provider_ask_lawyer_subtitle": "Get immediate legal advice from immigration attorneys available now. Affordable consultations to address your specific questions and concerns.",
+    "@view_service_provider_ask_lawyer_subtitle": {
+        "description": "Subtitle for the Ask a Lawyer button"
+    },
+    "view_service_provider_immediate_legal_help_title": "Get Immediate Legal Help",
+    "@view_service_provider_immediate_legal_help_title": {
+        "description": "Label for the Get Immediate Legal Help title"
+    }, 
+    "view_service_provider_immediate_legal_help_subtitle": "Access dedicated immigration attorneys 24/7, starting at $29.95 a month. Get your consultation today and protect your rights.",
+    "@view_service_provider_immediate_legal_help_subtitle": {
+        "description": "Label for the Get Immediate Legal Help subtitle"
+    },
+    "view_service_provider_immediate_legal_help_button": "Get Started Now",
+    "@view_service_provider_immediate_legal_help_button": {
+        "description": "Label for the Get Immediate Legal Help button"
     }
+  
 }

@@ -193,6 +193,109 @@ class DatabaseService {
     }
   }
 
+  /// Searches for service providers by ZIP code with city, state and radius filters.
+  Future<List<ServiceProviderContactInfo>> searchProvidersByZipWithFilters({
+    required BuildContext context,
+    required String zipCode,
+    String? city,
+    String? state,
+    required String typeFilter,
+    int? radiusInMiles,
+  }) async {
+    final localizations = AppLocalizations.of(context)!;
+
+    try {
+      final db = await instance.database;
+
+      // Step 1: Lookup the latitude/longitude for the user's input ZIP
+      enteredZip = await db.query(
+        'zip_code_database',
+        where: 'zip = ?',
+        whereArgs: [zipCode],
+        limit: 1,
+      );
+
+      if (enteredZip.isEmpty) {
+        CustomError.show(context, localizations.service_invalid_zip_code);
+        return [];
+      }
+
+      final enteredLat = enteredZip.first['latitude'] as double;
+      final enteredLon = enteredZip.first['longitude'] as double;
+
+      // Step 2: Load providers of the specified type
+      final providerResults = await db.query(
+        'service_provider_contact_info',
+        where: 'LOWER(typeOfBusiness) = ?',
+        whereArgs: [typeFilter.toLowerCase()],
+      );
+
+      final allProviders =
+          providerResults
+              .map((json) => ServiceProviderContactInfo.fromMap(json))
+              .toList();
+
+      final List<Map<String, dynamic>> withDistance = [];
+
+      // Step 3: Loop through providers and calculate distance
+      for (final provider in allProviders) {
+        final providerZip = provider.zipCode;
+
+        final zipData = await db.query(
+          'zip_code_database',
+          where: 'zip = ?',
+          whereArgs: [providerZip],
+          limit: 1,
+        );
+
+        if (zipData.isNotEmpty) {
+          final lat = zipData.first['latitude'] as double;
+          final lon = zipData.first['longitude'] as double;
+
+          // Calculate distance between entered zip and provider zip
+          final distanceInMiles =
+              _calculateDistance(enteredLat, enteredLon, lat, lon) * 0.621371;
+          provider.distance = distanceInMiles.toStringAsFixed(1);
+
+          // Step 4: Apply optional filters
+          final cityMatches =
+              city == null ||
+              city.isEmpty ||
+              provider.city.toLowerCase() == city.toLowerCase();
+
+          final stateMatches =
+              state == null ||
+              state.isEmpty ||
+              provider.state.toLowerCase() == state.toLowerCase();
+
+          // ✅ NEW: Radius filter
+          if (radiusInMiles != null && distanceInMiles > radiusInMiles) {
+            continue; // Skip this provider if it's too far
+          }
+
+          if (cityMatches && stateMatches) {
+            withDistance.add({
+              'provider': provider,
+              'distance': distanceInMiles,
+            });
+          }
+        }
+      }
+
+      // Step 5: Sort by distance before returning
+      withDistance.sort(
+        (a, b) => (a['distance'] as double).compareTo(b['distance'] as double),
+      );
+
+      return withDistance
+          .map((e) => e['provider'] as ServiceProviderContactInfo)
+          .toList();
+    } catch (e) {
+      CustomError.show(context, e);
+      return [];
+    }
+  }
+
   double _calculateDistance(
     double lat1,
     double lon1,
