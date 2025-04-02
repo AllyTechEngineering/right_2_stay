@@ -24,13 +24,12 @@ class _ViewLegalProvidersScreenState extends State<ViewLegalProvidersScreen> {
   final TextEditingController _cityController = TextEditingController();
   final TextEditingController _zipController = TextEditingController();
   String? _zipErrorText;
-  String? _selectedState;
-  String? _selectedRadius;
+  String? _radiusErrorText;
+  String? _selectedRadius = '25 miles';
+  String _sortBy = 'distance';
 
   Future<List<ServiceProviderContactInfo>> _loadProviders() async {
     final zip = _zipController.text.trim();
-    final city = _cityController.text.trim();
-    final state = _selectedState;
     final radius =
         _selectedRadius != null
             ? int.tryParse(_selectedRadius!.split(' ').first)
@@ -40,21 +39,51 @@ class _ViewLegalProvidersScreenState extends State<ViewLegalProvidersScreen> {
       setState(() {
         _zipErrorText = AppLocalizations.of(context)!.service_invalid_zip_code;
       });
-      return [];
+      return Future.value([]);
     }
 
-    return await DatabaseService.instance.searchProvidersByZipWithFilters(
-      context: context,
-      zipCode: zip,
-      city: city,
-      state: state,
-      typeFilter: widget.providerType,
-      radiusInMiles: radius,
-    );
+    final results = await DatabaseService.instance
+        .getAllLegalProvidersWithDistance(
+          context: context,
+          zipCode: zip,
+          radiusInMiles: radius,
+        );
+
+    // Sort by selected field
+    results.sort((a, b) {
+      switch (_sortBy) {
+        case 'city':
+          return a.city.compareTo(b.city);
+        case 'zip':
+          return a.zipCode.compareTo(b.zipCode);
+        case 'distance':
+          final distanceA =
+              double.tryParse(a.distance ?? '') ?? double.infinity;
+          final distanceB =
+              double.tryParse(b.distance ?? '') ?? double.infinity;
+          return distanceA.compareTo(distanceB);
+        case 'state':
+        default:
+          return a.state.compareTo(b.state);
+      }
+    });
+
+    return results;
   }
 
   void _onSearchPressed() {
     final zip = _zipController.text.trim();
+    final radius =
+        _selectedRadius != null
+            ? int.tryParse(_selectedRadius!.split(' ').first)
+            : null;
+
+    if (_selectedRadius == null || radius == null) {
+      setState(() {
+        _radiusErrorText = AppLocalizations.of(context)!.service_invalid_radius;
+      });
+      return;
+    }
 
     if (zip.isEmpty || zip.length != 5 || int.tryParse(zip) == null) {
       setState(() {
@@ -83,9 +112,9 @@ class _ViewLegalProvidersScreenState extends State<ViewLegalProvidersScreen> {
   Widget build(BuildContext context) {
     final localizations = AppLocalizations.of(context)!;
     final double screenWidth = MediaQuery.of(context).size.width;
-    // final double screenHeight = MediaQuery.of(context).size.height;
-    // final sizeBoxHeight = screenHeight * 0.01;
-    // final sizedBoxWidth = screenWidth * 0.01;
+    final double screenHeight = MediaQuery.of(context).size.height;
+    final sizedBoxWidth = screenWidth * 0.01;
+    final sizedBoxHeight = screenHeight * 0.01;
     double iconSize = screenWidth * 0.055;
     iconSize = iconSize.clamp(18.0, 26.0);
     return Scaffold(
@@ -100,13 +129,6 @@ class _ViewLegalProvidersScreenState extends State<ViewLegalProvidersScreen> {
           children: [
             // Header
             Card(
-              /*
-              style: Theme.of(context).textTheme.titleLarge,
-          textAlign: TextAlign.center,
-          maxLines: null,
-          softWrap: true,
-          overflow: TextOverflow.visible,
-              */
               child: Container(
                 decoration: CustomDecorations.gradientContainer(isActive: true),
                 padding: const EdgeInsets.all(16),
@@ -133,7 +155,7 @@ class _ViewLegalProvidersScreenState extends State<ViewLegalProvidersScreen> {
               ),
             ),
 
-            const SizedBox(height: 12),
+            SizedBox(height: sizedBoxHeight),
 
             // Search Card
             Card(
@@ -148,7 +170,7 @@ class _ViewLegalProvidersScreenState extends State<ViewLegalProvidersScreen> {
                         border: const OutlineInputBorder(),
                       ),
                     ),
-                    const SizedBox(height: 12),
+                    SizedBox(height: sizedBoxHeight),
                     DropdownButtonFormField<String>(
                       decoration: InputDecoration(
                         labelText: localizations.service_providers_state,
@@ -157,7 +179,8 @@ class _ViewLegalProvidersScreenState extends State<ViewLegalProvidersScreen> {
                       items: _buildStateDropdownItems(),
                       onChanged: (value) {},
                     ),
-                    const SizedBox(height: 12),
+                    SizedBox(height: sizedBoxHeight),
+                    // Zip Code TextField
                     TextField(
                       controller: _zipController,
                       decoration: InputDecoration(
@@ -168,45 +191,58 @@ class _ViewLegalProvidersScreenState extends State<ViewLegalProvidersScreen> {
                       keyboardType: TextInputType.number,
                       maxLength: 5,
                     ),
-                    const SizedBox(height: 12),
+                    SizedBox(height: sizedBoxHeight),
+                    // Distance Radius Dropdown
                     DropdownButtonFormField<String>(
                       decoration: InputDecoration(
-                        labelText: localizations.view_service_providers_search,
+                        labelText: localizations.service_providers_sort_radius,
                         border: const OutlineInputBorder(),
+                        errorText: _radiusErrorText,
+                        error:
+                            _selectedRadius == null
+                                ? Text(
+                                  localizations.service_invalid_radius,
+                                  style: const TextStyle(color: Colors.red),
+                                )
+                                : null,
                       ),
                       value: _selectedRadius,
                       items: _buildRadiusDropdownItems(),
                       onChanged: (value) {
                         setState(() {
                           _selectedRadius = value;
+                          _radiusErrorText = null;
+                          _zipErrorText = null;
                         });
                       },
                     ),
-                    const SizedBox(height: 16),
-                    ElevatedButton.icon(
-                      onPressed: _onSearchPressed,
-                      icon: Icon(
-                        Icons.search,
-                        size: iconSize * 1.5,
-                        color: Color(0xFFFFFFFF),
-                      ),
-                      label: Text(
-                        localizations.service_search,
-                        style: Theme.of(
-                          context,
-                        ).textTheme.titleMedium?.copyWith(color: Colors.white),
-                        textAlign: TextAlign.center,
-                        maxLines: null,
-                        softWrap: true,
-                        overflow: TextOverflow.visible,
-                      ),
-                      style: ElevatedButton.styleFrom(
-                        backgroundColor: Color(0xFF148F33), // Button color
-                        padding: EdgeInsets.all(8.0), // Padding
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(
-                            8.0,
-                          ), // Rounded corners
+                    SizedBox(height: sizedBoxHeight),
+                    SizedBox(
+                      width: double.infinity,
+                      child: ElevatedButton.icon(
+                        onPressed: _onSearchPressed,
+                        icon: Icon(
+                          Icons.search,
+                          size: iconSize * 1.5,
+                          color: Color(0xFFFFFFFF),
+                        ),
+                        label: Text(
+                          localizations.service_search,
+                          style: Theme.of(context).textTheme.titleMedium
+                              ?.copyWith(color: Colors.white),
+                          textAlign: TextAlign.center,
+                          maxLines: null,
+                          softWrap: true,
+                          overflow: TextOverflow.visible,
+                        ),
+                        style: ElevatedButton.styleFrom(
+                          backgroundColor: Color(0xFF147107), // Button color
+                          padding: EdgeInsets.all(8.0), // Padding
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(
+                              8.0,
+                            ), // Rounded corners
+                          ),
                         ),
                       ),
                     ),
@@ -214,9 +250,41 @@ class _ViewLegalProvidersScreenState extends State<ViewLegalProvidersScreen> {
                 ),
               ),
             ),
-
-            const SizedBox(height: 12),
-
+            SizedBox(height: sizedBoxHeight),
+            // Sort by Distance, City, State, Zip
+            DropdownButtonFormField<String>(
+              decoration: InputDecoration(
+                labelText: localizations.service_providers_sort_by,
+                border: const OutlineInputBorder(),
+              ),
+              value: _sortBy,
+              items: [
+                DropdownMenuItem(
+                  value: 'distance',
+                  child: Text(localizations.service_providers_sort_distance),
+                ),
+                DropdownMenuItem(
+                  value: 'city',
+                  child: Text(localizations.service_providers_sort_city),
+                ),
+                DropdownMenuItem(
+                  value: 'state',
+                  child: Text(localizations.service_providers_sort_state),
+                ),
+                DropdownMenuItem(
+                  value: 'zip',
+                  child: Text(localizations.service_providers_sort_zip),
+                ),
+              ],
+              onChanged: (value) {
+                setState(() {
+                  _sortBy = value!;
+                  _providersFuture = _loadProviders();
+                });
+              },
+            ),
+            SizedBox(height: sizedBoxHeight),
+            SizedBox(height: sizedBoxHeight),
             // Results
             FutureBuilder<List<ServiceProviderContactInfo>>(
               future: _providersFuture,
@@ -270,7 +338,7 @@ class _ViewLegalProvidersScreenState extends State<ViewLegalProvidersScreen> {
               },
             ),
 
-            const SizedBox(height: 12),
+            SizedBox(height: sizedBoxHeight),
 
             // Ask A Lawyer Card
             Card(
@@ -296,13 +364,29 @@ class _ViewLegalProvidersScreenState extends State<ViewLegalProvidersScreen> {
                       overflow: TextOverflow.visible,
                     ),
                     const SizedBox(height: 12),
-                    ElevatedButton(
-                      onPressed:
-                          () => UrlLauncherHelper.launchWebsite(
-                            'https://your-call-url.com',
+                    SizedBox(
+                      width: double.infinity,
+                      child: ElevatedButton(
+                        onPressed:
+                            () => UrlLauncherHelper.launchWebsite(
+                              'https://www.askalawyeroncall.com/',
+                            ),
+                        style: ElevatedButton.styleFrom(
+                          padding: const EdgeInsets.all(8.0),
+                          backgroundColor: const Color(0xFF147107),
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(8.0),
                           ),
-                      child: Text(
-                        localizations.view_service_provider_ask_lawyer,
+                        ),
+                        child: Text(
+                          localizations.view_service_provider_ask_lawyer,
+                          style: Theme.of(context).textTheme.titleMedium
+                              ?.copyWith(color: Colors.white),
+                          textAlign: TextAlign.center,
+                          maxLines: null,
+                          softWrap: true,
+                          overflow: TextOverflow.visible,
+                        ),
                       ),
                     ),
                   ],
@@ -310,12 +394,12 @@ class _ViewLegalProvidersScreenState extends State<ViewLegalProvidersScreen> {
               ),
             ),
 
-            const SizedBox(height: 12),
+            SizedBox(height: sizedBoxWidth),
 
             // Get Immediate Legal Protection Card
             Card(
               child: Padding(
-                padding: const EdgeInsets.all(16),
+                padding: const EdgeInsets.all(8),
                 child: Column(
                   children: [
                     Text(
@@ -327,7 +411,7 @@ class _ViewLegalProvidersScreenState extends State<ViewLegalProvidersScreen> {
                       softWrap: true,
                       overflow: TextOverflow.visible,
                     ),
-                    const SizedBox(height: 8),
+                    SizedBox(height: sizedBoxHeight),
                     Text(
                       localizations
                           .view_service_provider_immediate_legal_help_subtitle,
@@ -337,21 +421,52 @@ class _ViewLegalProvidersScreenState extends State<ViewLegalProvidersScreen> {
                       softWrap: true,
                       overflow: TextOverflow.visible,
                     ),
-                    const SizedBox(height: 12),
-                    ElevatedButton.icon(
-                      onPressed:
-                          () => UrlLauncherHelper.launchWebsite(
-                            'https://your-help-url.com',
+                    SizedBox(height: sizedBoxHeight),
+                    SizedBox(
+                      width: double.infinity,
+                      child: ElevatedButton(
+                        onPressed:
+                            () => UrlLauncherHelper.launchWebsite(
+                              'https://plukungu.legalshieldassociate.com/buynow',
+                            ),
+                        style: ElevatedButton.styleFrom(
+                          padding: const EdgeInsets.all(8.0),
+                          backgroundColor: const Color(0xFF147107),
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(
+                              8.0,
+                            ), // Rounded corners
                           ),
-                      icon: const Icon(Icons.shield),
-                      label: Text(
-                        localizations
-                            .view_service_provider_immediate_legal_help_button,
-                        style: Theme.of(context).textTheme.labelLarge,
-                        textAlign: TextAlign.center,
-                        maxLines: null,
-                        softWrap: true,
-                        overflow: TextOverflow.visible,
+                        ),
+                        child: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                          crossAxisAlignment: CrossAxisAlignment.center,
+                          children: [
+                            Icon(
+                              Icons.shield,
+                              color: Colors.white,
+                              size: iconSize * 1.5,
+                            ),
+                            SizedBox(width: sizedBoxWidth),
+                            Text(
+                              localizations
+                                  .view_service_provider_immediate_legal_help_button,
+                              style: Theme.of(context).textTheme.titleMedium
+                                  ?.copyWith(color: Colors.white),
+                              textAlign: TextAlign.center,
+                              maxLines: null,
+                              softWrap: true,
+                              overflow: TextOverflow.visible,
+                            ),
+                            SizedBox(width: sizedBoxWidth),
+                            Icon(
+                              Icons.chevron_right,
+                              size: iconSize * 1.5,
+                              color: Colors.white,
+                            ),
+                          ],
+                        ),
                       ),
                     ),
                   ],
@@ -366,21 +481,6 @@ class _ViewLegalProvidersScreenState extends State<ViewLegalProvidersScreen> {
       ),
     );
   }
-
-  // Widget _buildLabelText(String label, String value, BuildContext context) {
-  //   return RichText(
-  //     text: TextSpan(
-  //       style: DefaultTextStyle.of(context).style,
-  //       children: [
-  //         TextSpan(
-  //           text: '$label ',
-  //           style: Theme.of(context).textTheme.labelLarge,
-  //         ),
-  //         TextSpan(text: value, style: Theme.of(context).textTheme.labelSmall),
-  //       ],
-  //     ),
-  //   );
-  // }
 
   List<DropdownMenuItem<String>> _buildStateDropdownItems() {
     const states = [

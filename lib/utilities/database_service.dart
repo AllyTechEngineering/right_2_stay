@@ -317,6 +317,80 @@ class DatabaseService {
     final double c = 2 * atan2(sqrt(a), sqrt(1 - a));
     return earthRadiusKm * c;
   }
+    Future<List<ServiceProviderContactInfo>> getAllLegalProvidersWithDistance({
+    required BuildContext context,
+    required String zipCode,
+    int? radiusInMiles,
+  }) async {
+    final localizations = AppLocalizations.of(context)!;
+
+    try {
+      final db = await instance.database;
+
+      enteredZip = await db.query(
+        'zip_code_database',
+        where: 'zip = ?',
+        whereArgs: [zipCode],
+        limit: 1,
+      );
+
+      if (enteredZip.isEmpty) {
+        CustomError.show(context, localizations.service_invalid_zip_code);
+        return [];
+      }
+
+      final enteredLat = enteredZip.first['latitude'] as double;
+      final enteredLon = enteredZip.first['longitude'] as double;
+
+      final providerResults = await db.query(
+        'service_provider_contact_info',
+        where: 'LOWER(typeOfBusiness) = ?',
+        whereArgs: ['legal'],
+      );
+
+      final allProviders = providerResults
+          .map((json) => ServiceProviderContactInfo.fromMap(json))
+          .toList();
+
+      final filteredProviders = <ServiceProviderContactInfo>[];
+
+      for (final provider in allProviders) {
+        final providerZip = provider.zipCode;
+
+        final zipData = await db.query(
+          'zip_code_database',
+          where: 'zip = ?',
+          whereArgs: [providerZip],
+          limit: 1,
+        );
+
+        if (zipData.isNotEmpty) {
+          final lat = zipData.first['latitude'] as double;
+          final lon = zipData.first['longitude'] as double;
+          final distanceInMiles =
+              _calculateDistance(enteredLat, enteredLon, lat, lon) * 0.621371;
+
+          if (radiusInMiles != null && distanceInMiles > radiusInMiles) {
+            continue; // skip if out of range
+          }
+
+          provider.distance = distanceInMiles.toStringAsFixed(1);
+
+          // Ensure null or empty city/state don't crash sort logic later
+          provider.city = provider.city.isNotEmpty ? provider.city : '';
+          provider.state = provider.state.isNotEmpty ? provider.state : '';
+
+          filteredProviders.add(provider);
+        }
+      }
+
+      return filteredProviders;
+    } catch (e) {
+      CustomError.show(context, e);
+      return [];
+    }
+  }
+
 
   double _degreesToRadians(double degrees) {
     return degrees * pi / 180;

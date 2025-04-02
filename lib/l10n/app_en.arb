@@ -1481,6 +1481,34 @@
     "view_service_provider_immediate_legal_help_button": "Get Started Now",
     "@view_service_provider_immediate_legal_help_button": {
         "description": "Label for the Get Immediate Legal Help button"
+    },
+    "service_providers_sort_by": "Sort By",
+    "@service_providers_sort_by": {
+        "description": "Label for the sort by dropdown"
+    },
+    "service_providers_sort_distance": "Distance",
+    "@service_providers_sort_distance": {
+        "description": "Label for the sort by distance option"
+    },
+    "service_providers_sort_radius": "Search by Radius",
+    "@service_providers_sort_radius": {
+        "description": "Label for the sort by radius option"
+    },
+    "service_providers_sort_city": "City",
+    "@service_providers_sort_city": {
+        "description": "Label for the sort by city option"
+    },
+    "service_providers_sort_state": "State",
+    "@service_providers_sort_state": {
+        "description": "Label for the sort by state option"
+    },
+    "service_providers_sort_zip": "Zip Code",
+    "@service_providers_sort_zip": {
+        "description": "Label for the sort by zip code option"
+    },
+    "service_invalid_radius": "Invalid Radius",
+    "@service_invalid_radius": {
+        "description": "Label for the invalid radius error"
     }
   
 }

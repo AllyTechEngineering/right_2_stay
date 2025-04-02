@@ -1422,10 +1422,6 @@
     "@community_service_url_six": {
         "description": "Community service URL 6"
     },
-    "community_social_services": "Community and Social Services",
-    "@community_social_services": {
-        "description": "Label for the community and social services screen"
-    },
     "community_social_services": "Servicios Comunitarios y Sociales",
     "@community_social_services": {
         "description": "Etiqueta para la pantalla de servicios comunitarios y sociales"
@@ -1485,5 +1481,33 @@
     "view_service_provider_immediate_legal_help_button": "Empiece ahora",
     "@view_service_provider_immediate_legal_help_button": {
         "description": "Etiqueta para el botón \"Obtener ayuda legal inmediata"
+    },
+    "service_providers_sort_by": "Ordenar por",
+    "@service_providers_sort_by": {
+        "description": "Etiqueta para el menú desplegable de ordenación"
+    },
+    "service_providers_sort_distance": "Distancia",
+    "@service_providers_sort_distance": {
+        "description": "Etiqueta para la opción de ordenar por distancia"
+    },
+    "service_providers_sort_radius": "Buscar por radio",
+    "@service_providers_sort_radius": {
+        "description": "Etiqueta para la opción de ordenar por radio"
+    },
+    "service_providers_sort_city": "Ciudad",
+    "@service_providers_sort_city": {
+        "description": "Etiqueta para la opción de ordenación por ciudad"
+    },
+    "service_providers_sort_state": "Estado",
+    "@service_providers_sort_state": {
+        "description": "Etiqueta para la opción de ordenación por estado"
+    },
+    "service_providers_sort_zip": "Código postal",
+    "@service_providers_sort_zip": {
+        "description": "Etiqueta para la opción de ordenación por código postal"
+    },
+    "service_invalid_radius": "Radio inválido",
+    "@service_invalid_radius": {
+        "description": "Etiqueta del error de radio inválido"
     }
 }

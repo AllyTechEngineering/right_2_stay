@@ -7,8 +7,8 @@ class ServiceProviderContactInfo {
   final String websiteUrl;
   final String contactName;
   final String streetAddress;
-  final String city;
-  final String state;
+  String city;
+  String state;
   final String zipCode;
   final String mobilePhoneNumber;
   final String officePhoneNumber;

@@ -8,7 +8,7 @@ import 'package:right_2_stay/screens/srv_prov_menu_screen.dart';
 import 'package:right_2_stay/screens/view_emergency_contacts_screen.dart';
 import 'package:flutter_libphonenumber/flutter_libphonenumber.dart';
 import 'package:right_2_stay/screens/view_legal_providers_screen.dart';
-import 'package:right_2_stay/screens/view_service_providers_screen.dart';
+// import 'package:right_2_stay/screens/view_service_providers_screen.dart';
 import 'package:right_2_stay/utilities/database_service.dart';
 import 'app.dart'; // Import the barrel file
 
@@ -35,9 +35,6 @@ class _MyAppState extends State<MyApp> {
           return MultiBlocProvider(
             providers: [
               BlocProvider<LanguageCubit>(create: (_) => LanguageCubit()),
-              // BlocProvider<NavigatorAppCubit>(
-              //   create: (_) => NavigatorAppCubit(),
-              // ),
             ],
             child: BlocBuilder<LanguageCubit, LanguageState>(
               builder: (context, languageState) {
