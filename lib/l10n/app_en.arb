@@ -1509,6 +1509,14 @@
     "service_invalid_radius": "Invalid Radius",
     "@service_invalid_radius": {
         "description": "Label for the invalid radius error"
+    },
+    "service_providers_city_optional": "City (optional)",   
+    "@service_providers_city_optional": {
+        "description": "Label for the optional city field"
+    },  
+    "service_providers_state_optional": "State (optional)", 
+    "@service_providers_state_optional": {
+        "description": "Label for the optional state field"
     }
   
 }

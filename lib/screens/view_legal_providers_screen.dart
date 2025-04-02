@@ -8,6 +8,7 @@ import 'package:right_2_stay/widgets/custom_bottom_nav_bar.dart';
 import 'package:right_2_stay/widgets/custom_drawer_widget.dart';
 import 'package:right_2_stay/widgets/language_toggle_button_widget.dart';
 import 'package:right_2_stay/enums/app_screen.dart';
+import 'package:right_2_stay/widgets/provider_card_widget.dart';
 // import 'package:right_2_stay/utilities/app_localizations.dart';
 
 class ViewLegalProvidersScreen extends StatefulWidget {
@@ -166,20 +167,23 @@ class _ViewLegalProvidersScreenState extends State<ViewLegalProvidersScreen> {
                     TextField(
                       controller: _cityController,
                       decoration: InputDecoration(
-                        labelText: localizations.service_providers_city,
+                        labelText:
+                            localizations.service_providers_city_optional,
                         border: const OutlineInputBorder(),
                       ),
                     ),
                     SizedBox(height: sizedBoxHeight),
                     DropdownButtonFormField<String>(
                       decoration: InputDecoration(
-                        labelText: localizations.service_providers_state,
+                        labelText:
+                            localizations.service_providers_state_optional,
                         border: const OutlineInputBorder(),
                       ),
                       items: _buildStateDropdownItems(),
                       onChanged: (value) {},
                     ),
                     SizedBox(height: sizedBoxHeight),
+
                     // Zip Code TextField
                     TextField(
                       controller: _zipController,
@@ -213,6 +217,45 @@ class _ViewLegalProvidersScreenState extends State<ViewLegalProvidersScreen> {
                           _selectedRadius = value;
                           _radiusErrorText = null;
                           _zipErrorText = null;
+                        });
+                      },
+                    ),
+                    SizedBox(height: sizedBoxHeight),
+                    // Sort by Distance, City, State, Zip
+                    DropdownButtonFormField<String>(
+                      decoration: InputDecoration(
+                        labelText: localizations.service_providers_sort_by,
+                        border: const OutlineInputBorder(),
+                      ),
+                      value: _sortBy,
+                      items: [
+                        DropdownMenuItem(
+                          value: 'distance',
+                          child: Text(
+                            localizations.service_providers_sort_distance,
+                          ),
+                        ),
+                        DropdownMenuItem(
+                          value: 'city',
+                          child: Text(
+                            localizations.service_providers_sort_city,
+                          ),
+                        ),
+                        DropdownMenuItem(
+                          value: 'state',
+                          child: Text(
+                            localizations.service_providers_sort_state,
+                          ),
+                        ),
+                        DropdownMenuItem(
+                          value: 'zip',
+                          child: Text(localizations.service_providers_sort_zip),
+                        ),
+                      ],
+                      onChanged: (value) {
+                        setState(() {
+                          _sortBy = value!;
+                          _providersFuture = _loadProviders();
                         });
                       },
                     ),
@@ -251,40 +294,6 @@ class _ViewLegalProvidersScreenState extends State<ViewLegalProvidersScreen> {
               ),
             ),
             SizedBox(height: sizedBoxHeight),
-            // Sort by Distance, City, State, Zip
-            DropdownButtonFormField<String>(
-              decoration: InputDecoration(
-                labelText: localizations.service_providers_sort_by,
-                border: const OutlineInputBorder(),
-              ),
-              value: _sortBy,
-              items: [
-                DropdownMenuItem(
-                  value: 'distance',
-                  child: Text(localizations.service_providers_sort_distance),
-                ),
-                DropdownMenuItem(
-                  value: 'city',
-                  child: Text(localizations.service_providers_sort_city),
-                ),
-                DropdownMenuItem(
-                  value: 'state',
-                  child: Text(localizations.service_providers_sort_state),
-                ),
-                DropdownMenuItem(
-                  value: 'zip',
-                  child: Text(localizations.service_providers_sort_zip),
-                ),
-              ],
-              onChanged: (value) {
-                setState(() {
-                  _sortBy = value!;
-                  _providersFuture = _loadProviders();
-                });
-              },
-            ),
-            SizedBox(height: sizedBoxHeight),
-            SizedBox(height: sizedBoxHeight),
             // Results
             FutureBuilder<List<ServiceProviderContactInfo>>(
               future: _providersFuture,
@@ -295,44 +304,14 @@ class _ViewLegalProvidersScreenState extends State<ViewLegalProvidersScreen> {
                 if (snapshot.hasError || snapshot.data?.isEmpty == true) {
                   return Text(localizations.service_providers_no_results);
                 }
+                // Desplay the list of providers
                 return ListView.builder(
                   itemCount: snapshot.data!.length,
                   shrinkWrap: true,
                   physics: const NeverScrollableScrollPhysics(),
                   itemBuilder: (context, index) {
                     final provider = snapshot.data![index];
-                    return ListTile(
-                      title: Text(
-                        provider.companyName,
-                        style: Theme.of(
-                          context,
-                        ).textTheme.labelLarge?.copyWith(color: Colors.black),
-                        textAlign: TextAlign.center,
-                        maxLines: null,
-                        softWrap: true,
-                        overflow: TextOverflow.visible,
-                      ),
-                      subtitle: Text(
-                        '${provider.city}, ${provider.state}',
-                        style: Theme.of(
-                          context,
-                        ).textTheme.labelLarge?.copyWith(color: Colors.black),
-                        textAlign: TextAlign.center,
-                        maxLines: null,
-                        softWrap: true,
-                        overflow: TextOverflow.visible,
-                      ),
-                      trailing: Text(
-                        '${provider.distance ?? ''} mi',
-                        style: Theme.of(
-                          context,
-                        ).textTheme.labelLarge?.copyWith(color: Colors.black),
-                        textAlign: TextAlign.center,
-                        maxLines: null,
-                        softWrap: true,
-                        overflow: TextOverflow.visible,
-                      ),
-                    );
+                    return ProviderCardWidget(provider: provider);
                   },
                 );
               },

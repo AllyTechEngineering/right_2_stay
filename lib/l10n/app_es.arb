@@ -1509,5 +1509,13 @@
     "service_invalid_radius": "Radio inválido",
     "@service_invalid_radius": {
         "description": "Etiqueta del error de radio inválido"
+    },
+    "service_providers_city_optional": "Ciudad (opcional)",
+    "@service_providers_city_optional": {
+        "description": "Etiqueta para el campo opcional de ciudad"
+    },
+    "service_providers_state_optional": "Estado (opcional)",
+    "@service_providers_state_optional": {
+        "description": "Etiqueta para el campo opcional de estado"
     }
 }
