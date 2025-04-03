@@ -40,7 +40,7 @@ class LiveSupportCard extends StatelessWidget {
                   color: Colors.green,
                 ), // Left Icon (Headset)
                 Icon(Icons.call, size: iconSize, color: Colors.black87),
-                SizedBox(width:sizedBoxWidth), // Space between icons
+                SizedBox(width: sizedBoxWidth), // Space between icons
                 Flexible(
                   child: Text(
                     localizations.live_support_content_1,
@@ -76,13 +76,7 @@ class LiveSupportCard extends StatelessWidget {
                 child: ElevatedButton(
                   //Could not launch phone
                   onPressed: () async {
-                    UrlLauncherHelper.tryLaunchAction(
-                      () => UrlLauncherHelper.launchPhone('+1-800-288-6763',context),
-                      context,
-                      AppLocalizations.of(
-                        context,
-                      )!.label_could_not_launch_phone,
-                    );
+                    UrlLauncherHelper.launchPhone('+1-800-288-6763', context);
                   },
                   style: ElevatedButton.styleFrom(
                     textStyle: Theme.of(context).textTheme.labelSmall,

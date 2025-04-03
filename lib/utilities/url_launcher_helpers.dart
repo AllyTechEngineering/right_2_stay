@@ -1,31 +1,60 @@
 import 'package:flutter/material.dart';
+import 'package:http/http.dart' as http show head;
 import 'package:url_launcher/url_launcher.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'custom_error.dart';
 
 class UrlLauncherHelper {
   /// Executes an asynchronous launch action with error handling.
-  static Future<void> tryLaunchAction(
-    Future<void> Function() action,
-    BuildContext context,
-    String errorMessage,
-  ) async {
-    final messenger = ScaffoldMessenger.of(context);
-    try {
-      await action();
-    } catch (e) {
-      debugPrint(e.toString());
-      messenger.showSnackBar(SnackBar(content: Text(errorMessage)));
-    }
-  }
+  // static Future<void> tryLaunchAction(
+  //   Future<void> Function() action,
+  //   BuildContext context,
+  //   String errorMessage,
+  // ) async {
+  //   final messenger = ScaffoldMessenger.of(context);
+  //   try {
+  //     await action();
+  //   } catch (e) {
+  //     debugPrint(e.toString());
+  //     messenger.showSnackBar(SnackBar(content: Text(errorMessage)));
+  //   }
+  // }
 
   /// Launches a website URL with graceful error handling.
   static Future<void> launchWebsite(String url, BuildContext context) async {
     final localizations = AppLocalizations.of(context)!;
     final Uri uri = Uri.parse(url);
-    debugPrint('Attempting to launch URL: $url');
+    // debugPrint('Attempting to launch URL: $url');
+
+    try {
+      final response =
+          Uri.base.scheme == 'https' || uri.scheme == 'https'
+              ? await http.head(uri)
+              : null;
+      // if (response != null) {
+      //   debugPrint('HEAD request response: ${response.statusCode}');
+      // }
+      if (response != null && response.statusCode != 200) {
+        // debugPrint('HEAD request failed: ${response.statusCode}');
+        CustomError.show(
+          context,
+          'HTTP ${response.statusCode}: $url',
+          userMessage: localizations.error_website_unavailable,
+        );
+        return;
+      }
+    } catch (e) {
+      debugPrint('HEAD request failed: $e');
+      CustomError.show(
+        context,
+        e,
+        userMessage: localizations.error_website_unavailable,
+      );
+      return;
+    }
+
     if (await canLaunchUrl(uri)) {
-      debugPrint('Launching URL: $url');
+      // debugPrint('Launching URL: $url');
       try {
         await launchUrl(uri);
       } catch (e) {
@@ -38,7 +67,7 @@ class UrlLauncherHelper {
     } else {
       CustomError.show(
         context,
-        'Invalid URL: $url',
+        '${localizations.error_website_unavailable} $url',
         userMessage: localizations.error_website_unavailable,
       );
     }

@@ -5,10 +5,23 @@ class CustomError {
   static void show(BuildContext context, Object error, {String? userMessage}) {
     final localizations = AppLocalizations.of(context)!;
 
-    final String message = userMessage ?? '${localizations.error_generic}\n$error';
+    final String message =
+        userMessage ?? '${localizations.error_generic}\n$error';
 
     ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text(message), backgroundColor: Colors.red),
+      SnackBar(
+        content: Text(
+          message,
+          style: Theme.of(
+            context,
+          ).textTheme.titleMedium?.copyWith(color: Colors.white),
+          softWrap: true,
+          maxLines: null,
+          overflow: TextOverflow.visible,
+          textAlign: TextAlign.left,
+        ),
+        backgroundColor: Colors.red,
+      ),
     );
 
     // Optional: Log or send error to remote logging service

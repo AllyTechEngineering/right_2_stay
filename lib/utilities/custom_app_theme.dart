@@ -19,6 +19,16 @@ class CustomAppTheme {
     ),
     textTheme: customTextTheme,
     // Elevated Button Theme
+    // textButtonTheme: TextButtonThemeData(
+    //   style: TextButton.styleFrom(
+    //     padding: EdgeInsets.all(8.0),
+    //     backgroundColor: Colors.white70,
+    //     shape: RoundedRectangleBorder(
+    //       borderRadius: BorderRadius.circular(8.0),
+    //       side: BorderSide(color: Colors.black, width: 1.0),
+    //     ),
+    //   ),
+    // ),
     elevatedButtonTheme: ElevatedButtonThemeData(
       style: ElevatedButton.styleFrom(
         // shadowColor: Colors.black,
