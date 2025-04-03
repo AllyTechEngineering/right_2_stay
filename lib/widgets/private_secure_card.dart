@@ -84,10 +84,9 @@ class PrivateSecureCard extends StatelessWidget {
   }
 
   Future<void> launchPrivacyWebsite(BuildContext context) async {
-    await UrlLauncherHelper.tryLaunchAction(
-      () => UrlLauncherHelper.launchWebsite('https://allytechllc.com/privacy'),
+    () => UrlLauncherHelper.launchWebsite(
+      'https://allytechllc.com/privacy',
       context,
-      AppLocalizations.of(context)!.label_could_not_launch_phone,
     );
   }
 }

@@ -9,6 +9,7 @@ import 'package:right_2_stay/widgets/custom_drawer_widget.dart';
 import 'package:right_2_stay/widgets/language_toggle_button_widget.dart';
 import 'package:right_2_stay/widgets/url_view_widget.dart';
 import 'package:right_2_stay/enums/app_screen.dart';
+import 'package:material_symbols_icons/material_symbols_icons.dart';
 
 class KnowYourRightsScreen extends StatefulWidget {
   const KnowYourRightsScreen({super.key});
@@ -40,7 +41,7 @@ class _KnowYourRightsScreenState extends State<KnowYourRightsScreen> {
         title: localizations.kyr_news_title,
         content: '',
         urlString: localizations.kyr_new_url,
-        icon: Icons.verified_user,
+        icon: Symbols.newspaper,
       ),
       DataDisplayModel(
         title: localizations.kyr_in_your_home_title,
@@ -173,12 +174,8 @@ class DetailListViewWidget extends StatelessWidget {
                 size: iconSize * 1.5,
                 color: Colors.black,
               ),
-              onTap: () async {
-                await UrlLauncherHelper.tryLaunchAction(
-                  () => UrlLauncherHelper.launchWebsite(item.content),
-                  context,
-                  'Could not launch website',
-                );
+              onTap: () {
+                () => UrlLauncherHelper.launchWebsite(item.content, context);
               },
             ),
           ),

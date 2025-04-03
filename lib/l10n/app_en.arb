@@ -1260,11 +1260,6 @@
         "description": "Instructional text shown in settings screen. Tells the user they can tap to open the privacy policy in a web browser.",
         "type": "text"
     },
-    "error_generic": "Something went wrong. Please try again.",
-    "@error_generic": {
-        "description": "Base error message shown before displaying exception details in a SnackBar.",
-        "type": "text"
-    },
     "label_app_version": "App Version",
     "@label_app_version": {
         "description": "Label for the app version in the settings screen.",
@@ -1473,7 +1468,7 @@
     "view_service_provider_immediate_legal_help_title": "Get Immediate Legal Help",
     "@view_service_provider_immediate_legal_help_title": {
         "description": "Label for the Get Immediate Legal Help title"
-    }, 
+    },
     "view_service_provider_immediate_legal_help_subtitle": "Access dedicated immigration attorneys 24/7, starting at $29.95 a month. Get your consultation today and protect your rights.",
     "@view_service_provider_immediate_legal_help_subtitle": {
         "description": "Label for the Get Immediate Legal Help subtitle"
@@ -1510,11 +1505,11 @@
     "@service_invalid_radius": {
         "description": "Label for the invalid radius error"
     },
-    "service_providers_city_optional": "City (optional)",   
+    "service_providers_city_optional": "City (optional)",
     "@service_providers_city_optional": {
         "description": "Label for the optional city field"
-    },  
-    "service_providers_state_optional": "State (optional)", 
+    },
+    "service_providers_state_optional": "State (optional)",
     "@service_providers_state_optional": {
         "description": "Label for the optional state field"
     },
@@ -1541,5 +1536,30 @@
     "kyr_new_url": "https://english.elpais.com/",
     "@kyr_new_url": {
         "description": "Immigartion news url"
+    },
+    "error_generic": "Something went wrong. Please try again.",
+    "@error_generic": {
+        "description": "Base error message shown before displaying exception details in a SnackBar.",
+        "type": "text"
+    },
+    "error_website_unavailable": "We apologize, this website is no longer available.",
+    "@error_website_unavailable": {
+        "description": "Error message for unavailable website"
+    },
+    "error_email_unavailable": "We apologize, this email link is no longer available.",
+    "@error_email_unavailable": {
+        "description": "Error message for unavailable email"
+    },
+    "error_phone_unavailable": "We apologize, this phone number is no longer available.",
+    "@error_phone_unavailable": {
+        "description": "Error message for unavailable phone number"
+    },
+    "error_phone_number_invalid": "We apologize, this phone number is invalid.",
+    "@error_phone_number_invalid": {
+        "description": "Error message for invalid phone number"
+    },
+    "error_email_invalid": "We apologize, this email address is invalid.",
+    "@error_email_invalid": {
+        "description": "Error message for invalid email address"
     }
 }

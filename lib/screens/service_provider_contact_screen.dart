@@ -105,12 +105,8 @@ class ServiceProviderDetailScreen extends StatelessWidget {
             const SizedBox(height: 8),
             // Website as clickable text.
             InkWell(
-              onTap: () async {
-                await tryLaunchAction(
-                  () => launchWebsite(provider.websiteUrl),
-                  context,
-                  'Could not launch website',
-                );
+              onTap: () {
+                launchWebsite(provider.websiteUrl);
               },
               child: Text(
                 '${localizations.label_website}: ${provider.websiteUrl}',
@@ -135,12 +131,8 @@ class ServiceProviderDetailScreen extends StatelessWidget {
             const SizedBox(height: 8),
             // Mobile phone as clickable text.
             InkWell(
-              onTap: () async {
-                await tryLaunchAction(
-                  () => launchPhone(provider.mobilePhoneNumber),
-                  context,
-                  'Could not launch phone dialer',
-                );
+              onTap: () {
+                launchPhone(provider.mobilePhoneNumber);
               },
               child: Text(
                 '${localizations.label_mobile_phone}: ${provider.mobilePhoneNumber}',
@@ -155,12 +147,8 @@ class ServiceProviderDetailScreen extends StatelessWidget {
             const SizedBox(height: 8),
             // Office phone as clickable text.
             InkWell(
-              onTap: () async {
-                await tryLaunchAction(
-                  () => launchPhone(provider.officePhoneNumber),
-                  context,
-                  'Could not launch phone dialer',
-                );
+              onTap: () {
+                launchPhone(provider.officePhoneNumber);
               },
               child: Text(
                 '${localizations.label_office_phone}: ${provider.officePhoneNumber}',
@@ -175,12 +163,8 @@ class ServiceProviderDetailScreen extends StatelessWidget {
             const SizedBox(height: 8),
             // Email as clickable text.
             InkWell(
-              onTap: () async {
-                await tryLaunchAction(
-                  () => launchEmail(provider.emailAddress),
-                  context,
-                  'Could not launch email client',
-                );
+              onTap: () {
+                launchEmail(provider.emailAddress);
               },
               child: Text(
                 '${localizations.label_email}: ${provider.emailAddress}',

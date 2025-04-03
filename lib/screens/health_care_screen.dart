@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:right_2_stay/models/category_model.dart';
 import 'package:right_2_stay/utilities/custom_decorations.dart';
-import 'package:right_2_stay/utilities/custom_error.dart';
 import 'package:right_2_stay/widgets/healthcare_cat_list.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:right_2_stay/widgets/custom_alert_dialog.dart';
@@ -67,18 +66,12 @@ class _HealthCareScreenState extends State<HealthCareScreen> {
                       textAlign: TextAlign.left,
                     ),
                     trailing: Icon(Icons.chevron_right, size: iconSize * 1.5),
-                    onTap: () async {
+                    onTap: ()  {
                       if (item.urlString != null) {
-                        try {
-                          await UrlLauncherHelper.launchWebsite(
-                            item.urlString!,
-                          );
-                        } catch (e) {
-                          CustomError.show(
-                            context,
-                            localizations.healthcare_url_not_found,
-                          );
-                        }
+                        UrlLauncherHelper.launchWebsite(
+                          item.urlString!,
+                          context,
+                        );
                       } else {
                         showDialog<CustomAlertDialog>(
                           context: context,

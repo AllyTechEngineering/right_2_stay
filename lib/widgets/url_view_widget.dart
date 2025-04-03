@@ -1,7 +1,6 @@
 import 'package:right_2_stay/models/data_display_model.dart';
 import 'package:right_2_stay/screens_utilities.dart';
 import 'package:right_2_stay/utilities/custom_decorations.dart';
-import 'package:right_2_stay/utilities/custom_error.dart';
 import 'package:right_2_stay/utilities/url_launcher_helpers.dart';
 import 'package:right_2_stay/widgets/custom_alert_dialog.dart';
 
@@ -12,7 +11,7 @@ class UrlViewWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final localizations = AppLocalizations.of(context)!;
+    // final localizations = AppLocalizations.of(context)!;
     final double screenWidth = MediaQuery.of(context).size.width;
     // final double screenHeight = MediaQuery.of(context).size.height;
     // final double buttonSize = screenWidth * 0.30;
@@ -46,16 +45,9 @@ class UrlViewWidget extends StatelessWidget {
                 color: Colors.black,
                 size: iconSize * 1.5,
               ),
-              onTap: () async {
+              onTap: () {
                 if (item.urlString != null) {
-                  try {
-                    await UrlLauncherHelper.launchWebsite(item.urlString!);
-                  } catch (e) {
-                    CustomError.show(
-                      context,
-                      localizations.label_could_not_launch_website,
-                    );
-                  }
+                  UrlLauncherHelper.launchWebsite(item.urlString!, context);
                 } else {
                   showDialog<CustomAlertDialog>(
                     context: context,

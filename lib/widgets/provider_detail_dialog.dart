@@ -222,7 +222,7 @@ class ProviderDetailDialog extends StatelessWidget {
                           () => UrlLauncherHelper.launchPhone(
                             provider.mobilePhoneNumber.isNotEmpty
                                 ? provider.mobilePhoneNumber
-                                : provider.officePhoneNumber,
+                                : provider.officePhoneNumber,context
                           ),
                       icon: Icon(
                         Icons.call,
@@ -253,7 +253,7 @@ class ProviderDetailDialog extends StatelessWidget {
                     ElevatedButton.icon(
                       onPressed:
                           () => UrlLauncherHelper.launchEmail(
-                            provider.emailAddress,
+                            provider.emailAddress,context
                           ),
                       icon: Icon(
                         Icons.email,
@@ -284,7 +284,7 @@ class ProviderDetailDialog extends StatelessWidget {
                     ElevatedButton.icon(
                       onPressed:
                           () => UrlLauncherHelper.launchWebsite(
-                            provider.websiteUrl,
+                            provider.websiteUrl,context
                           ),
                       icon: Icon(
                         Icons.public,

@@ -132,7 +132,9 @@ class _ViewLegalProvidersScreenState extends State<ViewLegalProvidersScreen> {
               // Header
               Card(
                 child: Container(
-                  decoration: CustomDecorations.gradientContainer(isActive: true),
+                  decoration: CustomDecorations.gradientContainer(
+                    isActive: true,
+                  ),
                   padding: const EdgeInsets.all(16),
                   child: Column(
                     children: [
@@ -156,9 +158,9 @@ class _ViewLegalProvidersScreenState extends State<ViewLegalProvidersScreen> {
                   ),
                 ),
               ),
-            
+
               SizedBox(height: sizedBoxHeight),
-            
+
               // Search Card
               Card(
                 child: Padding(
@@ -184,7 +186,7 @@ class _ViewLegalProvidersScreenState extends State<ViewLegalProvidersScreen> {
                         onChanged: (value) {},
                       ),
                       SizedBox(height: sizedBoxHeight),
-            
+
                       // Zip Code TextField
                       TextField(
                         controller: _zipController,
@@ -200,7 +202,8 @@ class _ViewLegalProvidersScreenState extends State<ViewLegalProvidersScreen> {
                       // Distance Radius Dropdown
                       DropdownButtonFormField<String>(
                         decoration: InputDecoration(
-                          labelText: localizations.service_providers_sort_radius,
+                          labelText:
+                              localizations.service_providers_sort_radius,
                           border: const OutlineInputBorder(),
                           errorText: _radiusErrorText,
                           error:
@@ -250,7 +253,9 @@ class _ViewLegalProvidersScreenState extends State<ViewLegalProvidersScreen> {
                           ),
                           DropdownMenuItem(
                             value: 'zip',
-                            child: Text(localizations.service_providers_sort_zip),
+                            child: Text(
+                              localizations.service_providers_sort_zip,
+                            ),
                           ),
                         ],
                         onChanged: (value) {
@@ -302,9 +307,9 @@ class _ViewLegalProvidersScreenState extends State<ViewLegalProvidersScreen> {
                       padding: const EdgeInsets.all(16.0),
                       child: Text(
                         AppLocalizations.of(context)!.service_enter_zip_code,
-                        style: Theme.of(
-                          context,
-                        ).textTheme.titleLarge?.copyWith(color: Colors.deepOrange),
+                        style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                          color: Colors.deepOrange,
+                        ),
                         textAlign: TextAlign.center,
                       ),
                     ),
@@ -333,9 +338,9 @@ class _ViewLegalProvidersScreenState extends State<ViewLegalProvidersScreen> {
                       );
                     },
                   ),
-            
+
               SizedBox(height: sizedBoxHeight),
-            
+
               // Ask A Lawyer Card
               Card(
                 child: Padding(
@@ -366,6 +371,7 @@ class _ViewLegalProvidersScreenState extends State<ViewLegalProvidersScreen> {
                           onPressed:
                               () => UrlLauncherHelper.launchWebsite(
                                 'https://www.askalawyeroncall.com/',
+                                context,
                               ),
                           style: ElevatedButton.styleFrom(
                             padding: const EdgeInsets.all(8.0),
@@ -389,9 +395,9 @@ class _ViewLegalProvidersScreenState extends State<ViewLegalProvidersScreen> {
                   ),
                 ),
               ),
-            
+
               SizedBox(height: sizedBoxWidth),
-            
+
               // Get Immediate Legal Protection Card
               Card(
                 child: Padding(
@@ -424,6 +430,7 @@ class _ViewLegalProvidersScreenState extends State<ViewLegalProvidersScreen> {
                           onPressed:
                               () => UrlLauncherHelper.launchWebsite(
                                 'https://plukungu.legalshieldassociate.com/buynow',
+                                context,
                               ),
                           style: ElevatedButton.styleFrom(
                             padding: const EdgeInsets.all(8.0),

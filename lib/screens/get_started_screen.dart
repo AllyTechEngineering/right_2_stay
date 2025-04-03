@@ -25,7 +25,9 @@ class _GetStartedScreenState extends State<GetStartedScreen> {
         icon: Icons.person_add_alt_1,
         title: localizations.add_emergency_contacts_label,
         subtitle: localizations.add_emergency_contacts_tap_to_add,
-        onTap: (context) => Navigator.pushReplacementNamed(context, '/addContacts'),
+        onTap:
+            (context) =>
+                Navigator.pushReplacementNamed(context, '/addContacts'),
       ),
       GetStartedModel(
         color: Colors.green,
@@ -60,8 +62,11 @@ class _GetStartedScreenState extends State<GetStartedScreen> {
         icon: Icons.location_on,
         title: localizations.label_find_consulate,
         subtitle: localizations.label_tap_find_consulate,
-        onTap: (context) async {
-          await launchConsularWebsite(context);
+        onTap: (context) {
+          UrlLauncherHelper.launchWebsite(
+            localizations.mrts_home_screen_consular_url,
+            context,
+          );
         },
       ),
       GetStartedModel(
@@ -69,12 +74,8 @@ class _GetStartedScreenState extends State<GetStartedScreen> {
         icon: Icons.phone,
         title: localizations.label_call_immediate_legal_help,
         subtitle: localizations.label_tap_find_consulate,
-        onTap: (context) async {
-          UrlLauncherHelper.tryLaunchAction(
-            () => UrlLauncherHelper.launchPhone('+1-800-288-6763'),
-            context,
-            AppLocalizations.of(context)!.label_could_not_launch_phone,
-          );
+        onTap: (context) {
+          UrlLauncherHelper.launchPhone('+1-800-288-6763', context);
         },
       ),
       GetStartedModel(
@@ -82,8 +83,11 @@ class _GetStartedScreenState extends State<GetStartedScreen> {
         icon: Icons.privacy_tip,
         title: localizations.label_about_privacy,
         subtitle: localizations.label_tap_about_privacy,
-        onTap: (context) async {
-          await launchPrivacyWebsite(context);
+        onTap: (context) {
+          UrlLauncherHelper.launchWebsite(
+            'https://allytechllc.com/privacy',
+            context,
+          );
         },
       ),
     ];
@@ -100,12 +104,6 @@ class _GetStartedScreenState extends State<GetStartedScreen> {
         toolbarHeight: MediaQuery.of(context).size.height * 0.10,
         title: Text(localizations.call_to_action_content_1),
         actions: const [LanguageToggleButton()],
-        // leading: IconButton(
-        //   icon: const Icon(Icons.arrow_back),
-        //   onPressed: () {
-        //     Navigator.pushNamed(context, '/home');
-        //   },
-        // ),
       ),
       drawer: const CustomDrawerWidget(),
       body: ListView.builder(
@@ -156,20 +154,16 @@ class _GetStartedScreenState extends State<GetStartedScreen> {
   Future<void> launchConsularWebsite(BuildContext context) async {
     final localizations = AppLocalizations.of(context)!;
 
-    await UrlLauncherHelper.tryLaunchAction(
-      () => UrlLauncherHelper.launchWebsite(
-        localizations.mrts_home_screen_consular_url,
-      ),
+    () => UrlLauncherHelper.launchWebsite(
+      localizations.mrts_home_screen_consular_url,
       context,
-      AppLocalizations.of(context)!.label_could_not_launch_website,
     );
   }
 
   Future<void> launchPrivacyWebsite(BuildContext context) async {
-    await UrlLauncherHelper.tryLaunchAction(
-      () => UrlLauncherHelper.launchWebsite('https://allytechllc.com/privacy'),
+    () => UrlLauncherHelper.launchWebsite(
+      'https://allytechllc.com/privacy',
       context,
-      AppLocalizations.of(context)!.label_could_not_launch_website,
     );
   }
 

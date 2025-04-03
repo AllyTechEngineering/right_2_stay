@@ -66,14 +66,11 @@ class ConsularOfficeCard extends StatelessWidget {
             SizedBox(
               width: double.infinity, // Makes the button full width
               child: ElevatedButton(
-                onPressed: () async {
-                  await UrlLauncherHelper.tryLaunchAction(
-                    () => UrlLauncherHelper.launchWebsite(
-                      localizations.mrts_home_screen_consular_url,
-                    ),
+                onPressed: () {
+                  UrlLauncherHelper.launchWebsite(
+                    localizations.mrts_home_screen_consular_url,
                     context,
-                    localizations.label_could_not_launch_website,
-                  ); // Navigate to EmergenciesScreen
+                  ); // Debug message
                 },
                 style: ElevatedButton.styleFrom(
                   padding: const EdgeInsets.all(8.0),

@@ -77,7 +77,7 @@ class LiveSupportCard extends StatelessWidget {
                   //Could not launch phone
                   onPressed: () async {
                     UrlLauncherHelper.tryLaunchAction(
-                      () => UrlLauncherHelper.launchPhone('+1-800-288-6763'),
+                      () => UrlLauncherHelper.launchPhone('+1-800-288-6763',context),
                       context,
                       AppLocalizations.of(
                         context,

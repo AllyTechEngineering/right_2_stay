@@ -76,13 +76,8 @@ class CategoryDetailScreen extends StatelessWidget {
                   ),
                 ),
                 ElevatedButton(
-                  onPressed: () async {
-                   // debugPrint('URL: $urlString');
-                    await UrlLauncherHelper.tryLaunchAction(
-                      () => UrlLauncherHelper.launchWebsite(urlString),
-                      context,
-                      localizations.label_could_not_launch_website,
-                    );
+                  onPressed: () {
+                    () => UrlLauncherHelper.launchWebsite(urlString, context);
                   },
                   child: Text(
                     localizations.label_additional_info,
