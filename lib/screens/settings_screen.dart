@@ -36,48 +36,50 @@ class _SettingsScreenState extends State<SettingsScreen> {
         actions: const [LanguageToggleButton()],
       ),
       drawer: const CustomDrawerWidget(),
-      body: ListView(
-        children: [
-          SettingsCardItem(
-            icon: Icons.info_outline,
-            title: localizations.about_us_title,
-            subtitle: localizations.about_us_description,
-          ),
-          SettingsCardItem(
-            icon: Icons.privacy_tip,
-            title: localizations.label_about_privacy,
-            subtitle: localizations.privacy_policy_prompt,
-            onTap: () async {
-              const url = 'https://allytechllc.com/privacy';
-              if (await canLaunchUrl(Uri.parse(url))) {
-                await launchUrl(Uri.parse(url));
-              }
-            },
-          ),
-          SettingsCardItem(
-            icon: Icons.settings_applications,
-            title: localizations.label_app_version,
-            subtitleWidget: FutureBuilder<PackageInfo>(
-              future: PackageInfo.fromPlatform(),
-              builder: (context, snapshot) {
-                if (!snapshot.hasData) {
-                  return Text(localizations.label_app_loading);
+      body: SafeArea(
+        child: ListView(
+          children: [
+            SettingsCardItem(
+              icon: Icons.info_outline,
+              title: localizations.about_us_title,
+              subtitle: localizations.about_us_description,
+            ),
+            SettingsCardItem(
+              icon: Icons.privacy_tip,
+              title: localizations.label_about_privacy,
+              subtitle: localizations.privacy_policy_prompt,
+              onTap: () async {
+                const url = 'https://allytechllc.com/privacy';
+                if (await canLaunchUrl(Uri.parse(url))) {
+                  await launchUrl(Uri.parse(url));
                 }
-                final info = snapshot.data!;
-                return Text(
-                  '${localizations.label_app_name} ${info.appName}\n'
-                  '${localizations.label_app_version_number} ${info.version}\n'
-                  '${localizations.lable_app_build_number} ${info.buildNumber}',
-                );
               },
             ),
-          ),
-          SettingsCardItem(
-            icon: Icons.data_object_sharp,
-            title: 'Current Database',
-            subtitle: 'Version 1.0.${Constants.kNewVersion}',
-          ),
-        ],
+            SettingsCardItem(
+              icon: Icons.settings_applications,
+              title: localizations.label_app_version,
+              subtitleWidget: FutureBuilder<PackageInfo>(
+                future: PackageInfo.fromPlatform(),
+                builder: (context, snapshot) {
+                  if (!snapshot.hasData) {
+                    return Text(localizations.label_app_loading);
+                  }
+                  final info = snapshot.data!;
+                  return Text(
+                    '${localizations.label_app_name} ${info.appName}\n'
+                    '${localizations.label_app_version_number} ${info.version}\n'
+                    '${localizations.lable_app_build_number} ${info.buildNumber}',
+                  );
+                },
+              ),
+            ),
+            SettingsCardItem(
+              icon: Icons.data_object_sharp,
+              title: 'Current Database',
+              subtitle: 'Version 1.0.${Constants.kNewVersion}',
+            ),
+          ],
+        ),
       ),
     );
   }

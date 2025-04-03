@@ -79,6 +79,7 @@ class DatabaseService {
     String? typeFilter,
     String? stateFilter,
   }) async {
+    debugPrint('Searching for providers with query: $query');
     try {
       final db = await instance.database;
       String whereClause = '';
@@ -130,6 +131,7 @@ class DatabaseService {
     required String zipCode,
   }) async {
     final localizations = AppLocalizations.of(context)!;
+    debugPrint('Searching for providers by zip code: $zipCode');
     try {
       final db = await instance.database;
 
@@ -203,7 +205,7 @@ class DatabaseService {
     int? radiusInMiles,
   }) async {
     final localizations = AppLocalizations.of(context)!;
-
+debugPrint('searchProvidersByZipWithFilters called');
     try {
       final db = await instance.database;
 
@@ -323,6 +325,7 @@ class DatabaseService {
     int? radiusInMiles,
   }) async {
     final localizations = AppLocalizations.of(context)!;
+    debugPrint('getAllLegalProvidersWithDistance called');
 
     try {
       final db = await instance.database;

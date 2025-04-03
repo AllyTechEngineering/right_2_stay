@@ -38,57 +38,59 @@ class CategoryDetailScreen extends StatelessWidget {
         // The AppBar automatically includes a back button when there's a Navigator.
       ),
       drawer: const CustomDrawerWidget(),
-      body: Padding(
-        padding: const EdgeInsets.all(16.0),
-        child: SingleChildScrollView(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.center,
-            children: [
-              Padding(
-                padding: const EdgeInsets.all(8.0),
-                child: Text(
-                  textAlign: TextAlign.left,
-                  subtitle,
-                  style: const TextStyle(
-                    fontSize: 18.0,
-                    color: Colors.black,
-                    fontFamily: 'OpenSans',
-                    fontWeight: FontWeight.bold,
-                    wordSpacing: 0.0,
-                    letterSpacing: 0.0,
+      body: SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.all(16.0),
+          child: SingleChildScrollView(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: [
+                Padding(
+                  padding: const EdgeInsets.all(8.0),
+                  child: Text(
+                    textAlign: TextAlign.left,
+                    subtitle,
+                    style: const TextStyle(
+                      fontSize: 18.0,
+                      color: Colors.black,
+                      fontFamily: 'OpenSans',
+                      fontWeight: FontWeight.bold,
+                      wordSpacing: 0.0,
+                      letterSpacing: 0.0,
+                    ),
                   ),
                 ),
-              ),
-              const SizedBox(height: 8.0),
-              Padding(
-                padding: const EdgeInsets.all(8.0),
-                child: Text(
-                  textAlign: TextAlign.left,
-                  content,
-                  style: const TextStyle(
-                    fontSize: 16.0,
-                    color: Colors.black,
-                    fontFamily: 'OpenSans',
-                    wordSpacing: 0.0,
-                    letterSpacing: 0.0,
+                const SizedBox(height: 8.0),
+                Padding(
+                  padding: const EdgeInsets.all(8.0),
+                  child: Text(
+                    textAlign: TextAlign.left,
+                    content,
+                    style: const TextStyle(
+                      fontSize: 16.0,
+                      color: Colors.black,
+                      fontFamily: 'OpenSans',
+                      wordSpacing: 0.0,
+                      letterSpacing: 0.0,
+                    ),
                   ),
                 ),
-              ),
-              ElevatedButton(
-                onPressed: () async {
-                 // debugPrint('URL: $urlString');
-                  await UrlLauncherHelper.tryLaunchAction(
-                    () => UrlLauncherHelper.launchWebsite(urlString),
-                    context,
-                    localizations.label_could_not_launch_website,
-                  );
-                },
-                child: Text(
-                  localizations.label_additional_info,
-                  style: Theme.of(context).textTheme.labelSmall,
+                ElevatedButton(
+                  onPressed: () async {
+                   // debugPrint('URL: $urlString');
+                    await UrlLauncherHelper.tryLaunchAction(
+                      () => UrlLauncherHelper.launchWebsite(urlString),
+                      context,
+                      localizations.label_could_not_launch_website,
+                    );
+                  },
+                  child: Text(
+                    localizations.label_additional_info,
+                    style: Theme.of(context).textTheme.labelSmall,
+                  ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
         ),
       ),

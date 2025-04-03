@@ -101,77 +101,127 @@ class _EditEmergencyContactScreenState
         actions: [LanguageToggleButton()],
       ),
       drawer: CustomDrawerWidget(),
-      body: Padding(
-        padding: const EdgeInsets.all(8.0),
-        child: SingleChildScrollView(
-          child: Column(
-            children: [
-              _buildTextField(
-                localizations.add_emergency_contact_first_name,
-                _firstNameController,
-              ),
-              _buildTextField(
-                localizations.add_emergency_contact_last_name,
-                _lastNameController,
-              ),
-              PhoneNumberInputWithCountry(
-                phoneController: _phoneController,
-                selectedCountry: _selectedCountry,
-                onCountryChanged:
-                    (value) => setState(() => _selectedCountry = value),
-              ),
-              _buildTextField(
-                localizations.add_emergency_contact_email,
-                _emailController,
-              ),
-              _buildTextField(
-                localizations.add_emergency_contact_message_title,
-                _messageController,
-                maxLines: 3,
-              ),
-              Row(
-                children: [
-                  Checkbox(
-                    value: isConsulateContact,
-                    onChanged: (value) {
-                      setState(() {
-                        isConsulateContact = value ?? false;
-                      });
-                    },
-                  ),
-                  SizedBox(height: 12),
-                  Flexible(
-                    child: Text(
-                      //This is a consulate contact.
-                      localizations.add_emergency_contact_consulate_title,
-                      style: Theme.of(context).textTheme.labelSmall,
-                      softWrap: true,
-                      maxLines: 2,
-                      textAlign: TextAlign.start,
+      body: SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.all(8.0),
+          child: SingleChildScrollView(
+            child: Column(
+              children: [
+                _buildTextField(
+                  localizations.add_emergency_contact_first_name,
+                  _firstNameController,
+                ),
+                _buildTextField(
+                  localizations.add_emergency_contact_last_name,
+                  _lastNameController,
+                ),
+                PhoneNumberInputWithCountry(
+                  phoneController: _phoneController,
+                  selectedCountry: _selectedCountry,
+                  onCountryChanged:
+                      (value) => setState(() => _selectedCountry = value),
+                ),
+                _buildTextField(
+                  localizations.add_emergency_contact_email,
+                  _emailController,
+                ),
+                _buildTextField(
+                  localizations.add_emergency_contact_message_title,
+                  _messageController,
+                  maxLines: 3,
+                ),
+                Row(
+                  children: [
+                    Checkbox(
+                      value: isConsulateContact,
+                      onChanged: (value) {
+                        setState(() {
+                          isConsulateContact = value ?? false;
+                        });
+                      },
+                    ),
+                    SizedBox(height: 12),
+                    Flexible(
+                      child: Text(
+                        //This is a consulate contact.
+                        localizations.add_emergency_contact_consulate_title,
+                        style: Theme.of(context).textTheme.labelSmall,
+                        softWrap: true,
+                        maxLines: 2,
+                        textAlign: TextAlign.start,
+                      ),
+                    ),
+                  ],
+                ),
+                ElevatedButton(
+                  onPressed: () {
+                    Navigator.pop(context);
+                  },
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: Colors.blue,
+                    padding: EdgeInsets.all(8.0),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(8.0),
                     ),
                   ),
-                ],
-              ),
-              ElevatedButton(
-                onPressed: () {
-                  Navigator.pop(context);
-                },
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: Colors.blue,
-                  padding: EdgeInsets.all(8.0),
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(8.0),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Icon(Icons.cancel, color: Colors.white),
+                      SizedBox(width: 5),
+                      Center(
+                        child: Text(
+                          // Cancel
+                          localizations.edit_emergency_contact_cancel,
+                          style: Theme.of(
+                            context,
+                          ).textTheme.titleMedium?.copyWith(color: Colors.white),
+                          softWrap: true,
+                          maxLines: 2,
+                          textAlign: TextAlign.center,
+                        ),
+                      ),
+                    ],
                   ),
                 ),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    Icon(Icons.cancel, color: Colors.white),
-                    SizedBox(width: 5),
-                    Center(
-                      child: Text(
-                        // Cancel
-                        localizations.edit_emergency_contact_cancel,
+                SizedBox(height: 10),
+                ElevatedButton(
+                  onPressed: () async {
+                    await _saveChanges();
+                    if (!mounted) return;
+        
+                    await showDialog<ContactSuccessDialog>(
+                      context: context,
+                      builder:
+                          (context) => ContactSuccessDialog(
+                            title:
+                                localizations
+                                    .edit_emergency_contact_success_title,
+                            message:
+                                localizations.edit_emergency_contact_success_msg,
+                          ),
+                    );
+        
+                    // After user dismisses dialog, navigate back to view screen
+                    if (mounted) {
+                      Navigator.pop(context);
+                    }
+                  },
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: Colors.blue,
+                    padding: EdgeInsets.all(8.0),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(8.0),
+                    ),
+                  ),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Icon(Icons.check, color: Colors.white),
+                      SizedBox(width: 10),
+                      Text(
+                        // Save Changes
+                        localizations.edit_emergency_contact_add,
                         style: Theme.of(
                           context,
                         ).textTheme.titleMedium?.copyWith(color: Colors.white),
@@ -179,59 +229,11 @@ class _EditEmergencyContactScreenState
                         maxLines: 2,
                         textAlign: TextAlign.center,
                       ),
-                    ),
-                  ],
-                ),
-              ),
-              SizedBox(height: 10),
-              ElevatedButton(
-                onPressed: () async {
-                  await _saveChanges();
-                  if (!mounted) return;
-
-                  await showDialog<ContactSuccessDialog>(
-                    context: context,
-                    builder:
-                        (context) => ContactSuccessDialog(
-                          title:
-                              localizations
-                                  .edit_emergency_contact_success_title,
-                          message:
-                              localizations.edit_emergency_contact_success_msg,
-                        ),
-                  );
-
-                  // After user dismisses dialog, navigate back to view screen
-                  if (mounted) {
-                    Navigator.pop(context);
-                  }
-                },
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: Colors.blue,
-                  padding: EdgeInsets.all(8.0),
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(8.0),
+                    ],
                   ),
                 ),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    Icon(Icons.check, color: Colors.white),
-                    SizedBox(width: 10),
-                    Text(
-                      // Save Changes
-                      localizations.edit_emergency_contact_add,
-                      style: Theme.of(
-                        context,
-                      ).textTheme.titleMedium?.copyWith(color: Colors.white),
-                      softWrap: true,
-                      maxLines: 2,
-                      textAlign: TextAlign.center,
-                    ),
-                  ],
-                ),
-              ),
-            ],
+              ],
+            ),
           ),
         ),
       ),

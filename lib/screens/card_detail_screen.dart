@@ -27,33 +27,35 @@ class CardDetailScreen extends StatelessWidget {
         title: Text(title, textAlign: TextAlign.center),
         // The AppBar automatically includes a back button when there's a Navigator.
       ),
-      body: Padding(
-        padding: const EdgeInsets.all(16.0),
-        child: SingleChildScrollView(
-          child: Center(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.center,
-              children: [
-                Text(
-                  textAlign: TextAlign.center,
-                  subtitle,
-                  style: const TextStyle(
-                    fontSize: 16.0,
-                    color: Colors.black,
-                    fontFamily: 'OpenSans',
-                    fontWeight: FontWeight.bold,
+      body: SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.all(16.0),
+          child: SingleChildScrollView(
+            child: Center(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.center,
+                children: [
+                  Text(
+                    textAlign: TextAlign.center,
+                    subtitle,
+                    style: const TextStyle(
+                      fontSize: 16.0,
+                      color: Colors.black,
+                      fontFamily: 'OpenSans',
+                      fontWeight: FontWeight.bold,
+                    ),
                   ),
-                ),
-                const SizedBox(height: 16.0),
-                Text(
-                  content,
-                  style: const TextStyle(
-                    fontSize: 16.0,
-                    color: Colors.black,
-                    fontFamily: 'OpenSans',
+                  const SizedBox(height: 16.0),
+                  Text(
+                    content,
+                    style: const TextStyle(
+                      fontSize: 16.0,
+                      color: Colors.black,
+                      fontFamily: 'OpenSans',
+                    ),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
           ),
         ),

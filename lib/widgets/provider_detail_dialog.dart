@@ -16,64 +16,148 @@ class ProviderDetailDialog extends StatelessWidget {
     final sizedBoxHeight = screenHeight * 0.01;
     double iconSize = screenWidth * 0.055;
     iconSize = iconSize.clamp(18.0, 26.0);
-    return Dialog(
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-      child: Padding(
-        padding: const EdgeInsets.all(16.0),
-        child: SingleChildScrollView(
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              // Top Row: Image + Name + Location
-              Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  ClipRRect(
-                    borderRadius: BorderRadius.circular(8),
-                    child: Image.asset(
-                      'assets/images/statue_liberty.png',
-                      width: screenWidth * 0.12,
-                      height: screenHeight * 0.07,
-                      fit: BoxFit.cover,
+    return SafeArea(
+      child: Dialog(
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+        child: Padding(
+          padding: const EdgeInsets.all(16.0),
+          child: SingleChildScrollView(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                // Top Row: Image + Name + Location
+                Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    ClipRRect(
+                      borderRadius: BorderRadius.circular(8),
+                      child: Image.asset(
+                        'assets/images/statue_liberty.png',
+                        width: screenWidth * 0.12,
+                        height: screenHeight * 0.07,
+                        fit: BoxFit.cover,
+                      ),
                     ),
-                  ),
-                  SizedBox(width: sizedBoxWidth),
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          provider.companyName,
-                          style: Theme.of(context).textTheme.titleMedium
-                              ?.copyWith(color: Colors.black),
-                          textAlign: TextAlign.left,
-                          maxLines: null,
-                          softWrap: true,
-                          overflow: TextOverflow.visible,
-                        ),
-                        SizedBox(height: sizedBoxHeight),
-                        Text(
-                          provider.contactName,
-                          style: Theme.of(
-                            context,
-                          ).textTheme.titleSmall?.copyWith(color: Colors.black),
-                          textAlign: TextAlign.center,
-                          maxLines: null,
-                          softWrap: true,
-                          overflow: TextOverflow.visible,
-                        ),
-                        SizedBox(height: sizedBoxHeight),
-                      ],
+                    SizedBox(width: sizedBoxWidth),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            provider.companyName,
+                            style: Theme.of(context).textTheme.titleMedium
+                                ?.copyWith(color: Colors.black),
+                            textAlign: TextAlign.left,
+                            maxLines: null,
+                            softWrap: true,
+                            overflow: TextOverflow.visible,
+                          ),
+                          SizedBox(height: sizedBoxHeight),
+                          Text(
+                            provider.contactName,
+                            style: Theme.of(
+                              context,
+                            ).textTheme.titleSmall?.copyWith(color: Colors.black),
+                            textAlign: TextAlign.center,
+                            maxLines: null,
+                            softWrap: true,
+                            overflow: TextOverflow.visible,
+                          ),
+                          SizedBox(height: sizedBoxHeight),
+                        ],
+                      ),
                     ),
+                  ],
+                ),
+                SizedBox(height: sizedBoxHeight*.5),
+                // Address
+                Flexible(
+                  child: Text(
+                    '${provider.streetAddress}, ${provider.city}, ${provider.state}, ${provider.zipCode}',
+                    style: Theme.of(
+                      context,
+                    ).textTheme.labelMedium?.copyWith(color: Colors.black),
+                    textAlign: TextAlign.left,
+                    maxLines: null,
+                    softWrap: true,
+                    overflow: TextOverflow.visible,
                   ),
-                ],
-              ),
-              SizedBox(height: sizedBoxHeight*.5),
-              // Address
-              Flexible(
-                child: Text(
-                  '${provider.streetAddress}, ${provider.city}, ${provider.state}, ${provider.zipCode}',
+                ),
+                Text(
+                  '${provider.distance} miles away',
+                  style: Theme.of(
+                    context,
+                  ).textTheme.labelMedium?.copyWith(color: Colors.black),
+                  textAlign: TextAlign.center,
+                  maxLines: null,
+                  softWrap: true,
+                  overflow: TextOverflow.visible,
+                ),
+                SizedBox(height: sizedBoxHeight*.5),
+                // Contact Info
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.start,
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  children: [
+                    Icon(Icons.email, size: iconSize * 1.5, color: Colors.black),
+                    SizedBox(width: sizedBoxWidth),
+                    Text(
+                      provider.emailAddress,
+                      style: Theme.of(
+                        context,
+                      ).textTheme.labelSmall?.copyWith(color: Colors.black),
+                      textAlign: TextAlign.center,
+                      maxLines: null,
+                      softWrap: true,
+                      overflow: TextOverflow.visible,
+                    ),
+                  ],
+                ),
+                SizedBox(height: sizedBoxHeight*.5),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.start,
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  children: [
+                    Icon(Icons.phone, size: iconSize * 1.5, color: Colors.black),
+                    const SizedBox(width: 8),
+                    Text(
+                      provider.officePhoneNumber,
+                      style: Theme.of(
+                        context,
+                      ).textTheme.labelSmall?.copyWith(color: Colors.black),
+                      textAlign: TextAlign.center,
+                      maxLines: null,
+                      softWrap: true,
+                      overflow: TextOverflow.visible,
+                    ),
+                  ],
+                ),
+                SizedBox(height: sizedBoxHeight*.5),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.start,
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  children: [
+                    Icon(Icons.link, size: iconSize * 1.5, color: Colors.black),
+                    SizedBox(width: sizedBoxWidth),
+                    Text(
+                      provider.websiteUrl,
+                      style: Theme.of(
+                        context,
+                      ).textTheme.labelSmall?.copyWith(color: Colors.black),
+                      textAlign: TextAlign.center,
+                      maxLines: null,
+                      softWrap: true,
+                      overflow: TextOverflow.visible,
+                    ),
+                  ],
+                ),
+          
+                SizedBox(height: sizedBoxHeight*.5),
+          
+                // Specialties (Hardcoded for now)
+                Text(
+                  'Specialties - Hardcoded for now',
                   style: Theme.of(
                     context,
                   ).textTheme.labelMedium?.copyWith(color: Colors.black),
@@ -82,257 +166,175 @@ class ProviderDetailDialog extends StatelessWidget {
                   softWrap: true,
                   overflow: TextOverflow.visible,
                 ),
-              ),
-              Text(
-                '${provider.distance} miles away',
-                style: Theme.of(
-                  context,
-                ).textTheme.labelMedium?.copyWith(color: Colors.black),
-                textAlign: TextAlign.center,
-                maxLines: null,
-                softWrap: true,
-                overflow: TextOverflow.visible,
-              ),
-              SizedBox(height: sizedBoxHeight*.5),
-              // Contact Info
-              Row(
-                mainAxisAlignment: MainAxisAlignment.start,
-                crossAxisAlignment: CrossAxisAlignment.center,
-                children: [
-                  Icon(Icons.email, size: iconSize * 1.5, color: Colors.black),
-                  SizedBox(width: sizedBoxWidth),
-                  Text(
-                    provider.emailAddress,
-                    style: Theme.of(
-                      context,
-                    ).textTheme.labelSmall?.copyWith(color: Colors.black),
-                    textAlign: TextAlign.center,
-                    maxLines: null,
-                    softWrap: true,
-                    overflow: TextOverflow.visible,
-                  ),
-                ],
-              ),
-              SizedBox(height: sizedBoxHeight*.5),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.start,
-                crossAxisAlignment: CrossAxisAlignment.center,
-                children: [
-                  Icon(Icons.phone, size: iconSize * 1.5, color: Colors.black),
-                  const SizedBox(width: 8),
-                  Text(
-                    provider.officePhoneNumber,
-                    style: Theme.of(
-                      context,
-                    ).textTheme.labelSmall?.copyWith(color: Colors.black),
-                    textAlign: TextAlign.center,
-                    maxLines: null,
-                    softWrap: true,
-                    overflow: TextOverflow.visible,
-                  ),
-                ],
-              ),
-              SizedBox(height: sizedBoxHeight*.5),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.start,
-                crossAxisAlignment: CrossAxisAlignment.center,
-                children: [
-                  Icon(Icons.link, size: iconSize * 1.5, color: Colors.black),
-                  SizedBox(width: sizedBoxWidth),
-                  Text(
-                    provider.websiteUrl,
-                    style: Theme.of(
-                      context,
-                    ).textTheme.labelSmall?.copyWith(color: Colors.black),
-                    textAlign: TextAlign.center,
-                    maxLines: null,
-                    softWrap: true,
-                    overflow: TextOverflow.visible,
-                  ),
-                ],
-              ),
-
-              SizedBox(height: sizedBoxHeight*.5),
-
-              // Specialties (Hardcoded for now)
-              Text(
-                'Specialties - Hardcoded for now',
-                style: Theme.of(
-                  context,
-                ).textTheme.labelMedium?.copyWith(color: Colors.black),
-                textAlign: TextAlign.left,
-                maxLines: null,
-                softWrap: true,
-                overflow: TextOverflow.visible,
-              ),
-              Wrap(
-                spacing: 8,
-                children: [
-                  Chip(
-                    elevation: 3.0,
-                    label: Text(
-                      'Specialties hardcoded for now',
-                      style: Theme.of(
-                        context,
-                      ).textTheme.labelSmall?.copyWith(color: Colors.black),
-                      textAlign: TextAlign.left,
-                      maxLines: null,
-                      softWrap: true,
-                      overflow: TextOverflow.visible,
+                Wrap(
+                  spacing: 8,
+                  children: [
+                    Chip(
+                      elevation: 3.0,
+                      label: Text(
+                        'Specialties hardcoded for now',
+                        style: Theme.of(
+                          context,
+                        ).textTheme.labelSmall?.copyWith(color: Colors.black),
+                        textAlign: TextAlign.left,
+                        maxLines: null,
+                        softWrap: true,
+                        overflow: TextOverflow.visible,
+                      ),
                     ),
-                  ),
-                  Chip(
-                    elevation: 3.0,
-                    label: Text(
-                      'Specialties hardcoded for now',
-                      style: Theme.of(
-                        context,
-                      ).textTheme.labelSmall?.copyWith(color: Colors.black),
-                      textAlign: TextAlign.left,
-                      maxLines: null,
-                      softWrap: true,
-                      overflow: TextOverflow.visible,
+                    Chip(
+                      elevation: 3.0,
+                      label: Text(
+                        'Specialties hardcoded for now',
+                        style: Theme.of(
+                          context,
+                        ).textTheme.labelSmall?.copyWith(color: Colors.black),
+                        textAlign: TextAlign.left,
+                        maxLines: null,
+                        softWrap: true,
+                        overflow: TextOverflow.visible,
+                      ),
                     ),
-                  ),
-                  Chip(
-                    elevation: 3.0,
-                    label: Text(
-                      'For the practice - hardcoded for now',
-                      style: Theme.of(
-                        context,
-                      ).textTheme.labelSmall?.copyWith(color: Colors.black),
-                      textAlign: TextAlign.left,
-                      maxLines: null,
-                      softWrap: true,
-                      overflow: TextOverflow.visible,
+                    Chip(
+                      elevation: 3.0,
+                      label: Text(
+                        'For the practice - hardcoded for now',
+                        style: Theme.of(
+                          context,
+                        ).textTheme.labelSmall?.copyWith(color: Colors.black),
+                        textAlign: TextAlign.left,
+                        maxLines: null,
+                        softWrap: true,
+                        overflow: TextOverflow.visible,
+                      ),
                     ),
-                  ),
-                ],
-              ),
-
-              SizedBox(height: sizedBoxHeight*.5),
-
-              // Action Buttons
-              Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  ElevatedButton.icon(
-                    onPressed:
-                        () => UrlLauncherHelper.launchPhone(
-                          provider.mobilePhoneNumber.isNotEmpty
-                              ? provider.mobilePhoneNumber
-                              : provider.officePhoneNumber,
+                  ],
+                ),
+          
+                SizedBox(height: sizedBoxHeight*.5),
+          
+                // Action Buttons
+                Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    ElevatedButton.icon(
+                      onPressed:
+                          () => UrlLauncherHelper.launchPhone(
+                            provider.mobilePhoneNumber.isNotEmpty
+                                ? provider.mobilePhoneNumber
+                                : provider.officePhoneNumber,
+                          ),
+                      icon: Icon(
+                        Icons.call,
+                        size: iconSize * 1.5,
+                        color: Colors.white,
+                      ),
+                      label: Text(
+                        localizations.label_mobile_phone,
+                        style: Theme.of(
+                          context,
+                        ).textTheme.titleMedium?.copyWith(color: Colors.white),
+                        textAlign: TextAlign.center,
+                        maxLines: null,
+                        softWrap: true,
+                        overflow: TextOverflow.visible,
+                      ),
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: Color(0xFF147107), // Button color
+                        padding: EdgeInsets.all(8.0), // Padding
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(
+                            8.0,
+                          ), // Rounded corners
                         ),
-                    icon: Icon(
-                      Icons.call,
-                      size: iconSize * 1.5,
-                      color: Colors.white,
+                      ),
                     ),
-                    label: Text(
-                      localizations.label_mobile_phone,
+                    SizedBox(height: sizedBoxHeight*.5),
+                    ElevatedButton.icon(
+                      onPressed:
+                          () => UrlLauncherHelper.launchEmail(
+                            provider.emailAddress,
+                          ),
+                      icon: Icon(
+                        Icons.email,
+                        size: iconSize * 1.5,
+                        color: Colors.white,
+                      ),
+                      label: Text(
+                        localizations.label_email,
+                        style: Theme.of(
+                          context,
+                        ).textTheme.titleMedium?.copyWith(color: Colors.white),
+                        textAlign: TextAlign.center,
+                        maxLines: null,
+                        softWrap: true,
+                        overflow: TextOverflow.visible,
+                      ),
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: Color(0xFF147107), // Button color
+                        padding: EdgeInsets.all(8.0), // Padding
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(
+                            8.0,
+                          ), // Rounded corners
+                        ),
+                      ),
+                    ),
+                    SizedBox(height: sizedBoxHeight *.5),
+                    ElevatedButton.icon(
+                      onPressed:
+                          () => UrlLauncherHelper.launchWebsite(
+                            provider.websiteUrl,
+                          ),
+                      icon: Icon(
+                        Icons.public,
+                        size: iconSize * 1.5,
+                        color: Colors.white,
+                      ),
+                      label: Text(
+                        localizations.label_website,
+                        style: Theme.of(
+                          context,
+                        ).textTheme.titleMedium?.copyWith(color: Colors.white),
+                        textAlign: TextAlign.center,
+                        maxLines: null,
+                        softWrap: true,
+                        overflow: TextOverflow.visible,
+                      ),
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: Color(0xFF147107), // Button color
+                        padding: EdgeInsets.all(8.0), // Padding
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(
+                            8.0,
+                          ), // Rounded corners
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+          
+                SizedBox(height: sizedBoxHeight * .5),
+          
+                // Close Button
+                Align(
+                  alignment: Alignment.centerRight,
+                  child: TextButton(
+                    onPressed: () => Navigator.pop(context),
+                    child: Text(
+                      localizations.label_close_dialog,
                       style: Theme.of(
                         context,
-                      ).textTheme.titleMedium?.copyWith(color: Colors.white),
+                      ).textTheme.titleMedium?.copyWith(color: Colors.black),
                       textAlign: TextAlign.center,
                       maxLines: null,
                       softWrap: true,
                       overflow: TextOverflow.visible,
                     ),
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: Color(0xFF147107), // Button color
-                      padding: EdgeInsets.all(8.0), // Padding
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(
-                          8.0,
-                        ), // Rounded corners
-                      ),
-                    ),
-                  ),
-                  SizedBox(height: sizedBoxHeight*.5),
-                  ElevatedButton.icon(
-                    onPressed:
-                        () => UrlLauncherHelper.launchEmail(
-                          provider.emailAddress,
-                        ),
-                    icon: Icon(
-                      Icons.email,
-                      size: iconSize * 1.5,
-                      color: Colors.white,
-                    ),
-                    label: Text(
-                      localizations.label_email,
-                      style: Theme.of(
-                        context,
-                      ).textTheme.titleMedium?.copyWith(color: Colors.white),
-                      textAlign: TextAlign.center,
-                      maxLines: null,
-                      softWrap: true,
-                      overflow: TextOverflow.visible,
-                    ),
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: Color(0xFF147107), // Button color
-                      padding: EdgeInsets.all(8.0), // Padding
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(
-                          8.0,
-                        ), // Rounded corners
-                      ),
-                    ),
-                  ),
-                  SizedBox(height: sizedBoxHeight *.5),
-                  ElevatedButton.icon(
-                    onPressed:
-                        () => UrlLauncherHelper.launchWebsite(
-                          provider.websiteUrl,
-                        ),
-                    icon: Icon(
-                      Icons.public,
-                      size: iconSize * 1.5,
-                      color: Colors.white,
-                    ),
-                    label: Text(
-                      localizations.label_website,
-                      style: Theme.of(
-                        context,
-                      ).textTheme.titleMedium?.copyWith(color: Colors.white),
-                      textAlign: TextAlign.center,
-                      maxLines: null,
-                      softWrap: true,
-                      overflow: TextOverflow.visible,
-                    ),
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: Color(0xFF147107), // Button color
-                      padding: EdgeInsets.all(8.0), // Padding
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(
-                          8.0,
-                        ), // Rounded corners
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-
-              SizedBox(height: sizedBoxHeight * .5),
-
-              // Close Button
-              Align(
-                alignment: Alignment.centerRight,
-                child: TextButton(
-                  onPressed: () => Navigator.pop(context),
-                  child: Text(
-                    localizations.label_close_dialog,
-                    style: Theme.of(
-                      context,
-                    ).textTheme.titleMedium?.copyWith(color: Colors.black),
-                    textAlign: TextAlign.center,
-                    maxLines: null,
-                    softWrap: true,
-                    overflow: TextOverflow.visible,
                   ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
         ),
       ),

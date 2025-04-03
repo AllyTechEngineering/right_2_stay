@@ -37,6 +37,24 @@ class _KnowYourRightsScreenState extends State<KnowYourRightsScreen> {
         urlString: null,
       ),
       DataDisplayModel(
+        title: localizations.kyr_news_title,
+        content: '',
+        urlString: localizations.kyr_new_url,
+        icon: Icons.verified_user,
+      ),
+      DataDisplayModel(
+        title: localizations.kyr_in_your_home_title,
+        content: '',
+        urlString: localizations.kyr_in_your_home_url,
+        icon: Icons.verified_user,
+      ),
+      DataDisplayModel(
+        title: localizations.kyr_outside_your_home_title,
+        content: '',
+        urlString: localizations.kyr_outside_your_home_url,
+        icon: Icons.travel_explore,
+      ),
+      DataDisplayModel(
         title: localizations.detained_ice_text,
         content: '',
         urlString: localizations.detained_url_text,

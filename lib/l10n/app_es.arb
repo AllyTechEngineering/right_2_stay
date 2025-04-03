@@ -1517,5 +1517,30 @@
     "service_providers_state_optional": "Estado (opcional)",
     "@service_providers_state_optional": {
         "description": "Etiqueta para el campo opcional de estado"
+    },
+    "kyr_in_your_home_url": "https://www.inmigranteinformado.com/recursos/conozca-sus-derechos/conozca-sus-derechos/#sus-derechos-dentro-de-su-casa",
+    "@kyr_in_your_home_url": {
+        "description": "URL de En Tu Hogar"
+    },
+    "kyr_outside_your_home_url": "https://www.inmigranteinformado.com/recursos/conozca-sus-derechos/conozca-sus-derechos/#sus-derechos-fuera-de-su-casa",
+    "@kyr_outside_your_home_url": {
+        "description": "URL de Fuera de Tu Hogar"
+    },
+    "kyr_in_your_home_title": "En tu casa",
+    "@kyr_in_your_home_title": {
+        "description": "Título de En tu casa"
+    },
+    "kyr_outside_your_home_title": "Fuera de tu casa",
+    "@kyr_outside_your_home_title": {
+        "description": "Título de Fuera de tu casa"
+    },
+    "kyr_news_title":"Noticias de Inmigración",
+    "@kyr_news_title": {
+        "description": "Título de Noticias de inmigración"
+    },
+    "kyr_new_url": "https://elpais.com/us/?ed=us",
+    "@kyr_new_url": {
+        "description": "Immigartion news url"
     }
+
 }

@@ -19,33 +19,35 @@ class ViewServiceProvidersScreen extends StatefulWidget {
 
 class _ViewServiceProvidersScreenState
     extends State<ViewServiceProvidersScreen> {
-  late Future<List<ServiceProviderContactInfo>> _providersFuture;
+  Future<List<ServiceProviderContactInfo>>? _providersFuture;
   AppScreen currentScreen = AppScreen.resources;
   final TextEditingController _zipController = TextEditingController();
   String? _zipErrorText;
 
   Future<List<ServiceProviderContactInfo>> _loadProviders({String? zip}) async {
     if (zip != null && zip.isNotEmpty) {
+      debugPrint('ZIP: $zip');
       return await DatabaseService.instance.searchProvidersByZip(
         typeFilter: widget.providerType,
         zipCode: zip,
-        context: context
+        context: context,
       );
     } else {
-      return await DatabaseService.instance.searchProviders(
-        context: context,
-        typeFilter: widget.providerType,
-      );
+      //   return await DatabaseService.instance.searchProviders(
+      //     context: context,
+      //     typeFilter: widget.providerType,
+      //   );
+      return [];
     }
   }
 
   @override
   void initState() {
     super.initState();
-    _providersFuture = DatabaseService.instance.searchProviders(
-      context: context,
-      typeFilter: widget.providerType,
-    );
+    // _providersFuture = DatabaseService.instance.searchProviders(
+    //   context: context,
+    //   typeFilter: widget.providerType,
+    // );
   }
 
   @override
@@ -158,169 +160,200 @@ class _ViewServiceProvidersScreenState
                 ),
               ),
               Expanded(
-                child: FutureBuilder<List<ServiceProviderContactInfo>>(
-                  future: _providersFuture,
-                  builder: (context, snapshot) {
-                    if (snapshot.connectionState == ConnectionState.waiting) {
-                      return const Center(child: CircularProgressIndicator());
-                    } else if (snapshot.hasError) {
-                      return Center(
-                        child: Text(
-                          localizations.service_providers_loading_error,
-                          style: Theme.of(context).textTheme.labelLarge
-                              ?.copyWith(color: Color(0xFF000000)),
-                          textAlign: TextAlign.start,
-                          maxLines: 3,
-                          softWrap: true,
-                          overflow: TextOverflow.ellipsis,
-                        ),
-                      );
-                    } else if (!snapshot.hasData || snapshot.data!.isEmpty) {
-                      return Center(
-                        child: Text(
-                          localizations.service_providers_no_results,
-                          style: Theme.of(context).textTheme.labelLarge
-                              ?.copyWith(color: const Color(0xFF000000)),
-                        ),
-                      );
-                    }
-                    final providers = snapshot.data!;
-                    return ListView.builder(
-                      itemCount: providers.length,
-                      itemBuilder: (context, index) {
-                        final provider = providers[index];
-                        return Card(
-                          margin: const EdgeInsets.symmetric(
-                            horizontal: 12,
-                            vertical: 6,
+                child:
+                    _providersFuture == null
+                        ? Center(
+                          child: Text(
+                            localizations.service_enter_zip_code,
+                            style: Theme.of(context).textTheme.labelLarge
+                                ?.copyWith(color: const Color(0xFF000000)),
                           ),
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(8),
-                          ),
-                          elevation: 3,
-                          child: ListTile(
-                            title: Text(
-                              '${LocalizationUtils.getLocalizedCategoryLabel(widget.providerType, localizations)} ${localizations.service_providers}',
-                              style: Theme.of(context).textTheme.titleLarge,
-                              textAlign: TextAlign.center,
-                              maxLines: 3,
-                              softWrap: true,
-                              overflow: TextOverflow.ellipsis,
-                            ),
-                            subtitle: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                if (provider.distance != null) ...[
-                                  Padding(
-                                    padding: const EdgeInsets.only(bottom: 6.0),
-                                    child: Text(
-                                      '${provider.distance} mi ${localizations.service_providers_away}',
-                                      style: Theme.of(
-                                        context,
-                                      ).textTheme.labelSmall?.copyWith(
-                                        fontStyle: FontStyle.italic,
-                                        color: Colors.grey[700],
-                                      ),
+                        )
+                        : FutureBuilder<List<ServiceProviderContactInfo>>(
+                          future: _providersFuture,
+                          builder: (context, snapshot) {
+                            if (snapshot.connectionState ==
+                                ConnectionState.waiting) {
+                              return const Center(
+                                child: CircularProgressIndicator(),
+                              );
+                            } else if (snapshot.hasError) {
+                              return Center(
+                                child: Text(
+                                  localizations.service_providers_loading_error,
+                                  style: Theme.of(context).textTheme.labelLarge
+                                      ?.copyWith(color: Color(0xFF000000)),
+                                  textAlign: TextAlign.start,
+                                  maxLines: 3,
+                                  softWrap: true,
+                                  overflow: TextOverflow.ellipsis,
+                                ),
+                              );
+                            } else if (!snapshot.hasData ||
+                                snapshot.data!.isEmpty) {
+                              return Center(
+                                child: Text(
+                                  localizations.service_providers_no_results,
+                                  style: Theme.of(
+                                    context,
+                                  ).textTheme.labelLarge?.copyWith(
+                                    color: const Color(0xFF000000),
+                                  ),
+                                ),
+                              );
+                            }
+                            final providers = snapshot.data!;
+                            return ListView.builder(
+                              itemCount: providers.length,
+                              itemBuilder: (context, index) {
+                                final provider = providers[index];
+                                return Card(
+                                  margin: const EdgeInsets.symmetric(
+                                    horizontal: 12,
+                                    vertical: 6,
+                                  ),
+                                  shape: RoundedRectangleBorder(
+                                    borderRadius: BorderRadius.circular(8),
+                                  ),
+                                  elevation: 3,
+                                  child: ListTile(
+                                    title: Text(
+                                      '${LocalizationUtils.getLocalizedCategoryLabel(widget.providerType, localizations)} ${localizations.service_providers}',
+                                      style:
+                                          Theme.of(
+                                            context,
+                                          ).textTheme.titleLarge,
+                                      textAlign: TextAlign.center,
+                                      maxLines: 3,
+                                      softWrap: true,
+                                      overflow: TextOverflow.ellipsis,
                                     ),
-                                  ),
-                                ],
-                                _buildLabelText(
-                                  localizations.service_providers_company_name,
-                                  provider.companyName,
-                                  context,
-                                ),
-                                _buildLabelText(
-                                  localizations.service_providers_contact_name,
-                                  provider.contactName,
-                                  context,
-                                ),
-                                _buildLabelText(
-                                  localizations.service_providers_address,
-                                  provider.streetAddress,
-                                  context,
-                                ),
-                                _buildLabelText(
-                                  localizations.service_providers_city,
-                                  provider.city,
-                                  context,
-                                ),
-                                _buildLabelText(
-                                  localizations.service_providers_state,
-                                  provider.state,
-                                  context,
-                                ),
-                                _buildLabelText(
-                                  localizations.service_providers_zip,
-                                  provider.zipCode,
-                                  context,
-                                ),
+                                    subtitle: Column(
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.start,
+                                      children: [
+                                        if (provider.distance != null) ...[
+                                          Padding(
+                                            padding: const EdgeInsets.only(
+                                              bottom: 6.0,
+                                            ),
+                                            child: Text(
+                                              '${provider.distance} mi ${localizations.service_providers_away}',
+                                              style: Theme.of(
+                                                context,
+                                              ).textTheme.labelSmall?.copyWith(
+                                                fontStyle: FontStyle.italic,
+                                                color: Colors.grey[700],
+                                              ),
+                                            ),
+                                          ),
+                                        ],
+                                        _buildLabelText(
+                                          localizations
+                                              .service_providers_company_name,
+                                          provider.companyName,
+                                          context,
+                                        ),
+                                        _buildLabelText(
+                                          localizations
+                                              .service_providers_contact_name,
+                                          provider.contactName,
+                                          context,
+                                        ),
+                                        _buildLabelText(
+                                          localizations
+                                              .service_providers_address,
+                                          provider.streetAddress,
+                                          context,
+                                        ),
+                                        _buildLabelText(
+                                          localizations.service_providers_city,
+                                          provider.city,
+                                          context,
+                                        ),
+                                        _buildLabelText(
+                                          localizations.service_providers_state,
+                                          provider.state,
+                                          context,
+                                        ),
+                                        _buildLabelText(
+                                          localizations.service_providers_zip,
+                                          provider.zipCode,
+                                          context,
+                                        ),
 
-                                // Mobile Phone - tappable
-                                GestureDetector(
-                                  onTap:
-                                      () => UrlLauncherHelper.launchPhone(
-                                        provider.mobilePhoneNumber,
-                                      ),
-                                  child: _buildLabelText(
-                                    localizations
-                                        .service_providers_mobile_phone,
-                                    provider.mobilePhoneNumber,
-                                    context,
-                                  ),
-                                ),
+                                        // Mobile Phone - tappable
+                                        GestureDetector(
+                                          onTap:
+                                              () =>
+                                                  UrlLauncherHelper.launchPhone(
+                                                    provider.mobilePhoneNumber,
+                                                  ),
+                                          child: _buildLabelText(
+                                            localizations
+                                                .service_providers_mobile_phone,
+                                            provider.mobilePhoneNumber,
+                                            context,
+                                          ),
+                                        ),
 
-                                // Office Phone - tappable
-                                GestureDetector(
-                                  onTap:
-                                      () => UrlLauncherHelper.launchPhone(
-                                        provider.officePhoneNumber,
-                                      ),
-                                  child: _buildLabelText(
-                                    localizations
-                                        .service_providers_office_phone,
-                                    provider.officePhoneNumber,
-                                    context,
-                                  ),
-                                ),
+                                        // Office Phone - tappable
+                                        GestureDetector(
+                                          onTap:
+                                              () =>
+                                                  UrlLauncherHelper.launchPhone(
+                                                    provider.officePhoneNumber,
+                                                  ),
+                                          child: _buildLabelText(
+                                            localizations
+                                                .service_providers_office_phone,
+                                            provider.officePhoneNumber,
+                                            context,
+                                          ),
+                                        ),
 
-                                // Email - tappable
-                                GestureDetector(
-                                  onTap:
-                                      () => UrlLauncherHelper.launchEmail(
-                                        provider.emailAddress,
-                                      ),
-                                  child: _buildLabelText(
-                                    localizations.service_providers_email,
-                                    provider.emailAddress,
-                                    context,
-                                  ),
-                                ),
+                                        // Email - tappable
+                                        GestureDetector(
+                                          onTap:
+                                              () =>
+                                                  UrlLauncherHelper.launchEmail(
+                                                    provider.emailAddress,
+                                                  ),
+                                          child: _buildLabelText(
+                                            localizations
+                                                .service_providers_email,
+                                            provider.emailAddress,
+                                            context,
+                                          ),
+                                        ),
 
-                                // Website - tappable
-                                GestureDetector(
-                                  onTap:
-                                      () => UrlLauncherHelper.launchWebsite(
-                                        provider.websiteUrl,
-                                      ),
-                                  child: _buildLabelText(
-                                    localizations.service_providers_website,
-                                    provider.websiteUrl,
-                                    context,
+                                        // Website - tappable
+                                        GestureDetector(
+                                          onTap:
+                                              () =>
+                                                  UrlLauncherHelper.launchWebsite(
+                                                    provider.websiteUrl,
+                                                  ),
+                                          child: _buildLabelText(
+                                            localizations
+                                                .service_providers_website,
+                                            provider.websiteUrl,
+                                            context,
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                    contentPadding: const EdgeInsets.symmetric(
+                                      horizontal: 16,
+                                      vertical: 12,
+                                    ),
+                                    isThreeLine: true,
                                   ),
-                                ),
-                              ],
-                            ),
-                            contentPadding: const EdgeInsets.symmetric(
-                              horizontal: 16,
-                              vertical: 12,
-                            ),
-                            isThreeLine: true,
-                          ),
-                        );
-                      },
-                    );
-                  },
-                ),
+                                );
+                              },
+                            );
+                          },
+                        ),
               ),
             ],
           ),

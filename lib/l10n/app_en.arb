@@ -1517,6 +1517,29 @@
     "service_providers_state_optional": "State (optional)", 
     "@service_providers_state_optional": {
         "description": "Label for the optional state field"
+    },
+    "kyr_in_your_home_url": "https://www.informedimmigrant.com/resources/detention-deportation/know-your-rights/#rights-inside-your-home",
+    "@kyr_in_your_home_url": {
+        "description": "In Your Home url"
+    },
+    "kyr_outside_your_home_url": "https://www.informedimmigrant.com/resources/detention-deportation/know-your-rights/#your-rights-outside-your-home",
+    "@kyr_outside_your_home_url": {
+        "description": "Outside Your Home url"
+    },
+    "kyr_in_your_home_title": "In Your Home",
+    "@kyr_in_your_home_title": {
+        "description": "In Your Home title"
+    },
+    "kyr_outside_your_home_title": "Outside Your Home",
+    "@kyr_outside_your_home_title": {
+        "description": "Outside Your Home title"
+    },
+    "kyr_news_title": "Immigartion News",
+    "@kyr_news_title": {
+        "description": "Immigartion news title"
+    },
+    "kyr_new_url": "https://english.elpais.com/",
+    "@kyr_new_url": {
+        "description": "Immigartion news url"
     }
-  
 }

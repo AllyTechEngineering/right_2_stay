@@ -52,137 +52,139 @@ class _ContactsScreenState extends State<AddEmergencyContactsScreen> {
         actions: const [LanguageToggleButton()],
       ),
       drawer: const CustomDrawerWidget(),
-      body: SingleChildScrollView(
-        child: Padding(
-          padding: EdgeInsets.all(8.0),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              // View My Contacts Button
-              Container(
-                alignment: Alignment.centerRight,
-                child: ElevatedButton.icon(
-                  onPressed: () {
-                    Navigator.of(context).pushReplacementNamed('/viewContacts');
+      body: SafeArea(
+        child: SingleChildScrollView(
+          child: Padding(
+            padding: EdgeInsets.all(8.0),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                // View My Contacts Button
+                Container(
+                  alignment: Alignment.centerRight,
+                  child: ElevatedButton.icon(
+                    onPressed: () {
+                      Navigator.of(context).pushReplacementNamed('/viewContacts');
+                    },
+                    icon: Icon(
+                      Icons.visibility_outlined,
+                      color: Colors.white,
+                      size: 24,
+                    ),
+                    label: Text(
+                      //View Your Contacts
+                      localizations.add_emergency_view_button_title,
+                      style: Theme.of(
+                        context,
+                      ).textTheme.titleMedium?.copyWith(color: Colors.white),
+                    ),
+                    style: ElevatedButton.styleFrom(
+                      padding: EdgeInsets.all(8.0),
+                      backgroundColor: Color(0xFF3B7DD8),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(8.0),
+                      ),
+                    ),
+                  ),
+                ),
+                SizedBox(height: 8),
+        
+                // Contact Message
+                Container(
+                  padding: EdgeInsets.all(16.0),
+                  decoration: BoxDecoration(
+                    color: Color(0xFFF1F8F8),
+                    borderRadius: BorderRadius.circular(8.0),
+                    border: Border.all(color: Colors.blue.shade100),
+                  ),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Text(
+                        //Set Up Your Emergency Contacts
+                        localizations.add_emergency_contacts_title,
+                        style: Theme.of(context).textTheme.titleLarge,
+                        textAlign: TextAlign.center,
+                        softWrap: true,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                      SizedBox(height: 8),
+                      Text(
+                        localizations.add_emergency_contacts_subtitle_1,
+                        style: Theme.of(context).textTheme.bodySmall,
+                        textAlign: TextAlign.center,
+                        maxLines: 6,
+                        softWrap: true,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                      SizedBox(height: 12),
+                      Text(
+                        localizations.add_emergency_contacts_subtitle_2,
+                        style: Theme.of(context).textTheme.bodySmall,
+                        textAlign: TextAlign.left,
+                        maxLines: 10,
+                        softWrap: true,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                    ],
+                  ),
+                ),
+                SizedBox(height: 24),
+                // Contact Fields
+                _buildContactFields(),
+                SizedBox(height: 20),
+                // Document Capture
+                Text(
+                  localizations.add_emergency_contact_upload_title,
+                  style: Theme.of(context).textTheme.titleSmall,
+                ),
+                SizedBox(height: 8),
+        
+                // Use the modular DocumentCapture widget
+                DocumentCaptureWidget(
+                  onFileSelected: (file) {
+                    setState(() {
+                      _uploadedDocument = file;
+                      // debugPrint("File path: ${_uploadedDocument!.path}");
+                    });
                   },
-                  icon: Icon(
-                    Icons.visibility_outlined,
-                    color: Colors.white,
-                    size: 24,
-                  ),
-                  label: Text(
-                    //View Your Contacts
-                    localizations.add_emergency_view_button_title,
-                    style: Theme.of(
-                      context,
-                    ).textTheme.titleMedium?.copyWith(color: Colors.white),
-                  ),
-                  style: ElevatedButton.styleFrom(
-                    padding: EdgeInsets.all(8.0),
-                    backgroundColor: Color(0xFF3B7DD8),
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(8.0),
+                ),
+                SizedBox(height: 20),
+                //_saveContact
+                SizedBox(
+                  width: double.infinity,
+                  child: ElevatedButton(
+                    onPressed: () {
+                      showDialog<ContactSuccessDialog>(
+                        context: context,
+                        builder:
+                            (context) => ContactSuccessDialog(
+                              title:
+                                  localizations.add_emergency_contact_upload_desc,
+                              message: localizations.add_emergency_contact_msg,
+                            ),
+                      );
+                      _saveContact();
+                    },
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: Colors.blue,
+                      padding: EdgeInsets.all(8.0),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(8.0),
+                      ),
+                    ),
+                    child: Text(
+                      //Add Contact
+                      localizations.add_emergency_add_contact,
+                      style: Theme.of(
+                        context,
+                      ).textTheme.titleMedium?.copyWith(color: Colors.white),
                     ),
                   ),
                 ),
-              ),
-              SizedBox(height: 8),
-
-              // Contact Message
-              Container(
-                padding: EdgeInsets.all(16.0),
-                decoration: BoxDecoration(
-                  color: Color(0xFFF1F8F8),
-                  borderRadius: BorderRadius.circular(8.0),
-                  border: Border.all(color: Colors.blue.shade100),
-                ),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    Text(
-                      //Set Up Your Emergency Contacts
-                      localizations.add_emergency_contacts_title,
-                      style: Theme.of(context).textTheme.titleLarge,
-                      textAlign: TextAlign.center,
-                      softWrap: true,
-                      overflow: TextOverflow.ellipsis,
-                    ),
-                    SizedBox(height: 8),
-                    Text(
-                      localizations.add_emergency_contacts_subtitle_1,
-                      style: Theme.of(context).textTheme.bodySmall,
-                      textAlign: TextAlign.center,
-                      maxLines: 6,
-                      softWrap: true,
-                      overflow: TextOverflow.ellipsis,
-                    ),
-                    SizedBox(height: 12),
-                    Text(
-                      localizations.add_emergency_contacts_subtitle_2,
-                      style: Theme.of(context).textTheme.bodySmall,
-                      textAlign: TextAlign.left,
-                      maxLines: 10,
-                      softWrap: true,
-                      overflow: TextOverflow.ellipsis,
-                    ),
-                  ],
-                ),
-              ),
-              SizedBox(height: 24),
-              // Contact Fields
-              _buildContactFields(),
-              SizedBox(height: 20),
-              // Document Capture
-              Text(
-                localizations.add_emergency_contact_upload_title,
-                style: Theme.of(context).textTheme.titleSmall,
-              ),
-              SizedBox(height: 8),
-
-              // Use the modular DocumentCapture widget
-              DocumentCaptureWidget(
-                onFileSelected: (file) {
-                  setState(() {
-                    _uploadedDocument = file;
-                    // debugPrint("File path: ${_uploadedDocument!.path}");
-                  });
-                },
-              ),
-              SizedBox(height: 20),
-              //_saveContact
-              SizedBox(
-                width: double.infinity,
-                child: ElevatedButton(
-                  onPressed: () {
-                    showDialog<ContactSuccessDialog>(
-                      context: context,
-                      builder:
-                          (context) => ContactSuccessDialog(
-                            title:
-                                localizations.add_emergency_contact_upload_desc,
-                            message: localizations.add_emergency_contact_msg,
-                          ),
-                    );
-                    _saveContact();
-                  },
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: Colors.blue,
-                    padding: EdgeInsets.all(8.0),
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(8.0),
-                    ),
-                  ),
-                  child: Text(
-                    //Add Contact
-                    localizations.add_emergency_add_contact,
-                    style: Theme.of(
-                      context,
-                    ).textTheme.titleMedium?.copyWith(color: Colors.white),
-                  ),
-                ),
-              ),
-            ],
+              ],
+            ),
           ),
         ),
       ),
