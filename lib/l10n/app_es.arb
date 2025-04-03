@@ -1513,6 +1513,10 @@
     "@service_providers_state_optional": {
         "description": "Etiqueta para el campo opcional de estado"
     },
+    "service_providers_distance": "millas de distancia",
+    "@service_providers_distance": {
+        "description": "Etiqueta para millas de distancia"
+    },
     "kyr_in_your_home_url": "https://www.inmigranteinformado.com/recursos/conozca-sus-derechos/conozca-sus-derechos/#sus-derechos-dentro-de-su-casa",
     "@kyr_in_your_home_url": {
         "description": "URL de En Tu Hogar"

@@ -1513,6 +1513,10 @@
     "@service_providers_state_optional": {
         "description": "Label for the optional state field"
     },
+    "service_providers_distance": "miles away",
+    "@service_providers_distance": {
+        "description": "Label for miles away"
+    },
     "kyr_in_your_home_url": "https://www.informedimmigrant.com/resources/detention-deportation/know-your-rights/#rights-inside-your-home",
     "@kyr_in_your_home_url": {
         "description": "In Your Home url"

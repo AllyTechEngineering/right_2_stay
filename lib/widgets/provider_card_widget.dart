@@ -10,7 +10,7 @@ class ProviderCardWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // final localizations = AppLocalizations.of(context)!;
+    final localizations = AppLocalizations.of(context)!;
     final double screenWidth = MediaQuery.of(context).size.width;
     final double screenHeight = MediaQuery.of(context).size.height;
     final sizedBoxWidth = screenWidth * 0.01;
@@ -102,7 +102,7 @@ class ProviderCardWidget extends StatelessWidget {
                       SizedBox(width: sizedBoxWidth),
                       Flexible(
                         child: Text(
-                          '${provider.streetAddress} ${provider.city}, ${provider.state}, ${provider.zipCode}',
+                          '${provider.streetAddress} ${provider.city}, ${provider.state}, ${provider.zipCode}\n${provider.distance} ${localizations.service_providers_distance}',
                           style: Theme.of(
                             context,
                           ).textTheme.labelLarge?.copyWith(color: Colors.black),
@@ -115,23 +115,20 @@ class ProviderCardWidget extends StatelessWidget {
                     ],
                   ),
                 ),
-                SizedBox(height: sizedBoxHeight),
+                // SizedBox(height: sizedBoxHeight),
 
                 /// Distance
-                if (provider.distance != null && provider.distance!.isNotEmpty)
-                  Padding(
-                    padding:  EdgeInsets.all(sizedBoxWidth * 0.2),
-                    child: Text(
-                      '${provider.distance} miles away',
-                      style: Theme.of(
-                        context,
-                      ).textTheme.labelLarge?.copyWith(color: Colors.black),
-                      textAlign: TextAlign.center,
-                      maxLines: null,
-                      softWrap: true,
-                      overflow: TextOverflow.visible,
-                    ),
-                  ),
+                // if (provider.distance != null && provider.distance!.isNotEmpty)
+                //   Text(
+                //     '${provider.distance} miles away',
+                //     style: Theme.of(
+                //       context,
+                //     ).textTheme.labelLarge?.copyWith(color: Colors.black),
+                //     textAlign: TextAlign.center,
+                //     maxLines: null,
+                //     softWrap: true,
+                //     overflow: TextOverflow.visible,
+                //   ),
                 SizedBox(height: sizedBoxHeight),
 
                 /// Experience
@@ -146,12 +143,12 @@ class ProviderCardWidget extends StatelessWidget {
                         size: iconSize * 1.5,
                         color: Colors.black,
                       ),
-                      SizedBox(width: sizedBoxWidth),
+                      SizedBox(width: sizedBoxWidth * 1.5),
                       Text(
                         '26 years experience',
                         style: Theme.of(
                           context,
-                        ).textTheme.labelMedium?.copyWith(color: Colors.black),
+                        ).textTheme.labelLarge?.copyWith(color: Colors.black),
                         textAlign: TextAlign.center,
                         maxLines: null,
                         softWrap: true,
