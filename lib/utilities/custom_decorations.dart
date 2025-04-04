@@ -1,11 +1,15 @@
 import 'package:flutter/material.dart';
 
 class CustomDecorations {
-  static BoxDecoration gradientContainer({required bool isActive}) {
+  static BoxDecoration gradientContainer({required BuildContext context}) {
     return BoxDecoration(
       gradient: LinearGradient(
-        colors: [Color(0xFFD9EAFD), Colors.white, Color(0xFFD9EAFD)],
-        stops: [0.0, 0.5, 1.0],
+        colors: [
+          Theme.of(context).colorScheme.secondary.withAlpha(255 * 0.9.round()),
+          Theme.of(context).colorScheme.onTertiary.withAlpha(255 * 0.7.round()),
+          Theme.of(context).colorScheme.onTertiary.withAlpha(255 * 1.0.round()),
+        ],
+        stops: [0.0, 0.8, 1.0],
         begin: Alignment.centerLeft,
         end: Alignment.centerRight,
       ),

@@ -25,7 +25,7 @@ class UrlViewWidget extends StatelessWidget {
           margin: const EdgeInsets.all(8.0),
           child: Container(
             width: screenWidth * 0.9,
-            decoration: CustomDecorations.gradientContainer(isActive: true),
+            decoration: CustomDecorations.gradientContainer(context: context),
             child: ListTile(
               leading: Icon(
                 item.icon,

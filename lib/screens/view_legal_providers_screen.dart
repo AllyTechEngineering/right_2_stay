@@ -133,7 +133,7 @@ class _ViewLegalProvidersScreenState extends State<ViewLegalProvidersScreen> {
               Card(
                 child: Container(
                   decoration: CustomDecorations.gradientContainer(
-                    isActive: true,
+                    context: context,
                   ),
                   padding: const EdgeInsets.all(16),
                   child: Column(

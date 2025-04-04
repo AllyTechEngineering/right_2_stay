@@ -5,6 +5,7 @@ import 'package:right_2_stay/utilities/emergency_contact_dialog.dart';
 import 'package:right_2_stay/utilities/emergency_contacts_services.dart';
 import 'package:right_2_stay/widgets/call_to_action_buttons.dart';
 import 'package:right_2_stay/widgets/consular_office_card.dart';
+import 'package:right_2_stay/widgets/custom_app_bar_widget.dart';
 import 'package:right_2_stay/widgets/custom_bottom_nav_bar.dart';
 import 'package:right_2_stay/widgets/custom_drawer_widget.dart';
 import 'package:right_2_stay/widgets/emergency_lifeline_card.dart';
@@ -12,7 +13,6 @@ import 'package:right_2_stay/widgets/know_your_rights_card.dart';
 import 'package:right_2_stay/widgets/live_support_card.dart';
 import 'package:right_2_stay/widgets/private_secure_card.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
-import 'package:right_2_stay/widgets/language_toggle_button_widget.dart';
 import 'package:right_2_stay/enums/app_screen.dart';
 
 class HomeScreen extends StatefulWidget {
@@ -29,22 +29,12 @@ class _HomeScreenState extends State<HomeScreen> {
   Widget build(BuildContext context) {
     final localizations = AppLocalizations.of(context)!;
     final double screenWidth = MediaQuery.of(context).size.width;
-    final double screenHeight = MediaQuery.of(context).size.height;
+    // final double screenHeight = MediaQuery.of(context).size.height;
     final double buttonSize = screenWidth * 0.30;
     double iconSize = screenWidth * 0.055;
     iconSize = iconSize.clamp(18.0, 26.0);
     return Scaffold(
-      appBar: AppBar(
-        toolbarHeight: screenHeight * 0.10,
-        title: Text(
-          localizations.my_right_to_stay_title,
-          softWrap: true,
-          textAlign: TextAlign.center,
-          maxLines: null,
-          overflow: TextOverflow.visible,
-        ),
-        actions: const [LanguageToggleButton()],
-      ),
+      appBar: CustomAppBarWidget(title: localizations.my_right_to_stay_title),
       drawer: const CustomDrawerWidget(),
       body: SafeArea(
         child: SingleChildScrollView(
@@ -112,7 +102,11 @@ class MainContainerWidget extends StatelessWidget {
       padding: EdgeInsets.all(4.0),
       decoration: BoxDecoration(
         gradient: LinearGradient(
-          colors: [Color(0xFFEAF6EC), Colors.white, Color(0xFFEAF6EC)],
+          colors: [
+            Theme.of(context).colorScheme.primary.withAlpha(255 * .5.round()),
+            Theme.of(context).colorScheme.onSecondary,
+            Theme.of(context).colorScheme.primary.withAlpha(255 * .5.round()),
+          ],
           stops: [0.0, 0.5, 1.0],
           begin: Alignment.centerLeft,
           end: Alignment.centerRight,
@@ -239,7 +233,9 @@ class YouAreAlreadyWidget extends StatelessWidget {
     return Container(
       width: double.infinity,
       padding: EdgeInsets.symmetric(vertical: 16.0, horizontal: 20.0),
-      decoration: CustomDecorations.gradientContainer(isActive: true),
+      decoration: CustomDecorations.gradientContainer(  
+        context: context,
+      ),
       child: Column(
         children: [
           Text(
@@ -438,7 +434,7 @@ class KyrWidget extends StatelessWidget {
     return Container(
       width: screenWidth * .98,
       // height: screenHeight * 0.10,
-      decoration: CustomDecorations.gradientContainer(isActive: true),
+      decoration: CustomDecorations.gradientContainer(context: context),
       child: Padding(
         padding: const EdgeInsets.all(4.0),
         child: Row(

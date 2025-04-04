@@ -20,7 +20,7 @@ class DetailListViewWidget extends StatelessWidget {
         return Card(
           margin: const EdgeInsets.all(8.0),
           child: Container(
-            decoration: CustomDecorations.gradientContainer(isActive: true),
+            decoration: CustomDecorations.gradientContainer(context: context),
             child: ListTile(
               leading: Icon(item.icon, size: 40, color: Color(0xff09122C)),
               title: Text(

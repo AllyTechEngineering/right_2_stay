@@ -91,7 +91,7 @@ class _AboutUsScreenState extends State<AboutUsScreen> {
                 child: Container(
                   width: screenWidth * 0.90,
                   decoration: CustomDecorations.gradientContainer(
-                    isActive: true,
+                    context: context
                   ),
                   child: ListTile(
                     leading: Icon(item.icon, size: 40),

@@ -90,7 +90,7 @@ class _ImmigrationHelpScreenState extends State<ImmigrationHelpScreen> {
                 margin: const EdgeInsets.all(8.0),
                 child: Container(
                   decoration: CustomDecorations.gradientContainer(
-                    isActive: true,
+                    context: context,
                   ),
                   child: ListTile(
                     leading: Icon(item.icon, size: 40, color: Colors.black),

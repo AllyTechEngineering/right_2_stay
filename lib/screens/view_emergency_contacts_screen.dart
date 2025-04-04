@@ -141,7 +141,7 @@ class _ViewEmergencyContactsState extends State<ViewEmergencyContactsScreen> {
                             elevation: 2,
                             child: Container(
                               decoration: CustomDecorations.gradientContainer(
-                                isActive: true,
+                                context: context,
                               ),
                               child: Padding(
                                 padding: const EdgeInsets.all(12.0),

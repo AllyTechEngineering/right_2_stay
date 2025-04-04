@@ -53,7 +53,7 @@ class _CommunitySupportScreenState extends State<CommunitySupportScreen> {
                 margin: const EdgeInsets.all(8.0),
                 child: Container(
                   decoration: CustomDecorations.gradientContainer(
-                    isActive: true,
+                    context: context
                   ),
                   child: ListTile(
                     leading: Icon(item.icon, size: iconSize * 1.5),

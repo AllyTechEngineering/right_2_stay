@@ -96,7 +96,7 @@ class _EmergenciesScreenState extends State<EmergenciesScreen> {
                 margin: const EdgeInsets.all(8.0),
                 child: Container(
                   decoration: CustomDecorations.gradientContainer(
-                    isActive: true,
+                    context: context,
                   ),
                   child: ListTile(
                     leading: Icon(item.icon, size: 40),

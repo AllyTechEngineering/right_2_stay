@@ -46,15 +46,15 @@ class CustomAppTheme {
       foregroundColor: appColorScheme.onPrimary,
       titleTextStyle: customTextTheme.displaySmall,
       toolbarTextStyle: customTextTheme.titleLarge,
-      actionsIconTheme: IconThemeData(
-        size: Constants.kActionsIconThemeIconSize,
-        color: appColorScheme.surface,
-      ),
+      // actionsIconTheme: IconThemeData(
+      //   size: Constants.kActionsIconThemeIconSize,
+      //   color: appColorScheme.onPrimary,
+      // ),
       iconTheme: IconThemeData(
         size: 30.0,
         weight: 900.0,
         fill: 1.0,
-        color: appColorScheme.surface,
+        color: appColorScheme.onPrimary,
       ),
       elevation: 4,
       centerTitle: true,
@@ -124,7 +124,7 @@ class CustomAppTheme {
       style: ButtonStyle(
         // foregroundColor: WidgetStateProperty.all<Color>(Colors.white),
         iconSize: WidgetStateProperty.all<double>(30.0),
-        iconColor: WidgetStateProperty.all<Color>(Color(0xFF000000)),
+        iconColor: WidgetStateProperty.all<Color>(appColorScheme.onPrimary),
         elevation: WidgetStateProperty.all<double>(16.0),
       ),
     ),
@@ -333,16 +333,25 @@ class CustomAppTheme {
     ),
   );
   static final ColorScheme appColorScheme = ColorScheme.fromSeed(
-    seedColor: const Color(0xFF2E7D32), // Teal Green (Primary)
+    // https://colorhunt.co/palettes/sea
+    // dark blue #27445D
+    // green blue #497D74
+    // light blue #71BBB2
+    // tan #EFE9D5
+    seedColor: const Color(0xFF27445D), // dark blue (Primary)
     brightness: Brightness.light,
   ).copyWith(
-    primary: const Color(0xFF2E7D32),
+    primary: const Color(0xFF27445D), //dark blue
     onPrimary: Colors.white,
-    secondary: const Color(0xFFFF8F00),
+    secondary: const Color(0xFF497D74), //green blue
     onSecondary: Colors.white,
-    surface: Colors.white,
+    surface: Color(0xFFffffff),
     onSurface: Colors.black,
     error: Colors.red,
     onError: Colors.white,
+    tertiary: const Color(0xFFEFE9D5), //tan
+    onTertiary: Color(0xFF71BBB2), //light blue
+    tertiaryFixed: Color(0xFFF9F9F9), //Ghost white
+    onTertiaryFixed: Color(0xFFEDEAE0), //light blue
   );
 }

@@ -64,7 +64,7 @@ class CustomDrawerWidget extends StatelessWidget {
             return Card(
               margin: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
               child: Container(
-                decoration: CustomDecorations.gradientContainer(isActive: true),
+                decoration: CustomDecorations.gradientContainer(context: context),
                 child: ListTile(
                   leading: Icon(item.icon),
                   title: Text(
