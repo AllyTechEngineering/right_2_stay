@@ -59,7 +59,7 @@ class _MyAppState extends State<MyApp> {
                       data: mediaQuery.copyWith(
                         textScaler: mediaQuery.textScaler.clamp(
                           minScaleFactor: 1.0,
-                          maxScaleFactor: 1.2,
+                          maxScaleFactor: 1.1,
                         ),
                       ),
                       child: child!,

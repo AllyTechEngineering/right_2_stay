@@ -32,11 +32,13 @@ class CustomBottomNavBar extends StatelessWidget {
       child: Container(
         padding: EdgeInsets.all(screenWidth * 0.01),
         decoration: BoxDecoration(
-          border: const Border(top: BorderSide(color: Colors.black12)),
-          color: Colors.white,
+          border: Border(
+            top: BorderSide(color: Theme.of(context).colorScheme.onSurface),
+          ),
+          color: Theme.of(context).colorScheme.surface,
           boxShadow: [
             BoxShadow(
-              color: Colors.black12,
+              color: Theme.of(context).colorScheme.onSurface,
               blurRadius: 4,
               offset: Offset(0, -1),
             ),
@@ -64,7 +66,12 @@ class CustomBottomNavBar extends StatelessWidget {
                         children: [
                           Icon(
                             screen.icon,
-                            color: isSelected ? selectedColor : unselectedColor,
+                            color:
+                                isSelected
+                                    ? Theme.of(context).colorScheme.primary
+                                    : Theme.of(
+                                      context,
+                                    ).colorScheme.onPrimaryFixed,
                             size: isSelected ? 24 : 20,
                           ),
                           const SizedBox(height: 4),
@@ -80,8 +87,10 @@ class CustomBottomNavBar extends StatelessWidget {
                                         : FontWeight.normal,
                                 color:
                                     isSelected
-                                        ? selectedColor
-                                        : unselectedColor,
+                                        ? Theme.of(context).colorScheme.primary
+                                        : Theme.of(
+                                          context,
+                                        ).colorScheme.onPrimaryFixed,
                               ),
                               softWrap: true,
                               textAlign: TextAlign.center,

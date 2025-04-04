@@ -62,11 +62,8 @@ class _PhoneNumberInputWithCountryState
           isExpanded: true,
           decoration: InputDecoration(
             labelText: localizations.add_emergency_contact_consulate_country,
-            labelStyle: TextStyle(
-              fontFamily: 'Open Sans',
-              fontSize: 16.0,
-              fontWeight: FontWeight.bold,
-              color: Colors.black,
+            labelStyle: Theme.of(context).textTheme.labelLarge?.copyWith(
+              color: Theme.of(context).colorScheme.onSurface.withAlpha(150),
             ),
             border: OutlineInputBorder(),
           ),
@@ -76,11 +73,10 @@ class _PhoneNumberInputWithCountryState
                   value: country,
                   child: Text(
                     country,
-                    style: TextStyle(
-                      fontFamily: 'Open Sans',
-                      fontSize: 16.0,
-                      fontWeight: FontWeight.bold,
-                      color: Colors.black,
+                    style: Theme.of(context).textTheme.labelLarge?.copyWith(
+                      color: Theme.of(
+                        context,
+                      ).colorScheme.onSurface.withAlpha(150),
                     ),
                   ),
                 );
@@ -106,27 +102,18 @@ class _PhoneNumberInputWithCountryState
           ],
           decoration: InputDecoration(
             labelText: localizations.add_emergency_contact_phone,
-            labelStyle: TextStyle(
-              fontFamily: 'Open Sans',
-              fontSize: 16.0,
-              fontWeight: FontWeight.bold,
-              color: Colors.black,
+            labelStyle: Theme.of(context).textTheme.labelLarge?.copyWith(
+              color: Theme.of(context).colorScheme.onSurface.withAlpha(150),
             ),
             hintText:
                 '$selectedCountry ${getPhonePrefixForCountry(widget.selectedCountry)}',
-            hintStyle: TextStyle(
-              fontFamily: 'Open Sans',
-              fontSize: 16.0,
-              fontWeight: FontWeight.bold,
-              color: Colors.black,
+            hintStyle: Theme.of(context).textTheme.labelLarge?.copyWith(
+              color: Theme.of(context).colorScheme.onSurface.withAlpha(150),
             ),
             border: OutlineInputBorder(),
           ),
-          style: const TextStyle(
-            fontFamily: 'Open Sans',
-            fontSize: 16.0,
-            fontWeight: FontWeight.bold,
-            color: Colors.black,
+          style: Theme.of(context).textTheme.labelLarge?.copyWith(
+            color: Theme.of(context).colorScheme.onSurface.withAlpha(150),
           ),
         ),
       ],

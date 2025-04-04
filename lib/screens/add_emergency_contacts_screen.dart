@@ -37,8 +37,11 @@ class _ContactsScreenState extends State<AddEmergencyContactsScreen> {
   @override
   Widget build(BuildContext context) {
     final localizations = AppLocalizations.of(context)!;
-    //final double screenWidth = MediaQuery.of(context).size.width;
-    //final double screenHeight = MediaQuery.of(context).size.height;
+    final double screenWidth = MediaQuery.of(context).size.width;
+    final double screenHeight = MediaQuery.of(context).size.height;
+    // final double buttonSize = screenWidth * 0.30;
+    double iconSize = screenWidth * 0.055;
+    iconSize = iconSize.clamp(18.0, 26.0);
     return Scaffold(
       appBar: CustomAppBarWidget(title: localizations.contacts_title),
       drawer: const CustomDrawerWidget(),
@@ -60,19 +63,20 @@ class _ContactsScreenState extends State<AddEmergencyContactsScreen> {
                     },
                     icon: Icon(
                       Icons.visibility_outlined,
-                      color: Colors.white,
-                      size: 24,
+                      color: Theme.of(context).colorScheme.surface,
+                      size: iconSize * 1.5,
                     ),
                     label: Text(
                       //View Your Contacts
                       localizations.add_emergency_view_button_title,
-                      style: Theme.of(
-                        context,
-                      ).textTheme.titleMedium?.copyWith(color: Colors.white),
+                      style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                        color: Theme.of(context).colorScheme.surface,
+                      ),
                     ),
                     style: ElevatedButton.styleFrom(
                       padding: EdgeInsets.all(8.0),
-                      backgroundColor: Color(0xFF3B7DD8),
+                      backgroundColor:
+                          Theme.of(context).colorScheme.onPrimaryFixedVariant,
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(8.0),
                       ),
@@ -85,9 +89,14 @@ class _ContactsScreenState extends State<AddEmergencyContactsScreen> {
                 Container(
                   padding: EdgeInsets.all(16.0),
                   decoration: BoxDecoration(
-                    color: Color(0xFFF1F8F8),
+                    color: Theme.of(context).colorScheme.onTertiaryFixed,
                     borderRadius: BorderRadius.circular(8.0),
-                    border: Border.all(color: Colors.blue.shade100),
+                    border: Border.all(
+                      color: Theme.of(
+                        context,
+                      ).colorScheme.onSurface.withAlpha(150),
+                      width: 2.0,
+                    ),
                   ),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -161,7 +170,8 @@ class _ContactsScreenState extends State<AddEmergencyContactsScreen> {
                       _saveContact();
                     },
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: Colors.blue,
+                      backgroundColor:
+                          Theme.of(context).colorScheme.onPrimaryFixedVariant,
                       padding: EdgeInsets.all(8.0),
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(8.0),
@@ -170,9 +180,9 @@ class _ContactsScreenState extends State<AddEmergencyContactsScreen> {
                     child: Text(
                       //Add Contact
                       localizations.add_emergency_add_contact,
-                      style: Theme.of(
-                        context,
-                      ).textTheme.titleMedium?.copyWith(color: Colors.white),
+                      style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                        color: Theme.of(context).colorScheme.surface,
+                      ),
                     ),
                   ),
                 ),
@@ -194,23 +204,15 @@ class _ContactsScreenState extends State<AddEmergencyContactsScreen> {
       children: [
         Text(
           localizations.add_emergency_contact_section_title,
-          style: TextStyle(
-            fontFamily: 'Open Sans',
-            fontSize: 16.0,
-            fontWeight: FontWeight.bold,
-            color: Color(0xFF000000),
-            wordSpacing: 0.0,
+          style: Theme.of(context).textTheme.labelLarge?.copyWith(
+            color: Theme.of(context).colorScheme.onSurface.withAlpha(150),
           ),
         ),
         // First Name
         TextField(
           controller: _firstNameController,
-          style: TextStyle(
-            fontFamily: 'Open Sans',
-            fontSize: 14.0,
-            fontWeight: FontWeight.normal,
-            color: Color(0xFF000000),
-            wordSpacing: 0.0,
+          style: Theme.of(context).textTheme.labelLarge?.copyWith(
+            color: Theme.of(context).colorScheme.onSurface.withAlpha(150),
           ),
           decoration: InputDecoration(
             border: OutlineInputBorder(
@@ -226,18 +228,16 @@ class _ContactsScreenState extends State<AddEmergencyContactsScreen> {
               borderSide: BorderSide(color: Colors.grey, width: 1.5),
             ),
             labelText: localizations.add_emergency_contact_first_name,
-            labelStyle: TextStyle(fontSize: 14, color: Colors.grey.shade700),
+            labelStyle: Theme.of(context).textTheme.labelLarge?.copyWith(
+              color: Theme.of(context).colorScheme.onSurface.withAlpha(150),
+            ),
           ),
         ),
         SizedBox(height: 12),
         TextField(
           controller: _lastNameController,
-          style: TextStyle(
-            fontFamily: 'Open Sans',
-            fontSize: 14.0,
-            fontWeight: FontWeight.normal,
-            color: Color(0xFF000000),
-            wordSpacing: 0.0,
+          style: Theme.of(context).textTheme.labelLarge?.copyWith(
+            color: Theme.of(context).colorScheme.onSurface.withAlpha(150),
           ),
           decoration: InputDecoration(
             border: OutlineInputBorder(
@@ -253,7 +253,9 @@ class _ContactsScreenState extends State<AddEmergencyContactsScreen> {
               borderSide: BorderSide(color: Colors.grey, width: 1.5),
             ),
             labelText: localizations.add_emergency_contact_last_name,
-            labelStyle: TextStyle(fontSize: 14, color: Colors.grey.shade700),
+            labelStyle: Theme.of(context).textTheme.labelLarge?.copyWith(
+              color: Theme.of(context).colorScheme.onSurface.withAlpha(150),
+            ),
           ),
         ),
         SizedBox(height: 12),
@@ -265,12 +267,8 @@ class _ContactsScreenState extends State<AddEmergencyContactsScreen> {
         SizedBox(height: 12),
         TextField(
           controller: _emailController,
-          style: TextStyle(
-            fontFamily: 'Open Sans',
-            fontSize: 14.0,
-            fontWeight: FontWeight.normal,
-            color: Color(0xFF000000),
-            wordSpacing: 0.0,
+          style: Theme.of(context).textTheme.labelLarge?.copyWith(
+            color: Theme.of(context).colorScheme.onSurface.withAlpha(150),
           ),
           decoration: InputDecoration(
             border: OutlineInputBorder(
@@ -286,7 +284,9 @@ class _ContactsScreenState extends State<AddEmergencyContactsScreen> {
               borderSide: BorderSide(color: Colors.grey, width: 1.5),
             ),
             labelText: localizations.add_emergency_contact_email,
-            labelStyle: TextStyle(fontSize: 14, color: Colors.grey.shade700),
+            labelStyle: Theme.of(context).textTheme.labelLarge?.copyWith(
+              color: Theme.of(context).colorScheme.onSurface.withAlpha(150),
+            ),
           ),
         ),
         SizedBox(height: 12),
@@ -303,12 +303,8 @@ class _ContactsScreenState extends State<AddEmergencyContactsScreen> {
             SizedBox(height: 12),
             Text(
               localizations.add_emergency_contact_consulate_title,
-              style: const TextStyle(
-                fontFamily: 'Open Sans',
-                fontSize: 14.0,
-                fontWeight: FontWeight.normal,
-                color: Color(0xFF000000),
-                wordSpacing: 0.0,
+              style: Theme.of(context).textTheme.labelLarge?.copyWith(
+                color: Theme.of(context).colorScheme.onSurface.withAlpha(150),
               ),
             ),
           ],
@@ -318,12 +314,8 @@ class _ContactsScreenState extends State<AddEmergencyContactsScreen> {
           controller: _messageController,
           maxLines: 4,
           maxLength: 350,
-          style: TextStyle(
-            fontFamily: 'Open Sans',
-            fontSize: 14.0,
-            fontWeight: FontWeight.normal,
-            color: Color(0xFF000000),
-            wordSpacing: 0.0,
+          style: Theme.of(context).textTheme.labelLarge?.copyWith(
+            color: Theme.of(context).colorScheme.onSurface.withAlpha(150),
           ),
           decoration: InputDecoration(
             border: OutlineInputBorder(
@@ -339,12 +331,20 @@ class _ContactsScreenState extends State<AddEmergencyContactsScreen> {
               borderSide: BorderSide(color: Colors.grey, width: 1.5),
             ),
             labelText: localizations.add_emergency_contact_message_title,
-            labelStyle: TextStyle(fontSize: 14, color: Colors.grey.shade700),
+            labelStyle: Theme.of(context).textTheme.labelLarge?.copyWith(
+              color: Theme.of(context).colorScheme.onSurface.withAlpha(150),
+            ),
             hintText: localizations.add_emergency_contact_message,
-            hintStyle: TextStyle(fontSize: 14, color: Colors.grey.shade700),
+            hintStyle: Theme.of(context).textTheme.labelLarge?.copyWith(
+              color: Theme.of(context).colorScheme.onSurface.withAlpha(150),
+            ),
             helperText: localizations.add_emergency_contact_char_cnt,
-            helperStyle: TextStyle(fontSize: 14, color: Colors.grey.shade700),
-            counterStyle: TextStyle(fontSize: 14, color: Colors.grey.shade700),
+            helperStyle: Theme.of(context).textTheme.labelLarge?.copyWith(
+              color: Theme.of(context).colorScheme.onSurface.withAlpha(150),
+            ),
+            counterStyle: Theme.of(context).textTheme.labelLarge?.copyWith(
+              color: Theme.of(context).colorScheme.onSurface.withAlpha(150),
+            ),
           ),
         ),
       ],
@@ -379,12 +379,8 @@ class _ContactsScreenState extends State<AddEmergencyContactsScreen> {
       'Venezuela',
     ];
     return DropdownButtonFormField<String>(
-      style: TextStyle(
-        fontFamily: 'Open Sans',
-        fontSize: 14.0,
-        fontWeight: FontWeight.normal,
-        color: Color(0xFF000000),
-        wordSpacing: 0.0,
+      style: Theme.of(context).textTheme.labelLarge?.copyWith(
+        color: Theme.of(context).colorScheme.onSurface.withAlpha(150),
       ),
       decoration: InputDecoration(
         border: OutlineInputBorder(
@@ -402,7 +398,9 @@ class _ContactsScreenState extends State<AddEmergencyContactsScreen> {
         // Phone Number Country
         labelText:
             '${localizations.add_emergency_contact_phone} ${localizations.add_emergency_contact_consulate_country}',
-        labelStyle: TextStyle(fontSize: 14, color: Colors.grey.shade700),
+        labelStyle: Theme.of(context).textTheme.labelLarge?.copyWith(
+          color: Theme.of(context).colorScheme.onSurface.withAlpha(150),
+        ),
       ),
       value: _selectedCountry, // current value
       items:

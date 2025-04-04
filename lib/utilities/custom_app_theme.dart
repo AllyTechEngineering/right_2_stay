@@ -346,6 +346,7 @@ class CustomAppTheme {
     primary: const Color(0xFF27445D), //dark blue
     onPrimary: Colors.white,
     onPrimaryFixed: Color(0xFF6990B1),
+    onSecondaryContainer: Color(0xFFDDE5EC),
     primaryContainer: Color(0xFFF4ECF8), // light pink
     onPrimaryFixedVariant: Color(0xFF0C640E),
     secondary: const Color(0xFF497D74), //green blue

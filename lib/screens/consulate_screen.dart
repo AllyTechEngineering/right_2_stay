@@ -42,8 +42,19 @@ class _ConsulateScreenState extends State<ConsulateScreen> {
               return Card(
                 margin: const EdgeInsets.all(8.0),
                 child: Container(
-                  decoration: CustomDecorations.gradientContainer(
+                  decoration: CustomDecorations.customGradientContainer(
+                    color1: Theme.of(context).colorScheme.onPrimaryFixed,
+                    color2: Theme.of(context).colorScheme.onSecondaryContainer,
+                    color3: Theme.of(context).colorScheme.onPrimaryFixed,
+                    alpha1: 255,
+                    alpha2: 255,
+                    alpha3: 255,
+                    stop1: 0.0,
+                    stop2: 0.5,
+                    stop3: 1.0,
                     context: context,
+                    begin: Alignment.topLeft,
+                    end: Alignment.bottomRight,
                   ),
                   child: ListTile(
                     leading: Icon(item.icon, size: iconSize * 1.5),
@@ -57,6 +68,7 @@ class _ConsulateScreenState extends State<ConsulateScreen> {
                     ),
                     trailing: Icon(Icons.chevron_right, size: iconSize * 1.5),
                     onTap: () {
+                      debugPrint('Tapped on ${item.title}');
                       if (item.urlString != null) {
                         UrlLauncherHelper.launchWebsite(
                           item.urlString!,

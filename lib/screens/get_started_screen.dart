@@ -63,10 +63,11 @@ class _GetStartedScreenState extends State<GetStartedScreen> {
         title: localizations.label_find_consulate,
         subtitle: localizations.label_tap_find_consulate,
         onTap: (context) {
-          UrlLauncherHelper.launchWebsite(
-            localizations.mrts_home_screen_consular_url,
-            context,
-          );
+          Navigator.pushReplacementNamed(context, '/consulate');
+          // UrlLauncherHelper.launchWebsite(
+          //   localizations.mrts_home_screen_consular_url,
+          //   context,
+          // );
         },
       ),
       GetStartedModel(

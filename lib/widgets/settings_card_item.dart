@@ -28,7 +28,20 @@ class SettingsCardItem extends StatelessWidget {
         onTap: onTap,
         child: Container(
           padding: const EdgeInsets.all(16),
-          decoration: CustomDecorations.gradientContainer(context: context),
+                    decoration: CustomDecorations.customGradientContainer(
+              color1: Theme.of(context).colorScheme.onPrimaryFixed,
+              color2: Theme.of(context).colorScheme.onSecondaryContainer,
+              color3: Theme.of(context).colorScheme.onPrimaryFixed,
+              alpha1: 255,
+              alpha2: 255,
+              alpha3: 255,
+              stop1: 0.0,
+              stop2: 0.5,
+              stop3: 1.0,
+              context: context,
+              begin: Alignment.topLeft,
+              end: Alignment.bottomRight,
+            ),
           child: Row(
             children: [
               Icon(icon, size: 40, color: Colors.black),

@@ -1,8 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:right_2_stay/models/card_detail_model.dart';
 import 'package:right_2_stay/models/data_display_model.dart';
-import 'package:right_2_stay/utilities/custom_decorations.dart';
-import 'package:right_2_stay/utilities/url_launcher_helpers.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:right_2_stay/widgets/custom_app_bar_widget.dart';
 import 'package:right_2_stay/widgets/custom_bottom_nav_bar.dart';
@@ -118,60 +115,6 @@ class _KnowYourRightsScreenState extends State<KnowYourRightsScreen> {
       bottomNavigationBar: const CustomBottomNavBar(
         currentScreen: AppScreen.rights,
       ),
-    );
-  }
-}
-
-class DetailListViewWidget extends StatelessWidget {
-  const DetailListViewWidget({super.key, required this.rights});
-
-  final List<CardDetailModel> rights;
-
-  @override
-  Widget build(BuildContext context) {
-    final double screenWidth = MediaQuery.of(context).size.width;
-    // final double screenHeight = MediaQuery.of(context).size.height;
-    // final double buttonSize = screenWidth * 0.30;
-    double iconSize = screenWidth * 0.055;
-    iconSize = iconSize.clamp(18.0, 26.0);
-    return ListView.builder(
-      itemCount: rights.length,
-      itemBuilder: (context, index) {
-        final item = rights[index];
-        return Card(
-          margin: EdgeInsets.all(screenWidth * 0.02),
-          child: Container(
-            decoration: CustomDecorations.gradientContainer(context: context),
-            child: ListTile(
-              leading: Icon(item.icon, size: iconSize, color: Colors.black),
-              title: Text(
-                item.title,
-                style: Theme.of(context).textTheme.titleMedium,
-                softWrap: true,
-                maxLines: null,
-                overflow: TextOverflow.visible,
-                textAlign: TextAlign.left,
-              ),
-              subtitle: Text(
-                item.subtitle,
-                style: Theme.of(context).textTheme.titleMedium,
-                softWrap: true,
-                maxLines: null,
-                overflow: TextOverflow.visible,
-                textAlign: TextAlign.left,
-              ),
-              trailing: Icon(
-                Icons.chevron_right,
-                size: iconSize * 1.5,
-                color: Colors.black,
-              ),
-              onTap: () {
-                () => UrlLauncherHelper.launchWebsite(item.content, context);
-              },
-            ),
-          ),
-        );
-      },
     );
   }
 }
