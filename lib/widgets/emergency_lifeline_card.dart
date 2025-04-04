@@ -21,7 +21,8 @@ class EmergencyLifeline extends StatelessWidget {
           color: Theme.of(context).colorScheme.surface, // Background color
           borderRadius: BorderRadius.circular(8.0), // Rounded corners
           border: Border.all(
-            color: Theme.of(context).colorScheme.onSurface,width: 1.0
+            color: Theme.of(context).colorScheme.onSurface,
+            width: 1.0,
           ), // Light border
         ),
         padding: EdgeInsets.all(8.0), // Inner padding

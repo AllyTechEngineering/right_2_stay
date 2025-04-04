@@ -4,7 +4,6 @@ import 'package:right_2_stay/utilities/constants.dart';
 import 'package:right_2_stay/widgets/custom_app_bar_widget.dart';
 import 'package:right_2_stay/widgets/custom_bottom_nav_bar.dart';
 import 'package:right_2_stay/widgets/custom_drawer_widget.dart';
-import 'package:right_2_stay/widgets/language_toggle_button_widget.dart';
 import 'package:right_2_stay/enums/app_screen.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:right_2_stay/widgets/settings_card_item.dart';

@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
-import 'package:right_2_stay/utilities/url_launcher_helpers.dart';
+// import 'package:right_2_stay/utilities/url_launcher_helpers.dart';
 
 class ConsularOfficeCard extends StatelessWidget {
   const ConsularOfficeCard({super.key});
@@ -68,10 +68,11 @@ class ConsularOfficeCard extends StatelessWidget {
               width: double.infinity, // Makes the button full width
               child: ElevatedButton(
                 onPressed: () {
-                  UrlLauncherHelper.launchWebsite(
-                    localizations.mrts_home_screen_consular_url,
-                    context,
-                  ); // Debug message
+                  Navigator.pushReplacementNamed(context, '/consulate');
+                  // UrlLauncherHelper.launchWebsite(
+                  //   localizations.mrts_home_screen_consular_url,
+                  //   context,
+                  // );
                 },
                 style: ElevatedButton.styleFrom(
                   padding: const EdgeInsets.all(8.0),
