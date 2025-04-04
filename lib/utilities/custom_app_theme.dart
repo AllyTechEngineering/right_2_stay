@@ -15,6 +15,7 @@ class CustomAppTheme {
     fontFamily: GoogleFonts.openSans().fontFamily,
     colorScheme: appColorScheme,
     textTheme: customTextTheme,
+    scaffoldBackgroundColor: appColorScheme.tertiaryFixed,
     // textButtonTheme: TextButtonThemeData(
     //   style: TextButton.styleFrom(
     //     padding: EdgeInsets.all(8.0),
@@ -102,7 +103,7 @@ class CustomAppTheme {
 
     // ListTile Theme
     listTileTheme: ListTileThemeData(
-      // iconColor: Colors.white,
+      iconColor: appColorScheme.onSurface,
       // textColor: Colors.white,
       titleTextStyle: customTextTheme.titleSmall,
       subtitleTextStyle: customTextTheme.bodySmall,
@@ -239,7 +240,7 @@ class CustomAppTheme {
     displayLarge: GoogleFonts.openSans(
       fontWeight: FontWeight.bold,
       fontSize: 26.0,
-      color: Color(0xFF000000),
+      color: appColorScheme.onSurface,
       wordSpacing: 0.0,
       height: 1.2,
     ),
@@ -247,7 +248,7 @@ class CustomAppTheme {
     displayMedium: GoogleFonts.openSans(
       fontWeight: FontWeight.bold,
       fontSize: 24.0,
-      color: Color(0xFF000000),
+      color: appColorScheme.onSurface,
       wordSpacing: 0.0,
       height: 1.2,
     ),
@@ -263,7 +264,7 @@ class CustomAppTheme {
     titleLarge: GoogleFonts.montserrat(
       fontWeight: FontWeight.bold,
       fontSize: 20.0,
-      color: Color(0xFF000000),
+      color: appColorScheme.onSurface,
       wordSpacing: 0.0,
       height: 1.2,
     ),
@@ -271,7 +272,7 @@ class CustomAppTheme {
     titleMedium: GoogleFonts.montserrat(
       fontWeight: FontWeight.bold,
       fontSize: 18.0,
-      color: appColorScheme.surface,
+      color: appColorScheme.onSurface,
       wordSpacing: 0.0,
       height: 1.2,
     ),
@@ -279,7 +280,7 @@ class CustomAppTheme {
     titleSmall: GoogleFonts.openSans(
       fontWeight: FontWeight.bold,
       fontSize: 16.0,
-      color: Color(0xFF000000),
+      color: appColorScheme.onSurface,
       wordSpacing: 0.0,
       height: 1.2,
     ),
@@ -287,7 +288,7 @@ class CustomAppTheme {
     bodyLarge: GoogleFonts.lato(
       fontSize: 16.0,
       fontWeight: FontWeight.bold,
-      color: Color(0xFF000000),
+      color: appColorScheme.onSurface,
       wordSpacing: 0.0,
       height: 1.2,
     ),
@@ -295,7 +296,7 @@ class CustomAppTheme {
     bodyMedium: GoogleFonts.lato(
       fontSize: 14.0,
       fontWeight: FontWeight.bold,
-      color: Color(0xFF000000),
+      color: appColorScheme.onSurface,
       wordSpacing: 0.0,
       height: 1.2,
     ),
@@ -303,7 +304,7 @@ class CustomAppTheme {
     bodySmall: GoogleFonts.lato(
       fontSize: 12.0,
       fontWeight: FontWeight.normal,
-      color: Color(0xFF000000),
+      color: appColorScheme.onSurface,
       wordSpacing: 0.0,
       height: 1.2,
     ),
@@ -311,7 +312,7 @@ class CustomAppTheme {
     labelLarge: GoogleFonts.lato(
       fontWeight: FontWeight.bold,
       fontSize: 14.0,
-      color: Color(0xFF000000),
+      color: appColorScheme.onSurface,
       wordSpacing: 0.0,
       height: 1.2,
     ),
@@ -319,7 +320,7 @@ class CustomAppTheme {
     labelMedium: GoogleFonts.lato(
       fontWeight: FontWeight.normal,
       fontSize: 12.0,
-      color: Color(0xFF000000),
+      color: appColorScheme.onSurface,
       wordSpacing: 0.0,
       height: 1.2,
     ),
@@ -327,7 +328,7 @@ class CustomAppTheme {
     labelSmall: GoogleFonts.lato(
       fontWeight: FontWeight.normal,
       fontSize: 11.0,
-      color: Color(0xFF000000),
+      color: appColorScheme.onSurface,
       wordSpacing: 0.0,
       height: 1.2,
     ),
@@ -343,12 +344,15 @@ class CustomAppTheme {
   ).copyWith(
     primary: const Color(0xFF27445D), //dark blue
     onPrimary: Colors.white,
+    onPrimaryFixed: Color(0xFF6990B1),
+    primaryContainer: Color(0xFFF4ECF8), // light pink
+    onPrimaryFixedVariant: Color(0xFF0C640E),
     secondary: const Color(0xFF497D74), //green blue
     onSecondary: Colors.white,
     surface: Color(0xFFffffff),
     onSurface: Colors.black,
-    error: Colors.red,
-    onError: Colors.white,
+    error: Color(0xFFEA9090),
+    onError: Color(0xFFB00303),
     tertiary: const Color(0xFFEFE9D5), //tan
     onTertiary: Color(0xFF71BBB2), //light blue
     tertiaryFixed: Color(0xFFF9F9F9), //Ghost white

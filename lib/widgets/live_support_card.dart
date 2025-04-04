@@ -19,10 +19,12 @@ class LiveSupportCard extends StatelessWidget {
       child: Container(
         width: double.infinity,
         decoration: BoxDecoration(
-          color: Colors.green.shade50, // Light green background
+          color:
+              Theme.of(context).colorScheme.surface, // Light green background
           borderRadius: BorderRadius.circular(8.0), // Rounded corners
           border: Border.all(
-            color: Colors.green.shade200,
+            color: Theme.of(context).colorScheme.onSurface,
+            width: 1.0,
           ), // Light green border
         ),
         padding: EdgeInsets.all(8.0), // Inner padding
@@ -37,9 +39,9 @@ class LiveSupportCard extends StatelessWidget {
                 Icon(
                   Icons.headset_mic,
                   size: iconSize * 1.5,
-                  color: Colors.green,
+                  color:  Theme.of(context).colorScheme.onPrimaryFixedVariant
                 ), // Left Icon (Headset)
-                Icon(Icons.call, size: iconSize, color: Colors.black87),
+                Icon(Icons.call, size: iconSize, color:  Theme.of(context).colorScheme.onSurface),
                 SizedBox(width: sizedBoxWidth), // Space between icons
                 Flexible(
                   child: Text(
@@ -80,7 +82,7 @@ class LiveSupportCard extends StatelessWidget {
                   },
                   style: ElevatedButton.styleFrom(
                     textStyle: Theme.of(context).textTheme.labelSmall,
-                    backgroundColor: Color(0xFF147107), // Button color
+                    backgroundColor:  Theme.of(context).colorScheme.onPrimaryFixedVariant, // Button color
                     padding: EdgeInsets.all(8.0), // Padding
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(
@@ -93,7 +95,7 @@ class LiveSupportCard extends StatelessWidget {
                     localizations.live_support_content_3,
                     style: Theme.of(
                       context,
-                    ).textTheme.titleMedium?.copyWith(color: Colors.white),
+                    ).textTheme.titleMedium?.copyWith(color:  Theme.of(context).colorScheme.surface),
                   ),
                 ),
               ),

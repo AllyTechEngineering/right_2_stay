@@ -18,9 +18,11 @@ class EmergencyLifeline extends StatelessWidget {
       child: Container(
         width: double.infinity,
         decoration: BoxDecoration(
-          color: Colors.white, // Background color
+          color: Theme.of(context).colorScheme.surface, // Background color
           borderRadius: BorderRadius.circular(8.0), // Rounded corners
-          border: Border.all(color: const Color(0xFFDAD5D5)), // Light border
+          border: Border.all(
+            color: Theme.of(context).colorScheme.onSurface,width: 1.0
+          ), // Light border
         ),
         padding: EdgeInsets.all(8.0), // Inner padding
         child: Column(
@@ -28,11 +30,13 @@ class EmergencyLifeline extends StatelessWidget {
           children: [
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 8.0),
-              child: EmergencyLifeWidget(iconSize: iconSize, sizedBoxWidth: sizedBoxWidth, localizations: localizations),
+              child: EmergencyLifeWidget(
+                iconSize: iconSize,
+                sizedBoxWidth: sizedBoxWidth,
+                localizations: localizations,
+              ),
             ),
-            SizedBox(
-              height: sizeBoxHeight,
-            ),
+            SizedBox(height: sizeBoxHeight),
             EmergencyLifeTextWidget(localizations: localizations),
             SizedBox(height: sizeBoxHeight), // Space before button
             SizedBox(
@@ -47,10 +51,7 @@ class EmergencyLifeline extends StatelessWidget {
 }
 
 class EmergencyLifeTextWidget extends StatelessWidget {
-  const EmergencyLifeTextWidget({
-    super.key,
-    required this.localizations,
-  });
+  const EmergencyLifeTextWidget({super.key, required this.localizations});
 
   final AppLocalizations localizations;
 
@@ -88,7 +89,7 @@ class EmergencyLifeWidget extends StatelessWidget {
         Icon(
           Icons.campaign,
           size: iconSize * 1.5,
-          color: Colors.grey.shade700,
+          color: Theme.of(context).colorScheme.onSurface,
         ),
         SizedBox(width: sizedBoxWidth), // Space between icon and text
         Flexible(
@@ -107,10 +108,7 @@ class EmergencyLifeWidget extends StatelessWidget {
 }
 
 class AddContactsWidget extends StatelessWidget {
-  const AddContactsWidget({
-    super.key,
-    required this.localizations,
-  });
+  const AddContactsWidget({super.key, required this.localizations});
 
   final AppLocalizations localizations;
 
@@ -118,12 +116,13 @@ class AddContactsWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return ElevatedButton(
       onPressed: () {
-        Navigator.of(context).pushReplacementNamed(
-          '/addContacts',
-        ); // Navigate to setup screen
+        Navigator.of(
+          context,
+        ).pushReplacementNamed('/addContacts'); // Navigate to setup screen
       },
       style: ElevatedButton.styleFrom(
-        backgroundColor: Color(0xFF147107), // Button color
+        backgroundColor:
+            Theme.of(context).colorScheme.onPrimaryFixedVariant, // Button color
         padding: EdgeInsets.all(8.0), // Padding
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(8.0), // Rounded corners
@@ -132,45 +131,11 @@ class AddContactsWidget extends StatelessWidget {
       child: Text(
         //Set Up Emergency Alerts
         localizations.emergency_lifeline_content_5,
-        style: Theme.of(
-          context,
-        ).textTheme.titleMedium?.copyWith(color: Colors.white),
+        style: Theme.of(context).textTheme.titleMedium?.copyWith(
+          color: Theme.of(context).colorScheme.surface,
+        ),
         textAlign: TextAlign.center,
       ),
-    );
-  }
-}
-
-class StatusBarWidget extends StatelessWidget {
-  const StatusBarWidget({
-    super.key,
-    required this.sizeBoxHeight,
-    required this.localizations,
-  });
-
-  final double sizeBoxHeight;
-  final AppLocalizations localizations;
-
-  @override
-  Widget build(BuildContext context) {
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-      children: [
-        Flexible(
-          child: LinearProgressIndicator(
-            value: 0.3, // 30% completion
-            backgroundColor: Color(0xFFE5F5E0), // Background color
-            color: Color(0xFF147107), // Progress color
-            minHeight: 8.0,
-          ),
-        ),
-        SizedBox(width: sizeBoxHeight), // Space between progress bar and text
-        Text(
-          //Set Up
-          "${localizations.emergency_lifeline_content_4} 30%", // 30% completion
-          style: Theme.of(context).textTheme.bodySmall,
-        ),
-      ],
     );
   }
 }

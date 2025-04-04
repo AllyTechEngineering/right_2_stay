@@ -100,26 +100,19 @@ class MainContainerWidget extends StatelessWidget {
     return Container(
       width: double.infinity,
       padding: EdgeInsets.all(4.0),
-      decoration: BoxDecoration(
-        gradient: LinearGradient(
-          colors: [
-            Theme.of(context).colorScheme.primary.withAlpha(255 * .5.round()),
-            Theme.of(context).colorScheme.onSecondary,
-            Theme.of(context).colorScheme.primary.withAlpha(255 * .5.round()),
-          ],
-          stops: [0.0, 0.5, 1.0],
-          begin: Alignment.centerLeft,
-          end: Alignment.centerRight,
-        ),
-        borderRadius: BorderRadius.circular(8),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withAlpha(90), // Replaces withOpacity
-            offset: const Offset(4, 4),
-            blurRadius: 3,
-          ),
-        ],
-      ), // BoxDecoration
+      decoration: CustomDecorations.customGradientContainer(context: context, 
+        color1: Theme.of(context).colorScheme.onTertiaryFixed,
+        color2: Theme.of(context).colorScheme.onTertiary,
+        color3: Theme.of(context).colorScheme.onTertiaryFixed,
+        alpha1: 255 * 1.round(),
+        alpha2: 255 * 0.5.round(),
+        alpha3: 255 * 1.round(),
+        stop1: 0.0,
+        stop2: 0.5,
+        stop3: 1.0,
+        begin: Alignment.topLeft,
+        end: Alignment.bottomRight,
+      ),
       child: Column(
         children: [
           HowItWorksWidget(
@@ -195,7 +188,7 @@ class HowItWorksWidget extends StatelessWidget {
               Icon(
                 Icons.shield_outlined,
                 size: iconSize * 1.5,
-                color: Colors.blue,
+                color: Theme.of(context).colorScheme.onTertiary,
               ),
               SizedBox(width: 5),
               Flexible(
@@ -233,21 +226,19 @@ class YouAreAlreadyWidget extends StatelessWidget {
     return Container(
       width: double.infinity,
       padding: EdgeInsets.symmetric(vertical: 16.0, horizontal: 20.0),
-      decoration: CustomDecorations.gradientContainer(  
-        context: context,
-      ),
+      decoration: CustomDecorations.gradientCenteredContainer(context: context),
       child: Column(
         children: [
           Text(
             //You Are Already Started. No Signup, No Fees, No Information Tracking.
             localizations.mrts_home_screen_content_1,
-            style: Theme.of(
-              context,
-            ).textTheme.titleMedium?.copyWith(color: Color(0xFF2C9A3B)),
+            style: Theme.of(context).textTheme.titleMedium?.copyWith(
+              color: Theme.of(context).colorScheme.onPrimaryFixedVariant,
+            ),
             softWrap: true, // Ensures text wraps properly
             maxLines: 3,
             overflow: TextOverflow.ellipsis,
-            textAlign: TextAlign.left,
+            textAlign: TextAlign.center,
           ),
           SizedBox(height: 10.0),
           Text.rich(
@@ -257,24 +248,22 @@ class YouAreAlreadyWidget extends StatelessWidget {
                 TextSpan(
                   // You
                   text: localizations.mrts_home_screen_content_2,
-                  style: Theme.of(
-                    context,
-                  ).textTheme.bodySmall?.copyWith(color: Color(0xFF000000)),
+                  style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                    color: Theme.of(context).colorScheme.onSurface,
+                  ),
                 ), // Normal text
                 TextSpan(
                   //don't need to create an account
                   text: localizations.mrts_home_screen_content_3, // Bold part
                   style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                    color: Color(0xFF058507),
+                    color: Theme.of(context).colorScheme.onPrimaryFixedVariant,
                     fontWeight: FontWeight.bold,
                   ),
                 ),
                 TextSpan(
                   //to start using MyRightToStay. Just choose where you want to go next:
                   text: localizations.mrts_home_screen_content_4,
-                  style: Theme.of(
-                    context,
-                  ).textTheme.bodySmall?.copyWith(color: Color(0xFF000000)),
+                  style: Theme.of(context).textTheme.bodySmall,
                 ), // Normal text
               ],
             ),
@@ -313,9 +302,10 @@ class DndmButtonWidget extends StatelessWidget {
       child: AutoSizeText(
         //DON'T\nDEPORT\nME
         localizations.do_not_deport_me_title,
-        style: Theme.of(
-          context,
-        ).textTheme.titleSmall?.copyWith(color: Colors.white, height: 1.2),
+        style: Theme.of(context).textTheme.titleSmall?.copyWith(
+          color: Theme.of(context).colorScheme.surface,
+          height: 1.2,
+        ),
         textAlign: TextAlign.center,
         maxLines: 3,
         minFontSize: 10,
@@ -340,17 +330,7 @@ class DndmWidget extends StatelessWidget {
       child: Container(
         width: buttonSize,
         height: buttonSize,
-        decoration: BoxDecoration(
-          shape: BoxShape.circle,
-          gradient: RadialGradient(
-            colors: [
-              const Color.fromARGB(255, 234, 144, 144),
-              const Color.fromARGB(255, 176, 3, 3),
-            ], // Adjust gradient colors
-            center: Alignment.center,
-            radius: 0.4, // Adjust spread of gradient
-          ),
-        ),
+        decoration: CustomDecorations.radialGradientContainer(context: context),
       ),
     );
   }
@@ -371,13 +351,15 @@ class MrtsWidget extends StatelessWidget {
     return Container(
       width: screenWidth * .95,
       padding: EdgeInsets.all(8.0), // Adds space inside the container
-      decoration: BoxDecoration(color: Color(0xffF8FAFC)),
+      decoration: BoxDecoration(
+        color: Theme.of(context).colorScheme.tertiaryFixed,
+      ),
       child: AutoSizeText(
         //MyRightToStay is a vital resource for immigrants, providing instant access to legal resources, emergency contacts, and local support—all 100% private and secure.
         localizations.mrts_home_screen_title,
-        style: Theme.of(
-          context,
-        ).textTheme.bodySmall?.copyWith(color: Color(0xFF000000)),
+        style: Theme.of(context).textTheme.bodySmall?.copyWith(
+          color: Theme.of(context).colorScheme.onSurface,
+        ),
         textAlign: TextAlign.center,
         maxLines: 3,
         minFontSize: 10,
@@ -404,13 +386,15 @@ class StaySafeWidget extends StatelessWidget {
       width: screenWidth * .98,
       padding: EdgeInsets.all(4.0),
       // Adds space inside the container
-      decoration: BoxDecoration(color: Color(0xffF8FAFC)),
+      decoration: BoxDecoration(
+        color: Theme.of(context).colorScheme.tertiaryFixed,
+      ),
       child: Text(
         //Stay Safe. Stay Informed. Get Help When You Need It.
         localizations.mrts_home_screen_safe_title,
-        style: Theme.of(
-          context,
-        ).textTheme.bodyMedium?.copyWith(color: Color(0xFF2C9A3B)),
+        style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+          color: Theme.of(context).colorScheme.primary,
+        ),
         textAlign: TextAlign.center,
       ),
     );
@@ -434,7 +418,7 @@ class KyrWidget extends StatelessWidget {
     return Container(
       width: screenWidth * .98,
       // height: screenHeight * 0.10,
-      decoration: CustomDecorations.gradientContainer(context: context),
+      decoration: CustomDecorations.gradientCenteredContainer(context: context),
       child: Padding(
         padding: const EdgeInsets.all(4.0),
         child: Row(
@@ -442,7 +426,11 @@ class KyrWidget extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.spaceEvenly,
           children: [
             SizedBox(width: 10.0),
-            Icon(Icons.balance, size: iconSize * 1.5, color: Colors.black),
+            Icon(
+              Icons.balance,
+              size: iconSize * 1.5,
+              color: Theme.of(context).colorScheme.onSurface,
+            ),
             SizedBox(width: 10.0),
             Expanded(
               //Know your rights. Explore your options. One touch, instant protection.

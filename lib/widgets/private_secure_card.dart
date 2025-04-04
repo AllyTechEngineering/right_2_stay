@@ -20,9 +20,12 @@ class PrivateSecureCard extends StatelessWidget {
       child: Container(
         width: double.infinity,
         decoration: BoxDecoration(
-          color: Color(0xFFDBF1F3), // Background color
+          color: Theme.of(context).colorScheme.primary, // Background color
           borderRadius: BorderRadius.circular(8.0), // Rounded corners
-          border: Border.all(color: Colors.blue.shade100), // Light border
+          border: Border.all(
+            color: Theme.of(context).colorScheme.surface,
+            width: 2.0,
+          ), // Light border
         ),
         padding: EdgeInsets.all(8.0), // Inner padding
         child: Column(
@@ -36,14 +39,16 @@ class PrivateSecureCard extends StatelessWidget {
                 Icon(
                   Icons.lock_outline,
                   size: iconSize * 1.5,
-                  color: Colors.blue,
+                  color:  Theme.of(context).colorScheme.surface,
                 ),
-                Icon(Icons.lock, size: iconSize, color: Colors.black87),
+                Icon(Icons.lock, size: iconSize, color:  Theme.of(context).colorScheme.onTertiary),
                 SizedBox(width: sizedBoxWidth), // Space between icons
                 Flexible(
                   child: Text(
                     localizations.private_secure_content_1,
-                    style: Theme.of(context).textTheme.titleMedium,
+                    style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                      color: Theme.of(context).colorScheme.surface,
+                    ),
                     softWrap: true, // Ensures text wraps properly
                     maxLines: 3, // Limit to 2 lines
                     overflow: TextOverflow.ellipsis, // Ellipsis for overflow
@@ -58,7 +63,9 @@ class PrivateSecureCard extends StatelessWidget {
             Text(
               //\u2023 No personal info required—completely anonymous.\n\u2023 No tracking, no data collection—your safety comes first.\n\u2023 No government ties—MyRightToStay is completely independent.
               localizations.private_secure_content_2,
-              style: Theme.of(context).textTheme.bodySmall,
+              style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                color: Theme.of(context).colorScheme.surface,
+              ),
               softWrap: true, // Ensures text wraps properly
             ),
             SizedBox(height: sizeBoxHeight), // Space before button
@@ -72,6 +79,9 @@ class PrivateSecureCard extends StatelessWidget {
                   localizations.private_secure_content_3,
                   style: Theme.of(context).textTheme.titleSmall?.copyWith(
                     decoration: TextDecoration.underline,
+                    decorationColor: Theme.of(context).colorScheme.surface,
+                    decorationThickness: 5.0,
+                    color: Theme.of(context).colorScheme.surface,
                   ),
                 ),
               ),

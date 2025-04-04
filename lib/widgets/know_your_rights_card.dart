@@ -12,7 +12,7 @@ class KnowYourRightsCard extends StatelessWidget {
     final localizations = AppLocalizations.of(context)!;
     final double screenWidth = MediaQuery.of(context).size.width;
     final double screenHeight = MediaQuery.of(context).size.height;
-     final sizeBoxHeight = screenHeight * 0.01;
+    final sizeBoxHeight = screenHeight * 0.01;
     double iconSize = screenWidth * 0.055;
     iconSize = iconSize.clamp(18.0, 26.0);
     return Padding(
@@ -20,9 +20,12 @@ class KnowYourRightsCard extends StatelessWidget {
       child: Container(
         width: double.infinity,
         decoration: BoxDecoration(
-          color: Color(0xFFF4ECF8), // Background color
+          color:  Theme.of(context).colorScheme.primaryContainer, // Background color
           borderRadius: BorderRadius.circular(8.0), // Rounded corners
-          border: Border.all(color: Color(0xFFAC3BE4)), // Light purple border
+          border: Border.all(
+            color: Theme.of(context).colorScheme.onSurface,
+            width: 1.0,
+          ), // Light purple border
         ),
         padding: EdgeInsets.all(8.0), // Inner padding
         child: Column(
@@ -93,8 +96,7 @@ class KnowYourRightsCard extends StatelessWidget {
                                 child: Text(
                                   //Close
                                   localizations.label_close_dialog,
-                                  style:
-                                      Theme.of(context).textTheme.titleSmall,
+                                  style: Theme.of(context).textTheme.titleSmall,
                                 ),
                               ),
                             ),
@@ -104,8 +106,7 @@ class KnowYourRightsCard extends StatelessWidget {
                                 child: Text(
                                   //Save to Photo Gallery
                                   localizations.label_save_gallery,
-                                  style:
-                                      Theme.of(context).textTheme.titleSmall,
+                                  style: Theme.of(context).textTheme.titleSmall,
                                 ),
                               ),
                             ),
@@ -115,15 +116,15 @@ class KnowYourRightsCard extends StatelessWidget {
                 },
                 icon: Icon(
                   Icons.file_download,
-                  color: Colors.white,
+                  color: Theme.of(context).colorScheme.surface,
                   size: iconSize,
                 ), // Left icon
                 label: Text(
                   //Download a Printable Rights Card
                   localizations.kyr_card_content_3,
-                  style: Theme.of(
-                    context,
-                  ).textTheme.titleSmall?.copyWith(color: Colors.white),
+                  style: Theme.of(context).textTheme.titleSmall?.copyWith(
+                    color: Theme.of(context).colorScheme.surface,
+                  ),
                   softWrap: true,
                   maxLines: 2,
                   textAlign: TextAlign.center,
@@ -133,9 +134,7 @@ class KnowYourRightsCard extends StatelessWidget {
                   padding: EdgeInsets.all(8.0), // Padding
                   backgroundColor: Colors.purple, // Button color
                   shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(
-                      8.0,
-                    ), // Rounded corners
+                    borderRadius: BorderRadius.circular(8.0), // Rounded corners
                   ),
                 ),
               ),

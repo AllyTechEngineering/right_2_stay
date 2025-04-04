@@ -19,9 +19,10 @@ class ConsularOfficeCard extends StatelessWidget {
       child: Container(
         width: double.infinity,
         decoration: BoxDecoration(
-          color: Color(0xFFFFF8F0), // Background color
+          color: Theme.of(context).colorScheme.tertiary, // Background color
           borderRadius: BorderRadius.circular(8.0), // Rounded corners
-          border: Border.all(color: Color(0xFFFFCA28)), // Light border
+          border: Border.all(color: Theme.of(context).colorScheme.onSurface,width: 1.0), 
+          // Light border
         ),
         padding: EdgeInsets.all(8.0), // Inner padding
         child: Column(
@@ -34,9 +35,9 @@ class ConsularOfficeCard extends StatelessWidget {
                 Icon(
                   Icons.apartment,
                   size: iconSize * 1.5,
-                  color: Color(0xFF147107),
+                  color: Theme.of(context).colorScheme.onPrimaryFixedVariant,
                 ),
-                Icon(Icons.push_pin, color: Colors.red, size: iconSize),
+                Icon(Icons.push_pin, color:Theme.of(context).colorScheme.onError, size: iconSize),
                 SizedBox(width: sizedBoxWidth), // Space between icon and text
                 Flexible(
                   // Ensures text wraps inside Row
@@ -74,7 +75,7 @@ class ConsularOfficeCard extends StatelessWidget {
                 },
                 style: ElevatedButton.styleFrom(
                   padding: const EdgeInsets.all(8.0),
-                  backgroundColor: const Color(0xFF147107),
+                  backgroundColor:  Theme.of(context).colorScheme.onPrimaryFixedVariant,
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(8.0), // Rounded corners
                   ),
@@ -94,7 +95,7 @@ class ConsularOfficeCard extends StatelessWidget {
                         localizations.mrts_home_screen_consular_3,
                         style: Theme.of(
                           context,
-                        ).textTheme.titleSmall?.copyWith(color: Colors.white),
+                        ).textTheme.titleMedium?.copyWith(color: Theme.of(context).colorScheme.surface),
                         softWrap: true, // Ensures text wraps properly
                         maxLines: 3,
                         overflow: TextOverflow.ellipsis,
@@ -103,7 +104,7 @@ class ConsularOfficeCard extends StatelessWidget {
                     ),
                     Icon(
                       Icons.open_in_new,
-                      color: Colors.white,
+                      color: Theme.of(context).colorScheme.surface,
                       size: iconSize,
                     ),
                   ],
