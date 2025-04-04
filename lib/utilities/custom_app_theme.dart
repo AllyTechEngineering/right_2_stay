@@ -13,12 +13,8 @@ class CustomAppTheme {
   static final ThemeData appTheme = ThemeData(
     useMaterial3: true,
     fontFamily: GoogleFonts.openSans().fontFamily,
-    colorScheme: ColorScheme.fromSeed(
-      seedColor: Color(0xFF9AA6B2),
-      brightness: Brightness.light,
-    ),
+    colorScheme: appColorScheme,
     textTheme: customTextTheme,
-    // Elevated Button Theme
     // textButtonTheme: TextButtonThemeData(
     //   style: TextButton.styleFrom(
     //     padding: EdgeInsets.all(8.0),
@@ -46,32 +42,25 @@ class CustomAppTheme {
 
     // AppBar Theme
     appBarTheme: AppBarTheme(
-      // toolbarHeight: 100.0,
+      backgroundColor: appColorScheme.primary,
+      foregroundColor: appColorScheme.onPrimary,
       titleTextStyle: customTextTheme.displaySmall,
       toolbarTextStyle: customTextTheme.titleLarge,
       actionsIconTheme: IconThemeData(
         size: Constants.kActionsIconThemeIconSize,
-        // color: Colors.black,
+        color: appColorScheme.surface,
       ),
       iconTheme: IconThemeData(
         size: 30.0,
         weight: 900.0,
         fill: 1.0,
-        // color: Colors.black,
+        color: appColorScheme.surface,
       ),
       elevation: 4,
       centerTitle: true,
       shadowColor: Colors.black,
-      // backgroundColor: Color(0xFF9AA6B2),
-      // foregroundColor: Colors.white,
     ),
 
-    // Text Theme
-    /*
-    Montserrat (titles) + Open Sans (body)
-    Poppins (titles) + Lato (body)
-    Raleway (titles) + Nunito (body)
-    */
     // Input Decoration Theme for Text Fields
     inputDecorationTheme: const InputDecorationTheme(
       border: OutlineInputBorder(
@@ -240,6 +229,12 @@ class CustomAppTheme {
   );
 
   static final customTextTheme = TextTheme(
+    // Text Theme
+    /*
+    Montserrat (titles) + Open Sans (body)
+    Poppins (titles) + Lato (body)
+    Raleway (titles) + Nunito (body)
+    */
     //Headlines for large screens / splash pages
     displayLarge: GoogleFonts.openSans(
       fontWeight: FontWeight.bold,
@@ -260,7 +255,7 @@ class CustomAppTheme {
     displaySmall: GoogleFonts.openSans(
       fontWeight: FontWeight.bold,
       fontSize: 22.0,
-      color: Color(0xFF000000),
+      color: appColorScheme.surface,
       wordSpacing: 0.0,
       height: 1.2,
     ),
@@ -276,7 +271,7 @@ class CustomAppTheme {
     titleMedium: GoogleFonts.montserrat(
       fontWeight: FontWeight.bold,
       fontSize: 18.0,
-      color: Color(0xFF000000),
+      color: appColorScheme.surface,
       wordSpacing: 0.0,
       height: 1.2,
     ),
@@ -336,5 +331,18 @@ class CustomAppTheme {
       wordSpacing: 0.0,
       height: 1.2,
     ),
+  );
+  static final ColorScheme appColorScheme = ColorScheme.fromSeed(
+    seedColor: const Color(0xFF2E7D32), // Teal Green (Primary)
+    brightness: Brightness.light,
+  ).copyWith(
+    primary: const Color(0xFF2E7D32),
+    onPrimary: Colors.white,
+    secondary: const Color(0xFFFF8F00),
+    onSecondary: Colors.white,
+    surface: Colors.white,
+    onSurface: Colors.black,
+    error: Colors.red,
+    onError: Colors.white,
   );
 }
