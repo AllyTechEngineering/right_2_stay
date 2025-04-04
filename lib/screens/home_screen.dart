@@ -101,9 +101,9 @@ class MainContainerWidget extends StatelessWidget {
       width: double.infinity,
       padding: EdgeInsets.all(4.0),
       decoration: CustomDecorations.customGradientContainer(context: context, 
-        color1: Theme.of(context).colorScheme.onTertiaryFixed,
-        color2: Theme.of(context).colorScheme.onTertiary,
-        color3: Theme.of(context).colorScheme.onTertiaryFixed,
+        color1: Theme.of(context).colorScheme.primary,
+        color2: Theme.of(context).colorScheme.secondary,
+        color3: Theme.of(context).colorScheme.primary,
         alpha1: 255 * 1.round(),
         alpha2: 255 * 0.5.round(),
         alpha3: 255 * 1.round(),
@@ -195,7 +195,9 @@ class HowItWorksWidget extends StatelessWidget {
                 child: Text(
                   //How It Works - Stay Safe. Stay Informed. Stay in Control.
                   localizations.mrts_home_screen_content_5,
-                  style: Theme.of(context).textTheme.titleMedium,
+                  style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                    color: Theme.of(context).colorScheme.surface,
+                  ),
                   softWrap: true, // Ensures text wraps properly
                   maxLines: 3,
                   overflow: TextOverflow.ellipsis,
@@ -208,7 +210,9 @@ class HowItWorksWidget extends StatelessWidget {
           Text(
             //MyRightToStay gives you instant access to emergency alerts, legal resources, and consular support—without tracking, fees, or sign-ups. Here's how you can use it to protect yourself.
             localizations.mrts_home_screen_content_6,
-            style: Theme.of(context).textTheme.bodySmall,
+            style: Theme.of(context).textTheme.bodySmall?.copyWith(
+              color: Theme.of(context).colorScheme.surface,
+            ),
           ),
         ],
       ),

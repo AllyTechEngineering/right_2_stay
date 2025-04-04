@@ -29,18 +29,26 @@ class CallToActionButtons extends StatelessWidget {
                 ); // Navigate to Get Started
               },
               style: ElevatedButton.styleFrom(
-                backgroundColor: Color(0xFF1976D2), // Button color
+                backgroundColor:
+                    Theme.of(
+                      context,
+                    ).colorScheme.onPrimaryFixedVariant, // Button color
                 padding: EdgeInsets.all(8.0), // Padding
                 shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(8.0), // Rounded corners
+                  borderRadius: BorderRadius.circular(8.0),
+                  side: BorderSide(
+                    color: Theme.of(context).colorScheme.surface,
+                    width: 2.0,
+                  ), // Light border
+                  // Rounded corners
                 ),
               ),
               child: Text(
                 //Get Started Now
                 localizations.call_to_action_content_1,
-                style: Theme.of(
-                  context,
-                ).textTheme.titleMedium?.copyWith(color: Colors.white),
+                style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                  color: Theme.of(context).colorScheme.surface,
+                ),
                 textAlign: TextAlign.center,
                 maxLines: 3,
                 softWrap: true,
@@ -48,7 +56,7 @@ class CallToActionButtons extends StatelessWidget {
               ),
             ),
           ),
-          SizedBox(height: sizeBoxHeight), // Space between buttons
+          SizedBox(height: sizeBoxHeight * 1.5), // Space between buttons
           // Secondary "Share This App" Button (Outlined)
           SizedBox(
             width: double.infinity, // Full width
@@ -62,14 +70,14 @@ class CallToActionButtons extends StatelessWidget {
               },
               icon: Icon(
                 Icons.share,
-                color: const Color(0xFF06599C),
+                color: Theme.of(context).colorScheme.primary,
                 size: iconSize,
               ), // Left icon
               label: Text(
                 //Help Someone Stay Safe - Share this App
                 localizations.call_to_action_content_2,
-                style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                  color: Color(0xFF1D7AC7), // Text color
+                style: Theme.of(context).textTheme.titleSmall?.copyWith(
+                  color: Theme.of(context).colorScheme.primary, // Text color
                 ),
                 textAlign: TextAlign.center,
                 maxLines: 3,
@@ -78,7 +86,10 @@ class CallToActionButtons extends StatelessWidget {
               ),
               style: ElevatedButton.styleFrom(
                 padding: EdgeInsets.all(8.0), // Padding
-                side: BorderSide(color: Colors.blue.shade300), // Border color
+                side: BorderSide(
+                  color: Theme.of(context).colorScheme.onSurface,
+                  width: 1.0,
+                ), // Border color
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(8.0), // Rounded corners
                 ),

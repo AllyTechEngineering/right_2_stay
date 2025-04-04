@@ -10,6 +10,10 @@ class CustomDrawerWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final localizations = AppLocalizations.of(context)!;
+    final double screenWidth = MediaQuery.of(context).size.width;
+    // final double screenHeight = MediaQuery.of(context).size.height;
+    double iconSize = screenWidth * 0.055;
+    iconSize = iconSize.clamp(18.0, 26.0);
 
     // Manually defined items that do NOT use arguments
     final List<DrawerItemModel> staticDrawerItems = [
@@ -50,47 +54,81 @@ class CustomDrawerWidget extends StatelessWidget {
         route: '/community',
       ),
       DrawerItemModel(
-        icon: Icons.settings,
-        title: localizations.drawer_settings,
+        icon: Icons.group_outlined,
+        title: localizations.label_about_us,
         route: '/settings',
       ),
     ];
     return Drawer(
-      child: SafeArea(
-        child: ListView.builder(
-          itemCount: staticDrawerItems.length,
-          itemBuilder: (context, index) {
-            final item = staticDrawerItems[index];
-            return Card(
-              margin: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
-              child: Container(
-                decoration: CustomDecorations.gradientContainer(context: context),
-                child: ListTile(
-                  leading: Icon(item.icon),
-                  title: Text(
-                    item.title,
-                    style: Theme.of(context).textTheme.titleMedium,
+      child: Container(
+        decoration: const BoxDecoration(
+          image: DecorationImage(
+            image: AssetImage('assets/images/nature_background.png'),
+            fit: BoxFit.cover,
+          ),
+        ),
+        child: SafeArea(
+          child: ListView.builder(
+            itemCount: staticDrawerItems.length,
+            itemBuilder: (context, index) {
+              final item = staticDrawerItems[index];
+              return Card(
+                margin: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
+                child: Container(
+                  decoration: CustomDecorations.customGradientContainer(
+                    color1: Theme.of(context).colorScheme.primary,
+                    color2: Theme.of(context).colorScheme.primary,
+                    color3: Theme.of(context).colorScheme.secondary,
+                    alpha1: 255,
+                    alpha2: 255,
+                    alpha3: 255,
+                    stop1: 0.0,
+                    stop2: 0.2,
+                    stop3: 1.0,
+                    context: context,
+                    begin: Alignment.topLeft,
+                    end: Alignment.bottomRight,
                   ),
-                  onTap: () {
-                    Navigator.pop(context);
+                  child: ListTile(
+                    leading: Icon(
+                      item.icon,
+                      color: Theme.of(context).colorScheme.surface,
+                      size: iconSize * 1.5,
+                    ),
+                    title: Text(
+                      item.title,
+                      style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                        color: Theme.of(context).colorScheme.surface,
+                      ),
+                    ),
+                    trailing: Icon(
+                      Icons.chevron_right,
+                      color: Theme.of(context).colorScheme.surface,
+                      size: iconSize * 1.5,
+                    ),
 
-                    final currentRoute = ModalRoute.of(context)?.settings.name;
-                    if (currentRoute == item.route) return;
+                    onTap: () {
+                      Navigator.pop(context);
 
-                    if (item.argument != null) {
-                      Navigator.pushReplacementNamed(
-                        context,
-                        item.route,
-                        arguments: item.argument,
-                      );
-                    } else {
-                      Navigator.pushReplacementNamed(context, item.route);
-                    }
-                  },
+                      final currentRoute =
+                          ModalRoute.of(context)?.settings.name;
+                      if (currentRoute == item.route) return;
+
+                      if (item.argument != null) {
+                        Navigator.pushReplacementNamed(
+                          context,
+                          item.route,
+                          arguments: item.argument,
+                        );
+                      } else {
+                        Navigator.pushReplacementNamed(context, item.route);
+                      }
+                    },
+                  ),
                 ),
-              ),
-            );
-          },
+              );
+            },
+          ),
         ),
       ),
     );

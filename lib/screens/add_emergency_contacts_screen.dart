@@ -4,9 +4,9 @@ import 'package:right_2_stay/models/emergency_contacts_model.dart';
 import 'package:right_2_stay/utilities/custom_error.dart';
 import 'package:right_2_stay/utilities/emergency_contacts_services.dart';
 import 'package:right_2_stay/widgets/contact_success_dialog.dart';
+import 'package:right_2_stay/widgets/custom_app_bar_widget.dart';
 import 'package:right_2_stay/widgets/custom_bottom_nav_bar.dart';
 import 'package:right_2_stay/widgets/custom_drawer_widget.dart';
-import 'package:right_2_stay/widgets/language_toggle_button_widget.dart';
 import 'package:right_2_stay/widgets/phone_number_input_with_country.dart';
 import 'package:right_2_stay/enums/app_screen.dart';
 import 'package:right_2_stay/widgets/document_capture_widget.dart';
@@ -38,19 +38,9 @@ class _ContactsScreenState extends State<AddEmergencyContactsScreen> {
   Widget build(BuildContext context) {
     final localizations = AppLocalizations.of(context)!;
     //final double screenWidth = MediaQuery.of(context).size.width;
-    final double screenHeight = MediaQuery.of(context).size.height;
+    //final double screenHeight = MediaQuery.of(context).size.height;
     return Scaffold(
-      appBar: AppBar(
-        toolbarHeight: screenHeight * 0.10,
-        title: Text(
-          localizations.contacts_title,
-          softWrap: true,
-          textAlign: TextAlign.center,
-          maxLines: null,
-          overflow: TextOverflow.visible,
-        ),
-        actions: const [LanguageToggleButton()],
-      ),
+      appBar: CustomAppBarWidget(title: localizations.contacts_title),
       drawer: const CustomDrawerWidget(),
       body: SafeArea(
         child: SingleChildScrollView(
@@ -64,7 +54,9 @@ class _ContactsScreenState extends State<AddEmergencyContactsScreen> {
                   alignment: Alignment.centerRight,
                   child: ElevatedButton.icon(
                     onPressed: () {
-                      Navigator.of(context).pushReplacementNamed('/viewContacts');
+                      Navigator.of(
+                        context,
+                      ).pushReplacementNamed('/viewContacts');
                     },
                     icon: Icon(
                       Icons.visibility_outlined,
@@ -88,7 +80,7 @@ class _ContactsScreenState extends State<AddEmergencyContactsScreen> {
                   ),
                 ),
                 SizedBox(height: 8),
-        
+
                 // Contact Message
                 Container(
                   padding: EdgeInsets.all(16.0),
@@ -140,7 +132,7 @@ class _ContactsScreenState extends State<AddEmergencyContactsScreen> {
                   style: Theme.of(context).textTheme.titleSmall,
                 ),
                 SizedBox(height: 8),
-        
+
                 // Use the modular DocumentCapture widget
                 DocumentCaptureWidget(
                   onFileSelected: (file) {
@@ -161,7 +153,8 @@ class _ContactsScreenState extends State<AddEmergencyContactsScreen> {
                         builder:
                             (context) => ContactSuccessDialog(
                               title:
-                                  localizations.add_emergency_contact_upload_desc,
+                                  localizations
+                                      .add_emergency_contact_upload_desc,
                               message: localizations.add_emergency_contact_msg,
                             ),
                       );

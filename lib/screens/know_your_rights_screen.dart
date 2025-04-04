@@ -4,9 +4,9 @@ import 'package:right_2_stay/models/data_display_model.dart';
 import 'package:right_2_stay/utilities/custom_decorations.dart';
 import 'package:right_2_stay/utilities/url_launcher_helpers.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import 'package:right_2_stay/widgets/custom_app_bar_widget.dart';
 import 'package:right_2_stay/widgets/custom_bottom_nav_bar.dart';
 import 'package:right_2_stay/widgets/custom_drawer_widget.dart';
-import 'package:right_2_stay/widgets/language_toggle_button_widget.dart';
 import 'package:right_2_stay/widgets/url_view_widget.dart';
 import 'package:right_2_stay/enums/app_screen.dart';
 import 'package:material_symbols_icons/material_symbols_icons.dart';
@@ -25,7 +25,7 @@ class _KnowYourRightsScreenState extends State<KnowYourRightsScreen> {
   Widget build(BuildContext context) {
     final localizations = AppLocalizations.of(context)!;
     final double screenWidth = MediaQuery.of(context).size.width;
-    final double screenHeight = MediaQuery.of(context).size.height;
+    // final double screenHeight = MediaQuery.of(context).size.height;
     // final double buttonSize = screenWidth * 0.30;
     double iconSize = screenWidth * 0.055;
     iconSize = iconSize.clamp(18.0, 26.0);
@@ -106,17 +106,8 @@ class _KnowYourRightsScreenState extends State<KnowYourRightsScreen> {
     ];
 
     return Scaffold(
-      appBar: AppBar(
-        toolbarHeight: screenHeight * 0.10,
-        title: Text(
-          localizations.drawer_know_your_rights,
-          softWrap: true,
-          textAlign: TextAlign.center,
-          maxLines: null,
-          overflow: TextOverflow.visible,
-        ),
-        actions: const [LanguageToggleButton()],
-      ),
+      //localizations.drawer_know_your_rights
+      appBar: CustomAppBarWidget(title: localizations.drawer_know_your_rights),
       drawer: const CustomDrawerWidget(),
       body: SafeArea(
         child: Padding(

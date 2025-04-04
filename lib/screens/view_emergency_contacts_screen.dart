@@ -4,10 +4,10 @@ import 'package:right_2_stay/models/emergency_contacts_model.dart';
 import 'package:right_2_stay/screens/edit_emergency_contacts_screen.dart';
 import 'package:right_2_stay/utilities/custom_decorations.dart';
 import 'package:right_2_stay/utilities/emergency_contacts_services.dart';
+import 'package:right_2_stay/widgets/custom_app_bar_widget.dart';
 import 'package:right_2_stay/widgets/custom_bottom_nav_bar.dart';
 import 'package:right_2_stay/widgets/custom_drawer_widget.dart';
 import 'package:right_2_stay/widgets/delete_emergency_contact_dialog.dart';
-import 'package:right_2_stay/widgets/language_toggle_button_widget.dart';
 import 'package:right_2_stay/enums/app_screen.dart';
 
 class ViewEmergencyContactsScreen extends StatefulWidget {
@@ -39,17 +39,7 @@ class _ViewEmergencyContactsState extends State<ViewEmergencyContactsScreen> {
     final localizations = AppLocalizations.of(context)!;
     final double screenWidth = MediaQuery.of(context).size.width;
     return Scaffold(
-      appBar: AppBar(
-        toolbarHeight: MediaQuery.of(context).size.height * 0.10,
-        title: Text(
-          localizations.view_emergency_contacts_title,
-          softWrap: true,
-          textAlign: TextAlign.center,
-          maxLines: null,
-          overflow: TextOverflow.visible,
-        ),
-        actions: const [LanguageToggleButton()],
-      ),
+      appBar: CustomAppBarWidget(title: localizations.view_emergency_contacts_title),
       drawer: const CustomDrawerWidget(),
       body: SafeArea(
         child: Padding(

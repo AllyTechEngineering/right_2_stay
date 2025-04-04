@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:right_2_stay/utilities/constants.dart';
+import 'package:right_2_stay/widgets/custom_app_bar_widget.dart';
 import 'package:right_2_stay/widgets/custom_bottom_nav_bar.dart';
 import 'package:right_2_stay/widgets/custom_drawer_widget.dart';
 import 'package:right_2_stay/widgets/language_toggle_button_widget.dart';
@@ -25,17 +26,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
     // final double screenWidth = MediaQuery.of(context).size.width;
     return Scaffold(
       backgroundColor: Color(0xffF8FAFC),
-      appBar: AppBar(
-        toolbarHeight: MediaQuery.of(context).size.height * 0.10,
-        title: Text(
-          localizations.settings_title,
-          softWrap: true,
-          textAlign: TextAlign.center,
-          maxLines: null,
-          overflow: TextOverflow.visible,
-        ),
-        actions: const [LanguageToggleButton()],
-      ),
+      appBar: CustomAppBarWidget(title: localizations.label_about_us),
       drawer: const CustomDrawerWidget(),
       body: SafeArea(
         child: ListView(

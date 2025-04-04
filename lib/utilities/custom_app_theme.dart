@@ -43,7 +43,8 @@ class CustomAppTheme {
 
     // AppBar Theme
     appBarTheme: AppBarTheme(
-      backgroundColor: appColorScheme.primary,
+      // backgroundColor: appColorScheme.primary,
+      backgroundColor: Colors.transparent,
       foregroundColor: appColorScheme.onPrimary,
       titleTextStyle: customTextTheme.displaySmall,
       toolbarTextStyle: customTextTheme.titleLarge,

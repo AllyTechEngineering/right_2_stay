@@ -21,6 +21,7 @@ class CardDetailScreen extends StatelessWidget {
     // ignore: unused_local_variable
     final double screenWidth = MediaQuery.of(context).size.width;
     return Scaffold(
+      //appBar: CustomAppBarWidget(title: localizations.contacts_title),
       appBar: AppBar(
         toolbarHeight: MediaQuery.of(context).size.height * 0.10,
         // actions: const [LanguageToggleButton()],

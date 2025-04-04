@@ -4,6 +4,7 @@ import 'package:right_2_stay/utilities/custom_decorations.dart';
 import 'package:right_2_stay/widgets/community_cat_list.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:right_2_stay/widgets/custom_alert_dialog.dart';
+import 'package:right_2_stay/widgets/custom_app_bar_widget.dart';
 import 'package:right_2_stay/widgets/custom_bottom_nav_bar.dart';
 import 'package:right_2_stay/widgets/custom_drawer_widget.dart';
 import 'package:right_2_stay/widgets/language_toggle_button_widget.dart';
@@ -24,23 +25,13 @@ class _CommunitySupportScreenState extends State<CommunitySupportScreen> {
   Widget build(BuildContext context) {
     final localizations = AppLocalizations.of(context)!;
     final double screenWidth = MediaQuery.of(context).size.width;
-    final double screenHeight = MediaQuery.of(context).size.height;
+    // final double screenHeight = MediaQuery.of(context).size.height;
     // final double buttonSize = screenWidth * 0.30;
     double iconSize = screenWidth * 0.055;
     iconSize = iconSize.clamp(18.0, 26.0);
     final List<CategoryModel> category = CommunityCatList.getCategory(context);
     return Scaffold(
-      appBar: AppBar(
-        toolbarHeight: screenHeight * 0.10,
-        title: Text(
-          localizations.community_support_title,
-          softWrap: true,
-          textAlign: TextAlign.center,
-          maxLines: null,
-          overflow: TextOverflow.visible,
-        ),
-        actions: const [LanguageToggleButton()],
-      ),
+      appBar: CustomAppBarWidget(title: localizations.community_support_title),
       drawer: const CustomDrawerWidget(),
       body: SafeArea(
         child: Padding(
@@ -53,7 +44,7 @@ class _CommunitySupportScreenState extends State<CommunitySupportScreen> {
                 margin: const EdgeInsets.all(8.0),
                 child: Container(
                   decoration: CustomDecorations.gradientContainer(
-                    context: context
+                    context: context,
                   ),
                   child: ListTile(
                     leading: Icon(item.icon, size: iconSize * 1.5),

@@ -4,9 +4,9 @@ import 'package:right_2_stay/models/service_provider_contact_info.dart';
 import 'package:right_2_stay/utilities/custom_decorations.dart';
 import 'package:right_2_stay/utilities/database_service.dart';
 import 'package:right_2_stay/utilities/url_launcher_helpers.dart';
+import 'package:right_2_stay/widgets/custom_app_bar_widget.dart';
 import 'package:right_2_stay/widgets/custom_bottom_nav_bar.dart';
 import 'package:right_2_stay/widgets/custom_drawer_widget.dart';
-import 'package:right_2_stay/widgets/language_toggle_button_widget.dart';
 import 'package:right_2_stay/enums/app_screen.dart';
 import 'package:right_2_stay/widgets/provider_card_widget.dart';
 // import 'package:right_2_stay/utilities/app_localizations.dart';
@@ -120,10 +120,7 @@ class _ViewLegalProvidersScreenState extends State<ViewLegalProvidersScreen> {
     iconSize = iconSize.clamp(18.0, 26.0);
     return Scaffold(
       drawer: const CustomDrawerWidget(),
-      appBar: AppBar(
-        title: Text(localizations.drawer_legal_help),
-        actions: const [LanguageToggleButton()],
-      ),
+      appBar: CustomAppBarWidget(title: localizations.drawer_legal_help),
       body: SafeArea(
         child: SingleChildScrollView(
           padding: const EdgeInsets.all(12),

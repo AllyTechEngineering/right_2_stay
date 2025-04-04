@@ -1285,6 +1285,11 @@
         "description": "Etiqueta del número de compilación de la aplicación.",
         "type": "text"
     },
+    "label_about_us": "Sobre nosotros",
+    "@label_about_us": {
+        "description": "Etiqueta para la sección \"Sobre nosotros",
+        "type": "text"
+    },
     "healthcare_rights_url": "https://www.nilc.org/resources/derechos-seguro-y-cuidado-de-salud/",
     "@healthcare_rights_url": {
         "description": "URL de los derechos de atención médica",

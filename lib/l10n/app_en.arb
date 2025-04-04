@@ -1285,6 +1285,11 @@
         "description": "Label for the app build number.",
         "type": "text"
     },
+    "label_about_us": "About Us",
+    "@label_about_us": {
+        "description": "Label for the about us section.",
+        "type": "text"
+    },
     "healthcare_rights_url": "https://www.nilc.org/resources/health-insurance-and-care-rights/",
     "@healthcare_rights_url": {
         "description": "Healthcare rights URL",

@@ -20,10 +20,10 @@ class PrivateSecureCard extends StatelessWidget {
       child: Container(
         width: double.infinity,
         decoration: BoxDecoration(
-          color: Theme.of(context).colorScheme.primary, // Background color
+          color: Theme.of(context).colorScheme.surface, // Background color
           borderRadius: BorderRadius.circular(8.0), // Rounded corners
           border: Border.all(
-            color: Theme.of(context).colorScheme.surface,
+            color: Theme.of(context).colorScheme.onSurface,
             width: 2.0,
           ), // Light border
         ),
@@ -39,15 +39,15 @@ class PrivateSecureCard extends StatelessWidget {
                 Icon(
                   Icons.lock_outline,
                   size: iconSize * 1.5,
-                  color:  Theme.of(context).colorScheme.surface,
+                  color:  Theme.of(context).colorScheme.onPrimaryFixedVariant,
                 ),
-                Icon(Icons.lock, size: iconSize, color:  Theme.of(context).colorScheme.onTertiary),
+                Icon(Icons.lock, size: iconSize, color:  Theme.of(context).colorScheme.onSurface),
                 SizedBox(width: sizedBoxWidth), // Space between icons
                 Flexible(
                   child: Text(
                     localizations.private_secure_content_1,
                     style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                      color: Theme.of(context).colorScheme.surface,
+                      color: Theme.of(context).colorScheme.onSurface,
                     ),
                     softWrap: true, // Ensures text wraps properly
                     maxLines: 3, // Limit to 2 lines
@@ -64,7 +64,7 @@ class PrivateSecureCard extends StatelessWidget {
               //\u2023 No personal info required—completely anonymous.\n\u2023 No tracking, no data collection—your safety comes first.\n\u2023 No government ties—MyRightToStay is completely independent.
               localizations.private_secure_content_2,
               style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                color: Theme.of(context).colorScheme.surface,
+                color: Theme.of(context).colorScheme.onSurface,
               ),
               softWrap: true, // Ensures text wraps properly
             ),
@@ -79,9 +79,9 @@ class PrivateSecureCard extends StatelessWidget {
                   localizations.private_secure_content_3,
                   style: Theme.of(context).textTheme.titleSmall?.copyWith(
                     decoration: TextDecoration.underline,
-                    decorationColor: Theme.of(context).colorScheme.surface,
+                    decorationColor: Theme.of(context).colorScheme.onSurface,
                     decorationThickness: 5.0,
-                    color: Theme.of(context).colorScheme.surface,
+                    color: Theme.of(context).colorScheme.onSurface,
                   ),
                 ),
               ),
