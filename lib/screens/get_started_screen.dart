@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:image_gallery_saver/image_gallery_saver.dart';
 import 'package:permission_handler/permission_handler.dart';
+import 'package:right_2_stay/utilities/constants.dart';
 import 'package:right_2_stay/utilities/url_launcher_helpers.dart';
 import 'package:right_2_stay/widgets/custom_app_bar_widget.dart';
 import 'package:right_2_stay/widgets/custom_drawer_widget.dart';
@@ -98,14 +99,17 @@ class _GetStartedScreenState extends State<GetStartedScreen> {
   Widget build(BuildContext context) {
     final localizations = AppLocalizations.of(context)!;
     final double screenWidth = MediaQuery.of(context).size.width;
-    // final double screenHeight = MediaQuery.of(context).size.height;
+    final double screenHeight = MediaQuery.of(context).size.height;
     // final double buttonSize = screenWidth * 0.30;
     double iconSize = screenWidth * 0.055;
     iconSize = iconSize.clamp(18.0, 26.0);
     final options = _buildOptions(localizations);
-
+    final double getToolBarHeight = screenHeight * Constants.kToolbarHeight;
     return Scaffold(
-      appBar: CustomAppBarWidget(title: localizations.call_to_action_content_1),
+      appBar: CustomAppBarWidget(
+        title: localizations.call_to_action_content_1,
+        getToolBarHeight: getToolBarHeight,
+      ),
       drawer: const CustomDrawerWidget(),
       body: Container(
         decoration: const BoxDecoration(

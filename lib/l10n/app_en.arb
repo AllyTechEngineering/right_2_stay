@@ -680,7 +680,7 @@
     "@kyr_work_barrier_content": {
         "description": "Content explaining barriers to accessing legal rights"
     },
-    "my_right_to_stay_title": "MyRightToStay",
+    "my_right_to_stay_title": "My Right\nTo Stay",
     "@my_right_to_stay_title": {
         "description": "My Right to Stay title"
     },
@@ -860,7 +860,7 @@
     "@add_emergency_contact_phone": {
         "description": "Label for the contact phone field"
     },
-    "add_emergency_contact_email": "Email Address",
+    "add_emergency_contact_email": "Email Address (Optional)",
     "@add_emergency_contact_email": {
         "description": "Label for the contact email field"
     },
@@ -868,9 +868,9 @@
     "@add_emergency_contact_consulate_title": {
         "description": "Label for the contact consulate_title field"
     },
-    "add_emergency_contact_consulate_country": "Country",
+    "add_emergency_contact_consulate_country": "Phone Country Code",
     "@add_emergency_contact_consulate_country": {
-        "description": "Label for the contact consulate_country field"
+        "description": "Label for the phone country code field"
     },
     "add_emergency_contact_message_title": "Emergency Message",
     "@add_emergency_contact_message_title": {
@@ -1570,5 +1570,25 @@
     "error_email_invalid": "We apologize, this email address is invalid.",
     "@error_email_invalid": {
         "description": "Error message for invalid email address"
+    },
+    "send_emergency_message_tap": "Tap to create your text message.",
+    "@send_emergency_message_tap": {
+        "description": "Label for the send emergency message button"
+    },
+    "send_emergency_message_sent": "Your emergency message has been sent!",
+    "@send_emergency_message_sent": {
+        "description": "Label for the emergency message sent confirmation"
+    },
+    "send_emergency_message_error": "Error sending emergency message. Please try again.",
+    "@send_emergency_message_error": {
+        "description": "Error message for sending emergency message"
+    },
+    "send_emergency_message_title": "Send Emergency Messages",
+    "@send_emergency_message_title": {
+        "description": "Title for the emergency message screen"
+    },
+    "send_emergency_message_subtitle": "On iPhones, Apple requires you to send each emergency message individually—so you'll need to tap send for each contact.",
+    "@send_emergency_message_subtitle": {
+        "description": "Subtitle for the emergency message screen"
     }
 }

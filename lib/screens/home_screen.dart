@@ -1,5 +1,6 @@
 import 'package:auto_size_text/auto_size_text.dart';
 import 'package:flutter/material.dart';
+import 'package:right_2_stay/utilities/constants.dart';
 import 'package:right_2_stay/utilities/custom_decorations.dart';
 import 'package:right_2_stay/utilities/emergency_contact_dialog.dart';
 import 'package:right_2_stay/utilities/emergency_contacts_services.dart';
@@ -29,12 +30,17 @@ class _HomeScreenState extends State<HomeScreen> {
   Widget build(BuildContext context) {
     final localizations = AppLocalizations.of(context)!;
     final double screenWidth = MediaQuery.of(context).size.width;
-    // final double screenHeight = MediaQuery.of(context).size.height;
+    final double screenHeight = MediaQuery.of(context).size.height;
     final double buttonSize = screenWidth * 0.30;
     double iconSize = screenWidth * 0.055;
     iconSize = iconSize.clamp(18.0, 26.0);
+    final double getToolBarHeight = screenHeight * Constants.kToolbarHeight;
     return Scaffold(
-      appBar: CustomAppBarWidget(title: localizations.my_right_to_stay_title),
+      
+      appBar: CustomAppBarWidget(
+        title: localizations.my_right_to_stay_title,
+        getToolBarHeight: getToolBarHeight,
+      ),
       drawer: const CustomDrawerWidget(),
       body: SafeArea(
         child: SingleChildScrollView(
@@ -100,7 +106,8 @@ class MainContainerWidget extends StatelessWidget {
     return Container(
       width: double.infinity,
       padding: EdgeInsets.all(4.0),
-      decoration: CustomDecorations.customGradientContainer(context: context, 
+      decoration: CustomDecorations.customGradientContainer(
+        context: context,
         color1: Theme.of(context).colorScheme.primary,
         color2: Theme.of(context).colorScheme.secondary,
         color3: Theme.of(context).colorScheme.primary,

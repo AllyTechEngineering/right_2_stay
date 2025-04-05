@@ -41,19 +41,19 @@ extension AppScreenExtension on AppScreen {
   IconData get icon {
     switch (this) {
       case AppScreen.home:
-        return Icons.home;
+        return Icons.home_outlined;
       case AppScreen.addContacts:
-        return Icons.group_add;
+        return Icons.group_add_outlined;
       case AppScreen.rights:
         return Icons.shield_outlined;
       case AppScreen.legal:
-        return Icons.balance;
+        return Icons.balance_outlined;
       case AppScreen.healthcare:
         return Icons.favorite_border_outlined;
       case AppScreen.consulate:
-        return Icons.public;
+        return Icons.public_outlined;
       case AppScreen.community:
-        return Icons.people;
+        return Icons.people_outline;
       default:
         return Icons.circle;
     }

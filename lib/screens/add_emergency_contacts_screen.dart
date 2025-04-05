@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:right_2_stay/models/emergency_contacts_model.dart';
+import 'package:right_2_stay/utilities/constants.dart';
 import 'package:right_2_stay/utilities/custom_error.dart';
 import 'package:right_2_stay/utilities/emergency_contacts_services.dart';
 import 'package:right_2_stay/widgets/contact_success_dialog.dart';
@@ -42,8 +43,13 @@ class _ContactsScreenState extends State<AddEmergencyContactsScreen> {
     // final double buttonSize = screenWidth * 0.30;
     double iconSize = screenWidth * 0.055;
     iconSize = iconSize.clamp(18.0, 26.0);
+    final double getToolBarHeight = screenHeight * Constants.kToolbarHeight;
     return Scaffold(
-      appBar: CustomAppBarWidget(title: localizations.contacts_title),
+      backgroundColor: Theme.of(context).colorScheme.onTertiaryFixed,
+      appBar: CustomAppBarWidget(
+        title: localizations.contacts_title,
+        getToolBarHeight: getToolBarHeight,
+      ),
       drawer: const CustomDrawerWidget(),
       body: SafeArea(
         child: SingleChildScrollView(

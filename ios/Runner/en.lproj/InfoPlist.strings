@@ -1,0 +1,9 @@
+"NSPhotoLibraryUsageDescription" = "This app needs access to save your captured document images.";
+"NSPhotoLibraryAddUsageDescription" = "This app needs access to your photo library to save the Know Your Rights card.";
+"NSCameraUsageDescription" = "This app needs camera access to take your document photos.";
+"NSAppleMusicUsageDescription" = "This app does not use Apple Music, but includes libraries that may reference it.";
+"NSMicrophoneUsageDescription" = "This app does not use the microphone, but includes libraries that may reference it.";
+"NSLocationWhenInUseUsageDescription" = "This app does not use location services, but includes libraries that may reference them.";
+"NSContactsUsageDescription" = "This app does not use contacts, but includes libraries that may reference them.";
+"NSCalendarsUsageDescription" = "This app does not use your calendar, but includes libraries that may reference it.";
+"NSBluetoothAlwaysUsageDescription" = "This app does not use Bluetooth, but includes libraries that may reference it.";

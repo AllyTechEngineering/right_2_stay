@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:right_2_stay/models/data_display_model.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import 'package:right_2_stay/utilities/constants.dart';
 import 'package:right_2_stay/widgets/custom_app_bar_widget.dart';
 import 'package:right_2_stay/widgets/custom_bottom_nav_bar.dart';
 import 'package:right_2_stay/widgets/custom_drawer_widget.dart';
@@ -22,11 +23,11 @@ class _KnowYourRightsScreenState extends State<KnowYourRightsScreen> {
   Widget build(BuildContext context) {
     final localizations = AppLocalizations.of(context)!;
     final double screenWidth = MediaQuery.of(context).size.width;
-    // final double screenHeight = MediaQuery.of(context).size.height;
+    final double screenHeight = MediaQuery.of(context).size.height;
     // final double buttonSize = screenWidth * 0.30;
     double iconSize = screenWidth * 0.055;
     iconSize = iconSize.clamp(18.0, 26.0);
-
+    final double getToolBarHeight = screenHeight * Constants.kToolbarHeight;
     final List<DataDisplayModel> rights = [
       DataDisplayModel(
         title: localizations.disclaimer_title,
@@ -103,8 +104,11 @@ class _KnowYourRightsScreenState extends State<KnowYourRightsScreen> {
     ];
 
     return Scaffold(
-      //localizations.drawer_know_your_rights
-      appBar: CustomAppBarWidget(title: localizations.drawer_know_your_rights),
+     backgroundColor: Theme.of(context).colorScheme.onTertiaryFixed,
+      appBar: CustomAppBarWidget(
+        title: localizations.drawer_know_your_rights,
+        getToolBarHeight: getToolBarHeight,
+      ),
       drawer: const CustomDrawerWidget(),
       body: SafeArea(
         child: Padding(

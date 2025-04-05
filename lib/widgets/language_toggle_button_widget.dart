@@ -18,9 +18,7 @@ class LanguageToggleButton extends StatelessWidget {
           },
           child: Text(
             buttonText,
-            style: Theme.of(context).textTheme.titleMedium?.copyWith(
-              color: Theme.of(context).colorScheme.surface,
-            ),
+            style: Theme.of(context).textTheme.titleSmall,
           ),
         );
       },

@@ -89,6 +89,7 @@ class _EditEmergencyContactScreenState
     final localizations = AppLocalizations.of(context)!;
     //final double screenWidth = MediaQuery.of(context).size.width;
     return Scaffold(
+      backgroundColor: Theme.of(context).colorScheme.onTertiaryFixed,
       appBar: AppBar(
         toolbarHeight: MediaQuery.of(context).size.height * 0.10,
         title: Text(
@@ -158,7 +159,8 @@ class _EditEmergencyContactScreenState
                     Navigator.pop(context);
                   },
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: Colors.blue,
+                    backgroundColor:
+                        Theme.of(context).colorScheme.onPrimaryFixedVariant,
                     padding: EdgeInsets.all(8.0),
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(8.0),
@@ -167,7 +169,10 @@ class _EditEmergencyContactScreenState
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      Icon(Icons.cancel, color: Colors.white),
+                      Icon(
+                        Icons.cancel,
+                        color: Theme.of(context).colorScheme.surface,
+                      ),
                       SizedBox(width: 5),
                       Center(
                         child: Text(
@@ -175,7 +180,9 @@ class _EditEmergencyContactScreenState
                           localizations.edit_emergency_contact_cancel,
                           style: Theme.of(
                             context,
-                          ).textTheme.titleMedium?.copyWith(color: Colors.white),
+                          ).textTheme.titleMedium?.copyWith(
+                            color: Theme.of(context).colorScheme.surface,
+                          ),
                           softWrap: true,
                           maxLines: 2,
                           textAlign: TextAlign.center,
@@ -189,7 +196,7 @@ class _EditEmergencyContactScreenState
                   onPressed: () async {
                     await _saveChanges();
                     if (!mounted) return;
-        
+
                     await showDialog<ContactSuccessDialog>(
                       context: context,
                       builder:
@@ -198,17 +205,19 @@ class _EditEmergencyContactScreenState
                                 localizations
                                     .edit_emergency_contact_success_title,
                             message:
-                                localizations.edit_emergency_contact_success_msg,
+                                localizations
+                                    .edit_emergency_contact_success_msg,
                           ),
                     );
-        
+
                     // After user dismisses dialog, navigate back to view screen
                     if (mounted) {
                       Navigator.pop(context);
                     }
                   },
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: Colors.blue,
+                    backgroundColor:
+                        Theme.of(context).colorScheme.onPrimaryFixedVariant,
                     padding: EdgeInsets.all(8.0),
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(8.0),
@@ -217,14 +226,19 @@ class _EditEmergencyContactScreenState
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      Icon(Icons.check, color: Colors.white),
+                      Icon(
+                        Icons.check,
+                        color: Theme.of(context).colorScheme.surface,
+                      ),
                       SizedBox(width: 10),
                       Text(
                         // Save Changes
                         localizations.edit_emergency_contact_add,
                         style: Theme.of(
                           context,
-                        ).textTheme.titleMedium?.copyWith(color: Colors.white),
+                        ).textTheme.titleMedium?.copyWith(
+                          color: Theme.of(context).colorScheme.surface,
+                        ),
                         softWrap: true,
                         maxLines: 2,
                         textAlign: TextAlign.center,

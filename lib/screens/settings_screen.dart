@@ -23,9 +23,14 @@ class _SettingsScreenState extends State<SettingsScreen> {
   Widget build(BuildContext context) {
     final localizations = AppLocalizations.of(context)!;
     // final double screenWidth = MediaQuery.of(context).size.width;
+    final double screenHeight = MediaQuery.of(context).size.height;
+    final double getToolBarHeight = screenHeight * Constants.kToolbarHeight;
     return Scaffold(
-      backgroundColor: Color(0xffF8FAFC),
-      appBar: CustomAppBarWidget(title: localizations.label_about_us),
+      backgroundColor: Theme.of(context).colorScheme.onTertiaryFixed,
+      appBar: CustomAppBarWidget(
+        title: localizations.label_about_us,
+        getToolBarHeight: getToolBarHeight,
+      ),
       drawer: const CustomDrawerWidget(),
       body: SafeArea(
         child: ListView(

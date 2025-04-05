@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:right_2_stay/models/category_model.dart';
+import 'package:right_2_stay/utilities/constants.dart';
 import 'package:right_2_stay/utilities/custom_decorations.dart';
 import 'package:right_2_stay/widgets/custom_app_bar_widget.dart';
 import 'package:right_2_stay/widgets/healthcare_cat_list.dart';
@@ -24,13 +25,18 @@ class _HealthCareScreenState extends State<HealthCareScreen> {
   Widget build(BuildContext context) {
     final localizations = AppLocalizations.of(context)!;
     final double screenWidth = MediaQuery.of(context).size.width;
-    // final double screenHeight = MediaQuery.of(context).size.height;
+    final double screenHeight = MediaQuery.of(context).size.height;
     // final double buttonSize = screenWidth * 0.30;
     double iconSize = screenWidth * 0.055;
     iconSize = iconSize.clamp(18.0, 26.0);
+    final double getToolBarHeight = screenHeight * Constants.kToolbarHeight;
     final List<CategoryModel> category = HealthcareCatList.getCategory(context);
     return Scaffold(
-      appBar: CustomAppBarWidget(title: localizations.healthcare_title),
+      backgroundColor: Theme.of(context).colorScheme.onTertiaryFixed,
+      appBar: CustomAppBarWidget(
+        title: localizations.healthcare_title,
+        getToolBarHeight: getToolBarHeight,
+      ),
 
       drawer: const CustomDrawerWidget(),
       body: SafeArea(

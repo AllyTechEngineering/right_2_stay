@@ -48,6 +48,7 @@ class CustomAppTheme {
       foregroundColor: appColorScheme.onPrimary,
       titleTextStyle: customTextTheme.displaySmall,
       toolbarTextStyle: customTextTheme.titleLarge,
+      
       // actionsIconTheme: IconThemeData(
       //   size: Constants.kActionsIconThemeIconSize,
       //   color: appColorScheme.onPrimary,
@@ -58,8 +59,9 @@ class CustomAppTheme {
         fill: 1.0,
         color: appColorScheme.onPrimary,
       ),
-      elevation: 4,
+      elevation: 0,
       centerTitle: true,
+      surfaceTintColor: Colors.transparent,
       shadowColor: Colors.black,
     ),
 
@@ -126,7 +128,7 @@ class CustomAppTheme {
       style: ButtonStyle(
         // foregroundColor: WidgetStateProperty.all<Color>(Colors.white),
         iconSize: WidgetStateProperty.all<double>(30.0),
-        iconColor: WidgetStateProperty.all<Color>(appColorScheme.onPrimary),
+        iconColor: WidgetStateProperty.all<Color>(appColorScheme.onSurface),
         elevation: WidgetStateProperty.all<double>(16.0),
       ),
     ),
@@ -257,7 +259,7 @@ class CustomAppTheme {
     displaySmall: GoogleFonts.openSans(
       fontWeight: FontWeight.bold,
       fontSize: 22.0,
-      color: appColorScheme.surface,
+      color: appColorScheme.onSurface,
       wordSpacing: 0.0,
       height: 1.2,
     ),

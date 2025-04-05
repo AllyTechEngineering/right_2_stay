@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:right_2_stay/models/emergency_contacts_model.dart';
 import 'package:right_2_stay/screens/edit_emergency_contacts_screen.dart';
-import 'package:right_2_stay/utilities/custom_decorations.dart';
+import 'package:right_2_stay/utilities/constants.dart';
 import 'package:right_2_stay/utilities/emergency_contacts_services.dart';
 import 'package:right_2_stay/widgets/custom_app_bar_widget.dart';
 import 'package:right_2_stay/widgets/custom_bottom_nav_bar.dart';
@@ -38,8 +38,16 @@ class _ViewEmergencyContactsState extends State<ViewEmergencyContactsScreen> {
   Widget build(BuildContext context) {
     final localizations = AppLocalizations.of(context)!;
     final double screenWidth = MediaQuery.of(context).size.width;
+    final double screenHeight = MediaQuery.of(context).size.height;
+    double iconSize = screenWidth * 0.055;
+    iconSize = iconSize.clamp(18.0, 26.0);
+    final double getToolBarHeight = screenHeight * Constants.kToolbarHeight;
     return Scaffold(
-      appBar: CustomAppBarWidget(title: localizations.view_emergency_contacts_title),
+      backgroundColor: Theme.of(context).colorScheme.onTertiaryFixed,
+      appBar: CustomAppBarWidget(
+        title: localizations.view_emergency_contacts_title,
+        getToolBarHeight: getToolBarHeight,
+      ),
       drawer: const CustomDrawerWidget(),
       body: SafeArea(
         child: Padding(
@@ -62,24 +70,24 @@ class _ViewEmergencyContactsState extends State<ViewEmergencyContactsScreen> {
                           style: Theme.of(context).textTheme.titleSmall,
                           softWrap: true,
                           textAlign: TextAlign.left,
-                          maxLines: 4,
+                          maxLines: null,
                         ),
                       ),
                     ),
                     ElevatedButton.icon(
-                      icon: const Icon(
+                      icon: Icon(
                         Icons.arrow_back,
-                        color: Colors.white,
-                        size: 20,
+                        color: Theme.of(context).colorScheme.surface,
+                        size: iconSize * 1.5,
                       ),
                       label: Text(
                         //Add New Contact
                         localizations.view_emergency_contacts_add,
-                        style: Theme.of(
-                          context,
-                        ).textTheme.titleSmall?.copyWith(color: Colors.white),
+                        style: Theme.of(context).textTheme.titleSmall?.copyWith(
+                          color: Theme.of(context).colorScheme.surface,
+                        ),
                         softWrap: true,
-                        maxLines: 3,
+                        maxLines: null,
                         textAlign: TextAlign.center,
                       ),
                       onPressed: () {
@@ -87,7 +95,8 @@ class _ViewEmergencyContactsState extends State<ViewEmergencyContactsScreen> {
                       },
                       style: ElevatedButton.styleFrom(
                         maximumSize: Size(screenWidth * 0.4, 75),
-                        backgroundColor: Color(0xFF3B7DD8),
+                        backgroundColor:
+                            Theme.of(context).colorScheme.onPrimaryFixedVariant,
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(8.0),
                         ),
@@ -98,7 +107,7 @@ class _ViewEmergencyContactsState extends State<ViewEmergencyContactsScreen> {
                 ),
               ),
               const SizedBox(height: 16),
-        
+
               // Contact List
               Expanded(
                 child: FutureBuilder<List<EmergencyContactsModel>>(
@@ -130,9 +139,8 @@ class _ViewEmergencyContactsState extends State<ViewEmergencyContactsScreen> {
                             margin: const EdgeInsets.symmetric(vertical: 8.0),
                             elevation: 2,
                             child: Container(
-                              decoration: CustomDecorations.gradientContainer(
-                                context: context,
-                              ),
+                              color:
+                                  Theme.of(context).colorScheme.tertiaryFixed,
                               child: Padding(
                                 padding: const EdgeInsets.all(12.0),
                                 child: Row(
@@ -181,15 +189,18 @@ class _ViewEmergencyContactsState extends State<ViewEmergencyContactsScreen> {
                                         ],
                                       ),
                                     ),
-        
+
                                     // Action buttons
                                     Column(
                                       mainAxisSize: MainAxisSize.min,
                                       children: [
                                         IconButton(
-                                          icon: const Icon(
+                                          icon: Icon(
                                             Icons.edit,
-                                            color: Colors.blue,
+                                            color:
+                                                Theme.of(context)
+                                                    .colorScheme
+                                                    .onPrimaryFixedVariant,
                                           ),
                                           onPressed: () {
                                             Navigator.push(
@@ -198,20 +209,24 @@ class _ViewEmergencyContactsState extends State<ViewEmergencyContactsScreen> {
                                                 EditEmergencyContactsScreen
                                               >(
                                                 builder:
-                                                    (context) =>
-                                                        EditEmergencyContactsScreen(
-                                                          contact: contact,
-                                                          onContactUpdated:
-                                                              _refreshContactList,
-                                                        ),
+                                                    (
+                                                      context,
+                                                    ) => EditEmergencyContactsScreen(
+                                                      contact: contact,
+                                                      onContactUpdated:
+                                                          _refreshContactList,
+                                                    ),
                                               ),
                                             );
                                           },
                                         ),
                                         IconButton(
-                                          icon: const Icon(
+                                          icon: Icon(
                                             Icons.delete,
-                                            color: Colors.red,
+                                            color:
+                                                Theme.of(
+                                                  context,
+                                                ).colorScheme.onError,
                                           ),
                                           onPressed: () {
                                             showDialog<

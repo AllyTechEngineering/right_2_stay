@@ -15,17 +15,23 @@ class DeleteEmergencyContactDialog extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final localizations = AppLocalizations.of(context)!;
-   // final double screenWidth = MediaQuery.of(context).size.width;
+    // final double screenWidth = MediaQuery.of(context).size.width;
     return AlertDialog(
       title: Text(
         localizations.label_delete_contact,
         style: Theme.of(context).textTheme.titleMedium,
         textAlign: TextAlign.center,
+        maxLines: null,
+        overflow: TextOverflow.visible,
+        softWrap: true,
       ),
       content: Text(
         localizations.label_delete_contact_message,
         style: Theme.of(context).textTheme.labelMedium,
         textAlign: TextAlign.center,
+        maxLines: null,
+        overflow: TextOverflow.visible,
+        softWrap: true,
       ),
       actionsAlignment: MainAxisAlignment.center,
       actionsPadding: const EdgeInsets.only(bottom: 16.0),
@@ -37,7 +43,7 @@ class DeleteEmergencyContactDialog extends StatelessWidget {
             padding: const EdgeInsets.all(8.0),
             child: ElevatedButton(
               style: ElevatedButton.styleFrom(
-                backgroundColor: Color(0xFFD32F2F),
+                backgroundColor: Theme.of(context).colorScheme.onError,
                 padding: EdgeInsets.all(8.0),
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(8.0),
@@ -50,9 +56,13 @@ class DeleteEmergencyContactDialog extends StatelessWidget {
               },
               child: Text(
                 localizations.label_delete,
-                style: Theme.of(
-                  context,
-                ).textTheme.titleMedium?.copyWith(color: Colors.white),
+                style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                  color: Theme.of(context).colorScheme.surface,
+                ),
+                textAlign: TextAlign.center,
+                maxLines: null,
+                overflow: TextOverflow.visible,
+                softWrap: true,
               ),
             ),
           ),
@@ -65,7 +75,7 @@ class DeleteEmergencyContactDialog extends StatelessWidget {
             padding: const EdgeInsets.all(8.0),
             child: ElevatedButton(
               style: ElevatedButton.styleFrom(
-                backgroundColor: Color(0xFFFFF8F0),
+                backgroundColor: Theme.of(context).colorScheme.onPrimaryFixedVariant,
                 padding: EdgeInsets.all(8.0),
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(8.0),
@@ -76,7 +86,13 @@ class DeleteEmergencyContactDialog extends StatelessWidget {
               },
               child: Text(
                 localizations.label_cancel,
-                style: Theme.of(context).textTheme.titleMedium,
+                style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                  color: Theme.of(context).colorScheme.surface,
+                ),
+                textAlign: TextAlign.center,
+                maxLines: null,
+                overflow: TextOverflow.visible,
+                softWrap: true,
               ),
             ),
           ),

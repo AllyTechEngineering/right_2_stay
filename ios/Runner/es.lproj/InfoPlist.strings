@@ -1,0 +1,9 @@
+"NSPhotoLibraryUsageDescription" = "Esta aplicación necesita acceso para guardar las imágenes capturadas de sus documentos.";
+"NSPhotoLibraryAddUsageDescription" = "Esta aplicación necesita acceso a su galería para guardar la tarjeta de 'Conozca Sus Derechos'.";
+"NSCameraUsageDescription" = "Esta aplicación necesita acceso a la cámara para tomar fotos de sus documentos.";
+"NSAppleMusicUsageDescription" = "Esta aplicación no usa Apple Music, pero incluye bibliotecas que pueden hacer referencia a él.";
+"NSMicrophoneUsageDescription" = "Esta aplicación no usa el micrófono, pero incluye bibliotecas que pueden hacer referencia a él.";
+"NSLocationWhenInUseUsageDescription" = "Esta aplicación no usa servicios de ubicación, pero incluye bibliotecas que pueden hacer referencia a ellos.";
+"NSContactsUsageDescription" = "Esta aplicación no usa contactos, pero incluye bibliotecas que pueden hacer referencia a ellos.";
+"NSCalendarsUsageDescription" = "Esta aplicación no usa su calendario, pero incluye bibliotecas que pueden hacer referencia a él.";
+"NSBluetoothAlwaysUsageDescription" = "Esta aplicación no usa Bluetooth, pero incluye bibliotecas que pueden hacer referencia a él.";

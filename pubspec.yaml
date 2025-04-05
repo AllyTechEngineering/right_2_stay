@@ -94,6 +94,7 @@ flutter:
     - assets/images/taco.png
     - assets/images/nature_background.png
     - assets/images/dark_sky_background.png
+    - assets/images/blue_sky_background_app_bar.png
 
 
   # The following line ensures that the Material Icons font is

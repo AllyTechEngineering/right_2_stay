@@ -45,24 +45,28 @@
 			<string>UIInterfaceOrientationPortrait</string>
 			<string>UIInterfaceOrientationPortraitUpsideDown</string>
 		</array>
+		<key>CFBundleLocalizations</key>
+		<array>
+			<string>en</string>
+			<string>es</string>
+		</array>
 		<key>NSPhotoLibraryUsageDescription</key>
-		<string>This app needs access to save captured document images.</string>
+		<string>$(NSPhotoLibraryUsageDescription)</string>
 		<key>NSPhotoLibraryAddUsageDescription</key>
-		<string>This app needs access to your photo library to save the Know Your Rights card.</string>
+		<string>$(NSPhotoLibraryAddUsageDescription)</string>
 		<key>NSCameraUsageDescription</key>
-		<string>This app needs camera access to take document photos.</string>
+		<string>$(NSCameraUsageDescription)</string>
 		<key>NSAppleMusicUsageDescription</key>
-		<string>This app does not use Apple Music, but includes libraries that may reference it.</string>
+		<string>$(NSAppleMusicUsageDescription)</string>
 		<key>NSMicrophoneUsageDescription</key>
-		<string>This app does not use the microphone, but includes libraries that may reference it.</string>
+		<string>$(NSMicrophoneUsageDescription)</string>
 		<key>NSLocationWhenInUseUsageDescription</key>
-		<string>This app does not use location services, but includes libraries that may reference
-			them.</string>
+		<string>$(NSLocationWhenInUseUsageDescription)</string>
 		<key>NSContactsUsageDescription</key>
-		<string>This app does not use contacts, but includes libraries that may reference them.</string>
+		<string>$(NSContactsUsageDescription)</string>
 		<key>NSCalendarsUsageDescription</key>
-		<string>This app does not use your calendar, but includes libraries that may reference it.</string>
+		<string>$(NSCalendarsUsageDescription)</string>
 		<key>NSBluetoothAlwaysUsageDescription</key>
-		<string>This app does not use Bluetooth, but includes libraries that may reference it.</string>
+		<string>$(NSBluetoothAlwaysUsageDescription)</string>
 	</dict>
 </plist>

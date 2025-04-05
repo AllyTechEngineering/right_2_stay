@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:right_2_stay/models/service_provider_contact_info.dart';
+import 'package:right_2_stay/utilities/constants.dart';
 import 'package:right_2_stay/utilities/custom_decorations.dart';
 import 'package:right_2_stay/utilities/database_service.dart';
 import 'package:right_2_stay/utilities/url_launcher_helpers.dart';
@@ -118,9 +119,14 @@ class _ViewLegalProvidersScreenState extends State<ViewLegalProvidersScreen> {
     final sizedBoxHeight = screenHeight * 0.01;
     double iconSize = screenWidth * 0.055;
     iconSize = iconSize.clamp(18.0, 26.0);
+    final double getToolBarHeight = screenHeight * Constants.kToolbarHeight;
     return Scaffold(
+      backgroundColor: Theme.of(context).colorScheme.onTertiaryFixed,
       drawer: const CustomDrawerWidget(),
-      appBar: CustomAppBarWidget(title: localizations.drawer_legal_help),
+      appBar: CustomAppBarWidget(
+        title: localizations.drawer_legal_help,
+        getToolBarHeight: getToolBarHeight,
+      ),
       body: SafeArea(
         child: SingleChildScrollView(
           padding: const EdgeInsets.all(12),
@@ -129,8 +135,19 @@ class _ViewLegalProvidersScreenState extends State<ViewLegalProvidersScreen> {
               // Header
               Card(
                 child: Container(
-                  decoration: CustomDecorations.gradientContainer(
+                  decoration: CustomDecorations.customGradientContainer(
+                    color1: Theme.of(context).colorScheme.onPrimaryFixed,
+                    color2: Theme.of(context).colorScheme.onSecondaryContainer,
+                    color3: Theme.of(context).colorScheme.onPrimaryFixed,
+                    alpha1: 255,
+                    alpha2: 255,
+                    alpha3: 255,
+                    stop1: 0.0,
+                    stop2: 0.5,
+                    stop3: 1.0,
                     context: context,
+                    begin: Alignment.topLeft,
+                    end: Alignment.bottomRight,
                   ),
                   padding: const EdgeInsets.all(16),
                   child: Column(
