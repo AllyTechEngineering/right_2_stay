@@ -1250,6 +1250,10 @@
     "@service_providers_away": {
         "description": "Text to show distance from user to provider"
     },
+    "service_providers_state_none": "No state selected",
+    "@service_providers_state_none": {
+        "description": "Label for the no state"
+    },
     "about_us_description": "We create educational apps to empower learning and growth. Our goal is to make knowledge accessible, intuitive, and engaging for diverse communities. With a focus on real-world impact, we build tools that support lifelong learning and positive change.",
     "@about_us_description": {
         "description": "A short paragraph describing the mission and purpose of the company, shown in the About Us section.",

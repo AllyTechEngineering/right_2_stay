@@ -1250,6 +1250,10 @@
     "@service_providers_away": {
         "description": "Texto que indica qué tan lejos está el proveedor"
     },
+    "service_providers_state_none": "Ningún estado seleccionado",
+    "@service_providers_state_none": {
+        "description": "Label for the no state"
+    },
     "about_us_description": "Creamos aplicaciones educativas para impulsar el aprendizaje y el crecimiento. Nuestro objetivo es hacer que el conocimiento sea accesible, intuitivo y atractivo para comunidades diversas. Nos enfocamos en crear herramientas que apoyen el aprendizaje continuo y el cambio positivo.",
     "@about_us_description": {
         "description": "Párrafo breve que describe la misión y el propósito de la empresa, mostrado en la sección Sobre Nosotros.",

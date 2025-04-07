@@ -4,6 +4,7 @@ import 'package:right_2_stay/models/srv_prov_contact_info_model.dart';
 import 'package:right_2_stay/utilities/constants.dart';
 import 'package:right_2_stay/utilities/custom_decorations.dart';
 import 'package:right_2_stay/utilities/database_service.dart';
+import 'package:right_2_stay/utilities/state_dropdown_helper.dart';
 import 'package:right_2_stay/utilities/url_launcher_helpers.dart';
 import 'package:right_2_stay/widgets/custom_app_bar_widget.dart';
 import 'package:right_2_stay/widgets/custom_bottom_nav_bar.dart';
@@ -29,6 +30,7 @@ class _ViewLegalProvidersScreenState extends State<ViewLegalProvidersScreen> {
   String? _radiusErrorText;
   String? _selectedRadius = '25 miles';
   String _sortBy = 'distance';
+  String? _selectedState;
 
   Future<List<SrvProvContactInfoModel>> _loadProviders() async {
     final zip = _zipController.text.trim();
@@ -196,8 +198,16 @@ class _ViewLegalProvidersScreenState extends State<ViewLegalProvidersScreen> {
                               localizations.service_providers_state_optional,
                           border: const OutlineInputBorder(),
                         ),
-                        items: _buildStateDropdownItems(),
-                        onChanged: (value) {},
+                        value: _selectedState,
+                        items:
+                            StateDropdownHelper.buildLocalizedStateDropdownItems(
+                              context,
+                            ),
+                        onChanged: (value) {
+                          setState(() {
+                            _selectedState = value;
+                          });
+                        },
                       ),
                       SizedBox(height: sizedBoxHeight),
 
@@ -211,6 +221,14 @@ class _ViewLegalProvidersScreenState extends State<ViewLegalProvidersScreen> {
                         ),
                         keyboardType: TextInputType.number,
                         maxLength: 5,
+                        onChanged: (value) {
+                          if (value.length == 5 &&
+                              int.tryParse(value) != null) {
+                            FocusScope.of(
+                              context,
+                            ).unfocus(); // Dismiss keyboard
+                          }
+                        },
                       ),
                       SizedBox(height: sizedBoxHeight),
                       // Distance Radius Dropdown
@@ -504,65 +522,6 @@ class _ViewLegalProvidersScreenState extends State<ViewLegalProvidersScreen> {
         currentScreen: AppScreen.legal,
       ),
     );
-  }
-
-  List<DropdownMenuItem<String>> _buildStateDropdownItems() {
-    const states = [
-      'Alabama',
-      'Alaska',
-      'Arizona',
-      'Arkansas',
-      'California',
-      'Colorado',
-      'Connecticut',
-      'Delaware',
-      'Florida',
-      'Georgia',
-      'Hawaii',
-      'Idaho',
-      'Illinois',
-      'Indiana',
-      'Iowa',
-      'Kansas',
-      'Kentucky',
-      'Louisiana',
-      'Maine',
-      'Maryland',
-      'Massachusetts',
-      'Michigan',
-      'Minnesota',
-      'Mississippi',
-      'Missouri',
-      'Montana',
-      'Nebraska',
-      'Nevada',
-      'New Hampshire',
-      'New Jersey',
-      'New Mexico',
-      'New York',
-      'North Carolina',
-      'North Dakota',
-      'Ohio',
-      'Oklahoma',
-      'Oregon',
-      'Pennsylvania',
-      'Rhode Island',
-      'South Carolina',
-      'South Dakota',
-      'Tennessee',
-      'Texas',
-      'Utah',
-      'Vermont',
-      'Virginia',
-      'Washington',
-      'West Virginia',
-      'Wisconsin',
-      'Wyoming',
-    ];
-
-    return states.map((state) {
-      return DropdownMenuItem<String>(value: state, child: Text(state));
-    }).toList();
   }
 
   List<DropdownMenuItem<String>> _buildRadiusDropdownItems() {
