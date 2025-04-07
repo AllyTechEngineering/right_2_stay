@@ -3,30 +3,6 @@ import 'package:right_2_stay/screens_utilities.dart';
 import 'package:right_2_stay/utilities/get_phone_prefix_for_country.dart';
 
 /// ISO code map (you can move this to a shared utility file later)
-const Map<String, String> countryIsoCodes = {
-  'USA': 'US',
-  'Argentina': 'AR',
-  'Bolivia': 'BO',
-  'Chile': 'CL',
-  'Colombia': 'CO',
-  'Costa Rica': 'CR',
-  'Cuba': 'CU',
-  'Dominican Republic': 'DO',
-  'Ecuador': 'EC',
-  'El Salvador': 'SV',
-  'Equatorial Guinea': 'GQ',
-  'Guatemala': 'GT',
-  'Honduras': 'HN',
-  'Mexico': 'MX',
-  'Nicaragua': 'NI',
-  'Panama': 'PA',
-  'Paraguay': 'PY',
-  'Peru': 'PE',
-  'Puerto Rico': 'PR',
-  'Spain': 'ES',
-  'Uruguay': 'UY',
-  'Venezuela': 'VE',
-};
 
 class PhoneNumberInputWithCountry extends StatefulWidget {
   final TextEditingController phoneController;
@@ -47,13 +23,61 @@ class PhoneNumberInputWithCountry extends StatefulWidget {
 
 class _PhoneNumberInputWithCountryState
     extends State<PhoneNumberInputWithCountry> {
+  Map<String, String> getCountryIsoCodes() => {
+    'USA': 'US',
+    'Argentina': 'AR',
+    'Bolivia': 'BO',
+    'Chile': 'CL',
+    'Colombia': 'CO',
+    'Costa Rica': 'CR',
+    'Cuba': 'CU',
+    'Dominican Republic': 'DO',
+    'Ecuador': 'EC',
+    'El Salvador': 'SV',
+    'Equatorial Guinea': 'GQ',
+    'Guatemala': 'GT',
+    'Honduras': 'HN',
+    'Mexico': 'MX',
+    'Nicaragua': 'NI',
+    'Panama': 'PA',
+    'Paraguay': 'PY',
+    'Peru': 'PE',
+    'Puerto Rico': 'PR',
+    'Spain': 'ES',
+    'Uruguay': 'UY',
+    'Venezuela': 'VE',
+  };
   @override
   Widget build(BuildContext context) {
     final localizations = AppLocalizations.of(context)!;
     //final double screenWidth = MediaQuery.of(context).size.width;
+    final countryIsoCodes = getCountryIsoCodes();
+    final Map<String, String> localizedCountryNames = {
+      'USA': localizations.country_usa,
+      'Argentina': localizations.country_argentina,
+      'Bolivia': localizations.country_bolivia,
+      'Chile': localizations.country_chile,
+      'Colombia': localizations.country_colombia,
+      'Costa Rica': localizations.country_costa_rica,
+      'Cuba': localizations.country_cuba,
+      'Dominican Republic': localizations.country_dominican_republic,
+      'Ecuador': localizations.country_ecuador,
+      'El Salvador': localizations.country_el_salvador,
+      'Equatorial Guinea': localizations.country_equatorial_guinea,
+      'Guatemala': localizations.country_guatemala,
+      'Honduras': localizations.country_honduras,
+      'Mexico': localizations.country_mexico,
+      'Nicaragua': localizations.country_nicaragua,
+      'Panama': localizations.country_panama,
+      'Paraguay': localizations.country_paraguay,
+      'Peru': localizations.country_peru,
+      'Puerto Rico': localizations.country_puerto_rico,
+      'Spain': localizations.country_spain,
+      'Uruguay': localizations.country_uruguay,
+      'Venezuela': localizations.country_venezuela,
+    };
     final String selectedCountry = widget.selectedCountry ?? 'USA';
     final String isoCode = countryIsoCodes[selectedCountry] ?? 'US';
-
     return Column(
       children: [
         // Country Dropdown
@@ -72,7 +96,7 @@ class _PhoneNumberInputWithCountryState
                 return DropdownMenuItem<String>(
                   value: country,
                   child: Text(
-                    country,
+                    localizedCountryNames[country] ?? country,
                     style: Theme.of(context).textTheme.labelLarge?.copyWith(
                       color: Theme.of(
                         context,

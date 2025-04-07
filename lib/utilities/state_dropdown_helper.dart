@@ -69,7 +69,10 @@ class StateDropdownHelper {
       ...states.entries.map((entry) {
         return DropdownMenuItem<String>(
           value: entry.key,
-          child: Text(entry.value),
+          child: Text(
+            entry.value,
+            style: Theme.of(context).textTheme.titleSmall,
+          ),
         );
       }),
     ];

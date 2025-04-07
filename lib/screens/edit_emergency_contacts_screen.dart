@@ -1,10 +1,11 @@
 // import 'package:flutter/material.dart';
 // import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:right_2_stay/models/emergency_contacts_model.dart';
+import 'package:right_2_stay/utilities/constants.dart';
 import 'package:right_2_stay/utilities/emergency_contacts_services.dart';
 import 'package:right_2_stay/widgets/contact_success_dialog.dart';
+import 'package:right_2_stay/widgets/custom_app_bar_widget.dart';
 import 'package:right_2_stay/widgets/custom_drawer_widget.dart';
-import 'package:right_2_stay/widgets/language_toggle_button_widget.dart';
 import 'package:right_2_stay/widgets/phone_number_input_with_country.dart';
 import 'package:right_2_stay/screens_utilities.dart';
 
@@ -83,23 +84,26 @@ class _EditEmergencyContactScreenState
     Navigator.pop(context); // Close the dialog
   }
 
-  //      title: Text(localizations.edit_emergency_contact_title),
+  /*
+ final double getToolBarHeight = screenHeight * Constants.kToolbarHeight;
+    return Scaffold(
+      backgroundColor: Theme.of(context).colorScheme.onTertiaryFixed,
+      appBar: CustomAppBarWidget(
+        title: localizations.edit_emergency_contact_title,
+        getToolBarHeight: getToolBarHeight,
+      ),
+*/
   @override
   Widget build(BuildContext context) {
     final localizations = AppLocalizations.of(context)!;
     //final double screenWidth = MediaQuery.of(context).size.width;
+    final double screenHeight = MediaQuery.of(context).size.height;
+    final double getToolBarHeight = screenHeight * Constants.kToolbarHeight;
     return Scaffold(
       backgroundColor: Theme.of(context).colorScheme.onTertiaryFixed,
-      appBar: AppBar(
-        toolbarHeight: MediaQuery.of(context).size.height * 0.10,
-        title: Text(
-          localizations.edit_emergency_contact_title,
-          softWrap: true,
-          textAlign: TextAlign.center,
-          maxLines: null,
-          overflow: TextOverflow.visible,
-        ),
-        actions: [LanguageToggleButton()],
+      appBar: CustomAppBarWidget(
+        title: localizations.edit_emergency_contact_title,
+        getToolBarHeight: getToolBarHeight,
       ),
       drawer: CustomDrawerWidget(),
       body: SafeArea(

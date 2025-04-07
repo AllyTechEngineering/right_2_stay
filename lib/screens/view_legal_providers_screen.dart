@@ -183,7 +183,9 @@ class _ViewLegalProvidersScreenState extends State<ViewLegalProvidersScreen> {
                   padding: const EdgeInsets.all(16),
                   child: Column(
                     children: [
+                      // City TextField
                       TextField(
+                        style: Theme.of(context).textTheme.titleSmall,
                         controller: _cityController,
                         decoration: InputDecoration(
                           labelText:
@@ -192,6 +194,7 @@ class _ViewLegalProvidersScreenState extends State<ViewLegalProvidersScreen> {
                         ),
                       ),
                       SizedBox(height: sizedBoxHeight),
+                      // State Dropdown
                       DropdownButtonFormField<String>(
                         decoration: InputDecoration(
                           labelText:
@@ -213,6 +216,7 @@ class _ViewLegalProvidersScreenState extends State<ViewLegalProvidersScreen> {
 
                       // Zip Code TextField
                       TextField(
+                        style: Theme.of(context).textTheme.titleSmall,
                         controller: _zipController,
                         decoration: InputDecoration(
                           labelText: localizations.service_providers_zip,
@@ -242,7 +246,10 @@ class _ViewLegalProvidersScreenState extends State<ViewLegalProvidersScreen> {
                               _selectedRadius == null
                                   ? Text(
                                     localizations.service_invalid_radius,
-                                    style: const TextStyle(color: Colors.red),
+                                    style: Theme.of(context)
+                                        .textTheme
+                                        .titleSmall
+                                        ?.copyWith(color: Colors.red),
                                   )
                                   : null,
                         ),
@@ -269,24 +276,28 @@ class _ViewLegalProvidersScreenState extends State<ViewLegalProvidersScreen> {
                             value: 'distance',
                             child: Text(
                               localizations.service_providers_sort_distance,
+                              style: Theme.of(context).textTheme.titleSmall,
                             ),
                           ),
                           DropdownMenuItem(
                             value: 'city',
                             child: Text(
                               localizations.service_providers_sort_city,
+                              style: Theme.of(context).textTheme.titleSmall,
                             ),
                           ),
                           DropdownMenuItem(
                             value: 'state',
                             child: Text(
                               localizations.service_providers_sort_state,
+                              style: Theme.of(context).textTheme.titleSmall,
                             ),
                           ),
                           DropdownMenuItem(
                             value: 'zip',
                             child: Text(
                               localizations.service_providers_sort_zip,
+                              style: Theme.of(context).textTheme.titleSmall,
                             ),
                           ),
                         ],
@@ -534,7 +545,10 @@ class _ViewLegalProvidersScreenState extends State<ViewLegalProvidersScreen> {
     ];
 
     return radii.map((radius) {
-      return DropdownMenuItem<String>(value: radius, child: Text(radius));
+      return DropdownMenuItem<String>(
+        value: radius,
+        child: Text(radius, style: Theme.of(context).textTheme.titleSmall),
+      );
     }).toList();
   }
 }

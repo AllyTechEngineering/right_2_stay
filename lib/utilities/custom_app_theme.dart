@@ -72,11 +72,13 @@ class CustomAppTheme {
         borderSide: BorderSide(color: Colors.white, width: 2.0),
       ),
       filled: true,
-      labelStyle: customTextTheme.bodyLarge,
+      labelStyle: customTextTheme.titleMedium,
       floatingLabelStyle: customTextTheme.bodyMedium,
       hintStyle: customTextTheme.bodyMedium,
       helperStyle: customTextTheme.bodyMedium,
       errorStyle: customTextTheme.bodyMedium,
+      suffixStyle: customTextTheme.bodyMedium,
+      prefixStyle: customTextTheme.bodyMedium,
     ),
 
     // ListTile Theme
