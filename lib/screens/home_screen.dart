@@ -36,7 +36,7 @@ class _HomeScreenState extends State<HomeScreen> {
     iconSize = iconSize.clamp(18.0, 26.0);
     final double getToolBarHeight = screenHeight * Constants.kToolbarHeight;
     return Scaffold(
-      
+      backgroundColor: Theme.of(context).colorScheme.surface,
       appBar: CustomAppBarWidget(
         title: localizations.my_right_to_stay_title,
         getToolBarHeight: getToolBarHeight,
@@ -237,14 +237,27 @@ class YouAreAlreadyWidget extends StatelessWidget {
     return Container(
       width: double.infinity,
       padding: EdgeInsets.symmetric(vertical: 16.0, horizontal: 20.0),
-      decoration: CustomDecorations.gradientCenteredContainer(context: context),
+      decoration: CustomDecorations.customGradientContainer(
+        color1: Theme.of(context).colorScheme.onPrimaryFixed,
+        color2: Theme.of(context).colorScheme.onSecondaryContainer,
+        color3: Theme.of(context).colorScheme.onPrimaryFixed,
+        alpha1: 200,
+        alpha2: 255,
+        alpha3: 200,
+        stop1: 0.0,
+        stop2: 0.5,
+        stop3: 1.0,
+        context: context,
+        begin: Alignment.centerLeft,
+        end: Alignment.centerRight,
+      ),
       child: Column(
         children: [
           Text(
             //You Are Already Started. No Signup, No Fees, No Information Tracking.
             localizations.mrts_home_screen_content_1,
-            style: Theme.of(context).textTheme.titleMedium?.copyWith(
-              color: Theme.of(context).colorScheme.onPrimaryFixedVariant,
+            style: Theme.of(context).textTheme.titleLarge?.copyWith(
+              color: Theme.of(context).colorScheme.onSurface,
             ),
             softWrap: true, // Ensures text wraps properly
             maxLines: 3,
@@ -254,19 +267,19 @@ class YouAreAlreadyWidget extends StatelessWidget {
           SizedBox(height: 10.0),
           Text.rich(
             TextSpan(
-              style: Theme.of(context).textTheme.bodyMedium, // Default style
+              style: Theme.of(context).textTheme.labelLarge, // Default style
               children: [
                 TextSpan(
                   // You
                   text: localizations.mrts_home_screen_content_2,
-                  style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                  style: Theme.of(context).textTheme.labelLarge?.copyWith(
                     color: Theme.of(context).colorScheme.onSurface,
                   ),
                 ), // Normal text
                 TextSpan(
                   //don't need to create an account
                   text: localizations.mrts_home_screen_content_3, // Bold part
-                  style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                  style: Theme.of(context).textTheme.titleSmall?.copyWith(
                     color: Theme.of(context).colorScheme.onPrimaryFixedVariant,
                     fontWeight: FontWeight.bold,
                   ),
@@ -274,7 +287,7 @@ class YouAreAlreadyWidget extends StatelessWidget {
                 TextSpan(
                   //to start using MyRightToStay. Just choose where you want to go next:
                   text: localizations.mrts_home_screen_content_4,
-                  style: Theme.of(context).textTheme.bodySmall,
+                  style: Theme.of(context).textTheme.labelLarge,
                 ), // Normal text
               ],
             ),
@@ -429,7 +442,20 @@ class KyrWidget extends StatelessWidget {
     return Container(
       width: screenWidth * .98,
       // height: screenHeight * 0.10,
-      decoration: CustomDecorations.gradientCenteredContainer(context: context),
+      decoration: CustomDecorations.customGradientContainer(
+        color1: Theme.of(context).colorScheme.onPrimaryFixed,
+        color2: Theme.of(context).colorScheme.onSecondaryContainer,
+        color3: Theme.of(context).colorScheme.onPrimaryFixed,
+        alpha1: 255,
+        alpha2: 255,
+        alpha3: 255,
+        stop1: 0.0,
+        stop2: 0.5,
+        stop3: 1.0,
+        context: context,
+        begin: Alignment.topLeft,
+        end: Alignment.bottomRight,
+      ),
       child: Padding(
         padding: const EdgeInsets.all(4.0),
         child: Row(
