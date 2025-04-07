@@ -31,12 +31,14 @@ class _EditEmergencyContactScreenState
   late TextEditingController _phoneController;
   late TextEditingController _emailController;
   late TextEditingController _messageController;
+  late FocusNode _focusNode;
   bool isConsulateContact = false;
   String? _selectedCountry;
 
   @override
   void initState() {
     super.initState();
+    _focusNode = FocusNode();
     _firstNameController = TextEditingController(
       text: widget.contact.firstName,
     );
@@ -58,6 +60,7 @@ class _EditEmergencyContactScreenState
 
   @override
   void dispose() {
+    _focusNode.dispose();
     _firstNameController.dispose();
     _lastNameController.dispose();
     _phoneController.dispose();
@@ -134,6 +137,7 @@ class _EditEmergencyContactScreenState
                   localizations.add_emergency_contact_message_title,
                   _messageController,
                   maxLines: 3,
+                  focusNode: _focusNode,
                 ),
                 Row(
                   children: [
@@ -262,29 +266,41 @@ class _EditEmergencyContactScreenState
     String label,
     TextEditingController controller, {
     int maxLines = 1,
+    FocusNode? focusNode,
   }) {
+    final localizations = AppLocalizations.of(context)!;
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 8.0),
-      child: TextField(
-        style: Theme.of(context).textTheme.labelLarge,
-        controller: controller,
-        maxLines: maxLines,
-        decoration: InputDecoration(
-          border: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(8.0),
-            borderSide: BorderSide(color: Colors.blue, width: 1),
+      child: Column(
+        children: [
+          TextField(
+            style: Theme.of(context).textTheme.labelSmall,
+            controller: controller,
+            focusNode: focusNode,
+            maxLines: maxLines,
+            textInputAction:
+                maxLines == 1 ? TextInputAction.done : TextInputAction.newline,
+            decoration: InputDecoration(
+              border: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(8.0),
+                borderSide: BorderSide(color: Colors.blue, width: 1),
+              ),
+              labelText: label,
+              labelStyle: Theme.of(context).textTheme.labelSmall,
+            ),
           ),
-          focusedBorder: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(8.0),
-            borderSide: BorderSide(color: Colors.blueAccent, width: 1),
-          ),
-          enabledBorder: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(8.0),
-            borderSide: BorderSide(color: Colors.grey, width: 1),
-          ),
-          labelText: label,
-          labelStyle: Theme.of(context).textTheme.labelLarge,
-        ),
+          if (focusNode != null && focusNode.hasFocus && maxLines > 1)
+            Align(
+              alignment: Alignment.centerRight,
+              child: TextButton(
+                onPressed: () => FocusScope.of(context).unfocus(),
+                child: Text(
+                  localizations.edit_emergency_contact_done,
+                  style: Theme.of(context).textTheme.titleMedium,
+                ),
+              ),
+            ),
+        ],
       ),
     );
   }

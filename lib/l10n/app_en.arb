@@ -936,6 +936,10 @@
     "@edit_emergency_contact_success_msg": {
         "description": "Msg for the edit success dialog"
     },
+    "edit_emergency_contact_done": "Done",
+    "@edit_emergency_contact_done": {
+        "description": "Label for the done button"
+    },
     "view_emergency_contacts_title": "My Emergency Contacts",
     "@view_emergency_contacts_title": {
         "description": "Title for the View Emergency Contacts screen"

@@ -936,6 +936,10 @@
     "@edit_emergency_contact_success_msg": {
         "description": "Mensaje del diálogo de edición exitosa"
     },
+    "edit_emergency_contact_done": "Listo",
+    "@edit_emergency_contact_done": {
+        "description": "Etiqueta para el botón de finalizar"
+    },
     "view_emergency_contacts_title": "Mis Contactos de Emergencia",
     "@view_emergency_contacts_title": {
         "description": "Title for the View Emergency Contacts screen"
