@@ -1522,6 +1522,10 @@
     "@service_providers_distance": {
         "description": "Etiqueta para millas de distancia"
     },
+    "service_providers_years_of_experience": "años de experiencia",
+    "@service_providers_years_of_experience": {
+        "description": "Etiqueta para años de experiencia"
+    },
     "kyr_in_your_home_url": "https://www.inmigranteinformado.com/recursos/conozca-sus-derechos/conozca-sus-derechos/#sus-derechos-dentro-de-su-casa",
     "@kyr_in_your_home_url": {
         "description": "URL de En Tu Hogar"

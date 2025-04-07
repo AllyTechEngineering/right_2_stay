@@ -1,10 +1,10 @@
-import 'package:right_2_stay/models/service_provider_contact_info.dart';
+import 'package:right_2_stay/models/srv_prov_contact_info_model.dart';
 import 'package:right_2_stay/screens_utilities.dart';
 import 'package:right_2_stay/utilities/url_launcher_helpers.dart';
 // import 'package:right_2_stay/widgets/provider_detail_dialog.dart';
 
 class ProviderCardWidget extends StatelessWidget {
-  final ServiceProviderContactInfo provider;
+  final SrvProvContactInfoModel provider;
 
   const ProviderCardWidget({super.key, required this.provider});
 
@@ -41,14 +41,31 @@ class ProviderCardWidget extends StatelessWidget {
                   padding: EdgeInsets.all(sizedBoxWidth * 0.2),
                   child: Row(
                     crossAxisAlignment: CrossAxisAlignment.start,
+                    mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                     children: [
-                      ClipOval(
-                        child: Image.asset(
-                          'assets/images/statue_liberty.png',
-                          width: screenWidth * 0.14,
-                          height: 50,
-                          fit: BoxFit.cover,
-                        ),
+                      ClipRRect(
+                        child:
+                            (provider.image == '/placeholder.svg')
+                                ? Image.asset(
+                                  'assets/images/man_headshot_placeholder.png',
+                                  width: screenWidth * 0.14,
+                                  height: 50,
+                                  fit: BoxFit.cover,
+                                )
+                                : Image.network(
+                                  provider.image,
+                                  width: screenWidth * 0.14,
+                                  height: 50,
+                                  fit: BoxFit.cover,
+                                  errorBuilder: (context, error, stackTrace) {
+                                    return Image.asset(
+                                      'assets/images/man_headshot_placeholder.png',
+                                      width: screenWidth * 0.14,
+                                      height: 50,
+                                      fit: BoxFit.cover,
+                                    );
+                                  },
+                                ),
                       ),
                       SizedBox(width: sizedBoxWidth),
                       Flexible(
@@ -115,20 +132,6 @@ class ProviderCardWidget extends StatelessWidget {
                     ],
                   ),
                 ),
-                // SizedBox(height: sizedBoxHeight),
-
-                /// Distance
-                // if (provider.distance != null && provider.distance!.isNotEmpty)
-                //   Text(
-                //     '${provider.distance} miles away',
-                //     style: Theme.of(
-                //       context,
-                //     ).textTheme.labelLarge?.copyWith(color: Colors.black),
-                //     textAlign: TextAlign.center,
-                //     maxLines: null,
-                //     softWrap: true,
-                //     overflow: TextOverflow.visible,
-                //   ),
                 SizedBox(height: sizedBoxHeight),
 
                 /// Experience
@@ -145,7 +148,7 @@ class ProviderCardWidget extends StatelessWidget {
                       ),
                       SizedBox(width: sizedBoxWidth * 1.5),
                       Text(
-                        '26 years experience',
+                        '${provider.experience} ${localizations.service_providers_years_of_experience}',
                         style: Theme.of(
                           context,
                         ).textTheme.labelLarge?.copyWith(color: Colors.black),

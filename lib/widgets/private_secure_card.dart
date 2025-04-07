@@ -39,9 +39,13 @@ class PrivateSecureCard extends StatelessWidget {
                 Icon(
                   Icons.lock_outline,
                   size: iconSize * 1.5,
-                  color:  Theme.of(context).colorScheme.onPrimaryFixedVariant,
+                  color: Theme.of(context).colorScheme.onPrimaryFixedVariant,
                 ),
-                Icon(Icons.lock, size: iconSize, color:  Theme.of(context).colorScheme.onSurface),
+                Icon(
+                  Icons.lock,
+                  size: iconSize,
+                  color: Theme.of(context).colorScheme.onSurface,
+                ),
                 SizedBox(width: sizedBoxWidth), // Space between icons
                 Flexible(
                   child: Text(
@@ -71,8 +75,11 @@ class PrivateSecureCard extends StatelessWidget {
             SizedBox(height: sizeBoxHeight), // Space before button
             Center(
               child: GestureDetector(
-                onTap: () async {
-                  await launchPrivacyWebsite(context);
+                onTap: () {
+                  UrlLauncherHelper.launchWebsite(
+                    'https://allytechllc.com/privacy',
+                    context,
+                  );
                 },
                 child: Text(
                   //How We Protect Your Privacy
@@ -90,13 +97,6 @@ class PrivateSecureCard extends StatelessWidget {
           ],
         ),
       ),
-    );
-  }
-
-  Future<void> launchPrivacyWebsite(BuildContext context) async {
-    () => UrlLauncherHelper.launchWebsite(
-      'https://allytechllc.com/privacy',
-      context,
     );
   }
 }

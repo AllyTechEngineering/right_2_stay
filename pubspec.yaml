@@ -77,9 +77,9 @@ dev_dependencies:
 # The following section is specific to Flutter packages.
 flutter:
   assets:
-    - assets/databases/service_provider_contact_info.db
     - assets/databases/service_provider_zip.db
     - assets/images/statue_liberty.png
+    - assets/images/man_headshot_placeholder.png
     - assets/images/flag.png
     - assets/images/nature.png
     - assets/images/kyr_card.jpg

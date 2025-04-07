@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
-import 'package:right_2_stay/models/service_provider_contact_info.dart';
+import 'package:right_2_stay/models/srv_prov_contact_info_model.dart';
 import 'package:right_2_stay/utilities/constants.dart';
 import 'package:right_2_stay/utilities/custom_decorations.dart';
 import 'package:right_2_stay/utilities/database_service.dart';
@@ -21,7 +21,7 @@ class ViewLegalProvidersScreen extends StatefulWidget {
 }
 
 class _ViewLegalProvidersScreenState extends State<ViewLegalProvidersScreen> {
-  Future<List<ServiceProviderContactInfo>>? _providersFuture;
+  Future<List<SrvProvContactInfoModel>>? _providersFuture;
   AppScreen currentScreen = AppScreen.resources;
   final TextEditingController _cityController = TextEditingController();
   final TextEditingController _zipController = TextEditingController();
@@ -30,7 +30,7 @@ class _ViewLegalProvidersScreenState extends State<ViewLegalProvidersScreen> {
   String? _selectedRadius = '25 miles';
   String _sortBy = 'distance';
 
-  Future<List<ServiceProviderContactInfo>> _loadProviders() async {
+  Future<List<SrvProvContactInfoModel>> _loadProviders() async {
     final zip = _zipController.text.trim();
     final radius =
         _selectedRadius != null
@@ -328,7 +328,7 @@ class _ViewLegalProvidersScreenState extends State<ViewLegalProvidersScreen> {
                       ),
                     ),
                   )
-                  : FutureBuilder<List<ServiceProviderContactInfo>>(
+                  : FutureBuilder<List<SrvProvContactInfoModel>>(
                     future: _providersFuture,
                     builder: (context, snapshot) {
                       if (snapshot.connectionState == ConnectionState.waiting) {

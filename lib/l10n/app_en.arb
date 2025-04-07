@@ -1522,6 +1522,10 @@
     "@service_providers_distance": {
         "description": "Label for miles away"
     },
+    "service_providers_years_of_experience": "years of experience",
+    "@service_providers_years_of_experience": {
+        "description": "Label for years of experience"
+    },
     "kyr_in_your_home_url": "https://www.informedimmigrant.com/resources/detention-deportation/know-your-rights/#rights-inside-your-home",
     "@kyr_in_your_home_url": {
         "description": "In Your Home url"
