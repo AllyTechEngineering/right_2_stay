@@ -39,21 +39,12 @@ class CardDetailScreen extends StatelessWidget {
                   Text(
                     textAlign: TextAlign.center,
                     subtitle,
-                    style:  TextStyle(
-                      fontSize: 16.0,
-                      color: Theme.of(context).colorScheme.onSurface,
-                      fontFamily: 'OpenSans',
-                      fontWeight: FontWeight.bold,
-                    ),
+                    style: Theme.of(context).textTheme.bodyMedium,
                   ),
                   const SizedBox(height: 16.0),
                   Text(
                     content,
-                    style:  TextStyle(
-                      fontSize: 16.0,
-                      color: Theme.of(context).colorScheme.onSurface,
-                      fontFamily: 'OpenSans',
-                    ),
+                    style: Theme.of(context).textTheme.bodyMedium,
                   ),
                 ],
               ),

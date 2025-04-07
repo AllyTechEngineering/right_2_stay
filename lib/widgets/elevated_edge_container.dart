@@ -64,7 +64,7 @@ class ElevatedEdgeContainer extends StatelessWidget {
               child: Text(
                 text,
                 textAlign: TextAlign.center,
-                style: const TextStyle(fontSize: 18.0, color: Colors.black),
+                style: Theme.of(context).textTheme.bodyLarge,
               ),
             ),
           ],

@@ -25,11 +25,7 @@ class DetailListViewWidget extends StatelessWidget {
               leading: Icon(item.icon, size: 40, color: Color(0xff09122C)),
               title: Text(
                 item.title,
-                style: const TextStyle(
-                  fontSize: 16.0,
-                  fontWeight: FontWeight.bold,
-                  color: Color(0xff09122C),
-                ),
+                style: Theme.of(context).textTheme.bodyLarge,
               ),
               subtitle: Text(item.subtitle),
               trailing: const Icon(Icons.chevron_right),

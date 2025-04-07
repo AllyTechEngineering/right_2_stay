@@ -55,10 +55,7 @@ class _SrvProvMenuScreenState extends State<SrvProvMenuScreen> {
                 child: ListTile(
                   title: Text(
                     type[0].toUpperCase() + type.substring(1),
-                    style: const TextStyle(
-                      fontSize: 16,
-                      fontWeight: FontWeight.w600,
-                    ),
+                    style: Theme.of(context).textTheme.bodyLarge,
                   ),
                   trailing: const Icon(Icons.arrow_forward_ios),
                   onTap: () {

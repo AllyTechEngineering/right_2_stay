@@ -50,14 +50,7 @@ class CategoryDetailScreen extends StatelessWidget {
                   child: Text(
                     textAlign: TextAlign.left,
                     subtitle,
-                    style: TextStyle(
-                      fontSize: 18.0,
-                      color: Theme.of(context).colorScheme.onSurface,
-                      fontFamily: 'OpenSans',
-                      fontWeight: FontWeight.bold,
-                      wordSpacing: 0.0,
-                      letterSpacing: 0.0,
-                    ),
+                    style: Theme.of(context).textTheme.bodyMedium,
                   ),
                 ),
                 const SizedBox(height: 8.0),
@@ -66,13 +59,7 @@ class CategoryDetailScreen extends StatelessWidget {
                   child: Text(
                     textAlign: TextAlign.left,
                     content,
-                    style: TextStyle(
-                      fontSize: 16.0,
-                      color: Theme.of(context).colorScheme.onSurface,
-                      fontFamily: 'OpenSans',
-                      wordSpacing: 0.0,
-                      letterSpacing: 0.0,
-                    ),
+                    style: Theme.of(context).textTheme.bodyMedium,
                   ),
                 ),
                 ElevatedButton(

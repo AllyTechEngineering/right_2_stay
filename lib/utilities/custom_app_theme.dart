@@ -48,7 +48,7 @@ class CustomAppTheme {
       foregroundColor: appColorScheme.onPrimary,
       titleTextStyle: customTextTheme.displaySmall,
       toolbarTextStyle: customTextTheme.titleLarge,
-      
+
       // actionsIconTheme: IconThemeData(
       //   size: Constants.kActionsIconThemeIconSize,
       //   color: appColorScheme.onPrimary,
@@ -62,46 +62,21 @@ class CustomAppTheme {
       elevation: 0,
       centerTitle: true,
       surfaceTintColor: Colors.transparent,
-      shadowColor: Colors.black,
+      shadowColor: appColorScheme.onPrimary,
     ),
 
     // Input Decoration Theme for Text Fields
-    inputDecorationTheme: const InputDecorationTheme(
+    inputDecorationTheme: InputDecorationTheme(
       border: OutlineInputBorder(
         borderRadius: BorderRadius.all(Radius.circular(8.0)),
         borderSide: BorderSide(color: Colors.white, width: 2.0),
       ),
       filled: true,
-      labelStyle: TextStyle(
-        color: Color(0xFF000000),
-        fontFamily: 'OpenSans',
-        fontSize: 16.0,
-        fontWeight: FontWeight.normal,
-      ),
-      floatingLabelStyle: TextStyle(
-        color: Color(0xFF000000),
-        fontFamily: 'OpenSans',
-        fontSize: 14.0,
-        fontWeight: FontWeight.normal,
-      ),
-      hintStyle: TextStyle(
-        color: Color(0xFF000000),
-        fontFamily: 'OpenSans',
-        fontSize: 14.0,
-        fontWeight: FontWeight.normal,
-      ),
-      helperStyle: TextStyle(
-        color: Color(0xFF000000),
-        fontFamily: 'OpenSans',
-        fontSize: 14.0,
-        fontWeight: FontWeight.normal,
-      ),
-      errorStyle: TextStyle(
-        color: Color(0xFF000000),
-        fontFamily: 'OpenSans',
-        fontSize: 14.0,
-        fontWeight: FontWeight.normal,
-      ),
+      labelStyle: customTextTheme.bodyLarge,
+      floatingLabelStyle: customTextTheme.bodyMedium,
+      hintStyle: customTextTheme.bodyMedium,
+      helperStyle: customTextTheme.bodyMedium,
+      errorStyle: customTextTheme.bodyMedium,
     ),
 
     // ListTile Theme
@@ -118,9 +93,9 @@ class CustomAppTheme {
     ),
 
     // Icon Theme
-    iconTheme: const IconThemeData(
+    iconTheme: IconThemeData(
       size: Constants.kIconThemeIconSize,
-      color: Colors.white,
+      color: appColorScheme.surface,
     ),
 
     // Icon Button Theme
@@ -141,43 +116,23 @@ class CustomAppTheme {
         borderRadius: BorderRadius.all(Radius.circular(12.0)),
         side: BorderSide(width: 2.0),
       ),
-      dayPeriodShape: const RoundedRectangleBorder(
+      dayPeriodShape: RoundedRectangleBorder(
         borderRadius: BorderRadius.all(Radius.circular(12.0)),
         side: BorderSide(width: 2.0),
       ),
     ),
-    datePickerTheme: const DatePickerThemeData(
+    datePickerTheme: DatePickerThemeData(
       // backgroundColor: Color(0xFFEEEEEE),
       // rangePickerBackgroundColor: Color(0xFFEEEEEE),
       rangePickerElevation: 4,
       // rangePickerShadowColor: Colors.black,
       elevation: 4,
       // shadowColor: Colors.black,
-      dayStyle: TextStyle(
-        fontSize: 12,
-        fontWeight: FontWeight.normal,
-        // color: Color(0xFF053B50),
-      ),
-      weekdayStyle: TextStyle(
-        fontSize: 12,
-        fontWeight: FontWeight.normal,
-        // color: Color(0xFF053B50),
-      ),
-      yearStyle: TextStyle(
-        fontSize: 16,
-        fontWeight: FontWeight.normal,
-        // color: Color(0xFF053B50),
-      ),
-      headerHelpStyle: TextStyle(
-        fontSize: 16,
-        fontWeight: FontWeight.bold,
-        // color: Color(0xFF053B50),
-      ),
-      headerHeadlineStyle: TextStyle(
-        fontSize: 16,
-        fontWeight: FontWeight.bold,
-        // color: Color(0xFF053B50),
-      ),
+      dayStyle: customTextTheme.bodySmall,
+      weekdayStyle: customTextTheme.bodySmall,
+      yearStyle: customTextTheme.bodySmall,
+      headerHelpStyle: customTextTheme.bodySmall,
+      headerHeadlineStyle: customTextTheme.bodySmall,
     ),
     bottomNavigationBarTheme: BottomNavigationBarThemeData(
       backgroundColor: const Color(0xFFF8FAFC),
@@ -195,11 +150,11 @@ class CustomAppTheme {
       unselectedLabelStyle: customTextTheme.labelSmall,
       type: BottomNavigationBarType.fixed,
     ),
-    drawerTheme: const DrawerThemeData(
+    drawerTheme: DrawerThemeData(
       elevation: 8,
       shadowColor: Colors.black,
       backgroundColor: Color(0xFFFFF8F0),
-      surfaceTintColor: Colors.white,
+      surfaceTintColor: appColorScheme.surface,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.only(
           topRight: Radius.circular(8.0),
@@ -216,7 +171,7 @@ class CustomAppTheme {
       ),
     ),
     dialogTheme: DialogTheme(
-      elevation: 16,
+      elevation: 4,
       shape: RoundedRectangleBorder(
         side: const BorderSide(width: 0.1),
         borderRadius: BorderRadius.circular(8.0),

@@ -75,32 +75,17 @@ class ServiceProviderDetailScreen extends StatelessWidget {
           children: [
             Text(
               provider.companyName,
-              style: TextStyle(
-                fontSize: 16.0,
-                color: Colors.black,
-                fontFamily: 'OpenSans',
-                fontWeight: FontWeight.bold,
-              ),
+              style: Theme.of(context).textTheme.bodyLarge,
             ),
             const SizedBox(height: 8),
             Text(
               '${localizations.label_type_of_business}: ${provider.typeOfBusiness},',
-              style: const TextStyle(
-                fontSize: 16.0,
-                color: Colors.black,
-                fontFamily: 'OpenSans',
-                fontWeight: FontWeight.bold,
-              ),
+              style: Theme.of(context).textTheme.bodyLarge,
             ),
             const SizedBox(height: 8),
             Text(
               '${localizations.label_contact_name}: ${provider.contactName}',
-              style: const TextStyle(
-                fontSize: 16.0,
-                color: Colors.black,
-                fontFamily: 'OpenSans',
-                fontWeight: FontWeight.bold,
-              ),
+              style: Theme.of(context).textTheme.bodyLarge,
             ),
             const SizedBox(height: 8),
             // Website as clickable text.
@@ -110,23 +95,13 @@ class ServiceProviderDetailScreen extends StatelessWidget {
               },
               child: Text(
                 '${localizations.label_website}: ${provider.websiteUrl}',
-                style: const TextStyle(
-                  fontSize: 16.0,
-                  color: Colors.black,
-                  fontFamily: 'OpenSans',
-                  fontWeight: FontWeight.bold,
-                ),
+                style: Theme.of(context).textTheme.bodyLarge,
               ),
             ),
             const SizedBox(height: 8),
             Text(
               '${localizations.label_address}: ${provider.streetAddress}, ${provider.city}, ${provider.state} ${provider.zipCode}',
-              style: const TextStyle(
-                fontSize: 16.0,
-                color: Colors.black,
-                fontFamily: 'OpenSans',
-                fontWeight: FontWeight.bold,
-              ),
+              style: Theme.of(context).textTheme.bodyLarge,
             ),
             const SizedBox(height: 8),
             // Mobile phone as clickable text.
@@ -136,12 +111,7 @@ class ServiceProviderDetailScreen extends StatelessWidget {
               },
               child: Text(
                 '${localizations.label_mobile_phone}: ${provider.mobilePhoneNumber}',
-                style: const TextStyle(
-                  fontSize: 16.0,
-                  color: Colors.black,
-                  fontFamily: 'OpenSans',
-                  fontWeight: FontWeight.bold,
-                ),
+                style: Theme.of(context).textTheme.bodyLarge,
               ),
             ),
             const SizedBox(height: 8),
@@ -152,12 +122,7 @@ class ServiceProviderDetailScreen extends StatelessWidget {
               },
               child: Text(
                 '${localizations.label_office_phone}: ${provider.officePhoneNumber}',
-                style: const TextStyle(
-                  fontSize: 16.0,
-                  color: Colors.black,
-                  fontFamily: 'OpenSans',
-                  fontWeight: FontWeight.bold,
-                ),
+                style: Theme.of(context).textTheme.bodyLarge,
               ),
             ),
             const SizedBox(height: 8),
@@ -168,12 +133,7 @@ class ServiceProviderDetailScreen extends StatelessWidget {
               },
               child: Text(
                 '${localizations.label_email}: ${provider.emailAddress}',
-                style: const TextStyle(
-                  fontSize: 16.0,
-                  color: Colors.black,
-                  fontFamily: 'OpenSans',
-                  fontWeight: FontWeight.bold,
-                ),
+                style: Theme.of(context).textTheme.bodyLarge,
               ),
             ),
           ],

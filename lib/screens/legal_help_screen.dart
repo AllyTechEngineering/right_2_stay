@@ -96,21 +96,11 @@ class _LegalHelpScreenState extends State<LegalHelpScreen> {
                     leading: Icon(item.icon, size: 40, color: Colors.black),
                     title: Text(
                       item.title,
-                      style: const TextStyle(
-                        fontSize: 16.0,
-                        color: Colors.black,
-                        fontFamily: 'OpenSans',
-                        fontWeight: FontWeight.bold,
-                      ),
+                      style: Theme.of(context).textTheme.bodyMedium,
                     ),
                     subtitle: Text(
                       item.subtitle,
-                      style: const TextStyle(
-                        fontSize: 16.0,
-                        color: Colors.black,
-                        fontFamily: 'OpenSans',
-                        fontWeight: FontWeight.bold,
-                      ),
+                      style: Theme.of(context).textTheme.bodyMedium,
                     ),
                     trailing: const Icon(
                       Icons.chevron_right,
