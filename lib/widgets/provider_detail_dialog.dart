@@ -46,8 +46,11 @@ class ProviderDetailDialog extends StatelessWidget {
                         children: [
                           Text(
                             provider.companyName,
-                            style: Theme.of(context).textTheme.titleMedium
-                                ?.copyWith(color: Colors.black),
+                            style: Theme.of(
+                              context,
+                            ).textTheme.titleMedium?.copyWith(
+                              color: Theme.of(context).colorScheme.onSurface,
+                            ),
                             textAlign: TextAlign.left,
                             maxLines: null,
                             softWrap: true,
@@ -56,8 +59,11 @@ class ProviderDetailDialog extends StatelessWidget {
                           SizedBox(height: sizedBoxHeight),
                           Text(
                             provider.contactName,
-                            style: Theme.of(context).textTheme.titleSmall
-                                ?.copyWith(color: Colors.black),
+                            style: Theme.of(
+                              context,
+                            ).textTheme.titleSmall?.copyWith(
+                              color: Theme.of(context).colorScheme.onSurface,
+                            ),
                             textAlign: TextAlign.center,
                             maxLines: null,
                             softWrap: true,
@@ -74,9 +80,9 @@ class ProviderDetailDialog extends StatelessWidget {
                 Flexible(
                   child: Text(
                     '${provider.streetAddress}, ${provider.city}, ${provider.state}, ${provider.zipCode}',
-                    style: Theme.of(
-                      context,
-                    ).textTheme.labelMedium?.copyWith(color: Colors.black),
+                    style: Theme.of(context).textTheme.labelMedium?.copyWith(
+                      color: Theme.of(context).colorScheme.onSurface,
+                    ),
                     textAlign: TextAlign.left,
                     maxLines: null,
                     softWrap: true,
@@ -85,9 +91,9 @@ class ProviderDetailDialog extends StatelessWidget {
                 ),
                 Text(
                   '${provider.distance} miles away',
-                  style: Theme.of(
-                    context,
-                  ).textTheme.labelMedium?.copyWith(color: Colors.black),
+                  style: Theme.of(context).textTheme.labelMedium?.copyWith(
+                    color: Theme.of(context).colorScheme.onSurface,
+                  ),
                   textAlign: TextAlign.center,
                   maxLines: null,
                   softWrap: true,
@@ -102,7 +108,7 @@ class ProviderDetailDialog extends StatelessWidget {
                     Icon(
                       Icons.email,
                       size: iconSize * 1.5,
-                      color: Colors.black,
+                      color: Theme.of(context).colorScheme.onSurface,
                     ),
                     SizedBox(width: sizedBoxWidth),
                     TextButton(
@@ -122,14 +128,17 @@ class ProviderDetailDialog extends StatelessWidget {
                         backgroundColor: Colors.white70,
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(8.0),
-                          side: BorderSide(color: Colors.black, width: 1.0),
+                          side: BorderSide(
+                            color: Theme.of(context).colorScheme.onSurface,
+                            width: 1.0,
+                          ),
                         ),
                       ),
                       child: Text(
                         provider.emailAddress,
-                        style: Theme.of(
-                          context,
-                        ).textTheme.labelLarge?.copyWith(color: Colors.black),
+                        style: Theme.of(context).textTheme.labelLarge?.copyWith(
+                          color: Theme.of(context).colorScheme.onSurface,
+                        ),
                         textAlign: TextAlign.center,
                         maxLines: null,
                         softWrap: true,
@@ -146,7 +155,7 @@ class ProviderDetailDialog extends StatelessWidget {
                     Icon(
                       Icons.phone,
                       size: iconSize * 1.5,
-                      color: Colors.black,
+                      color: Theme.of(context).colorScheme.onSurface,
                     ),
                     const SizedBox(width: 8),
                     TextButton(
@@ -160,14 +169,17 @@ class ProviderDetailDialog extends StatelessWidget {
                         backgroundColor: Colors.white70,
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(8.0),
-                          side: BorderSide(color: Colors.black, width: 1.0),
+                          side: BorderSide(
+                            color: Theme.of(context).colorScheme.onSurface,
+                            width: 1.0,
+                          ),
                         ),
                       ),
                       child: Text(
                         provider.officePhoneNumber,
-                        style: Theme.of(
-                          context,
-                        ).textTheme.labelLarge?.copyWith(color: Colors.black),
+                        style: Theme.of(context).textTheme.labelLarge?.copyWith(
+                          color: Theme.of(context).colorScheme.onSurface,
+                        ),
                         textAlign: TextAlign.center,
                         maxLines: null,
                         softWrap: true,
@@ -181,7 +193,11 @@ class ProviderDetailDialog extends StatelessWidget {
                   mainAxisAlignment: MainAxisAlignment.start,
                   crossAxisAlignment: CrossAxisAlignment.center,
                   children: [
-                    Icon(Icons.link, size: iconSize * 1.5, color: Colors.black),
+                    Icon(
+                      Icons.link,
+                      size: iconSize * 1.5,
+                      color: Theme.of(context).colorScheme.onSurface,
+                    ),
                     SizedBox(width: sizedBoxWidth),
                     TextButton(
                       onPressed:
@@ -194,14 +210,17 @@ class ProviderDetailDialog extends StatelessWidget {
                         backgroundColor: Colors.white70,
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(8.0),
-                          side: BorderSide(color: Colors.black, width: 1.0),
+                          side: BorderSide(
+                            color: Theme.of(context).colorScheme.onSurface,
+                            width: 1.0,
+                          ),
                         ),
                       ),
                       child: Text(
                         provider.websiteUrl,
-                        style: Theme.of(
-                          context,
-                        ).textTheme.labelLarge?.copyWith(color: Colors.black),
+                        style: Theme.of(context).textTheme.labelLarge?.copyWith(
+                          color: Theme.of(context).colorScheme.onSurface,
+                        ),
                         textAlign: TextAlign.center,
                         maxLines: null,
                         softWrap: true,
@@ -381,9 +400,9 @@ class ProviderDetailDialog extends StatelessWidget {
                     onPressed: () => Navigator.pop(context),
                     child: Text(
                       localizations.label_close_dialog,
-                      style: Theme.of(
-                        context,
-                      ).textTheme.titleMedium?.copyWith(color: Colors.black),
+                      style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                        color: Theme.of(context).colorScheme.onSurface,
+                      ),
                       textAlign: TextAlign.center,
                       maxLines: null,
                       softWrap: true,

@@ -16,7 +16,7 @@ class CustomDecorations {
       borderRadius: BorderRadius.circular(8),
       boxShadow: [
         BoxShadow(
-          color: Colors.black.withAlpha(90), // Replaces withOpacity
+          color: Theme.of(context).colorScheme.onSurface, // Replaces withOpacity
           offset: const Offset(4, 4),
           blurRadius: 3,
         ),
@@ -41,7 +41,7 @@ class CustomDecorations {
       borderRadius: BorderRadius.circular(8),
       boxShadow: [
         BoxShadow(
-          color: Colors.black.withAlpha(90), // Replaces withOpacity
+          color: Theme.of(context).colorScheme.onSurface, // Replaces withOpacity
           offset: const Offset(4, 4),
           blurRadius: 3,
         ),
@@ -77,7 +77,7 @@ class CustomDecorations {
       borderRadius: BorderRadius.circular(8),
       boxShadow: [
         BoxShadow(
-          color: Colors.black.withAlpha(90), // Replaces withOpacity
+          color: Theme.of(context).colorScheme.onSurface, // Replaces withOpacity
           offset: const Offset(4, 4),
           blurRadius: 3,
         ),

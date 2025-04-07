@@ -50,9 +50,9 @@ class CategoryDetailScreen extends StatelessWidget {
                   child: Text(
                     textAlign: TextAlign.left,
                     subtitle,
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 18.0,
-                      color: Colors.black,
+                      color: Theme.of(context).colorScheme.onSurface,
                       fontFamily: 'OpenSans',
                       fontWeight: FontWeight.bold,
                       wordSpacing: 0.0,
@@ -66,9 +66,9 @@ class CategoryDetailScreen extends StatelessWidget {
                   child: Text(
                     textAlign: TextAlign.left,
                     content,
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 16.0,
-                      color: Colors.black,
+                      color: Theme.of(context).colorScheme.onSurface,
                       fontFamily: 'OpenSans',
                       wordSpacing: 0.0,
                       letterSpacing: 0.0,

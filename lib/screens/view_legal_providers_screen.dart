@@ -291,8 +291,11 @@ class _ViewLegalProvidersScreenState extends State<ViewLegalProvidersScreen> {
                           ),
                           label: Text(
                             localizations.service_search,
-                            style: Theme.of(context).textTheme.titleMedium
-                                ?.copyWith(color: Colors.white),
+                            style: Theme.of(
+                              context,
+                            ).textTheme.titleMedium?.copyWith(
+                              color: Theme.of(context).colorScheme.surface,
+                            ),
                             textAlign: TextAlign.center,
                             maxLines: null,
                             softWrap: true,
@@ -396,8 +399,11 @@ class _ViewLegalProvidersScreenState extends State<ViewLegalProvidersScreen> {
                           ),
                           child: Text(
                             localizations.view_service_provider_ask_lawyer,
-                            style: Theme.of(context).textTheme.titleMedium
-                                ?.copyWith(color: Colors.white),
+                            style: Theme.of(
+                              context,
+                            ).textTheme.titleMedium?.copyWith(
+                              color: Theme.of(context).colorScheme.surface,
+                            ),
                             textAlign: TextAlign.center,
                             maxLines: null,
                             softWrap: true,
@@ -462,7 +468,7 @@ class _ViewLegalProvidersScreenState extends State<ViewLegalProvidersScreen> {
                             children: [
                               Icon(
                                 Icons.shield,
-                                color: Colors.white,
+                                color: Theme.of(context).colorScheme.surface,
                                 size: iconSize * 1.5,
                               ),
                               SizedBox(width: sizedBoxWidth),
@@ -480,7 +486,7 @@ class _ViewLegalProvidersScreenState extends State<ViewLegalProvidersScreen> {
                               Icon(
                                 Icons.chevron_right,
                                 size: iconSize * 1.5,
-                                color: Colors.white,
+                                color: Theme.of(context).colorScheme.surface,
                               ),
                             ],
                           ),

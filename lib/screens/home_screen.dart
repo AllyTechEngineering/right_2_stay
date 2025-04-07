@@ -337,7 +337,7 @@ class DndmWidget extends StatelessWidget {
     return Material(
       shape: CircleBorder(), // Keeps it circular
       elevation: 8.0, // Controls the shadow effect
-      shadowColor: Colors.black, // Shadow color
+      shadowColor: Theme.of(context).colorScheme.onSurface, // Shadow color
       child: Container(
         width: buttonSize,
         height: buttonSize,

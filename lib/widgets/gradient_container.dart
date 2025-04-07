@@ -37,12 +37,12 @@ class AdaptiveGradientContainer extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.center,
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
-            Icon(icon, size: 48, color: Colors.white),
+            Icon(icon, size: 48, color: Theme.of(context).colorScheme.surface,),
             const SizedBox(height: 8.0),
             Text(
               text,
               textAlign: TextAlign.center,
-              style: const TextStyle(fontSize: 18.0, color: Colors.white),
+              style:  TextStyle(fontSize: 18.0, color: Theme.of(context).colorScheme.surface,),
             ),
           ],
         ),

@@ -446,7 +446,7 @@ class _ContactsScreenState extends State<AddEmergencyContactsScreen> {
         onError: (message) {
           if (!mounted) return; // Prevents context usage if widget is disposed
           ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(content: Text(message), backgroundColor: Colors.red),
+            SnackBar(content: Text(message), backgroundColor: Theme.of(context).colorScheme.onError,),
           );
         },
       );
@@ -464,7 +464,7 @@ class _ContactsScreenState extends State<AddEmergencyContactsScreen> {
         content: Text(
           AppLocalizations.of(context)!.add_emergency_contact_upload_desc,
         ),
-        backgroundColor: Colors.green,
+        backgroundColor: Theme.of(context).colorScheme.onPrimaryFixedVariant,
       ),
     );
 

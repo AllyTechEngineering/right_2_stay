@@ -171,7 +171,7 @@ class KnowYourRightsCard extends StatelessWidget {
               localizations.label_saved_gallery,
               style: Theme.of(
                 context,
-              ).textTheme.titleSmall?.copyWith(color: Colors.white),
+              ).textTheme.titleSmall?.copyWith(color: Theme.of(context).colorScheme.surface,),
             ),
           ), //Save to Photo Gallery
         );
@@ -182,7 +182,7 @@ class KnowYourRightsCard extends StatelessWidget {
               localizations.label_image_not_saved,
               style: Theme.of(
                 context,
-              ).textTheme.titleSmall?.copyWith(color: Colors.white),
+              ).textTheme.titleSmall?.copyWith(color: Theme.of(context).colorScheme.surface,),
             ),
           ), //Failed to save image
         );
@@ -194,7 +194,7 @@ class KnowYourRightsCard extends StatelessWidget {
             localizations.label_permission_denied,
             style: Theme.of(
               context,
-            ).textTheme.titleSmall?.copyWith(color: Colors.white),
+            ).textTheme.titleSmall?.copyWith(color: Theme.of(context).colorScheme.surface,),
           ),
         ), //Permission denied to access gallery.
       );

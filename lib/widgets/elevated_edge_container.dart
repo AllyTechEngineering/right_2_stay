@@ -30,19 +30,19 @@ class ElevatedEdgeContainer extends StatelessWidget {
           boxShadow: [
             // Darker shadow for the left edge.
             BoxShadow(
-              color: Colors.black,
+              color: Theme.of(context).colorScheme.onSurface,
               offset: const Offset(-4, 0), // Shift left.
               blurRadius: 6,
             ),
             // Lighter shadows for the top edge.
             BoxShadow(
-              color: Colors.black,
+              color: Theme.of(context).colorScheme.onSurface,
               offset: const Offset(0, -2),
               blurRadius: 4,
             ),
             // Lighter shadows for the bottom edge.
             BoxShadow(
-              color: Colors.black,
+              color: Theme.of(context).colorScheme.onSurface,
               offset: const Offset(0, 2),
               blurRadius: 4,
             ),

@@ -14,13 +14,13 @@ class CustomError {
           message,
           style: Theme.of(
             context,
-          ).textTheme.titleMedium?.copyWith(color: Colors.white),
+          ).textTheme.titleMedium?.copyWith(color: Theme.of(context).colorScheme.surface,),
           softWrap: true,
           maxLines: null,
           overflow: TextOverflow.visible,
           textAlign: TextAlign.left,
         ),
-        backgroundColor: Colors.red,
+        backgroundColor: Theme.of(context).colorScheme.onError,
       ),
     );
 

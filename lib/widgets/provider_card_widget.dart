@@ -21,7 +21,7 @@ class ProviderCardWidget extends StatelessWidget {
       child: Card(
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
         elevation: 3,
-        shadowColor: Colors.black,
+        shadowColor: Theme.of(context).colorScheme.onSurface,
         margin: EdgeInsets.symmetric(vertical: screenWidth * 0.02),
         child: InkWell(
           onTap: () {
@@ -76,8 +76,12 @@ class ProviderCardWidget extends StatelessWidget {
                             children: [
                               Text(
                                 provider.companyName,
-                                style: Theme.of(context).textTheme.titleMedium
-                                    ?.copyWith(color: Colors.black),
+                                style: Theme.of(
+                                  context,
+                                ).textTheme.titleMedium?.copyWith(
+                                  color:
+                                      Theme.of(context).colorScheme.onSurface,
+                                ),
                                 textAlign: TextAlign.center,
                                 maxLines: null,
                                 softWrap: true,
@@ -86,8 +90,12 @@ class ProviderCardWidget extends StatelessWidget {
                               SizedBox(height: sizedBoxHeight),
                               Text(
                                 provider.contactName,
-                                style: Theme.of(context).textTheme.titleSmall
-                                    ?.copyWith(color: Colors.black),
+                                style: Theme.of(
+                                  context,
+                                ).textTheme.titleSmall?.copyWith(
+                                  color:
+                                      Theme.of(context).colorScheme.onSurface,
+                                ),
                                 textAlign: TextAlign.center,
                                 maxLines: null,
                                 softWrap: true,
@@ -114,7 +122,7 @@ class ProviderCardWidget extends StatelessWidget {
                       Icon(
                         Icons.location_on,
                         size: iconSize * 1.5,
-                        color: Colors.black,
+                        color: Theme.of(context).colorScheme.onSurface,
                       ),
                       SizedBox(width: sizedBoxWidth),
                       Flexible(
@@ -122,7 +130,9 @@ class ProviderCardWidget extends StatelessWidget {
                           '${provider.streetAddress} ${provider.city}, ${provider.state}, ${provider.zipCode}\n${provider.distance} ${localizations.service_providers_distance}',
                           style: Theme.of(
                             context,
-                          ).textTheme.labelLarge?.copyWith(color: Colors.black),
+                          ).textTheme.labelLarge?.copyWith(
+                            color: Theme.of(context).colorScheme.onSurface,
+                          ),
                           textAlign: TextAlign.left,
                           maxLines: null,
                           softWrap: true,
@@ -144,14 +154,14 @@ class ProviderCardWidget extends StatelessWidget {
                       Icon(
                         Icons.calendar_today,
                         size: iconSize * 1.5,
-                        color: Colors.black,
+                        color: Theme.of(context).colorScheme.onSurface,
                       ),
                       SizedBox(width: sizedBoxWidth * 1.5),
                       Text(
                         '${provider.experience} ${localizations.service_providers_years_of_experience}',
-                        style: Theme.of(
-                          context,
-                        ).textTheme.labelLarge?.copyWith(color: Colors.black),
+                        style: Theme.of(context).textTheme.labelLarge?.copyWith(
+                          color: Theme.of(context).colorScheme.onSurface,
+                        ),
                         textAlign: TextAlign.center,
                         maxLines: null,
                         softWrap: true,
@@ -171,7 +181,7 @@ class ProviderCardWidget extends StatelessWidget {
                       Icon(
                         Icons.email,
                         size: iconSize * 1.5,
-                        color: Colors.black,
+                        color: Theme.of(context).colorScheme.onSurface,
                       ),
                       SizedBox(width: sizedBoxWidth * 1.5),
                       Expanded(
@@ -191,17 +201,24 @@ class ProviderCardWidget extends StatelessWidget {
                             enableFeedback: true,
                             visualDensity: VisualDensity.compact,
                             elevation: 3.0,
-                            shadowColor: Colors.black,
+                            shadowColor:
+                                Theme.of(context).colorScheme.onSurface,
                             backgroundColor: Colors.white70,
                             shape: RoundedRectangleBorder(
                               borderRadius: BorderRadius.circular(8.0),
-                              side: BorderSide(color: Colors.black, width: 1.0),
+                              side: BorderSide(
+                                color: Theme.of(context).colorScheme.onSurface,
+                                width: 1.0,
+                              ),
                             ),
                           ),
                           child: Text(
                             provider.emailAddress,
-                            style: Theme.of(context).textTheme.labelLarge
-                                ?.copyWith(color: Colors.black),
+                            style: Theme.of(
+                              context,
+                            ).textTheme.labelLarge?.copyWith(
+                              color: Theme.of(context).colorScheme.onSurface,
+                            ),
                             textAlign: TextAlign.center,
                             maxLines: null,
                             softWrap: true,
@@ -222,7 +239,7 @@ class ProviderCardWidget extends StatelessWidget {
                       Icon(
                         Icons.phone,
                         size: iconSize * 1.5,
-                        color: Colors.black,
+                        color: Theme.of(context).colorScheme.onSurface,
                       ),
                       SizedBox(width: sizedBoxWidth * 1.5),
                       Expanded(
@@ -240,16 +257,23 @@ class ProviderCardWidget extends StatelessWidget {
                             padding: EdgeInsets.all(8.0),
                             backgroundColor: Colors.white70,
                             elevation: 3.0,
-                            shadowColor: Colors.black,
+                            shadowColor:
+                                Theme.of(context).colorScheme.onSurface,
                             shape: RoundedRectangleBorder(
                               borderRadius: BorderRadius.circular(8.0),
-                              side: BorderSide(color: Colors.black, width: 1.0),
+                              side: BorderSide(
+                                color: Theme.of(context).colorScheme.onSurface,
+                                width: 1.0,
+                              ),
                             ),
                           ),
                           child: Text(
                             provider.officePhoneNumber,
-                            style: Theme.of(context).textTheme.labelLarge
-                                ?.copyWith(color: Colors.black),
+                            style: Theme.of(
+                              context,
+                            ).textTheme.labelLarge?.copyWith(
+                              color: Theme.of(context).colorScheme.onSurface,
+                            ),
                             textAlign: TextAlign.center,
                             maxLines: null,
                             softWrap: true,
@@ -270,7 +294,7 @@ class ProviderCardWidget extends StatelessWidget {
                       Icon(
                         Icons.link,
                         size: iconSize * 1.5,
-                        color: Colors.black,
+                        color: Theme.of(context).colorScheme.onSurface,
                       ),
                       SizedBox(width: sizedBoxWidth * 1.5),
                       Expanded(
@@ -288,16 +312,23 @@ class ProviderCardWidget extends StatelessWidget {
                             padding: EdgeInsets.all(8.0),
                             backgroundColor: Colors.white70,
                             elevation: 3.0,
-                            shadowColor: Colors.black,
+                            shadowColor:
+                                Theme.of(context).colorScheme.onSurface,
                             shape: RoundedRectangleBorder(
                               borderRadius: BorderRadius.circular(8.0),
-                              side: BorderSide(color: Colors.black, width: 1.0),
+                              side: BorderSide(
+                                color: Theme.of(context).colorScheme.onSurface,
+                                width: 1.0,
+                              ),
                             ),
                           ),
                           child: Text(
                             provider.websiteUrl,
-                            style: Theme.of(context).textTheme.labelLarge
-                                ?.copyWith(color: Colors.black),
+                            style: Theme.of(
+                              context,
+                            ).textTheme.labelLarge?.copyWith(
+                              color: Theme.of(context).colorScheme.onSurface,
+                            ),
                             textAlign: TextAlign.center,
                             maxLines: null,
                             softWrap: true,

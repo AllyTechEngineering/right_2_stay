@@ -87,7 +87,7 @@ class ConsularOfficeCard extends StatelessWidget {
                   children: [
                     Icon(
                       Icons.location_on,
-                      color: Colors.white,
+                      color: Theme.of(context).colorScheme.surface,
                       size: iconSize,
                     ), // Left icon
                     Flexible(

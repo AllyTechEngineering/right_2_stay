@@ -43,7 +43,7 @@ class UrlViewWidget extends StatelessWidget {
               leading: Icon(
                 item.icon,
                 size: iconSize * 1.5,
-                color: Colors.black,
+                color: Theme.of(context).colorScheme.onSurface,
               ),
               title: Text(
                 item.title,
@@ -55,7 +55,7 @@ class UrlViewWidget extends StatelessWidget {
               ),
               trailing: Icon(
                 Icons.chevron_right,
-                color: Colors.black,
+                color: Theme.of(context).colorScheme.onSurface,
                 size: iconSize * 1.5,
               ),
               onTap: () {
