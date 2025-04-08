@@ -1,13 +1,16 @@
 // import 'package:flutter/material.dart';
 // import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import 'package:right_2_stay/enums/app_screen.dart';
 import 'package:right_2_stay/models/emergency_contacts_model.dart';
 import 'package:right_2_stay/utilities/constants.dart';
 import 'package:right_2_stay/utilities/emergency_contacts_services.dart';
 import 'package:right_2_stay/widgets/contact_success_dialog.dart';
 import 'package:right_2_stay/widgets/custom_app_bar_widget.dart';
+import 'package:right_2_stay/widgets/custom_bottom_nav_bar.dart';
 import 'package:right_2_stay/widgets/custom_drawer_widget.dart';
 import 'package:right_2_stay/widgets/phone_number_input_with_country.dart';
 import 'package:right_2_stay/screens_utilities.dart';
+import 'package:right_2_stay/widgets/custom_text_field.dart';
 
 class EditEmergencyContactsScreen extends StatefulWidget {
   final EmergencyContactsModel contact;
@@ -90,7 +93,7 @@ class _EditEmergencyContactScreenState
   @override
   Widget build(BuildContext context) {
     final localizations = AppLocalizations.of(context)!;
-    //final double screenWidth = MediaQuery.of(context).size.width;
+    final double screenWidth = MediaQuery.of(context).size.width;
     final double screenHeight = MediaQuery.of(context).size.height;
     final double getToolBarHeight = screenHeight * Constants.kToolbarHeight;
     return Scaffold(
@@ -101,35 +104,51 @@ class _EditEmergencyContactScreenState
       ),
       drawer: CustomDrawerWidget(),
       body: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.all(8.0),
-          child: SingleChildScrollView(
+        child: SingleChildScrollView(
+          child: Padding(
+            padding: EdgeInsets.symmetric(
+              vertical: screenHeight * 0.01,
+              horizontal: screenWidth * 0.02,
+            ),
             child: Column(
               children: [
-                _buildTextField(
-                  localizations.add_emergency_contact_first_name,
-                  _firstNameController,
+                SizedBox(height: screenHeight * 0.015),
+                CustomTextField(
+                  controller: _firstNameController,
+                  labelText: localizations.add_emergency_contact_first_name,
                 ),
-                _buildTextField(
-                  localizations.add_emergency_contact_last_name,
-                  _lastNameController,
+                SizedBox(height: screenHeight * 0.015),
+                CustomTextField(
+                  controller: _lastNameController,
+                  labelText: localizations.add_emergency_contact_last_name,
                 ),
+                SizedBox(height: screenHeight * 0.015),
                 PhoneNumberInputWithCountry(
                   phoneController: _phoneController,
                   selectedCountry: _selectedCountry,
                   onCountryChanged:
                       (value) => setState(() => _selectedCountry = value),
                 ),
-                _buildTextField(
-                  localizations.add_emergency_contact_email,
-                  _emailController,
+                SizedBox(height: screenHeight * 0.015),
+                CustomTextField(
+                  controller: _emailController,
+                  labelText: localizations.add_emergency_contact_email,
                 ),
-                _buildTextField(
-                  localizations.add_emergency_contact_message_title,
-                  _messageController,
+                SizedBox(height: screenHeight * 0.015),
+                TextButton(
+                  onPressed: () => _focusNode.unfocus(),
+                  child: Text(
+                    localizations.edit_emergency_contact_done,
+                    style: Theme.of(context).textTheme.titleMedium,
+                  ),
+                ),
+                CustomTextField(
+                  controller: _messageController,
+                  labelText: localizations.add_emergency_contact_message_title,
                   maxLines: 3,
                   focusNode: _focusNode,
                 ),
+                SizedBox(height: screenHeight * 0.015),
                 Row(
                   children: [
                     Checkbox(
@@ -153,45 +172,8 @@ class _EditEmergencyContactScreenState
                     ),
                   ],
                 ),
-                //Cancel button
-                ElevatedButton(
-                  onPressed: () {
-                    Navigator.pop(context);
-                  },
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor:
-                        Theme.of(context).colorScheme.onPrimaryFixedVariant,
-                    padding: EdgeInsets.all(8.0),
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(8.0),
-                    ),
-                  ),
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      Icon(
-                        Icons.cancel,
-                        color: Theme.of(context).colorScheme.surface,
-                      ),
-                      SizedBox(width: 5),
-                      Center(
-                        child: Text(
-                          // Cancel
-                          localizations.edit_emergency_contact_cancel,
-                          style: Theme.of(
-                            context,
-                          ).textTheme.titleMedium?.copyWith(
-                            color: Theme.of(context).colorScheme.surface,
-                          ),
-                          softWrap: true,
-                          maxLines: 2,
-                          textAlign: TextAlign.center,
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-                SizedBox(height: 10),
+
+                SizedBox(height: screenHeight * 0.015),
                 // Save Changes button
                 ElevatedButton(
                   onPressed: () async {
@@ -247,53 +229,60 @@ class _EditEmergencyContactScreenState
                     ],
                   ),
                 ),
+                SizedBox(height: screenHeight * 0.015),
+                //Cancel button
+                ElevatedButton(
+                  onPressed: () {
+                    _firstNameController.clear();
+                    _lastNameController.clear();
+                    _phoneController.clear();
+                    _emailController.clear();
+                    _messageController.clear();
+                    setState(() {
+                      isConsulateContact = false;
+                    });
+                    // Navigator.pop(context);
+                  },
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor:
+                        Theme.of(context).colorScheme.onPrimaryFixedVariant,
+                    padding: EdgeInsets.all(8.0),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(8.0),
+                    ),
+                  ),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Icon(
+                        Icons.cancel,
+                        color: Theme.of(context).colorScheme.surface,
+                      ),
+                      SizedBox(width: 5),
+                      Center(
+                        child: Text(
+                          // Cancel
+                          localizations.edit_emergency_contact_cancel,
+                          style: Theme.of(
+                            context,
+                          ).textTheme.titleMedium?.copyWith(
+                            color: Theme.of(context).colorScheme.surface,
+                          ),
+                          softWrap: true,
+                          maxLines: 2,
+                          textAlign: TextAlign.center,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
               ],
             ),
           ),
         ),
       ),
-    );
-  }
-
-  Widget _buildTextField(
-    String label,
-    TextEditingController controller, {
-    int maxLines = 1,
-    FocusNode? focusNode,
-  }) {
-    final localizations = AppLocalizations.of(context)!;
-    return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 8.0),
-      child: Column(
-        children: [
-          TextField(
-            style: Theme.of(context).textTheme.labelSmall,
-            controller: controller,
-            focusNode: focusNode,
-            maxLines: maxLines,
-            textInputAction:
-                maxLines == 1 ? TextInputAction.done : TextInputAction.newline,
-            decoration: InputDecoration(
-              border: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(8.0),
-                borderSide: BorderSide(color: Colors.blue, width: 1),
-              ),
-              labelText: label,
-              labelStyle: Theme.of(context).textTheme.labelSmall,
-            ),
-          ),
-          if (focusNode != null && focusNode.hasFocus && maxLines > 1)
-            Align(
-              alignment: Alignment.centerRight,
-              child: TextButton(
-                onPressed: () => FocusScope.of(context).unfocus(),
-                child: Text(
-                  localizations.edit_emergency_contact_done,
-                  style: Theme.of(context).textTheme.titleMedium,
-                ),
-              ),
-            ),
-        ],
+      bottomNavigationBar: const CustomBottomNavBar(
+        currentScreen: AppScreen.viewContacts,
       ),
     );
   }

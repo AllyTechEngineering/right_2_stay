@@ -39,13 +39,16 @@ class _CommunitySupportScreenState extends State<CommunitySupportScreen> {
       ),
       drawer: const CustomDrawerWidget(),
       body: SafeArea(
-        child: Padding(
-          padding: EdgeInsets.all(screenWidth * 0.02),
-          child: ListView.builder(
-            itemCount: category.length,
-            itemBuilder: (context, index) {
-              final item = category[index];
-              return Card(
+        child: ListView.builder(
+          itemCount: category.length,
+          itemBuilder: (context, index) {
+            final item = category[index];
+            return Padding(
+              padding: EdgeInsets.symmetric(
+                vertical: screenHeight * 0.01,
+                horizontal: screenWidth * 0.02,
+              ),
+              child: Card(
                 margin: const EdgeInsets.all(8.0),
                 child: Container(
                   decoration: CustomDecorations.customGradientContainer(
@@ -93,9 +96,9 @@ class _CommunitySupportScreenState extends State<CommunitySupportScreen> {
                     },
                   ),
                 ),
-              );
-            },
-          ),
+              ),
+            );
+          },
         ),
       ),
       bottomNavigationBar: const CustomBottomNavBar(

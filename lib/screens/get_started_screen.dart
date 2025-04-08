@@ -111,66 +111,68 @@ class _GetStartedScreenState extends State<GetStartedScreen> {
         getToolBarHeight: getToolBarHeight,
       ),
       drawer: const CustomDrawerWidget(),
-      body: Container(
-        decoration: const BoxDecoration(
-          image: DecorationImage(
-            image: AssetImage('assets/images/nature_background.png'),
-            fit: BoxFit.cover,
+      body: SafeArea(
+        child: Container(
+          decoration: const BoxDecoration(
+            image: DecorationImage(
+              image: AssetImage('assets/images/nature_background.png'),
+              fit: BoxFit.cover,
+            ),
           ),
-        ),
-        child: ListView.builder(
-          padding: const EdgeInsets.all(8),
-          itemCount: options.length,
-          itemBuilder: (context, index) {
-            final option = options[index];
-            return Padding(
-              padding: const EdgeInsets.all(8.0),
-              child: Card(
-                elevation: 3,
-                shadowColor: Theme.of(context).colorScheme.onSurface,
-                color: option.color,
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(8),
-                  side: BorderSide(
-                    color: Theme.of(context).colorScheme.onSurface,
-                    width: 1,
+          child: ListView.builder(
+            padding: const EdgeInsets.all(8),
+            itemCount: options.length,
+            itemBuilder: (context, index) {
+              final option = options[index];
+              return Padding(
+                padding: const EdgeInsets.all(8.0),
+                child: Card(
+                  elevation: 3,
+                  shadowColor: Theme.of(context).colorScheme.onSurface,
+                  color: option.color,
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(8),
+                    side: BorderSide(
+                      color: Theme.of(context).colorScheme.onSurface,
+                      width: 1,
+                    ),
+                  ),
+                  child: ListTile(
+                    contentPadding: const EdgeInsets.all(8.0),
+                    leading: Icon(
+                      option.icon,
+                      color: Theme.of(context).colorScheme.surface,
+                      size: iconSize * 1.5,
+                    ),
+                    title: Text(
+                      option.title,
+                      style: Theme.of(context).textTheme.titleSmall?.copyWith(
+                        color: Theme.of(context).colorScheme.surface,
+                      ),
+                      softWrap: true,
+                      maxLines: 2,
+                      textAlign: TextAlign.center,
+                    ),
+                    subtitle: Text(
+                      option.subtitle,
+                      style: Theme.of(context).textTheme.titleSmall?.copyWith(
+                        color: Theme.of(context).colorScheme.surface,
+                      ),
+                      softWrap: true,
+                      maxLines: 2,
+                      textAlign: TextAlign.center,
+                    ),
+                    onTap: () => option.onTap(context),
+                    trailing: Icon(
+                      Icons.chevron_right,
+                      color: Theme.of(context).colorScheme.surface,
+                      size: iconSize * 1.5,
+                    ),
                   ),
                 ),
-                child: ListTile(
-                  contentPadding: const EdgeInsets.all(8.0),
-                  leading: Icon(
-                    option.icon,
-                    color: Theme.of(context).colorScheme.surface,
-                    size: iconSize * 1.5,
-                  ),
-                  title: Text(
-                    option.title,
-                    style: Theme.of(context).textTheme.titleSmall?.copyWith(
-                      color: Theme.of(context).colorScheme.surface,
-                    ),
-                    softWrap: true,
-                    maxLines: 2,
-                    textAlign: TextAlign.center,
-                  ),
-                  subtitle: Text(
-                    option.subtitle,
-                    style: Theme.of(context).textTheme.titleSmall?.copyWith(
-                      color: Theme.of(context).colorScheme.surface,
-                    ),
-                    softWrap: true,
-                    maxLines: 2,
-                    textAlign: TextAlign.center,
-                  ),
-                  onTap: () => option.onTap(context),
-                  trailing: Icon(
-                    Icons.chevron_right,
-                    color: Theme.of(context).colorScheme.surface,
-                    size: iconSize * 1.5,
-                  ),
-                ),
-              ),
-            );
-          },
+              );
+            },
+          ),
         ),
       ),
       // bottomNavigationBar: BottomNavBarWithRouting(

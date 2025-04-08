@@ -111,10 +111,7 @@ class _KnowYourRightsScreenState extends State<KnowYourRightsScreen> {
       ),
       drawer: const CustomDrawerWidget(),
       body: SafeArea(
-        child: Padding(
-          padding: EdgeInsets.all(screenWidth * 0.02),
-          child: UrlViewWidget(rights: rights),
-        ),
+        child: UrlViewWidget(rights: rights),
       ),
       bottomNavigationBar: const CustomBottomNavBar(
         currentScreen: AppScreen.rights,

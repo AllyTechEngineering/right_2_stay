@@ -25,17 +25,23 @@ class CustomBottomNavBar extends StatelessWidget {
     // const selectedColor = Color(0xFF475FBE); // green
     // const unselectedColor = Color(0xFF8697D4);
     final double screenWidth = MediaQuery.of(context).size.width;
-    // final double screenHeight = MediaQuery.of(context).size.height;
+    final double screenHeight = MediaQuery.of(context).size.height;
     // final sizeBoxHeight = screenHeight * 0.01;
     // final sizedBoxWidth = screenWidth * 0.01;
     return SafeArea(
+      top: false,
       child: Container(
-        padding: EdgeInsets.all(screenWidth * 0.01),
+        // height: screenHeight * 0.1,
+        // width: screenWidth,
+        padding: EdgeInsets.symmetric(
+          vertical: screenHeight * 0.01,
+          horizontal: screenWidth * 0.02,
+        ),
         decoration: BoxDecoration(
           border: Border(
             top: BorderSide(color: Theme.of(context).colorScheme.onSurface),
           ),
-          color: Theme.of(context).colorScheme.surface,
+          color: Colors.white,
           boxShadow: [
             BoxShadow(
               color: Theme.of(context).colorScheme.onSurface,
@@ -74,7 +80,7 @@ class CustomBottomNavBar extends StatelessWidget {
                                     ).colorScheme.onPrimaryFixed,
                             size: isSelected ? 24 : 20,
                           ),
-                          const SizedBox(height: 4),
+                          SizedBox(height: screenHeight * 0.01),
                           SizedBox(
                             width: screenWidth * 0.18,
                             child: Text(

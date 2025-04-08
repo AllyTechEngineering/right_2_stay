@@ -210,6 +210,51 @@ class _ContactsScreenState extends State<AddEmergencyContactsScreen> {
                     ),
                   ),
                 ),
+                //Cancel button
+                ElevatedButton(
+                  onPressed: () {
+                    _firstNameController.clear();
+                    _lastNameController.clear();
+                    _phoneNumberController.clear();
+                    _emailController.clear();
+                    _messageController.clear();
+                    setState(() {
+                      _isChecked = false;
+                    });
+                  },
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor:
+                        Theme.of(context).colorScheme.onPrimaryFixedVariant,
+                    padding: EdgeInsets.all(8.0),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(8.0),
+                    ),
+                  ),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Icon(
+                        Icons.cancel,
+                        color: Theme.of(context).colorScheme.surface,
+                      ),
+                      SizedBox(width: 5),
+                      Center(
+                        child: Text(
+                          // Cancel
+                          localizations.edit_emergency_contact_cancel,
+                          style: Theme.of(
+                            context,
+                          ).textTheme.titleMedium?.copyWith(
+                            color: Theme.of(context).colorScheme.surface,
+                          ),
+                          softWrap: true,
+                          maxLines: 2,
+                          textAlign: TextAlign.center,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
               ],
             ),
           ),
@@ -282,7 +327,7 @@ class _ContactsScreenState extends State<AddEmergencyContactsScreen> {
           onPressed: () => _focusNode.unfocus(),
           child: Text(
             localizations.edit_emergency_contact_done,
-            style: Theme.of(context).textTheme.labelLarge,
+            style: Theme.of(context).textTheme.titleMedium,
           ),
         ),
         // Message

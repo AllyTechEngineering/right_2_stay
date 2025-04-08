@@ -137,7 +137,8 @@ class CustomAppTheme {
       headerHeadlineStyle: customTextTheme.bodySmall,
     ),
     bottomNavigationBarTheme: BottomNavigationBarThemeData(
-      backgroundColor: const Color(0xFFF8FAFC),
+      elevation: 4,
+      backgroundColor: Colors.transparent,
       selectedItemColor: Color(0xFF1976D2),
       unselectedItemColor: Color(0xFF79B3ED),
       selectedIconTheme: const IconThemeData(
