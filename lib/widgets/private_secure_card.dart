@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
-import 'package:right_2_stay/utilities/url_launcher_helpers.dart';
+import 'package:right_2_stay/widgets/privacy_alert_dialog.dart';
 // import 'package:right_2_stay/utilities/url_launcher_helpers.dart';
 
 class PrivateSecureCard extends StatelessWidget {
@@ -76,9 +76,9 @@ class PrivateSecureCard extends StatelessWidget {
             Center(
               child: GestureDetector(
                 onTap: () {
-                  UrlLauncherHelper.launchWebsite(
-                    'https://allytechllc.com/privacy',
-                    context,
+                  showDialog<void>(
+                    context: context,
+                    builder: (context) => const PrivacyAlertDialog(),
                   );
                 },
                 child: Text(

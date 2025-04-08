@@ -1602,5 +1602,15 @@
     "send_emergency_message_subtitle": "En los iPhone, Apple requiere que envíes cada mensaje de emergencia individualmente, por lo que tendrás que pulsar \"Enviar\" para cada contacto.",
     "@send_emergency_message_subtitle": {
         "description": "Subtítulo para la pantalla de mensajes de emergencia"
+    },
+    "privacy_statement_title": "Declaración de privacidad",
+    "@privacy_statement_title": {
+        "description": "Título del diálogo que muestra la declaración de privacidad de la aplicación.",
+        "type": "text"
+    },
+    "privacy_statement_content": "Esta aplicación no recopila, almacena ni comparte información personal. Todos los datos permanecen en su dispositivo y se utilizan únicamente para brindar la funcionalidad de la aplicación. Ningún dato del usuario se transmite a servidores externos.",
+    "@privacy_statement_content": {
+        "description": "Contenido principal de la declaración de privacidad mostrada al usuario.",
+        "type": "text"
     }
 }

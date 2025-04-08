@@ -1602,5 +1602,15 @@
     "send_emergency_message_subtitle": "On iPhones, Apple requires you to send each emergency message individually—so you'll need to tap send for each contact.",
     "@send_emergency_message_subtitle": {
         "description": "Subtitle for the emergency message screen"
+    },
+    "privacy_statement_title": "Privacy Statement",
+    "@privacy_statement_title": {
+        "description": "Title of the dialog that displays the app's privacy statement.",
+        "type": "text"
+    },
+    "privacy_statement_content": "This app does not collect, store, or share any personal information. All data remains on your device and is used solely for the purpose of providing app functionality. No user data is transmitted to external servers.",
+    "@privacy_statement_content": {
+        "description": "Main content of the privacy statement shown to the user.",
+        "type": "text"
     }
 }

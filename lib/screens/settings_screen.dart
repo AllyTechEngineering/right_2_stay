@@ -6,8 +6,9 @@ import 'package:right_2_stay/widgets/custom_bottom_nav_bar.dart';
 import 'package:right_2_stay/widgets/custom_drawer_widget.dart';
 import 'package:right_2_stay/enums/app_screen.dart';
 import 'package:package_info_plus/package_info_plus.dart';
+import 'package:right_2_stay/widgets/privacy_alert_dialog.dart';
 import 'package:right_2_stay/widgets/settings_card_item.dart';
-import 'package:url_launcher/url_launcher.dart';
+
 
 class SettingsScreen extends StatefulWidget {
   const SettingsScreen({super.key});
@@ -44,11 +45,11 @@ class _SettingsScreenState extends State<SettingsScreen> {
               icon: Icons.privacy_tip,
               title: localizations.label_about_privacy,
               subtitle: localizations.privacy_policy_prompt,
-              onTap: () async {
-                const url = 'https://allytechllc.com/privacy';
-                if (await canLaunchUrl(Uri.parse(url))) {
-                  await launchUrl(Uri.parse(url));
-                }
+              onTap: () {
+                showDialog<void>(
+                  context: context,
+                  builder: (context) => const PrivacyAlertDialog(),
+                );
               },
             ),
             SettingsCardItem(

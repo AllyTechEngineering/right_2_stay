@@ -64,7 +64,7 @@ class CallToActionButtons extends StatelessWidget {
             child: ElevatedButton.icon(
               onPressed: () {
                 Share.share(
-                  localizations.share_app_msg, // Replace with real link
+                  'Check out the MyRightToStay app. It helps you stay safe and informed. Download it here:', // Replace with real link
                   subject: localizations.share_app_title,
                 );
               },
