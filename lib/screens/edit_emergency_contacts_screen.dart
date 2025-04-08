@@ -87,15 +87,6 @@ class _EditEmergencyContactScreenState
     Navigator.pop(context); // Close the dialog
   }
 
-  /*
- final double getToolBarHeight = screenHeight * Constants.kToolbarHeight;
-    return Scaffold(
-      backgroundColor: Theme.of(context).colorScheme.onTertiaryFixed,
-      appBar: CustomAppBarWidget(
-        title: localizations.edit_emergency_contact_title,
-        getToolBarHeight: getToolBarHeight,
-      ),
-*/
   @override
   Widget build(BuildContext context) {
     final localizations = AppLocalizations.of(context)!;
@@ -162,6 +153,7 @@ class _EditEmergencyContactScreenState
                     ),
                   ],
                 ),
+                //Cancel button
                 ElevatedButton(
                   onPressed: () {
                     Navigator.pop(context);
@@ -200,6 +192,7 @@ class _EditEmergencyContactScreenState
                   ),
                 ),
                 SizedBox(height: 10),
+                // Save Changes button
                 ElevatedButton(
                   onPressed: () async {
                     await _saveChanges();

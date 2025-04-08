@@ -12,6 +12,7 @@ import 'package:right_2_stay/widgets/phone_number_input_with_country.dart';
 import 'package:right_2_stay/enums/app_screen.dart';
 import 'package:right_2_stay/widgets/document_capture_widget.dart';
 import 'dart:io';
+import 'package:right_2_stay/widgets/custom_text_field.dart';
 
 import 'package:uuid/uuid.dart';
 
@@ -30,11 +31,28 @@ class _ContactsScreenState extends State<AddEmergencyContactsScreen> {
   final TextEditingController _phoneNumberController = TextEditingController();
   final TextEditingController _emailController = TextEditingController();
   final TextEditingController _messageController = TextEditingController();
-
+  late FocusNode _focusNode;
   String? _selectedCountry;
   bool _isChecked = false;
   // ignore: unused_field
   File? _uploadedDocument;
+  @override
+  void initState() {
+    super.initState();
+    _focusNode = FocusNode();
+  }
+
+  @override
+  void dispose() {
+    _firstNameController.dispose();
+    _lastNameController.dispose();
+    _phoneNumberController.dispose();
+    _emailController.dispose();
+    _messageController.dispose();
+    _focusNode.dispose();
+    super.dispose();
+  }
+
   @override
   Widget build(BuildContext context) {
     final localizations = AppLocalizations.of(context)!;
@@ -215,87 +233,31 @@ class _ContactsScreenState extends State<AddEmergencyContactsScreen> {
           ),
         ),
         // First Name
-        TextField(
+        CustomTextField(
           controller: _firstNameController,
-          style: Theme.of(context).textTheme.labelLarge?.copyWith(
-            color: Theme.of(context).colorScheme.onSurface.withAlpha(150),
-          ),
-          decoration: InputDecoration(
-            border: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(8.0),
-              borderSide: BorderSide(color: Colors.blue, width: 2.0),
-            ),
-            focusedBorder: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(8.0),
-              borderSide: BorderSide(color: Colors.blueAccent, width: 2.5),
-            ),
-            enabledBorder: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(8.0),
-              borderSide: BorderSide(color: Colors.grey, width: 1.5),
-            ),
-            labelText: localizations.add_emergency_contact_first_name,
-            labelStyle: Theme.of(context).textTheme.labelLarge?.copyWith(
-              color: Theme.of(context).colorScheme.onSurface.withAlpha(150),
-            ),
-          ),
+          labelText: localizations.add_emergency_contact_first_name,
         ),
         SizedBox(height: 12),
-        TextField(
+        // Last Name
+        CustomTextField(
           controller: _lastNameController,
-          style: Theme.of(context).textTheme.labelLarge?.copyWith(
-            color: Theme.of(context).colorScheme.onSurface.withAlpha(150),
-          ),
-          decoration: InputDecoration(
-            border: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(8.0),
-              borderSide: BorderSide(color: Colors.blue, width: 2.0),
-            ),
-            focusedBorder: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(8.0),
-              borderSide: BorderSide(color: Colors.blueAccent, width: 2.5),
-            ),
-            enabledBorder: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(8.0),
-              borderSide: BorderSide(color: Colors.grey, width: 1.5),
-            ),
-            labelText: localizations.add_emergency_contact_last_name,
-            labelStyle: Theme.of(context).textTheme.labelLarge?.copyWith(
-              color: Theme.of(context).colorScheme.onSurface.withAlpha(150),
-            ),
-          ),
+          labelText: localizations.add_emergency_contact_last_name,
         ),
         SizedBox(height: 12),
+        // Phone Number
         PhoneNumberInputWithCountry(
           phoneController: _phoneNumberController,
           selectedCountry: _selectedCountry,
           onCountryChanged: (value) => setState(() => _selectedCountry = value),
         ),
         SizedBox(height: 12),
-        TextField(
+        //Email
+        CustomTextField(
           controller: _emailController,
-          style: Theme.of(context).textTheme.labelLarge?.copyWith(
-            color: Theme.of(context).colorScheme.onSurface.withAlpha(150),
-          ),
-          decoration: InputDecoration(
-            border: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(8.0),
-              borderSide: BorderSide(color: Colors.blue, width: 2.0),
-            ),
-            focusedBorder: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(8.0),
-              borderSide: BorderSide(color: Colors.blueAccent, width: 2.5),
-            ),
-            enabledBorder: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(8.0),
-              borderSide: BorderSide(color: Colors.grey, width: 1.5),
-            ),
-            labelText: localizations.add_emergency_contact_email,
-            labelStyle: Theme.of(context).textTheme.labelLarge?.copyWith(
-              color: Theme.of(context).colorScheme.onSurface.withAlpha(150),
-            ),
-          ),
+          labelText: localizations.add_emergency_contact_email,
         ),
         SizedBox(height: 12),
+        // Consulate Checkbox
         Row(
           children: [
             Checkbox(
@@ -316,111 +278,23 @@ class _ContactsScreenState extends State<AddEmergencyContactsScreen> {
           ],
         ),
         SizedBox(height: 12),
-        TextField(
+        TextButton(
+          onPressed: () => _focusNode.unfocus(),
+          child: Text(
+            localizations.edit_emergency_contact_done,
+            style: Theme.of(context).textTheme.labelLarge,
+          ),
+        ),
+        // Message
+        CustomTextField(
           controller: _messageController,
+          labelText: localizations.add_emergency_contact_message_title,
+          hintText: localizations.add_emergency_contact_message,
           maxLines: 4,
           maxLength: 350,
-          style: Theme.of(context).textTheme.labelLarge?.copyWith(
-            color: Theme.of(context).colorScheme.onSurface.withAlpha(150),
-          ),
-          decoration: InputDecoration(
-            border: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(8.0),
-              borderSide: BorderSide(color: Colors.blue, width: 2.0),
-            ),
-            focusedBorder: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(8.0),
-              borderSide: BorderSide(color: Colors.blueAccent, width: 2.5),
-            ),
-            enabledBorder: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(8.0),
-              borderSide: BorderSide(color: Colors.grey, width: 1.5),
-            ),
-            labelText: localizations.add_emergency_contact_message_title,
-            labelStyle: Theme.of(context).textTheme.labelLarge?.copyWith(
-              color: Theme.of(context).colorScheme.onSurface.withAlpha(150),
-            ),
-            hintText: localizations.add_emergency_contact_message,
-            hintStyle: Theme.of(context).textTheme.labelLarge?.copyWith(
-              color: Theme.of(context).colorScheme.onSurface.withAlpha(150),
-            ),
-            helperText: localizations.add_emergency_contact_char_cnt,
-            helperStyle: Theme.of(context).textTheme.labelLarge?.copyWith(
-              color: Theme.of(context).colorScheme.onSurface.withAlpha(150),
-            ),
-            counterStyle: Theme.of(context).textTheme.labelLarge?.copyWith(
-              color: Theme.of(context).colorScheme.onSurface.withAlpha(150),
-            ),
-          ),
+          focusNode: _focusNode,
         ),
       ],
-    );
-  }
-
-  DropdownButtonFormField<String> countryDropDown(
-    AppLocalizations localizations,
-  ) {
-    final List<String> getSpanishSpeakingCountries = [
-      'America',
-      'Argentina',
-      'Bolivia',
-      'Chile',
-      'Colombia',
-      'Costa Rica',
-      'Cuba',
-      'Dominican Republic',
-      'Ecuador',
-      'El Salvador',
-      'Equatorial Guinea',
-      'Guatemala',
-      'Honduras',
-      'Mexico',
-      'Nicaragua',
-      'Panama',
-      'Paraguay',
-      'Peru',
-      'Puerto Rico',
-      'Spain',
-      'Uruguay',
-      'Venezuela',
-    ];
-    return DropdownButtonFormField<String>(
-      style: Theme.of(context).textTheme.labelLarge?.copyWith(
-        color: Theme.of(context).colorScheme.onSurface.withAlpha(150),
-      ),
-      decoration: InputDecoration(
-        border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(8.0),
-          borderSide: BorderSide(color: Colors.blue, width: 2.0),
-        ),
-        focusedBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(8.0),
-          borderSide: BorderSide(color: Colors.blueAccent, width: 2.5),
-        ),
-        enabledBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(8.0),
-          borderSide: BorderSide(color: Colors.grey, width: 1.5),
-        ),
-        // Phone Number Country
-        labelText:
-            '${localizations.add_emergency_contact_phone} ${localizations.add_emergency_contact_consulate_country}',
-        labelStyle: Theme.of(context).textTheme.labelLarge?.copyWith(
-          color: Theme.of(context).colorScheme.onSurface.withAlpha(150),
-        ),
-      ),
-      value: _selectedCountry, // current value
-      items:
-          getSpanishSpeakingCountries.map((country) {
-            return DropdownMenuItem<String>(
-              value: country,
-              child: Text(country),
-            );
-          }).toList(),
-      onChanged: (newValue) {
-        setState(() {
-          _selectedCountry = newValue;
-        });
-      },
     );
   }
 
@@ -446,7 +320,10 @@ class _ContactsScreenState extends State<AddEmergencyContactsScreen> {
         onError: (message) {
           if (!mounted) return; // Prevents context usage if widget is disposed
           ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(content: Text(message), backgroundColor: Theme.of(context).colorScheme.onError,),
+            SnackBar(
+              content: Text(message),
+              backgroundColor: Theme.of(context).colorScheme.onError,
+            ),
           );
         },
       );
