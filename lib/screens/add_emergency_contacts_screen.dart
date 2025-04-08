@@ -132,7 +132,8 @@ class _ContactsScreenState extends State<AddEmergencyContactsScreen> {
                         style: Theme.of(context).textTheme.titleLarge,
                         textAlign: TextAlign.center,
                         softWrap: true,
-                        overflow: TextOverflow.ellipsis,
+                        overflow: TextOverflow.visible,
+                        maxLines: null,
                       ),
                       SizedBox(height: 8),
                       Text(
