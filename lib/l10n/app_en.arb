@@ -1178,9 +1178,14 @@
         "description": "Drawer item label for local deals.",
         "type": "text"
     },
-    "share_app_msg": "Check out the MyRightToStay app. It helps you stay safe and informed. Download it here: https://apps.apple.com/us/app/sailboat-racing-signals/id6474488492",
+    "share_app_msg": "Check out the MyRightToStay app. Download it here: {url}",
     "@share_app_msg": {
-        "description": "Message for sharing the app link"
+        "description": "Share message with a link to the app store",
+        "placeholders": {
+            "url": {
+                "type": "String"
+            }
+        }
     },
     "share_app_title": "Stay safe with the MyRightToStay app",
     "@share_app_title": {

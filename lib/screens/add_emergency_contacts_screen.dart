@@ -282,12 +282,16 @@ class _ContactsScreenState extends State<AddEmergencyContactsScreen> {
         CustomTextField(
           controller: _firstNameController,
           labelText: localizations.add_emergency_contact_first_name,
+          textCapitalization: TextCapitalization.words,
+          keyboardType: TextInputType.name,
         ),
         SizedBox(height: 12),
         // Last Name
         CustomTextField(
           controller: _lastNameController,
           labelText: localizations.add_emergency_contact_last_name,
+          textCapitalization: TextCapitalization.words,
+          keyboardType: TextInputType.name,
         ),
         SizedBox(height: 12),
         // Phone Number
@@ -301,6 +305,7 @@ class _ContactsScreenState extends State<AddEmergencyContactsScreen> {
         CustomTextField(
           controller: _emailController,
           labelText: localizations.add_emergency_contact_email,
+          keyboardType: TextInputType.emailAddress,
         ),
         SizedBox(height: 12),
         // Consulate Checkbox
@@ -339,6 +344,7 @@ class _ContactsScreenState extends State<AddEmergencyContactsScreen> {
           maxLines: 4,
           maxLength: 350,
           focusNode: _focusNode,
+          keyboardType: TextInputType.multiline,
         ),
       ],
     );

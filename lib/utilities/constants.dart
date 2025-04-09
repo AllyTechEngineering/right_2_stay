@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 
 class Constants {
   static const int kNewVersion = 1;
+  static const String kAppStoreUrlEn =
+      'https://apps.apple.com/us/app/my-right-to-stay/id6743101244';
   static const double kToolbarHeight = 0.09;
   static const String kTitle = 'Device Demo';
   static const String kLabelFlashOn = 'Flash On';

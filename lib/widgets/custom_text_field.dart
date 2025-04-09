@@ -8,7 +8,8 @@ class CustomTextField extends StatelessWidget {
   final int? maxLength;
   final String? hintText;
   final FocusNode? focusNode;
-
+  final TextInputType? keyboardType;
+final TextCapitalization? textCapitalization;
   const CustomTextField({
     super.key,
     required this.controller,
@@ -17,6 +18,8 @@ class CustomTextField extends StatelessWidget {
     this.maxLength,
     this.hintText,
     this.focusNode,
+    this.keyboardType,
+    this.textCapitalization,
   });
 
   @override
@@ -27,6 +30,8 @@ class CustomTextField extends StatelessWidget {
       controller: controller,
       maxLines: maxLines,
       maxLength: maxLength,
+      textCapitalization: textCapitalization ?? TextCapitalization.none,
+      keyboardType: keyboardType ?? TextInputType.text,
       textInputAction:
           maxLines == 1 ? TextInputAction.done : TextInputAction.newline,
       style: Theme.of(context).textTheme.labelLarge?.copyWith(
@@ -35,6 +40,9 @@ class CustomTextField extends StatelessWidget {
       focusNode: focusNode,
       onEditingComplete: () {
         focusNode?.unfocus();
+      },
+      onSubmitted: (_) {
+        FocusScope.of(context).unfocus();
       },
       decoration: InputDecoration(
         border: OutlineInputBorder(

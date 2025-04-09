@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import 'package:right_2_stay/utilities/constants.dart';
 import 'package:share_plus/share_plus.dart';
 // import 'package:right_2_stay/utilities/url_launcher_helpers.dart';
 
@@ -59,12 +60,13 @@ class CallToActionButtons extends StatelessWidget {
           SizedBox(height: sizeBoxHeight * 1.5), // Space between buttons
           // Secondary "Share This App" Button (Outlined)
           SizedBox(
-            width: double.infinity, // Full width
-            //https://apps.apple.com/us/app/sailboat-racing-signals/id6474488492
+            width: double.infinity,
             child: ElevatedButton.icon(
               onPressed: () {
                 Share.share(
-                  'Check out the MyRightToStay app. It helps you stay safe and informed. Download it here:', // Replace with real link
+                  localizations.share_app_msg(
+                    Constants.kAppStoreUrlEn,
+                  ), // Replace with real link
                   subject: localizations.share_app_title,
                 );
               },
