@@ -31,10 +31,13 @@ This project follows [Semantic Versioning](https://semver.org/).
 - added email keypad for email
 - fixed dismiss key pad for names and email
 - added code to remove debug banner
-
 ---
-
-
+## [1.0.2+11] - 2024-04-09
+### Added/Fixed
+- updated the edit contacts keyboard types
+- updated the add and edit done button styling
+- fixed the USA phone default not showing
+- minor tweaks to the cancel buttons
 ---
 
 

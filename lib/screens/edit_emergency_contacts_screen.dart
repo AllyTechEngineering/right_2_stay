@@ -111,16 +111,21 @@ class _EditEmergencyContactScreenState
               horizontal: screenWidth * 0.02,
             ),
             child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 SizedBox(height: screenHeight * 0.015),
                 CustomTextField(
                   controller: _firstNameController,
                   labelText: localizations.add_emergency_contact_first_name,
+                  textCapitalization: TextCapitalization.words,
+                  keyboardType: TextInputType.name,
                 ),
                 SizedBox(height: screenHeight * 0.015),
                 CustomTextField(
                   controller: _lastNameController,
                   labelText: localizations.add_emergency_contact_last_name,
+                  textCapitalization: TextCapitalization.words,
+                  keyboardType: TextInputType.name,
                 ),
                 SizedBox(height: screenHeight * 0.015),
                 PhoneNumberInputWithCountry(
@@ -133,20 +138,36 @@ class _EditEmergencyContactScreenState
                 CustomTextField(
                   controller: _emailController,
                   labelText: localizations.add_emergency_contact_email,
+                  keyboardType: TextInputType.emailAddress,
                 ),
                 SizedBox(height: screenHeight * 0.015),
                 TextButton(
+                  style: TextButton.styleFrom(
+                    padding: EdgeInsets.all(4.0),
+                    backgroundColor: const Color(0x920771FC),
+                    elevation: 3.0,
+                    shadowColor: Theme.of(context).colorScheme.onSurface,
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(8.0),
+                    ),
+                  ),
                   onPressed: () => _focusNode.unfocus(),
                   child: Text(
                     localizations.edit_emergency_contact_done,
-                    style: Theme.of(context).textTheme.titleMedium,
+                    style: Theme.of(context).textTheme.labelLarge?.copyWith(
+                      color: Theme.of(context).colorScheme.surface,
+                    ),
                   ),
                 ),
+                SizedBox(height: screenHeight * 0.01),
                 CustomTextField(
                   controller: _messageController,
                   labelText: localizations.add_emergency_contact_message_title,
-                  maxLines: 3,
+                  hintText: localizations.add_emergency_contact_message,
+                  maxLines: 4,
+                  maxLength: 350,
                   focusNode: _focusNode,
+                  keyboardType: TextInputType.multiline,
                 ),
                 SizedBox(height: screenHeight * 0.015),
                 Row(
@@ -159,7 +180,7 @@ class _EditEmergencyContactScreenState
                         });
                       },
                     ),
-                    SizedBox(height: 12),
+                    SizedBox(height: screenHeight * 0.015),
                     Flexible(
                       child: Text(
                         //This is a consulate contact.
@@ -233,15 +254,7 @@ class _EditEmergencyContactScreenState
                 //Cancel button
                 ElevatedButton(
                   onPressed: () {
-                    _firstNameController.clear();
-                    _lastNameController.clear();
-                    _phoneController.clear();
-                    _emailController.clear();
-                    _messageController.clear();
-                    setState(() {
-                      isConsulateContact = false;
-                    });
-                    // Navigator.pop(context);
+                    Navigator.pop(context);
                   },
                   style: ElevatedButton.styleFrom(
                     backgroundColor:

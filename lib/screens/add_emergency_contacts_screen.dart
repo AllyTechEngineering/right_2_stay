@@ -214,14 +214,7 @@ class _ContactsScreenState extends State<AddEmergencyContactsScreen> {
                 //Cancel button
                 ElevatedButton(
                   onPressed: () {
-                    _firstNameController.clear();
-                    _lastNameController.clear();
-                    _phoneNumberController.clear();
-                    _emailController.clear();
-                    _messageController.clear();
-                    setState(() {
-                      _isChecked = false;
-                    });
+                    Navigator.pushReplacementNamed(context, '/home');
                   },
                   style: ElevatedButton.styleFrom(
                     backgroundColor:
@@ -330,10 +323,21 @@ class _ContactsScreenState extends State<AddEmergencyContactsScreen> {
         ),
         SizedBox(height: 12),
         TextButton(
+          style: TextButton.styleFrom(
+            padding: EdgeInsets.all(4.0),
+            backgroundColor: const Color(0x920771FC),
+            elevation: 3.0,
+            shadowColor: Theme.of(context).colorScheme.onSurface,
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(8.0),
+            ),
+          ),
           onPressed: () => _focusNode.unfocus(),
           child: Text(
             localizations.edit_emergency_contact_done,
-            style: Theme.of(context).textTheme.titleMedium,
+            style: Theme.of(context).textTheme.labelLarge?.copyWith(
+              color: Theme.of(context).colorScheme.surface,
+            ),
           ),
         ),
         // Message
@@ -349,6 +353,26 @@ class _ContactsScreenState extends State<AddEmergencyContactsScreen> {
       ],
     );
   }
+  /*
+                            style: TextButton.styleFrom(
+                            fixedSize: Size(
+                              screenWidth * 0.6,
+                              screenHeight * 0.05,
+                            ),
+                            padding: EdgeInsets.all(8.0),
+                            backgroundColor: Colors.white70,
+                            elevation: 3.0,
+                            shadowColor:
+                                Theme.of(context).colorScheme.onSurface,
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(8.0),
+                              side: BorderSide(
+                                color: Theme.of(context).colorScheme.onSurface,
+                                width: 1.0,
+                              ),
+                            ),
+                          ),
+  */
 
   void _saveContact() async {
     final service = EmergencyContactsService();

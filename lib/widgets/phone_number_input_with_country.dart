@@ -48,6 +48,18 @@ class _PhoneNumberInputWithCountryState
     'Venezuela': 'VE',
   };
   @override
+  void initState() {
+    super.initState();
+
+    // Trigger default country selection if none is set
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (widget.selectedCountry == null) {
+        widget.onCountryChanged('USA');
+      }
+    });
+  }
+
+  @override
   Widget build(BuildContext context) {
     final localizations = AppLocalizations.of(context)!;
     //final double screenWidth = MediaQuery.of(context).size.width;
