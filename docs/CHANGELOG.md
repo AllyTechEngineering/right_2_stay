@@ -18,11 +18,11 @@ This project follows [Semantic Versioning](https://semver.org/).
 - Placeholder for upcoming fixes.
 
 ---
-## [1.1.0+10] - 2025-04-08
+## [1.0.0+10] - 2025-04-08
 ### Added
 - First public production release after internal beta testing (1.0.1–1.0.9).
 ---
-## [1.1.0+11] - 2024-04-09
+## [1.0.1+11] - 2024-04-09
 ### Added/Fixed
 - Added the url for the app in constants.
 - Updated the arb en and es share message.
