@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
-import 'package:image_gallery_saver/image_gallery_saver.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'dart:io';
 import 'dart:typed_data';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import 'package:vision_gallery_saver/vision_gallery_saver.dart';
 
 class DocumentCaptureWidget extends StatefulWidget {
   final void Function(File?) onFileSelected;
@@ -38,7 +38,7 @@ class _DocumentCaptureStateWidget extends State<DocumentCaptureWidget> {
     final Uint8List bytes = await imageFile.readAsBytes();
 
     // Save to gallery
-    final Map<String, dynamic> result = await ImageGallerySaver.saveImage(
+    final Map<String, dynamic> result = await VisionGallerySaver.saveImage(
       bytes,
       quality: 90,
       name: "document_${DateTime.now().millisecondsSinceEpoch}.jpg",

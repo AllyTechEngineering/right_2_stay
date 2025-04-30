@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
-import 'package:image_gallery_saver/image_gallery_saver.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:right_2_stay/utilities/constants.dart';
 import 'package:right_2_stay/utilities/url_launcher_helpers.dart';
@@ -9,6 +8,7 @@ import 'package:right_2_stay/widgets/custom_app_bar_widget.dart';
 import 'package:right_2_stay/widgets/custom_drawer_widget.dart';
 import 'package:right_2_stay/enums/app_screen.dart';
 import 'package:right_2_stay/models/get_started_model.dart';
+import 'package:vision_gallery_saver/vision_gallery_saver.dart';
 
 class GetStartedScreen extends StatefulWidget {
   const GetStartedScreen({super.key});
@@ -208,7 +208,7 @@ class _GetStartedScreenState extends State<GetStartedScreen> {
       );
       final Uint8List bytes = imageData.buffer.asUint8List();
 
-      final result = await ImageGallerySaver.saveImage(
+      final result = await VisionGallerySaver.saveImage(
         bytes,
         quality: 100,
         name: localizations.label_kyr_card,

@@ -83,17 +83,17 @@ Column(
 ---
 
 ### **📌 Summary Table**
-| Property | Effect in `Row` | Effect in `Column` |
-|----------|----------------|--------------------|
-| `mainAxisAlignment.start` | Aligns **left** | Aligns **top** |
-| `mainAxisAlignment.center` | Aligns **center** | Aligns **center** |
-| `mainAxisAlignment.end` | Aligns **right** | Aligns **bottom** |
-| `mainAxisAlignment.spaceBetween` | Spreads items **horizontally** | Spreads items **vertically** |
-| `mainAxisAlignment.spaceAround` | Adds space **around items** | Adds space **around items** |
-| `mainAxisAlignment.spaceEvenly` | Distributes **evenly** | Distributes **evenly** |
-| `crossAxisAlignment.start` | Aligns items **to the top** | Aligns items **to the left** |
-| `crossAxisAlignment.center` | Aligns items **vertically centered** | Aligns items **horizontally centered** |
-| `crossAxisAlignment.end` | Aligns items **to the bottom** | Aligns items **to the right** |
+| Property                         | Effect in `Row`                      | Effect in `Column`                     |
+|----------|--------------------------------------------------------------|----------------------------------------|
+| `mainAxisAlignment.start`        | Aligns **left**                      | Aligns **top**                         |
+| `mainAxisAlignment.center`       | Aligns **center**                    | Aligns **center**                      |
+| `mainAxisAlignment.end`          | Aligns **right**                     | Aligns **bottom**                      |
+| `mainAxisAlignment.spaceBetween` | Spreads items **horizontally**       | Spreads items **vertically**           |
+| `mainAxisAlignment.spaceAround`  | Adds space **around items**          | Adds space **around items**            |
+| `mainAxisAlignment.spaceEvenly`  | Distributes **evenly**               | Distributes **evenly**                 |
+| `crossAxisAlignment.start`       | Aligns items **to the top**          | Aligns items **to the left**           |
+| `crossAxisAlignment.center`      | Aligns items **vertically centered** | Aligns items **horizontally centered** |
+| `crossAxisAlignment.end`         | Aligns items **to the bottom**       | Aligns items **to the right**          |
 
 ---
 

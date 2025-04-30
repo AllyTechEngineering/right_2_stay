@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:flutter/services.dart';
-import 'package:image_gallery_saver/image_gallery_saver.dart';
 import 'package:permission_handler/permission_handler.dart';
+import 'package:vision_gallery_saver/vision_gallery_saver.dart';
 
 class KnowYourRightsCard extends StatelessWidget {
   const KnowYourRightsCard({super.key});
@@ -158,7 +158,7 @@ class KnowYourRightsCard extends StatelessWidget {
       );
       final Uint8List bytes = imageData.buffer.asUint8List();
 
-      final result = await ImageGallerySaver.saveImage(
+      final result = await VisionGallerySaver.saveImage(
         bytes,
         quality: 100,
         name: localizations.label_kyr_card, //Know Your Rights Card
