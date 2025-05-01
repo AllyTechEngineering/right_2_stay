@@ -70,7 +70,6 @@ class _MyAppState extends State<MyApp> {
                     '/addContacts': (context) => AddEmergencyContactsScreen(),
                     '/viewContacts': (context) => ViewEmergencyContactsScreen(),
                     '/rights': (context) => const KnowYourRightsScreen(),
-                    '/resources': (context) => LegalHelpScreen(),
                     '/services': (context) => const SrvProvMenuScreen(),
                     '/settings': (context) => const SettingsScreen(),
                     '/community': (context) => CommunitySupportScreen(),
