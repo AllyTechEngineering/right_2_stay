@@ -45,7 +45,13 @@ class _HomeScreenState extends State<HomeScreen> {
       body: SafeArea(
         child: SingleChildScrollView(
           child: Padding(
-            padding: EdgeInsets.all(screenWidth * 0.02),
+            padding: EdgeInsets.fromLTRB(
+              screenWidth * 0.02, // left
+              screenHeight * 0.02, // top
+              screenWidth * 0.02, // right
+              MediaQuery.of(context).viewInsets.bottom +
+                  16.0, // dynamic bottom padding
+            ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.center,
               children: [

@@ -53,7 +53,7 @@ android {
                     "proguard-rules.pro"
             )
             ndk {
-                debugSymbolLevel = DebugSymbolLevel.SYMBOL_TABLE
+                debugSymbolLevel = "symbol_table"
             }
         }
     }
