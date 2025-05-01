@@ -16,22 +16,23 @@ class _SrvProvMenuScreenState extends State<SrvProvMenuScreen> {
   @override
   Widget build(BuildContext context) {
     final localizations = AppLocalizations.of(context)!;
-   // final double screenWidth = MediaQuery.of(context).size.width;
+    final double screenWidth = MediaQuery.of(context).size.width;
+    final double screenHeight = MediaQuery.of(context).size.height;
     return Scaffold(
       appBar: AppBar(
         toolbarHeight: MediaQuery.of(context).size.height * 0.10,
         title: Text(localizations.service_providers_title),
         actions: const [LanguageToggleButton()],
-        // leading: IconButton(
-        //   icon: const Icon(Icons.arrow_back),
-        //   onPressed: () {
-        //     Navigator.pushNamed(context, '/home');
-        //   },
-        // ),
       ),
       drawer: const CustomDrawerWidget(),
       body: ListView(
-        padding: const EdgeInsets.all(12),
+        padding: EdgeInsets.fromLTRB(
+          screenWidth * 0.02, // left
+          screenHeight * 0.02, // top
+          screenWidth * 0.02, // right
+          MediaQuery.of(context).viewInsets.bottom +
+              16.0, // dynamic bottom padding
+        ),
         children:
             [
               'legal',
@@ -59,7 +60,11 @@ class _SrvProvMenuScreenState extends State<SrvProvMenuScreen> {
                   ),
                   trailing: const Icon(Icons.arrow_forward_ios),
                   onTap: () {
-                    Navigator.pushReplacementNamed(context, '/resources', arguments: type);
+                    Navigator.pushReplacementNamed(
+                      context,
+                      '/resources',
+                      arguments: type,
+                    );
                   },
                 ),
               );

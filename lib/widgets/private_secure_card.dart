@@ -16,7 +16,13 @@ class PrivateSecureCard extends StatelessWidget {
     double iconSize = screenWidth * 0.055;
     iconSize = iconSize.clamp(18.0, 26.0);
     return Padding(
-      padding: EdgeInsets.all(screenWidth * 0.005), // Outer padding
+      padding: EdgeInsets.fromLTRB(
+        screenWidth * 0.02, // left
+        screenHeight * 0.02, // top
+        screenWidth * 0.02, // right
+        MediaQuery.of(context).viewInsets.bottom +
+            16.0, // dynamic bottom padding
+      ),
       child: Container(
         width: double.infinity,
         decoration: BoxDecoration(

@@ -18,6 +18,13 @@ class UrlViewWidget extends StatelessWidget {
     double iconSize = screenWidth * 0.055;
     iconSize = iconSize.clamp(18.0, 26.0);
     return ListView.builder(
+      padding: EdgeInsets.fromLTRB(
+        screenWidth * 0.02, // left
+        0, // top
+        screenWidth * 0.02, // right
+        MediaQuery.of(context).viewInsets.bottom +
+            16.0, // dynamic bottom padding
+      ),
       itemCount: rights.length,
       itemBuilder: (context, index) {
         final item = rights[index];

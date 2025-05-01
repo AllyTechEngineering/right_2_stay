@@ -125,7 +125,13 @@ class _GetStartedScreenState extends State<GetStartedScreen> {
             itemBuilder: (context, index) {
               final option = options[index];
               return Padding(
-                padding: const EdgeInsets.all(8.0),
+                padding: EdgeInsets.fromLTRB(
+                  screenWidth * 0.02, // left
+                  screenHeight * 0.02, // top
+                  screenWidth * 0.02, // right
+                  MediaQuery.of(context).viewInsets.bottom +
+                      16.0, // dynamic bottom padding
+                ),
                 child: Card(
                   elevation: 3,
                   shadowColor: Theme.of(context).colorScheme.onSurface,

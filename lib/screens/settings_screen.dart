@@ -9,7 +9,6 @@ import 'package:package_info_plus/package_info_plus.dart';
 import 'package:right_2_stay/widgets/privacy_alert_dialog.dart';
 import 'package:right_2_stay/widgets/settings_card_item.dart';
 
-
 class SettingsScreen extends StatefulWidget {
   const SettingsScreen({super.key});
 
@@ -35,6 +34,12 @@ class _SettingsScreenState extends State<SettingsScreen> {
       drawer: const CustomDrawerWidget(),
       body: SafeArea(
         child: ListView(
+          physics: const AlwaysScrollableScrollPhysics(),
+          padding: EdgeInsets.only(
+            bottom:
+                MediaQuery.of(context).viewInsets.bottom +
+                12.0, // dynamic bottom padding
+          ),
           children: [
             SettingsCardItem(
               icon: Icons.info_outline,
@@ -72,8 +77,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
             ),
             SettingsCardItem(
               icon: Icons.data_object_sharp,
-              title: 'Current Database',
-              subtitle: 'Version 1.0.${Constants.kNewVersion}',
+              title: localizations.label_database_version,
+              subtitle: 'Ver. 1.0.${Constants.kNewVersion}',
             ),
           ],
         ),

@@ -40,61 +40,56 @@ class _CommunitySupportScreenState extends State<CommunitySupportScreen> {
       drawer: const CustomDrawerWidget(),
       body: SafeArea(
         child: ListView.builder(
+          physics: const AlwaysScrollableScrollPhysics(),
+          padding: EdgeInsets.only(
+            bottom: MediaQuery.of(context).viewInsets.bottom + 12.0,
+          ),
           itemCount: category.length,
           itemBuilder: (context, index) {
             final item = category[index];
-            return Padding(
-              padding: EdgeInsets.symmetric(
-                vertical: screenHeight * 0.01,
-                horizontal: screenWidth * 0.02,
-              ),
-              child: Card(
-                margin: const EdgeInsets.all(8.0),
-                child: Container(
-                  decoration: CustomDecorations.customGradientContainer(
-                    color1: Theme.of(context).colorScheme.onPrimaryFixed,
-                    color2: Theme.of(context).colorScheme.onSecondaryContainer,
-                    color3: Theme.of(context).colorScheme.onPrimaryFixed,
-                    alpha1: 255,
-                    alpha2: 255,
-                    alpha3: 255,
-                    stop1: 0.0,
-                    stop2: 0.5,
-                    stop3: 1.0,
-                    context: context,
-                    begin: Alignment.topLeft,
-                    end: Alignment.bottomRight,
+            return Card(
+              margin: const EdgeInsets.all(8.0),
+              child: Container(
+                decoration: CustomDecorations.customGradientContainer(
+                  color1: Theme.of(context).colorScheme.onPrimaryFixed,
+                  color2: Theme.of(context).colorScheme.onSecondaryContainer,
+                  color3: Theme.of(context).colorScheme.onPrimaryFixed,
+                  alpha1: 255,
+                  alpha2: 255,
+                  alpha3: 255,
+                  stop1: 0.0,
+                  stop2: 0.5,
+                  stop3: 1.0,
+                  context: context,
+                  begin: Alignment.topLeft,
+                  end: Alignment.bottomRight,
+                ),
+                child: ListTile(
+                  leading: Icon(item.icon, size: iconSize * 1.5),
+                  title: Text(
+                    item.title,
+                    style: Theme.of(context).textTheme.titleMedium,
+                    softWrap: true, // Ensures text wraps properly
+                    maxLines: null,
+                    overflow: TextOverflow.visible,
+                    textAlign: TextAlign.left,
                   ),
-                  child: ListTile(
-                    leading: Icon(item.icon, size: iconSize * 1.5),
-                    title: Text(
-                      item.title,
-                      style: Theme.of(context).textTheme.titleMedium,
-                      softWrap: true, // Ensures text wraps properly
-                      maxLines: null,
-                      overflow: TextOverflow.visible,
-                      textAlign: TextAlign.left,
-                    ),
-                    trailing: Icon(Icons.chevron_right, size: iconSize * 1.5),
-                    onTap: () {
-                      if (item.urlString != null) {
-                        UrlLauncherHelper.launchWebsite(
-                          item.urlString!,
-                          context,
-                        );
-                      } else {
-                        showDialog<CustomAlertDialog>(
-                          context: context,
-                          builder:
-                              (context) => CustomAlertDialog(
-                                title: item.title,
-                                content: item.content,
-                                onOkPressed: () => Navigator.of(context).pop(),
-                              ),
-                        );
-                      }
-                    },
-                  ),
+                  trailing: Icon(Icons.chevron_right, size: iconSize * 1.5),
+                  onTap: () {
+                    if (item.urlString != null) {
+                      UrlLauncherHelper.launchWebsite(item.urlString!, context);
+                    } else {
+                      showDialog<CustomAlertDialog>(
+                        context: context,
+                        builder:
+                            (context) => CustomAlertDialog(
+                              title: item.title,
+                              content: item.content,
+                              onOkPressed: () => Navigator.of(context).pop(),
+                            ),
+                      );
+                    }
+                  },
                 ),
               ),
             );

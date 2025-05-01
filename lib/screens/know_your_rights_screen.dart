@@ -109,7 +109,7 @@ class _KnowYourRightsScreenState extends State<KnowYourRightsScreen> {
         title: localizations.drawer_know_your_rights,
         getToolBarHeight: getToolBarHeight,
       ),
-      drawer: const CustomDrawerWidget(),
+      drawer: const CustomDrawerWidget(),//
       body: SafeArea(
         child: UrlViewWidget(rights: rights),
       ),

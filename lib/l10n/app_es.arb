@@ -1617,5 +1617,10 @@
     "@privacy_statement_content": {
         "description": "Contenido principal de la declaración de privacidad mostrada al usuario.",
         "type": "text"
+    },
+    "label_database_version": "Versión de la base de datos",
+    "@label_database_version": {
+        "description": "Etiqueta para la versión de la base de datos en la pantalla de configuración.",
+        "type": "text"
     }
 }

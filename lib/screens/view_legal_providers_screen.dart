@@ -131,9 +131,12 @@ class _ViewLegalProvidersScreenState extends State<ViewLegalProvidersScreen> {
       ),
       body: SafeArea(
         child: SingleChildScrollView(
-          padding: EdgeInsets.symmetric(
-            vertical: screenHeight * 0.01,
-            horizontal: screenWidth * 0.02,
+          padding: EdgeInsets.fromLTRB(
+            screenWidth * 0.02, // left
+            screenHeight * 0.02, // top
+            screenWidth * 0.02, // right
+            MediaQuery.of(context).viewInsets.bottom +
+                16.0, // dynamic bottom padding
           ),
           child: Column(
             children: [

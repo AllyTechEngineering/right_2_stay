@@ -40,9 +40,12 @@ class _ConsulateScreenState extends State<ConsulateScreen> {
       drawer: const CustomDrawerWidget(),
       body: SafeArea(
         child: ListView.builder(
-          padding: EdgeInsets.symmetric(
-            vertical: screenHeight * 0.01,
-            horizontal: screenWidth * 0.02,
+          padding: EdgeInsets.fromLTRB(
+            screenWidth * 0.02, // left
+            screenHeight * 0.02, // top
+            screenWidth * 0.02, // right
+            MediaQuery.of(context).viewInsets.bottom +
+                16.0, // dynamic bottom padding
           ),
           itemCount: category.length,
           itemBuilder: (context, index) {
@@ -78,10 +81,7 @@ class _ConsulateScreenState extends State<ConsulateScreen> {
                   onTap: () {
                     debugPrint('Tapped on ${item.title}');
                     if (item.urlString != null) {
-                      UrlLauncherHelper.launchWebsite(
-                        item.urlString!,
-                        context,
-                      );
+                      UrlLauncherHelper.launchWebsite(item.urlString!, context);
                     } else {
                       showDialog<CustomAlertDialog>(
                         context: context,

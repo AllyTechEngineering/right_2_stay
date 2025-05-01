@@ -15,7 +15,13 @@ class LiveSupportCard extends StatelessWidget {
     final sizeBoxHeight = screenHeight * 0.01;
     final sizedBoxWidth = screenWidth * 0.01;
     return Padding(
-      padding: EdgeInsets.all(screenWidth * 0.005), // Outer padding
+      padding: EdgeInsets.fromLTRB(
+        screenWidth * 0.02, // left
+        screenHeight * 0.02, // top
+        screenWidth * 0.02, // right
+        MediaQuery.of(context).viewInsets.bottom +
+            16.0, // dynamic bottom padding
+      ), // Outer padding
       child: Container(
         width: double.infinity,
         decoration: BoxDecoration(
@@ -39,9 +45,13 @@ class LiveSupportCard extends StatelessWidget {
                 Icon(
                   Icons.headset_mic,
                   size: iconSize * 1.5,
-                  color:  Theme.of(context).colorScheme.onPrimaryFixedVariant
+                  color: Theme.of(context).colorScheme.onPrimaryFixedVariant,
                 ), // Left Icon (Headset)
-                Icon(Icons.call, size: iconSize, color:  Theme.of(context).colorScheme.onSurface),
+                Icon(
+                  Icons.call,
+                  size: iconSize,
+                  color: Theme.of(context).colorScheme.onSurface,
+                ),
                 SizedBox(width: sizedBoxWidth), // Space between icons
                 Flexible(
                   child: Text(
@@ -82,7 +92,10 @@ class LiveSupportCard extends StatelessWidget {
                   },
                   style: ElevatedButton.styleFrom(
                     textStyle: Theme.of(context).textTheme.labelSmall,
-                    backgroundColor:  Theme.of(context).colorScheme.onPrimaryFixedVariant, // Button color
+                    backgroundColor:
+                        Theme.of(
+                          context,
+                        ).colorScheme.onPrimaryFixedVariant, // Button color
                     padding: EdgeInsets.all(8.0), // Padding
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(
@@ -93,9 +106,9 @@ class LiveSupportCard extends StatelessWidget {
                   child: Text(
                     //Call For Immediate Help
                     localizations.live_support_content_3,
-                    style: Theme.of(
-                      context,
-                    ).textTheme.titleMedium?.copyWith(color:  Theme.of(context).colorScheme.surface),
+                    style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                      color: Theme.of(context).colorScheme.surface,
+                    ),
                   ),
                 ),
               ),
