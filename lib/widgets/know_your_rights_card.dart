@@ -164,7 +164,7 @@ class KnowYourRightsCard extends StatelessWidget {
         name: localizations.label_kyr_card, //Know Your Rights Card
       );
 
-      if (result is Map && result['isSuccess'] == true) {
+      if (result['isSuccess'] == true) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text(

@@ -2,13 +2,17 @@ import 'package:flutter/material.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:right_2_stay/utilities/constants.dart';
 import 'package:share_plus/share_plus.dart';
-// import 'package:right_2_stay/utilities/url_launcher_helpers.dart';
+import 'dart:io' show Platform;
 
 class CallToActionButtons extends StatelessWidget {
   const CallToActionButtons({super.key});
 
   @override
   Widget build(BuildContext context) {
+    final storeUrl =
+        Platform.isAndroid
+            ? Constants.kPlayStoreUrlEn
+            : Constants.kAppStoreUrlEn;
     final localizations = AppLocalizations.of(context)!;
     final double screenWidth = MediaQuery.of(context).size.width;
     final double screenHeight = MediaQuery.of(context).size.height;
@@ -63,11 +67,11 @@ class CallToActionButtons extends StatelessWidget {
             width: double.infinity,
             child: ElevatedButton.icon(
               onPressed: () {
-                Share.share(
-                  localizations.share_app_msg(
-                    Constants.kAppStoreUrlEn,
-                  ), // Replace with real link
-                  subject: localizations.share_app_title,
+                SharePlus.instance.share(
+                  ShareParams(
+                    text: localizations.share_app_msg(storeUrl),
+                    subject: localizations.share_app_title,
+                  ),
                 );
               },
               icon: Icon(

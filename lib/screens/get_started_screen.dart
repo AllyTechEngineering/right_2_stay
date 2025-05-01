@@ -214,7 +214,7 @@ class _GetStartedScreenState extends State<GetStartedScreen> {
         name: localizations.label_kyr_card,
       );
 
-      if (result is Map && result['isSuccess'] == true) {
+      if (result['isSuccess'] == true) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(content: Text(localizations.label_imaged_saved)),
         );
