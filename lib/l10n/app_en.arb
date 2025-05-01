@@ -1622,5 +1622,39 @@
     "@label_database_version": {
         "description": "Label for the database version in the settings screen.",
         "type": "text"
+    },
+    "attorney_only": "Attorneys Only",
+    "@attorney_only": {
+        "description": "Label for attorneys only"
+    },
+    "radius_10_miles": "10 miles",
+    "@radius_10_miles": {
+        "description": "Dropdown option for 10-mile search radius",
+        "type": "text",
+        "context": "Distance filter"
+    },
+    "radius_25_miles": "25 miles",
+    "@radius_25_miles": {
+        "description": "Dropdown option for 25-mile search radius",
+        "type": "text",
+        "context": "Distance filter"
+    },
+    "radius_50_miles": "50 miles",
+    "@radius_50_miles": {
+        "description": "Dropdown option for 50-mile search radius",
+        "type": "text",
+        "context": "Distance filter"
+    },
+    "radius_100_miles": "100 miles",
+    "@radius_100_miles": {
+        "description": "Dropdown option for 100-mile search radius",
+        "type": "text",
+        "context": "Distance filter"
+    },
+    "radius_250_miles": "250 miles",
+    "@radius_250_miles": {
+        "description": "Dropdown option for 250-mile search radius",
+        "type": "text",
+        "context": "Distance filter"
     }
 }

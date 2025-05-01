@@ -1622,5 +1622,39 @@
     "@label_database_version": {
         "description": "Etiqueta para la versión de la base de datos en la pantalla de configuración.",
         "type": "text"
+    },
+    "attorney_only": "Solo Abogados",
+    "@attorney_only": {
+        "description": "Etiqueta solo para abogados"
+    },
+    "radius_10_miles": "10 millas",
+    "@radius_10_miles": {
+        "description": "Opción de menú desplegable para un radio de búsqueda de 10 millas",
+        "type": "text",
+        "context": "Filtro de distancia"
+    },
+    "radius_25_miles": "25 millas",
+    "@radius_25_miles": {
+        "description": "Opción de menú desplegable para un radio de búsqueda de 25 millas",
+        "type": "text",
+        "context": "Filtro de distancia"
+    },
+    "radius_50_miles": "50 millas",
+    "@radius_50_miles": {
+        "description": "Opción de menú desplegable para un radio de búsqueda de 50 millas",
+        "type": "text",
+        "context": "Filtro de distancia"
+    },
+    "radius_100_miles": "100 millas",
+    "@radius_100_miles": {
+        "description": "Opción de menú desplegable para un radio de búsqueda de 100 millas",
+        "type": "text",
+        "context": "Filtro de distancia"
+    },
+    "radius_250_miles": "250 millas",
+    "@radius_250_miles": {
+        "description": "Opción de menú desplegable para un radio de búsqueda de 250 millas",
+        "type": "text",
+        "context": "Filtro de distancia"
     }
 }

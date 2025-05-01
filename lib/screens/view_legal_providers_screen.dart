@@ -28,7 +28,7 @@ class _ViewLegalProvidersScreenState extends State<ViewLegalProvidersScreen> {
   final TextEditingController _zipController = TextEditingController();
   String? _zipErrorText;
   String? _radiusErrorText;
-  String? _selectedRadius = '25 miles';
+  String? _selectedRadius;
   String _sortBy = 'distance';
   String? _selectedState;
 
@@ -103,13 +103,41 @@ class _ViewLegalProvidersScreenState extends State<ViewLegalProvidersScreen> {
     });
   }
 
+  // @override
+  // void initState() {
+  //   super.initState();
+  //   WidgetsBinding.instance.addPostFrameCallback((_) {
+  //     final localizations = AppLocalizations.of(context)!;
+  //     setState(() {
+  //       _selectedRadius = localizations.radius_25_miles;
+  //     });
+  //   });
+  // }
+
   @override
-  void initState() {
-    super.initState();
-    // _providersFuture = DatabaseService.instance.searchProviders(
-    //   context: context,
-    //   typeFilter: widget.providerType,
-    // );
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+
+    final localizations = AppLocalizations.of(context)!;
+    if (_selectedRadius == null) {
+      _selectedRadius = localizations.radius_25_miles;
+      return;
+    }
+    final milesOnly = _selectedRadius!.split(' ').first;
+
+    final updatedRadii = {
+      '10': localizations.radius_10_miles,
+      '25': localizations.radius_25_miles,
+      '50': localizations.radius_50_miles,
+      '100': localizations.radius_100_miles,
+      '250': localizations.radius_250_miles,
+    };
+
+    if (updatedRadii.containsKey(milesOnly)) {
+      setState(() {
+        _selectedRadius = updatedRadii[milesOnly];
+      });
+    }
   }
 
   @override
@@ -260,7 +288,7 @@ class _ViewLegalProvidersScreenState extends State<ViewLegalProvidersScreen> {
                                   : null,
                         ),
                         value: _selectedRadius,
-                        items: _buildRadiusDropdownItems(),
+                        items: _buildRadiusDropdownItems(context),
                         onChanged: (value) {
                           setState(() {
                             _selectedRadius = value;
@@ -531,6 +559,66 @@ class _ViewLegalProvidersScreenState extends State<ViewLegalProvidersScreen> {
                   ),
                 ),
               ),
+              SizedBox(height: sizedBoxWidth),
+
+              // Get Immediate Legal Protection Card
+              Card(
+                child: Padding(
+                  padding: const EdgeInsets.all(8),
+                  child: Column(
+                    children: [
+                      // Text(
+                      //   localizations
+                      //       .view_service_provider_immediate_legal_help_title,
+                      //   style: Theme.of(context).textTheme.titleMedium,
+                      //   textAlign: TextAlign.center,
+                      //   maxLines: null,
+                      //   softWrap: true,
+                      //   overflow: TextOverflow.visible,
+                      // ),
+                      // SizedBox(height: sizedBoxHeight),
+                      // Text(
+                      //   localizations
+                      //       .view_service_provider_immediate_legal_help_subtitle,
+                      //   style: Theme.of(context).textTheme.labelLarge,
+                      //   textAlign: TextAlign.center,
+                      //   maxLines: null,
+                      //   softWrap: true,
+                      //   overflow: TextOverflow.visible,
+                      // ),
+                      // SizedBox(height: sizedBoxHeight),
+                      SizedBox(
+                        width: double.infinity,
+                        child: ElevatedButton(
+                          onPressed:
+                              () => UrlLauncherHelper.launchWebsite(
+                                Constants.kRight2StayNowUrl,
+                                context,
+                              ),
+                          style: ElevatedButton.styleFrom(
+                            padding: const EdgeInsets.all(8.0),
+                            backgroundColor: const Color(0xFF147107),
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(
+                                8.0,
+                              ), // Rounded corners
+                            ),
+                          ),
+                          child: Text(
+                            localizations.attorney_only,
+                            style: Theme.of(context).textTheme.titleMedium
+                                ?.copyWith(color: Colors.white),
+                            textAlign: TextAlign.center,
+                            maxLines: null,
+                            softWrap: true,
+                            overflow: TextOverflow.visible,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
             ],
           ),
         ),
@@ -541,13 +629,16 @@ class _ViewLegalProvidersScreenState extends State<ViewLegalProvidersScreen> {
     );
   }
 
-  List<DropdownMenuItem<String>> _buildRadiusDropdownItems() {
-    const radii = [
-      '10 miles',
-      '25 miles',
-      '50 miles',
-      '100 miles',
-      '250 miles',
+  List<DropdownMenuItem<String>> _buildRadiusDropdownItems(
+    BuildContext context,
+  ) {
+    final localizations = AppLocalizations.of(context)!;
+    final radii = [
+      localizations.radius_10_miles,
+      localizations.radius_25_miles,
+      localizations.radius_50_miles,
+      localizations.radius_100_miles,
+      localizations.radius_250_miles,
     ];
 
     return radii.map((radius) {
