@@ -1044,6 +1044,10 @@
     "@label_saved_gallery": {
         "description": "Saved to Photo Gallery"
     },
+    "label_saved_gallery_error": "Error saving to Photo Gallery",
+    "@label_saved_gallery_error": {
+        "description": "Error saving to Photo Gallery"
+    },
     "label_close_dialog": "Close",
     "@label_close_dialog": {
         "description": "Close"

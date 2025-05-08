@@ -124,10 +124,11 @@ class UrlLauncherHelper {
     BuildContext context,
   ) async {
     final localizations = AppLocalizations.of(context)!;
-    debugPrint('Attempting to launch unsanitized phone: $phoneNumber');
+    debugPrint('(1) Unsanitized phone: $phoneNumber');
     final normalized = _sanitizeUsPhoneNumber(phoneNumber);
-    debugPrint('Attempting to launch sanitized phone: $phoneNumber');
+    debugPrint('(2) Sanitized phone: $normalized');
     if (normalized == null) {
+      debugPrint('(3) in if statement: $normalized');
       CustomError.show(
         context,
         '${localizations.error_phone_number_invalid} $phoneNumber',
@@ -137,17 +138,21 @@ class UrlLauncherHelper {
     }
 
     final Uri telUri = Uri(scheme: 'tel', path: normalized);
+    debugPrint('(4) Attempting to launch phone: $telUri');
     if (await canLaunchUrl(telUri)) {
+      debugPrint('(5) Launching phone: $telUri');
       try {
         await launchUrl(telUri);
       } catch (e) {
+        debugPrint('(6) Error launching phone: $e');
         CustomError.show(
           context,
           e,
           userMessage: localizations.error_phone_unavailable,
         );
       }
-    } else {
+    } 
+    else {
       CustomError.show(
         context,
         '${localizations.error_phone_number_invalid} $normalized',
@@ -161,24 +166,32 @@ class UrlLauncherHelper {
     try {
       // Strip out non-numeric characters
       final sanitized = phoneNumber.replaceAll(RegExp(r'[^\d+]'), '');
-
+      // debugPrint('(1) in _sanitizeUsPhoneNumber: $sanitized');
       // Normalize
       String normalized = sanitized;
       if (sanitized.startsWith('1') && sanitized.length == 11) {
         normalized = '+$sanitized';
+        // debugPrint(' (2) in if statement starts with 1 and len is 11: $normalized');
       } else if (sanitized.length == 10) {
         normalized = '+1$sanitized';
+        // debugPrint(
+        //   '(3) in else part of if statement starts with 1 and len is 11: $normalized',
+        // );
       }
 
       // Validate
       final validUsNumberPattern = RegExp(r'^\+1\d{10}$');
+      // debugPrint('(4) in validUsNumberPattern: $validUsNumberPattern');
       if (!validUsNumberPattern.hasMatch(normalized)) {
+        // debugPrint(
+        //   '(5) normalized: $normalized, validUsNumberPattern: $validUsNumberPattern',
+        // );
         return null;
       }
-
+      // debugPrint('(6) in _sanitizeUsPhoneNumber before return: $normalized');
       return normalized;
     } catch (e) {
-      debugPrint('Phone number sanitization error: $e');
+      // debugPrint('(7) Phone number sanitization error: $e');
       return null;
     }
   }

@@ -25,7 +25,8 @@ class _DocumentCaptureStateWidget extends State<DocumentCaptureWidget> {
   }
 
   /// Takes a picture using the camera and saves it as JPG
-  Future<void> _captureImage() async {
+  Future<void> _captureImage(BuildContext context) async {
+    final localizations = AppLocalizations.of(context)!;
     final pickedFile = await ImagePicker().pickImage(
       source: ImageSource.camera,
       preferredCameraDevice: CameraDevice.rear,
@@ -50,11 +51,32 @@ class _DocumentCaptureStateWidget extends State<DocumentCaptureWidget> {
       setState(() {
         _selectedFile = imageFile;
       });
-      widget.onFileSelected(imageFile);
+      widget.onFileSelected(imageFile); //localizations.label_saved_gallery
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(
+              localizations.label_saved_gallery,
+              style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                color: Theme.of(context).colorScheme.surface,
+              ),
+              textAlign: TextAlign.center,
+            ),
+          ),
+        );
+      }
     } else {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text("Failed to save image to gallery")),
+          SnackBar(
+            content: Text(
+              localizations.label_saved_gallery_error,
+              style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                color: Theme.of(context).colorScheme.surface,
+              ),
+              textAlign: TextAlign.center,
+            ),
+          ),
         );
       }
     }
@@ -68,10 +90,10 @@ class _DocumentCaptureStateWidget extends State<DocumentCaptureWidget> {
 
   @override
   Widget build(BuildContext context) {
-   final localizations = AppLocalizations.of(context)!;
+    final localizations = AppLocalizations.of(context)!;
     //final double screenWidth = MediaQuery.of(context).size.width;
     return GestureDetector(
-      onTap: _captureImage,
+      onTap: () => _captureImage(context),
       child: Container(
         width: double.infinity,
         height: 100,

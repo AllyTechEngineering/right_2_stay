@@ -1028,6 +1028,10 @@
     "@label_saved_gallery": {
         "description": "Guardado en la galería de fotos"
     },
+    "label_saved_gallery_error": "Error al guardar en la galería de fotos",
+    "@label_saved_gallery_error": {
+        "description": "Error al guardar en la galería de fotos"
+    },
     "label_image_not_saved": "Error al guardar la imagen",
     "@label_image_not_saved": {
         "description": "Imagen no guardada"
