@@ -83,15 +83,6 @@ flutter:
     - assets/images/flag.png
     - assets/images/nature.png
     - assets/images/kyr_card.jpg
-    - assets/images/burrito.png
-    - assets/images/fruit_salad.png
-    - assets/images/hamburger.png
-    - assets/images/hotdog.png
-    - assets/images/pizza.png
-    - assets/images/ramen.png
-    - assets/images/shushi.png
-    - assets/images/smoothies.png
-    - assets/images/taco.png
     - assets/images/nature_background.png
     - assets/images/dark_sky_background.png
     - assets/images/blue_sky_background_app_bar.png
@@ -214,7 +205,7 @@ flutter_native_splash:
     # 768 pixels in diameter.  To fit a 1152x1152 image within a circle with a 768 diameter, simply 
     # ensure that the most important design elements of your image are placed within a circular area
     # with a 768 diameter at the center of the 1152x1152 canvas.
-    image: assets/images/my_right_to_stay.png
+    image: assets/images/mrts_android_splash.png
 
     # Splash screen background color.
     #color: "#42a5f5"
