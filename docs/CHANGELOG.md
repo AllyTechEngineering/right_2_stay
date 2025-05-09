@@ -48,5 +48,39 @@ This project follows [Semantic Versioning](https://semver.org/).
 - cleared test contacts
 - added code to Android manifest and build gradle so sms and phone works
 ---
+---
+## [1.0.0+3] - 2025-5-9 
+### Added/Fixed
+- Added pro guard rules in the hopes it will stop build from stripping google fonts
+- It did not work
+---
+---
+## [1.0.0+4] - 2025-5-9 
+### Added/Fixed
+- Uploaded but not used
+- 
+---
+## [1.0.0+5] - 2025-5-9 
+### Added/Fixed
+- Added backup fonts that are in the app
+- 
+---
+---
+## [1.0.0+6] - 2025-5-9 
+### Added/Fixed
+- Internet permission
+- for some reason it showed build 3
+---
+---
+## [1.0.1+7] - 2025-5-9 
+### Added/Fixed
+- Internet permission fixed the font issue
+- you need to clear history on the Android phone or wait a while
+- buildVersion will eventually show on settings page correctly
+---
+## [1.0.0+8] - 2025-5-9 
+### Added/Fixed
+- this is just to bring the version to 1.0.0 build 8
+---
 
 > To add a new release, copy the [Unreleased] section and update the version and date.

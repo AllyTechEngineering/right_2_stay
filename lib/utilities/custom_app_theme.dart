@@ -204,7 +204,7 @@ class CustomAppTheme {
       color: appColorScheme.onSurface,
       wordSpacing: 0.0,
       height: 1.2,
-    ),
+    ).copyWith(fontFamilyFallback: ['OpenSans']),
     // Page titles or sections
     displayMedium: GoogleFonts.openSans(
       fontWeight: FontWeight.bold,
@@ -212,7 +212,7 @@ class CustomAppTheme {
       color: appColorScheme.onSurface,
       wordSpacing: 0.0,
       height: 1.2,
-    ),
+    ).copyWith(fontFamilyFallback: ['OpenSans']),
     // Sub-sections or headings
     displaySmall: GoogleFonts.openSans(
       fontWeight: FontWeight.bold,
@@ -220,7 +220,7 @@ class CustomAppTheme {
       color: appColorScheme.onSurface,
       wordSpacing: 0.0,
       height: 1.2,
-    ),
+    ).copyWith(fontFamilyFallback: ['OpenSans']),
     // App bar titles, large buttons
     titleLarge: GoogleFonts.montserrat(
       fontWeight: FontWeight.bold,
@@ -228,7 +228,7 @@ class CustomAppTheme {
       color: appColorScheme.onSurface,
       wordSpacing: 0.0,
       height: 1.2,
-    ),
+    ).copyWith(fontFamilyFallback: ['Montserrat']),
     // Dialog titles, card titles
     titleMedium: GoogleFonts.montserrat(
       fontWeight: FontWeight.bold,
@@ -236,7 +236,7 @@ class CustomAppTheme {
       color: appColorScheme.onSurface,
       wordSpacing: 0.0,
       height: 1.2,
-    ),
+    ).copyWith(fontFamilyFallback: ['Montserrat']),
     // Subtitles, section headers
     titleSmall: GoogleFonts.openSans(
       fontWeight: FontWeight.bold,
@@ -244,7 +244,7 @@ class CustomAppTheme {
       color: appColorScheme.onSurface,
       wordSpacing: 0.0,
       height: 1.2,
-    ),
+    ).copyWith(fontFamilyFallback: ['OpenSans']),
     //Paragraphs of readable body text
     bodyLarge: GoogleFonts.lato(
       fontSize: 16.0,
@@ -252,7 +252,7 @@ class CustomAppTheme {
       color: appColorScheme.onSurface,
       wordSpacing: 0.0,
       height: 1.2,
-    ),
+    ).copyWith(fontFamilyFallback: ['Lato']),
     // Smaller body text
     bodyMedium: GoogleFonts.lato(
       fontSize: 14.0,
@@ -260,7 +260,7 @@ class CustomAppTheme {
       color: appColorScheme.onSurface,
       wordSpacing: 0.0,
       height: 1.2,
-    ),
+    ).copyWith(fontFamilyFallback: ['Lato']),
     // Caption-style body text
     bodySmall: GoogleFonts.lato(
       fontSize: 12.0,
@@ -268,7 +268,7 @@ class CustomAppTheme {
       color: appColorScheme.onSurface,
       wordSpacing: 0.0,
       height: 1.2,
-    ),
+    ).copyWith(fontFamilyFallback: ['Lato']),
     // Button text, labels
     labelLarge: GoogleFonts.lato(
       fontWeight: FontWeight.bold,
@@ -276,7 +276,7 @@ class CustomAppTheme {
       color: appColorScheme.onSurface,
       wordSpacing: 0.0,
       height: 1.2,
-    ),
+    ).copyWith(fontFamilyFallback: ['Lato']),
     // Smaller labels, form hints
     labelMedium: GoogleFonts.lato(
       fontWeight: FontWeight.normal,
@@ -284,7 +284,7 @@ class CustomAppTheme {
       color: appColorScheme.onSurface,
       wordSpacing: 0.0,
       height: 1.2,
-    ),
+    ).copyWith(fontFamilyFallback: ['Lato']),
     // Captions, very small labels
     labelSmall: GoogleFonts.lato(
       fontWeight: FontWeight.normal,
@@ -292,7 +292,7 @@ class CustomAppTheme {
       color: appColorScheme.onSurface,
       wordSpacing: 0.0,
       height: 1.2,
-    ),
+    ).copyWith(fontFamilyFallback: ['Lato']),
   );
   static final ColorScheme appColorScheme = ColorScheme.fromSeed(
     // https://colorhunt.co/palettes/sea
