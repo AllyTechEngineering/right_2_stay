@@ -1,3 +1,4 @@
+// ignore_for_file: avoid_string_literals_inside_widget
 // import 'package:right_2_stay/screens/health_care_detail_screen.dart';
 
 import 'package:right_2_stay/screens/add_emergency_contacts_screen.dart';

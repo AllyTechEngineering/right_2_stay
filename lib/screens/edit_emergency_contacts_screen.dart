@@ -1,3 +1,4 @@
+// ignore_for_file: avoid_string_literals_inside_widget
 // import 'package:flutter/material.dart';
 // import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:right_2_stay/enums/app_screen.dart';

@@ -1,3 +1,4 @@
+// ignore_for_file: avoid_string_literals_inside_widget
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:permission_handler/permission_handler.dart';

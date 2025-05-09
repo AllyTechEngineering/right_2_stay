@@ -1,3 +1,4 @@
+// ignore_for_file: avoid_string_literals_inside_widget
 import 'package:right_2_stay/bloc/language_cubit/language_cubit.dart';
 import 'package:right_2_stay/screens_utilities.dart';
 

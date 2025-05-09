@@ -1,3 +1,4 @@
+// ignore_for_file: avoid_string_literals_inside_widget
 import 'package:right_2_stay/models/srv_prov_contact_info_model.dart';
 import 'package:right_2_stay/screens_utilities.dart';
 import 'package:right_2_stay/utilities/url_launcher_helpers.dart';

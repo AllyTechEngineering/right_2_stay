@@ -1,3 +1,4 @@
+// ignore_for_file: avoid_string_literals_inside_widget
 import 'package:flutter_libphonenumber/flutter_libphonenumber.dart';
 import 'package:right_2_stay/screens_utilities.dart';
 import 'package:right_2_stay/utilities/get_phone_prefix_for_country.dart';
