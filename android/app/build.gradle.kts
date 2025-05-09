@@ -22,7 +22,7 @@ android {
         minSdk = 21
         targetSdk = 34
         // Versicode is the build number
-        versionCode = 2
+        versionCode = 3
         versionName = "1.0.0"
         manifestPlaceholders["applicationName"] = "io.flutter.app.FlutterApplication"
     }
