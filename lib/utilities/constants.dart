@@ -5,7 +5,7 @@ class Constants {
   static const String kAppStoreUrlEn =
       'https://apps.apple.com/us/app/my-right-to-stay/id6743101244';
   static const kPlayStoreUrlEn =
-      'https://play.google.com/apps/testing/com.allytechllc.right_2_stay';
+      'https://play.google.com/store/apps/details?id=com.allytechllc.right_2_stay&utm_source=na_Med';
   static const kRight2StayNowUrl = 'https://right2staynow.com/';
   static const double kToolbarHeight = 0.09;
   static const String kTitle = 'Device Demo';
