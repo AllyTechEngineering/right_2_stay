@@ -1,170 +1,98 @@
-# MyRightToStay App
+# My Right To Stay
 
-Undocumented Immigrant Educational App
+A free, bilingual (English and Spanish) mobile app that helps immigrants know their rights, find legal help, and keep emergency contacts and documents ready, on iOS and Android.
 
-## Getting Started
+## Features
 
-# Sending SMS in a Flutter App
+- Know-your-rights information in English and Spanish
+- Legal service provider directory, searchable by ZIP code and radius in miles
+- Emergency contacts with one-tap call, text, and email
+- Document capture: photograph documents and save them to the device gallery
+- Community support, healthcare, and consulate resources
+- International phone number entry with country dialing prefixes
+- No account required; data stays on the device
 
-This document provides details on how to send SMS messages from a Flutter app using the `url_launcher` package for both iOS and Android.
+## Tech stack
 
----
+- Flutter / Dart
+- State management: `flutter_bloc` (Cubit) for language selection
+- Local data: `sqflite` with a bundled SQLite database (1,010 service providers, 42,735 ZIP codes with coordinates)
+- Localization: `flutter_localizations`, `intl`, ARB files (English, Spanish)
+- Persistence: `shared_preferences`
+- Other: `url_launcher`, `share_plus`, `image_picker`, `vision_gallery_saver`, `permission_handler`, `flutter_libphonenumber`, `google_fonts`, `package_info_plus`, `uuid`
 
-## **1. Using `url_launcher` to Open the Default SMS App**
-The easiest way to send an SMS in Flutter is by opening the device's default SMS app with a pre-filled message.
+## Getting started
 
-### **Dependencies**
-Add `url_launcher` to your `pubspec.yaml`:
-```yaml
-dependencies:
-  flutter:
-    sdk: flutter
-  url_launcher: ^6.1.14 # Check for latest version
+### Prerequisites
+
+- Flutter SDK installed (`flutter doctor` passes)
+- Xcode for iOS builds, Android Studio for Android builds
+
+### Install and run
+
+```bash
+git clone https://github.com/AllyTechEngineering/right_2_stay.git
+cd right_2_stay
+flutter pub get
+flutter gen-l10n
+flutter run
 ```
 
-### **Implementation**
-Import the package:
-```dart
-import 'package:url_launcher/url_launcher.dart';
+### Build for release
+
+```bash
+flutter build ios --release
+flutter build appbundle --release
 ```
 
-Create a function to launch the SMS app:
-```dart
-Future<void> sendSMS(String phoneNumber, String message) async {
-  final Uri smsUri = Uri.parse('sms:$phoneNumber?body=${Uri.encodeComponent(message)}');
+## Usage
 
-  if (await canLaunchUrl(smsUri)) {
-    await launchUrl(smsUri);
-  } else {
-    throw 'Could not launch SMS';
-  }
-}
+1. Choose English or Spanish with the language toggle.
+2. Read your rights, or browse community, healthcare, and consulate resources.
+3. Find legal help by entering a ZIP code and a search radius.
+4. Add emergency contacts, then call, text, or email them in one tap.
+5. Capture important documents and save them to your photo gallery.
+
+## How provider search works
+
+The app looks up the entered ZIP code's latitude and longitude, calculates the great-circle (haversine) distance to each legal provider, and returns providers within the selected radius. All data is stored on the device, so searches work without an account.
+
+## Project structure
+
+```
+lib/
+├── bloc/          # LanguageCubit (English/Spanish)
+├── enums/         # App enumerations
+├── l10n/          # ARB translation files (en, es)
+├── models/        # Provider, contact, and content models
+├── screens/       # Home, rights, providers, contacts, resources, settings
+├── utilities/     # Database service, theme, launch helpers, phone prefixes
+└── widgets/       # Reusable cards, dialogs, inputs, navigation
+assets/
+└── databases/     # Bundled SQLite database (providers and ZIP codes)
+docs/              # Changelog, release strategy, store and localization guides
 ```
 
-### **Usage Example**
-```dart
-ElevatedButton(
-  onPressed: () {
-    sendSMS("+1234567890", "Hello, this is a test message from MyRightToStay.");
-  },
-  child: Text("Send SMS"),
-)
+## Localization
+
+Strings live in `lib/l10n/app_en.arb` and `lib/l10n/app_es.arb`. After editing, regenerate with:
+
+```bash
+flutter gen-l10n
 ```
 
----
+## Versioning
 
-## **2. Sending SMS to Multiple Recipients**
-To send an SMS to multiple contacts, separate phone numbers with commas:
+The project follows Semantic Versioning (`MAJOR.MINOR.PATCH+BUILD`). See `docs/CHANGELOG.md`.
 
-### **Function for Multiple Recipients**
-```dart
-Future<void> sendSMSToMultipleRecipients(List<String> phoneNumbers, String message) async {
-  final String recipients = phoneNumbers.join(','); // Join numbers with a comma
-  final Uri smsUri = Uri.parse('sms:$recipients?body=${Uri.encodeComponent(message)}');
+## Privacy
 
-  if (await canLaunchUrl(smsUri)) {
-    await launchUrl(smsUri);
-  } else {
-    throw 'Could not launch SMS';
-  }
-}
-```
+No accounts and no tracking. Emergency contacts, documents, and searches stay on the device. The camera and photo permissions are used only for document capture.
 
-### **Usage Example**
-```dart
-ElevatedButton(
-  onPressed: () {
-    List<String> emergencyContacts = [
-      "+1234567890",
-      "+0987654321",
-      "+1122334455"
-    ];
+## License
 
-    sendSMSToMultipleRecipients(emergencyContacts,
-      "This is an emergency message. I have been arrested. Please help!"
-    );
-  },
-  child: Text("Send Emergency SMS"),
-)
-```
+Released under the [MIT License](LICENSE).
 
----
+## Author
 
-## **3. Required Permissions**
-Since `url_launcher` only opens the default SMS app, **no special permissions** are required.
-
-| Platform | Permissions Required? |
-|----------|----------------------|
-| **Android** | ❌ No permissions needed |
-| **iOS** | ❌ No permissions needed |
-
----
-
-## **4. Alternative: Direct SMS Sending (Android Only)**
-If you need to send an SMS **directly without opening the messaging app**, use the `telephony` package (**Android only**).
-
-### **Installation**
-```yaml
-dependencies:
-  telephony: ^0.2.0
-```
-
-### **Android Manifest Permissions**
-📍 Add these permissions to `AndroidManifest.xml`:
-```xml
-<uses-permission android:name="android.permission.SEND_SMS"/>
-<uses-permission android:name="android.permission.RECEIVE_SMS"/>
-<uses-permission android:name="android.permission.READ_SMS"/>
-```
-
-### **Implementation for Direct SMS (Android Only)**
-```dart
-import 'package:telephony/telephony.dart';
-
-final Telephony telephony = Telephony.instance;
-
-Future<void> sendDirectSMS(String phoneNumber, String message) async {
-  bool? permissionsGranted = await telephony.requestSmsPermissions;
-  if (permissionsGranted ?? false) {
-    telephony.sendSms(
-      to: phoneNumber,
-      message: message,
-    );
-  } else {
-    print("SMS permission not granted");
-  }
-}
-```
-
-### **Usage Example**
-```dart
-ElevatedButton(
-  onPressed: () {
-    sendDirectSMS("+1234567890", "Hello, this is a test message from MyRightToStay.");
-  },
-  child: Text("Send SMS Directly"),
-)
-```
-
-**⚠️ Important Notes:**
-- `telephony` **only works on Android**.
-- **iOS does NOT allow direct SMS sending** due to security restrictions.
-- **For iOS, you must use `url_launcher` to open the Messages app.**
-
----
-
-## **🚀 Summary**
-| Feature | `url_launcher` (Android & iOS) | `telephony` (Android Only) |
-|---------|-------------------------------|----------------------------|
-| Opens default SMS app | ✅ Yes | ❌ No |
-| Sends SMS automatically | ❌ No | ✅ Yes |
-| Requires user action | ✅ Yes | ❌ No |
-| Works on iOS | ✅ Yes | ❌ No |
-| Requires SMS permissions | ❌ No | ✅ Yes |
-
-### **Recommended Approach**
-- ✅ **Use `url_launcher`** if you want to **open the default SMS app** with a prefilled message (Works on Android & iOS).
-- ✅ **Use `telephony`** if you need to **send SMS directly** without user interaction (**Android only**).
-
-Would you like to add Firebase Firestore support to store emergency contacts? 🚀😊
-
+Bob Taylor · AllyTech Engineering
